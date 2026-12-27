@@ -7,10 +7,13 @@ import SkyfallCore
 // Voice pipeline — WAV replay through UnifiedVoiceSession for both engines.
 // ---------------------------------------------------------------------------
 
-// The voice models and Apple's speech assets are not in the repository, so a
+// The voice models, the recording and Apple's speech assets are not in the repository, so a
 // clean machine such as a CI runner skips these instead of failing.
 private let hasParakeet = FileManager.default.fileExists(
     atPath: SkyfallCore.repoRoot().appendingPathComponent("models/voice/sherpa-onnx").path
+)
+private let hasRecording = FileManager.default.fileExists(
+    atPath: SkyfallCore.repoRoot().appendingPathComponent("bench/voice/echo-reply.wav").path
 )
 private let onCI = ProcessInfo.processInfo.environment["CI"] != nil
 
@@ -25,7 +28,8 @@ private let onCI = ProcessInfo.processInfo.environment["CI"] != nil
 
     @Test(
         "Parakeet replay through the unified voice session returns a transcript",
-        .enabled(if: hasParakeet, "needs the voice models in models/voice")
+        .enabled(if: hasParakeet, "needs the voice models in models/voice"),
+        .enabled(if: hasRecording, "needs bench/voice/echo-reply.wav")
     )
     func parakeetReplay() async throws {
         let driver = RealSession(
@@ -37,7 +41,8 @@ private let onCI = ProcessInfo.processInfo.environment["CI"] != nil
 
     @Test(
         "Apple SpeechAnalyzer replay through the unified voice session returns a transcript",
-        .disabled(if: onCI, "CI runners do not have the speech assets")
+        .disabled(if: onCI, "CI runners do not have the speech assets"),
+        .enabled(if: hasRecording, "needs bench/voice/echo-reply.wav")
     )
     func appleReplay() async throws {
         let driver = RealSession(
