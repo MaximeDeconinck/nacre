@@ -7,6 +7,7 @@
 #
 # With --partage: build/partage/Nacre.dmg, for other Macs. That app carries
 # llama-server and downloads its models at first launch (nacre-models.lock).
+# A fresh clone needs nothing else: the engine is fetched if it is not there.
 # SIGN_IDENTITY="Developer ID Application: …" signs it; without one macOS warns.
 set -euo pipefail
 
@@ -16,6 +17,18 @@ share=""
 [[ "${1:-}" == --partage ]] && share=1 && app="$root/build/partage/Nacre.app"
 bundle_id="local.survol"
 source "$root/config/app.env"
+
+# llama.cpp, kept out of the repository: its official build, checked.
+llama_build=b13660
+llama_sha256=14d86f3e73cc6635c529567bf4dd3435bb9b3bd466516bb3e1b37daa03a9eb4a
+if [[ -n "$share" && ! -x "$root/models/llama/llama-server" ]]; then
+	archive="$(mktemp)"
+	curl -fL --progress-bar -o "$archive" "https://github.com/ggml-org/llama.cpp/releases/download/$llama_build/llama-$llama_build-bin-macos-arm64.tar.gz"
+	echo "$llama_sha256  $archive" | shasum -a 256 -c - >/dev/null || { echo "llama.cpp: not the expected file" >&2; rm -f "$archive"; exit 1; }
+	mkdir -p "$root/models/llama"
+	tar xzf "$archive" --strip-components 1 -C "$root/models/llama"
+	rm -f "$archive"
+fi
 
 (cd "$root/swift" && swift build -c release --product SkyfallApp)
 rm -rf "$app"

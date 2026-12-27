@@ -4,12 +4,36 @@
 
 <p align="center">
   <strong>Ask, and your Mac does it. Nothing goes to the cloud.</strong><br>
-  <a href="https://maximedeconinck.github.io/nacre/">See the page and the films</a> · <a href="README.md">Français</a>
+  <a href="#install">Install</a> · <a href="https://maximedeconinck.github.io/nacre/">See the page and the films</a> · <a href="README.md">Français</a>
 </p>
 
 Nacre is a Mac assistant that acts on the screen: it looks things up, compares, copies, tidies and fills in. You speak or type, it works in the apps you already use, and it asks before sending, deleting or buying.
 
 Everything runs on the Mac, with three small models from [Liquid AI](https://www.liquid.ai). No account, no subscription.
+
+## Install
+
+**[Download Nacre.dmg](https://github.com/MaximeDeconinck/nacre/releases/latest/download/Nacre.dmg)** (22 MB). It takes a Mac with Apple silicon, macOS 27 and 6 GB of free space.
+
+1. Open the file and drag Nacre into Applications.
+2. Open Nacre. Apple has not checked the app yet, so macOS blocks it the first time. In System Settings › Privacy & Security, click "Open Anyway".
+3. Follow the guide: Nacre downloads its models (4.9 GB, once) and asks for the macOS permissions.
+4. Hold `⌥ option` + `space`, speak, let go.
+
+This is an experiment.
+
+### Build from the code
+
+It takes Xcode 27, on a Mac with Apple silicon and macOS 27.
+
+```sh
+git clone https://github.com/MaximeDeconinck/nacre
+cd nacre
+bash scripts/build_nacre.sh --partage
+open build/partage/Nacre.dmg
+```
+
+The script downloads the [llama.cpp](https://github.com/ggml-org/llama.cpp) engine (18 MB), checks it, builds the app and puts it in `build/partage/Nacre.dmg`. Built on your own Mac, it opens without a warning.
 
 ## What is measured
 
@@ -29,20 +53,6 @@ So Nacre still often fails on a new request. All of this was measured in French,
 | [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF) | Writing |
 | [LFM3-VL-2B](https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF) | Looking at pictures |
 | Code | Reckoning, comparing, checking that every quoted word is in the source |
-
-## Trying it
-
-An experiment. It takes macOS 27, Apple silicon and the Xcode 27 tools. There is no signed app to download yet; to build it:
-
-```sh
-git clone https://github.com/MaximeDeconinck/nacre && cd nacre
-# the llama.cpp engine, kept out of the repository
-mkdir -p models/llama
-curl -L https://github.com/ggml-org/llama.cpp/releases/download/b13660/llama-b13660-bin-macos-arm64.tar.gz | tar xz --strip-components 1 -C models/llama
-bash scripts/build_nacre.sh --partage   # build/partage/Nacre.dmg
-```
-
-At first launch Nacre downloads its models (4.9 GB, once) and asks for macOS permissions: Accessibility, microphone, screen recording.
 
 ## Where it comes from
 

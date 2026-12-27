@@ -4,12 +4,36 @@
 
 <p align="center">
   <strong>Demandez, votre Mac le fait. Rien ne part dans le cloud.</strong><br>
-  <a href="https://maximedeconinck.github.io/nacre/">Voir la page et les films</a> · <a href="README.en.md">English</a>
+  <a href="#installer">Installer</a> · <a href="https://maximedeconinck.github.io/nacre/">Voir la page et les films</a> · <a href="README.en.md">English</a>
 </p>
 
 Nacre est un assistant pour Mac qui agit à l’écran : il cherche, compare, recopie, range, remplit. Vous parlez ou vous écrivez, il s’en charge dans vos apps habituelles, et il demande avant d’envoyer, de supprimer ou d’acheter.
 
 Tout tourne sur le Mac, avec trois petits modèles de [Liquid AI](https://www.liquid.ai). Pas de compte, pas d’abonnement.
+
+## Installer
+
+**[Télécharger Nacre.dmg](https://github.com/MaximeDeconinck/nacre/releases/latest/download/Nacre.dmg)** (22 Mo). Il faut un Mac avec une puce Apple, macOS 27 et 6 Go libres.
+
+1. Ouvrir le fichier et faire glisser Nacre dans Applications.
+2. Ouvrir Nacre. L’app n’est pas encore vérifiée par Apple : macOS la bloque la première fois. Dans Réglages Système › Confidentialité et sécurité, cliquer sur « Ouvrir quand même ».
+3. Suivre le guide : Nacre télécharge ses modèles (4,9 Go, une seule fois) et demande les autorisations de macOS.
+4. Maintenir `⌥ option` + `espace`, parler, relâcher.
+
+C’est un projet expérimental.
+
+### Construire depuis le code
+
+Il faut Xcode 27, sur un Mac avec une puce Apple et macOS 27.
+
+```sh
+git clone https://github.com/MaximeDeconinck/nacre
+cd nacre
+bash scripts/build_nacre.sh --partage
+open build/partage/Nacre.dmg
+```
+
+Le script télécharge le moteur [llama.cpp](https://github.com/ggml-org/llama.cpp) (18 Mo), contrôle son empreinte, construit l’app et la range dans `build/partage/Nacre.dmg`. Construite sur votre Mac, elle s’ouvre sans avertissement.
 
 ## Quelques demandes
 
@@ -39,20 +63,6 @@ Mesuré sur un MacBook Pro M5, 32 Go.
 | [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF) | Écrire |
 | [LFM3-VL-2B](https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF) | Regarder les images |
 | Le code | Calculer, comparer, vérifier que chaque mot cité est dans la source |
-
-## Essayer
-
-Projet expérimental. Il faut macOS 27, une puce Apple et les outils de Xcode 27. Pas encore d’app signée à télécharger ; pour la construire :
-
-```sh
-git clone https://github.com/MaximeDeconinck/nacre && cd nacre
-# le moteur llama.cpp, hors du dépôt
-mkdir -p models/llama
-curl -L https://github.com/ggml-org/llama.cpp/releases/download/b13660/llama-b13660-bin-macos-arm64.tar.gz | tar xz --strip-components 1 -C models/llama
-bash scripts/build_nacre.sh --partage   # build/partage/Nacre.dmg
-```
-
-Au premier lancement, Nacre télécharge ses modèles (4,9 Go, une fois) et demande les autorisations de macOS : accessibilité, micro, enregistrement de l’écran.
 
 ## D’où ça vient
 
