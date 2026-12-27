@@ -1,0 +1,732 @@
+{
+ "note": "Requests to tune the routing (ToolPick) in English, half British, half American. Written by the author of the rules: a tuning set, not a measure.",
+ "requests": [
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "how much did electricity cost me this year"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "What did I pay the garage?"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "How much have I spent on electricity this year?"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "What does heating come to?"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "And water, where are we at?"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "add all of these up for me"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "roughly how much do I spend on my phone"
+  },
+  {
+   "place": "folder",
+   "tool": "extreme",
+   "text": "which one's the biggest"
+  },
+  {
+   "place": "folder",
+   "tool": "extreme",
+   "text": "Which bill cost me the most?"
+  },
+  {
+   "place": "folder",
+   "tool": "extreme",
+   "text": "What's the most recent one?"
+  },
+  {
+   "place": "folder",
+   "tool": "extreme",
+   "text": "cheapest of the lot, which is it"
+  },
+  {
+   "place": "folder",
+   "tool": "extreme",
+   "text": "what's the oldest paper in here"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "text": "who should I go with for the roof?"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "text": "Which of the three quotes is the best deal"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "text": "which contractor is asking for the least"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "text": "put the three estimates side by side"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "text": "which one would you pick for the job?"
+  },
+  {
+   "place": "folder",
+   "tool": "table",
+   "text": "make me a spreadsheet with all of this"
+  },
+  {
+   "place": "folder",
+   "tool": "table",
+   "text": "I'd like to see everything in a table"
+  },
+  {
+   "place": "folder",
+   "tool": "table",
+   "text": "put this lot in Excel for me"
+  },
+  {
+   "place": "folder",
+   "tool": "table",
+   "text": "give me a list with the amounts and dates"
+  },
+  {
+   "place": "folder",
+   "tool": "table",
+   "text": "turn this folder into an expenses sheet"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "text": "when does my lease end?"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "text": "how long is the washing machine under warranty"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "text": "What's my insurance policy number?"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "text": "how much notice do I have to give to move out"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "text": "What's my take-home pay?"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "text": "what time does my train leave?"
+  },
+  {
+   "place": "folder",
+   "tool": "find",
+   "text": "where's my dentist bill gone"
+  },
+  {
+   "place": "folder",
+   "tool": "find",
+   "text": "dig out my employment contract"
+  },
+  {
+   "place": "folder",
+   "tool": "find",
+   "text": "I need the prescription"
+  },
+  {
+   "place": "folder",
+   "tool": "find",
+   "text": "let me see the oven manual"
+  },
+  {
+   "place": "folder",
+   "tool": "find",
+   "text": "where's that photo of the parrot"
+  },
+  {
+   "place": "folder",
+   "tool": "sort",
+   "text": "it's a mess in here, tidy it up a bit"
+  },
+  {
+   "place": "folder",
+   "tool": "sort",
+   "text": "make folders by topic"
+  },
+  {
+   "place": "folder",
+   "tool": "sort",
+   "text": "can you sort all this out?"
+  },
+  {
+   "place": "folder",
+   "tool": "sort",
+   "text": "put each paper with the ones it belongs with"
+  },
+  {
+   "place": "folder",
+   "tool": "sort",
+   "text": "organize these documents into folders by subject"
+  },
+  {
+   "place": "folder",
+   "tool": "rename",
+   "text": "give them names that mean something"
+  },
+  {
+   "place": "folder",
+   "tool": "rename",
+   "text": "these file names are useless, change them"
+  },
+  {
+   "place": "folder",
+   "tool": "rename",
+   "text": "rename all of this properly"
+  },
+  {
+   "place": "folder",
+   "tool": "rename",
+   "text": "call each file after what's in it"
+  },
+  {
+   "place": "folder",
+   "tool": "rename",
+   "text": "put real names on these scans"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "how many files are there in here?"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "sort by date"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "show as a list"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "create a folder called Holidays"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "empty the trash"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "how much space do I have left on the disk?"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "open Safari"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "go back to the previous folder"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "what's the weather like tomorrow?"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "put the window on the left"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "select all"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "copy this file to the desktop"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "thanks, you're a star"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "turn the volume down"
+  },
+  {
+   "place": "browser",
+   "tool": "form",
+   "text": "fill in this page with my electricity bill"
+  },
+  {
+   "place": "browser",
+   "tool": "form",
+   "text": "complete the application with my papers"
+  },
+  {
+   "place": "browser",
+   "tool": "form",
+   "text": "can you put my details in from my documents"
+  },
+  {
+   "place": "browser",
+   "tool": "form",
+   "text": "use my tax return to fill this in"
+  },
+  {
+   "place": "browser",
+   "tool": "form",
+   "text": "the form, fill it out with my latest pay stub"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "text": "compare what I've got open"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "text": "which is the best one out of my tabs"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "text": "put the bikes in my tabs side by side"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "text": "do a comparison of the open pages"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "text": "out of all these open hotels, which is the cheapest"
+  },
+  {
+   "place": "browser",
+   "tool": "recipe",
+   "text": "there are eight of us tonight, how does that change the quantities"
+  },
+  {
+   "place": "browser",
+   "tool": "recipe",
+   "text": "what if I make it for two?"
+  },
+  {
+   "place": "browser",
+   "tool": "recipe",
+   "text": "how much flour do I need for ten people"
+  },
+  {
+   "place": "browser",
+   "tool": "recipe",
+   "text": "double the recipe"
+  },
+  {
+   "place": "browser",
+   "tool": "recipe",
+   "text": "adjust it for three"
+  },
+  {
+   "place": "browser",
+   "tool": "own",
+   "text": "how much is my rent, it's on my lease"
+  },
+  {
+   "place": "browser",
+   "tool": "own",
+   "text": "remind me of my national insurance number, it's on my payslip"
+  },
+  {
+   "place": "browser",
+   "tool": "own",
+   "text": "what do I take home according to my pay stub"
+  },
+  {
+   "place": "browser",
+   "tool": "own",
+   "text": "when does my insurance run out"
+  },
+  {
+   "place": "browser",
+   "tool": "own",
+   "text": "what's the deductible on my car insurance"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "how much is this bike"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "scroll down a bit"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "add it to the basket"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "summarize the article"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "what time does this museum open"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "compare this price with Amazon"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "click on the second link"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "find me a pancake recipe"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "how many calories is it"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "who's the author"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "open a new tab"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "put Camille in the first name field"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "close this tab"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "translate this page into French"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "how long does it cook for"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "send this page to Paul"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "type hello in the search box"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "title": "Roof quotes",
+   "text": "do me a comparison of the three roofers"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "title": "Roof quotes",
+   "text": "who's the quickest to get it done"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "title": "Roof quotes",
+   "text": "who do I go with for the roof"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "title": "Bills 2026",
+   "text": "when was my last oil change"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "title": "Bills 2026",
+   "text": "and water, what are we up to"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "title": "Bills 2026",
+   "text": "open a new tab"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "title": "Bills 2026",
+   "text": "show the files as a list"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "title": "The Bridge Hotel, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "put the prices of the four hotels side by side"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "title": "The Bridge Hotel, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "which one is closest to the station"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "title": "The Bridge Hotel, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "is there one you can't cancel"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "title": "Minster Rooms, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "out of all these hotels which is cheapest"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "title": "Minster Rooms, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "is there a pool in this one"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "title": "Minster Rooms, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "click on book now"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "title": "Minster Rooms, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "find a hotel in Leeds"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "title": "Minster Rooms, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "how much is it"
+  },
+  {
+   "place": "browser",
+   "tool": "own",
+   "tabs": [
+    "Inbox",
+    "Weather"
+   ],
+   "title": "Inbox",
+   "text": "how much is my rent, look in the lease"
+  },
+  {
+   "place": "text",
+   "tool": "proofread",
+   "title": "Letter to Paul.txt",
+   "text": "I think there are mistakes, fix them all for me"
+  },
+  {
+   "place": "text",
+   "tool": "proofread",
+   "title": "Letter to Paul.txt",
+   "text": "check the spelling please"
+  },
+  {
+   "place": "text",
+   "tool": "proofread",
+   "title": "Notes",
+   "text": "proofread this and take out the typos"
+  },
+  {
+   "place": "text",
+   "tool": "words",
+   "title": "Letter to Paul.txt",
+   "text": "how many words is all this"
+  },
+  {
+   "place": "text",
+   "tool": "words",
+   "title": "Essay.rtf",
+   "text": "how long is it, in words"
+  },
+  {
+   "place": "text",
+   "tool": "change",
+   "title": "Letter to Paul.txt",
+   "text": "it's Saturday the 16th after all, change the day"
+  },
+  {
+   "place": "text",
+   "tool": "change",
+   "title": "Letter to Paul.txt",
+   "text": "his name's actually Karim, not Paul"
+  },
+  {
+   "place": "text",
+   "tool": "change",
+   "title": "Invitation",
+   "text": "the meeting is at 3pm now"
+  },
+  {
+   "place": "text",
+   "tool": "change",
+   "title": "Invitation",
+   "text": "make it March 20 instead"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Letter to Paul.txt",
+   "text": "put the title in bold"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Letter to Paul.txt",
+   "text": "write a sentence to thank my aunt"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Letter to Paul.txt",
+   "text": "make the text a bit bigger"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Letter to Paul.txt",
+   "text": "open Safari"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Letter to Paul.txt",
+   "text": "save it to the desktop"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Meeting notes",
+   "text": "summarize this text"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Notes",
+   "text": "what's the weather tomorrow"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Meeting notes",
+   "text": "what is this text about"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Notes",
+   "text": "undo"
+  }
+ ],
+ "changes": []
+}

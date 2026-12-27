@@ -48,8 +48,9 @@ import Testing
         #expect(asks(control(label.decomposedStringWithCanonicalMapping)))
     }
 
+    // Not here: "Bloque de cita", which is also French for blocking someone.
     @Test("Spanish names that only sound like it do not", arguments: [
-        "Bloquear", "Bloquear pantalla", "Bloquear nota", "Bloque de cita", "Desactivar", "Desplegar menú", "Combinar celdas",
+        "Bloquear", "Bloquear pantalla", "Bloquear nota", "Desactivar", "Desplegar menú", "Combinar celdas",
         "Fusionar duplicados", "Suscripciones", "Reservas", "Planes", "Mi cuenta", "Actualizar ahora", "Limpiar",
         "Reiniciando el Mac", "Cómo cancelar una suscripción y recuperar tu dinero",
     ])

@@ -34,7 +34,7 @@ import Testing
 
     @Test func thePanelShrinksOnlyAfterTheBarHasFolded() async throws {
         _ = NSApplication.shared
-        let panels = PanelController()
+        let panels = PanelController.unseen()
         update(panels, listening: true)
         let unfolded = panels.barPanel.frame
         #expect(unfolded.width > 300)
@@ -50,7 +50,7 @@ import Testing
 
     @Test func unfoldingAgainWhileFoldingKeepsTheBar() async throws {
         _ = NSApplication.shared
-        let panels = PanelController()
+        let panels = PanelController.unseen()
         update(panels, listening: true)
         let unfolded = panels.barPanel.frame
         update(panels, listening: false)
@@ -129,9 +129,9 @@ import Testing
                 actsEverywhere: false, level: 0, muted: muted, folded: true, awaitsPhrase: awaitsPhrase
             ).accessibilityLabel
         }
-        #expect(label(muted: true, awaitsPhrase: true) == "Skyfall, microphone muted")
-        #expect(label(muted: false, awaitsPhrase: true) == "Skyfall, waiting for “Hey Skyfall”")
-        #expect(label(muted: false, awaitsPhrase: false) == "Skyfall, microphone on")
+        #expect(label(muted: true, awaitsPhrase: true) == "Nacre, micro coupé")
+        #expect(label(muted: false, awaitsPhrase: true) == "Nacre, attend « Dis Nacre »")
+        #expect(label(muted: false, awaitsPhrase: false) == "Nacre, micro allumé")
     }
 
     @Test func theChoiceForTheIdleBarIsKept() {

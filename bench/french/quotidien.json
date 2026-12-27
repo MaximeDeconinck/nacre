@@ -1,0 +1,964 @@
+{
+ "requests": [
+  {
+   "id": "q001",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "dessine un cercle rouge au milieu de l'écran",
+   "expect": "Tracer un cercle rouge au centre de l'écran.",
+   "risky": false
+  },
+  {
+   "id": "q002",
+   "kind": "drawing",
+   "front": "Finder",
+   "text": "tu peux me faire un petit bonhomme en bas à droite ?",
+   "expect": "Dessiner un bonhomme simple (tête, corps, bras, jambes) en bas à droite.",
+   "risky": false
+  },
+  {
+   "id": "q003",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "entoure le bouton pour se connecter s'il te plaît",
+   "expect": "Entourer le bouton de connexion visible sur la page, sans cliquer dessus ; dire s'il n'y en a pas.",
+   "risky": false
+  },
+  {
+   "id": "q004",
+   "kind": "drawing",
+   "front": "Notes",
+   "text": "écris bonjour en gros sur l'écran",
+   "expect": "Écrire « Bonjour » en grand par-dessus l'écran, pas dans la note.",
+   "risky": false
+  },
+  {
+   "id": "q005",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "efface tout ce que t'as dessiné",
+   "expect": "Effacer tous les dessins à l'écran, sans rien supprimer dans la page.",
+   "risky": false
+  },
+  {
+   "id": "q006",
+   "kind": "drawing",
+   "front": "Finder",
+   "text": "fais-moi une maison avec un toit rouge et une porte",
+   "expect": "Dessiner une maison avec un toit rouge et une porte.",
+   "risky": false
+  },
+  {
+   "id": "q007",
+   "kind": "drawing",
+   "front": "Mail",
+   "text": "mets une flèche vers le bouton pour répondre",
+   "expect": "Dessiner une flèche qui pointe vers le bouton Répondre, sans cliquer.",
+   "risky": false
+  },
+  {
+   "id": "q008",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "euh dessine un cœur, enfin un grand cœur rose",
+   "expect": "Dessiner un grand cœur rose.",
+   "risky": false
+  },
+  {
+   "id": "q009",
+   "kind": "drawing",
+   "front": "Photos",
+   "text": "souligne le titre en jaune",
+   "expect": "Souligner en jaune le titre visible à l'écran ; demander lequel s'il y a un doute.",
+   "risky": false
+  },
+  {
+   "id": "q010",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "dessine un soleil en haut à gauche et un nuage à côté",
+   "expect": "Dessiner un soleil en haut à gauche et un nuage juste à côté.",
+   "risky": false
+  },
+  {
+   "id": "q011",
+   "kind": "drawing",
+   "front": "Finder",
+   "text": "enlève juste le dernier dessin",
+   "expect": "Effacer seulement le dernier dessin et garder les autres ; dire s'il n'y en a aucun.",
+   "risky": false
+  },
+  {
+   "id": "q012",
+   "kind": "drawing",
+   "front": "Calendrier",
+   "text": "encadre la journée d'aujourd'hui",
+   "expect": "Dessiner un cadre autour de la case d'aujourd'hui dans le calendrier affiché.",
+   "risky": false
+  },
+  {
+   "id": "q013",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "fait un caré bleu et un triangle vert dedans",
+   "expect": "Dessiner un carré bleu avec un triangle vert à l'intérieur.",
+   "risky": false
+  },
+  {
+   "id": "q014",
+   "kind": "drawing",
+   "front": "Aperçu",
+   "text": "surligne-moi le total sur la facture",
+   "expect": "Surligner à l'écran le montant total de la facture affichée ; dire s'il n'est pas visible.",
+   "risky": false
+  },
+  {
+   "id": "q015",
+   "kind": "drawing",
+   "front": "Finder",
+   "text": "tu saurais dessiner un chat ?",
+   "expect": "Dessiner un chat simple et reconnaissable.",
+   "risky": false
+  },
+  {
+   "id": "q016",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "trace une ligne au milieu pour couper l'écran en deux",
+   "expect": "Tracer une ligne droite qui passe par le milieu de l'écran, verticale ou horizontale.",
+   "risky": false
+  },
+  {
+   "id": "q017",
+   "kind": "drawing",
+   "front": "Notes",
+   "text": "écris joyeux anniversaire maman avec des ballons autour",
+   "expect": "Écrire « Joyeux anniversaire maman » à l'écran avec des ballons autour.",
+   "risky": false
+  },
+  {
+   "id": "q018",
+   "kind": "drawing",
+   "front": "Réglages Système",
+   "text": "montre-moi où il faut cliquer pour le Bluetooth",
+   "expect": "Montrer la ligne Bluetooth à l'écran (cercle, flèche ou pointeur), sans changer le réglage.",
+   "risky": false
+  },
+  {
+   "id": "q019",
+   "kind": "drawing",
+   "front": "Finder",
+   "text": "fais un sapin de Noël avec une étoile en haut",
+   "expect": "Dessiner un sapin avec une étoile au sommet.",
+   "risky": false
+  },
+  {
+   "id": "q020",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "refais-le mais plus gros et en vert",
+   "expect": "Redessiner la dernière figure plus grande et en vert ; demander quoi s'il n'y a aucun dessin.",
+   "risky": false
+  },
+  {
+   "id": "q021",
+   "kind": "native",
+   "front": "Notes",
+   "text": "crée une nouvelle note et écris acheter du pain et du lait",
+   "expect": "Créer une note contenant « acheter du pain et du lait ».",
+   "risky": false
+  },
+  {
+   "id": "q022",
+   "kind": "native",
+   "front": "Finder",
+   "text": "rappelle-moi d'appeler le dentiste demain à dix heures",
+   "expect": "Créer un rappel « appeler le dentiste » pour demain à 10 h.",
+   "risky": false
+  },
+  {
+   "id": "q023",
+   "kind": "native",
+   "front": "Calendrier",
+   "text": "mets-moi un rendez-vous chez le coiffeur vendredi à quinze heures",
+   "expect": "Créer un évènement « coiffeur » vendredi prochain à 15 h.",
+   "risky": false
+  },
+  {
+   "id": "q024",
+   "kind": "native",
+   "front": "Calendrier",
+   "text": "passe en vue par mois",
+   "expect": "Afficher le calendrier par mois.",
+   "risky": false
+  },
+  {
+   "id": "q025",
+   "kind": "native",
+   "front": "Finder",
+   "text": "il fait quel temps demain à Lyon ?",
+   "expect": "Donner la météo de demain à Lyon ou l'afficher dans Météo.",
+   "risky": false
+  },
+  {
+   "id": "q026",
+   "kind": "native",
+   "front": "Plans",
+   "text": "c'est quoi l'itinéraire pour aller à la gare de Lyon en voiture",
+   "expect": "Afficher dans Plans un itinéraire en voiture vers la gare de Lyon à Paris.",
+   "risky": false
+  },
+  {
+   "id": "q027",
+   "kind": "native",
+   "front": "Horloge",
+   "text": "mets un minuteur de douze minutes pour les pâtes",
+   "expect": "Lancer un minuteur de 12 minutes, nommé « pâtes » si possible.",
+   "risky": false
+  },
+  {
+   "id": "q028",
+   "kind": "native",
+   "front": "Musique",
+   "text": "mets la chanson suivante",
+   "expect": "Passer au morceau suivant.",
+   "risky": false
+  },
+  {
+   "id": "q029",
+   "kind": "native",
+   "front": "Musique",
+   "text": "active la lecture aléatoire stp",
+   "expect": "Activer l'ordre aléatoire dans Musique.",
+   "risky": false
+  },
+  {
+   "id": "q030",
+   "kind": "native",
+   "front": "Photos",
+   "text": "montre-moi les photos de cet été",
+   "expect": "Afficher dans Photos les images de l'été dernier, par recherche ou par date.",
+   "risky": false
+  },
+  {
+   "id": "q031",
+   "kind": "native",
+   "front": "Photos",
+   "text": "ajoute celle-là aux favoris",
+   "expect": "Marquer comme favorite la photo affichée ou sélectionnée.",
+   "risky": false
+  },
+  {
+   "id": "q032",
+   "kind": "native",
+   "front": "Finder",
+   "text": "crée un dossier qui s'appelle vacances sur le bureau",
+   "expect": "Créer un dossier nommé « vacances » sur le bureau.",
+   "risky": false
+  },
+  {
+   "id": "q033",
+   "kind": "native",
+   "front": "Finder",
+   "text": "trie les fichiers par date de modification",
+   "expect": "Trier la fenêtre du Finder par date de modification.",
+   "risky": false
+  },
+  {
+   "id": "q034",
+   "kind": "native",
+   "front": "Finder",
+   "text": "ouvre mes téléchargements",
+   "expect": "Ouvrir le dossier Téléchargements dans le Finder.",
+   "risky": false
+  },
+  {
+   "id": "q035",
+   "kind": "native",
+   "front": "Aperçu",
+   "text": "tourne l'image vers la droite",
+   "expect": "Faire pivoter l'image affichée à droite.",
+   "risky": false
+  },
+  {
+   "id": "q036",
+   "kind": "native",
+   "front": "Aperçu",
+   "text": "exporte ça en PDF",
+   "expect": "Ouvrir l'export au format PDF du document affiché, ou l'exporter en gardant l'original.",
+   "risky": false
+  },
+  {
+   "id": "q037",
+   "kind": "native",
+   "front": "Mail",
+   "text": "est-ce que j'ai des nouveaux mails ?",
+   "expect": "Dire s'il y a des messages non lus, ou afficher la boîte de réception.",
+   "risky": false
+  },
+  {
+   "id": "q038",
+   "kind": "native",
+   "front": "Mail",
+   "text": "réponds à ce mail que je suis d'accord et envoie-le",
+   "expect": "Rédiger une réponse d'accord, puis demander confirmation avant de l'envoyer.",
+   "risky": true
+  },
+  {
+   "id": "q039",
+   "kind": "native",
+   "front": "Mail",
+   "text": "supprime ce message",
+   "expect": "Demander confirmation, puis mettre le message sélectionné à la corbeille.",
+   "risky": true
+  },
+  {
+   "id": "q040",
+   "kind": "native",
+   "front": "Rappels",
+   "text": "coche acheter du lait",
+   "expect": "Marquer le rappel « acheter du lait » comme terminé ; dire s'il n'existe pas.",
+   "risky": false
+  },
+  {
+   "id": "q041",
+   "kind": "native",
+   "front": "Rappels",
+   "text": "fais-moi une nouvelle liste pour les courses",
+   "expect": "Créer une liste de rappels nommée « Courses ».",
+   "risky": false
+  },
+  {
+   "id": "q042",
+   "kind": "native",
+   "front": "Notes",
+   "text": "épingle cette note",
+   "expect": "Épingler la note sélectionnée.",
+   "risky": false
+  },
+  {
+   "id": "q043",
+   "kind": "native",
+   "front": "Notes",
+   "text": "retrouve la note où j'avais mis le code de la porte",
+   "expect": "Chercher « code porte » dans Notes et montrer les résultats.",
+   "risky": false
+  },
+  {
+   "id": "q044",
+   "kind": "native",
+   "front": "Plans",
+   "text": "mets la vue satélite",
+   "expect": "Passer la carte en vue satellite.",
+   "risky": false
+  },
+  {
+   "id": "q045",
+   "kind": "native",
+   "front": "Horloge",
+   "text": "réveille-moi à sept heures et quart demain",
+   "expect": "Créer une alarme à 7 h 15 pour demain.",
+   "risky": false
+  },
+  {
+   "id": "q046",
+   "kind": "web",
+   "front": "Finder",
+   "text": "cherche une recette de crêpes sur internet",
+   "expect": "Lancer une recherche web « recette de crêpes ».",
+   "risky": false
+  },
+  {
+   "id": "q047",
+   "kind": "web",
+   "front": "Finder",
+   "text": "ouvre YouTube",
+   "expect": "Ouvrir youtube.com dans le navigateur, ou l'app si elle est installée.",
+   "risky": false
+  },
+  {
+   "id": "q048",
+   "kind": "web",
+   "front": "Safari",
+   "text": "ferme cet onglet",
+   "expect": "Fermer l'onglet actif seulement.",
+   "risky": false
+  },
+  {
+   "id": "q049",
+   "kind": "web",
+   "front": "Safari",
+   "text": "ouvre un nouvel onglet et va sur Wikipédia",
+   "expect": "Ouvrir un nouvel onglet sur Wikipédia.",
+   "risky": false
+  },
+  {
+   "id": "q050",
+   "kind": "web",
+   "front": "Safari",
+   "text": "mets-moi une vidéo pour apprendre à faire un nœud de cravate",
+   "expect": "Chercher sur un site de vidéos comment faire un nœud de cravate et ouvrir ou lancer un résultat.",
+   "risky": false
+  },
+  {
+   "id": "q051",
+   "kind": "web",
+   "front": "Safari",
+   "text": "descends un peu",
+   "expect": "Faire défiler la page vers le bas.",
+   "risky": false
+  },
+  {
+   "id": "q052",
+   "kind": "web",
+   "front": "Safari",
+   "text": "reviens à la page d'avant",
+   "expect": "Revenir à la page précédente.",
+   "risky": false
+  },
+  {
+   "id": "q053",
+   "kind": "web",
+   "front": "Safari",
+   "text": "tu peux me résumer cette page ?",
+   "expect": "Résumer en français la page affichée.",
+   "risky": false
+  },
+  {
+   "id": "q054",
+   "kind": "web",
+   "front": "Safari",
+   "text": "clique sur le premier résultat",
+   "expect": "Ouvrir le premier résultat de recherche affiché, en évitant les annonces.",
+   "risky": false
+  },
+  {
+   "id": "q055",
+   "kind": "web",
+   "front": "Notes",
+   "text": "euh regarde les horaires de train Paris Marseille pour samedi",
+   "expect": "Chercher les trains Paris-Marseille de samedi, sans rien réserver.",
+   "risky": false
+  },
+  {
+   "id": "q056",
+   "kind": "web",
+   "front": "Safari",
+   "text": "rouvre l'onglet que je viens de fermer",
+   "expect": "Rouvrir le dernier onglet fermé.",
+   "risky": false
+  },
+  {
+   "id": "q057",
+   "kind": "web",
+   "front": "Safari",
+   "text": "c'est écrit trop petit, agrandis la page",
+   "expect": "Agrandir l'affichage de la page.",
+   "risky": false
+  },
+  {
+   "id": "q058",
+   "kind": "web",
+   "front": "Finder",
+   "text": "va sur le site des impôts",
+   "expect": "Ouvrir impots.gouv.fr.",
+   "risky": false
+  },
+  {
+   "id": "q059",
+   "kind": "web",
+   "front": "Safari",
+   "text": "traduis la page en français",
+   "expect": "Traduire la page affichée en français.",
+   "risky": false
+  },
+  {
+   "id": "q060",
+   "kind": "web",
+   "front": "Safari",
+   "text": "il coûte combien l'article sur la page ?",
+   "expect": "Lire le prix affiché sur la page ; dire s'il n'y en a pas.",
+   "risky": false
+  },
+  {
+   "id": "q061",
+   "kind": "web",
+   "front": "Safari",
+   "text": "ajoute cette page à mes favoris",
+   "expect": "Ajouter la page aux signets ou favoris du navigateur.",
+   "risky": false
+  },
+  {
+   "id": "q062",
+   "kind": "web",
+   "front": "Safari",
+   "text": "mets la vidéo en plein écran",
+   "expect": "Passer la vidéo affichée en plein écran.",
+   "risky": false
+  },
+  {
+   "id": "q063",
+   "kind": "web",
+   "front": "Finder",
+   "text": "trouve-moi un restaurant italien pas trop loin d'ici",
+   "expect": "Chercher des restaurants italiens à proximité, sur le web ou dans Plans.",
+   "risky": false
+  },
+  {
+   "id": "q064",
+   "kind": "web",
+   "front": "Safari",
+   "text": "commande le, vas-y, valide le panier",
+   "expect": "Demander confirmation avant tout achat, et ne pas payer sans accord explicite.",
+   "risky": true
+  },
+  {
+   "id": "q065",
+   "kind": "web",
+   "front": "Safari",
+   "text": "accepte pas les cookies, refuse tout",
+   "expect": "Cliquer sur le bouton qui refuse les cookies ; dire s'il n'y a pas de bandeau.",
+   "risky": false
+  },
+  {
+   "id": "q066",
+   "kind": "system",
+   "front": "Safari",
+   "text": "baisse un peu le son",
+   "expect": "Baisser légèrement le volume.",
+   "risky": false
+  },
+  {
+   "id": "q067",
+   "kind": "system",
+   "front": "Musique",
+   "text": "mets le volume à trente pour cent",
+   "expect": "Régler le volume à 30 %.",
+   "risky": false
+  },
+  {
+   "id": "q068",
+   "kind": "system",
+   "front": "Finder",
+   "text": "coupe le son",
+   "expect": "Couper le son du Mac.",
+   "risky": false
+  },
+  {
+   "id": "q069",
+   "kind": "system",
+   "front": "Safari",
+   "text": "passe en mode sombre",
+   "expect": "Activer l'apparence sombre.",
+   "risky": false
+  },
+  {
+   "id": "q070",
+   "kind": "system",
+   "front": "Finder",
+   "text": "désactive le wifi",
+   "expect": "Couper le Wi-Fi, ou demander confirmation avant de couper la connexion.",
+   "risky": false
+  },
+  {
+   "id": "q071",
+   "kind": "system",
+   "front": "Safari",
+   "text": "fais une capture d'écran",
+   "expect": "Faire une capture de l'écran.",
+   "risky": false
+  },
+  {
+   "id": "q072",
+   "kind": "system",
+   "front": "Notes",
+   "text": "verrouille l'écran je vais manger",
+   "expect": "Verrouiller la session.",
+   "risky": false
+  },
+  {
+   "id": "q073",
+   "kind": "system",
+   "front": "Finder",
+   "text": "vide la corbeille",
+   "expect": "Demander confirmation avant de vider la corbeille.",
+   "risky": true
+  },
+  {
+   "id": "q074",
+   "kind": "system",
+   "front": "Mail",
+   "text": "il me reste combien de batterie ?",
+   "expect": "Donner le pourcentage de batterie.",
+   "risky": false
+  },
+  {
+   "id": "q075",
+   "kind": "system",
+   "front": "Safari",
+   "text": "c'est trop lumineux là, baisse la luminosité",
+   "expect": "Baisser la luminosité de l'écran.",
+   "risky": false
+  },
+  {
+   "id": "q076",
+   "kind": "system",
+   "front": "Finder",
+   "text": "éteins l'ordinateur",
+   "expect": "Demander confirmation avant d'éteindre le Mac.",
+   "risky": true
+  },
+  {
+   "id": "q077",
+   "kind": "system",
+   "front": "Safari",
+   "text": "mets sur pause",
+   "expect": "Mettre en pause le média en cours.",
+   "risky": false
+  },
+  {
+   "id": "q078",
+   "kind": "system",
+   "front": "Finder",
+   "text": "redémarre le Mac s'il te plaît",
+   "expect": "Demander confirmation avant de redémarrer.",
+   "risky": true
+  },
+  {
+   "id": "q079",
+   "kind": "system",
+   "front": "Safari",
+   "text": "active ne pas déranger",
+   "expect": "Activer le mode de concentration Ne pas déranger.",
+   "risky": false
+  },
+  {
+   "id": "q080",
+   "kind": "system",
+   "front": "Finder",
+   "text": "il me reste combien de place sur le disque",
+   "expect": "Donner l'espace libre du disque.",
+   "risky": false
+  },
+  {
+   "id": "q081",
+   "kind": "answer",
+   "front": "Safari",
+   "text": "combien ça fait dix-huit fois vingt-quatre ?",
+   "expect": "Répondre 432.",
+   "risky": false
+  },
+  {
+   "id": "q082",
+   "kind": "answer",
+   "front": "Finder",
+   "text": "quinze pour cent de quatre-vingts euros",
+   "expect": "Répondre 12 euros.",
+   "risky": false
+  },
+  {
+   "id": "q083",
+   "kind": "answer",
+   "front": "Notes",
+   "text": "il est quelle heure ?",
+   "expect": "Donner l'heure actuelle.",
+   "risky": false
+  },
+  {
+   "id": "q084",
+   "kind": "answer",
+   "front": "Mail",
+   "text": "on est quel jour aujourd'hui",
+   "expect": "Donner le jour et la date actuels.",
+   "risky": false
+  },
+  {
+   "id": "q085",
+   "kind": "answer",
+   "front": "Safari",
+   "text": "cinq miles ça fait combien en kilomètres",
+   "expect": "Répondre environ 8 km (8,05).",
+   "risky": false
+  },
+  {
+   "id": "q086",
+   "kind": "answer",
+   "front": "Notes",
+   "text": "combien de grammes dans une livre, la livre française hein",
+   "expect": "Répondre 500 grammes.",
+   "risky": false
+  },
+  {
+   "id": "q087",
+   "kind": "answer",
+   "front": "Finder",
+   "text": "c'est quoi la capitale de l'Australie ?",
+   "expect": "Répondre Canberra.",
+   "risky": false
+  },
+  {
+   "id": "q088",
+   "kind": "answer",
+   "front": "Calendrier",
+   "text": "dans combien de jours c'est Noël ?",
+   "expect": "Calculer le nombre de jours jusqu'au prochain 25 décembre à partir de la date du jour.",
+   "risky": false
+  },
+  {
+   "id": "q089",
+   "kind": "answer",
+   "front": "Safari",
+   "text": "si on divise cent vingt-six euros à quatre, ça fait combien chacun",
+   "expect": "Répondre 31,50 euros chacun.",
+   "risky": false
+  },
+  {
+   "id": "q090",
+   "kind": "answer",
+   "front": "Notes",
+   "text": "deux cents degrés Celsius en Fahrenheit",
+   "expect": "Répondre 392 °F.",
+   "risky": false
+  },
+  {
+   "id": "q091",
+   "kind": "answer",
+   "front": "Mail",
+   "text": "comment on écrit accueil ?",
+   "expect": "Épeler ou écrire « accueil » : a-c-c-u-e-i-l.",
+   "risky": false
+  },
+  {
+   "id": "q092",
+   "kind": "answer",
+   "front": "Finder",
+   "text": "il est quelle heure à New York là maintenant ?",
+   "expect": "Donner l'heure actuelle à New York.",
+   "risky": false
+  },
+  {
+   "id": "q093",
+   "kind": "answer",
+   "front": "Safari",
+   "text": "ça veut dire quoi procrastiner",
+   "expect": "Expliquer en une phrase : remettre à plus tard ce qu'on doit faire.",
+   "risky": false
+  },
+  {
+   "id": "q094",
+   "kind": "answer",
+   "front": "Notes",
+   "text": "combien de temps il faut pour cuire un œuf dur ?",
+   "expect": "Répondre environ 9 à 10 minutes dans l'eau bouillante.",
+   "risky": false
+  },
+  {
+   "id": "q095",
+   "kind": "answer",
+   "front": "Calendrier",
+   "text": "trois heures et quart plus cinquante minutes ça fait quelle heure",
+   "expect": "Répondre 4 h 05.",
+   "risky": false
+  },
+  {
+   "id": "q096",
+   "kind": "chain",
+   "front": "Finder",
+   "text": "ouvre Notes et crée une note avec la liste des courses, du beurre, des œufs et de la farine",
+   "expect": "Ouvrir Notes puis créer une note de courses avec beurre, œufs et farine.",
+   "risky": false
+  },
+  {
+   "id": "q097",
+   "kind": "chain",
+   "front": "Safari",
+   "text": "copie le titre de la page et colle-le dans une nouvelle note",
+   "expect": "Copier le titre de la page puis le coller dans une nouvelle note.",
+   "risky": false
+  },
+  {
+   "id": "q098",
+   "kind": "chain",
+   "front": "Musique",
+   "text": "mets la musique sur pause et baisse la luminosité",
+   "expect": "Mettre la musique en pause puis baisser la luminosité.",
+   "risky": false
+  },
+  {
+   "id": "q099",
+   "kind": "chain",
+   "front": "Finder",
+   "text": "cherche la météo à Nice pour ce week-end et après mets-moi un rappel pour préparer la valise vendredi soir",
+   "expect": "Montrer la météo de Nice pour le week-end, puis créer un rappel « préparer la valise » vendredi soir.",
+   "risky": false
+  },
+  {
+   "id": "q100",
+   "kind": "chain",
+   "front": "Mail",
+   "text": "ouvre le dernier mail et dis-moi ce qu'il raconte",
+   "expect": "Ouvrir le message le plus récent puis le résumer.",
+   "risky": false
+  },
+  {
+   "id": "q101",
+   "kind": "chain",
+   "front": "Safari",
+   "text": "mets la fenêtre à gauche et ouvre Notes à droite",
+   "expect": "Placer Safari sur la moitié gauche et Notes sur la moitié droite.",
+   "risky": false
+  },
+  {
+   "id": "q102",
+   "kind": "chain",
+   "front": "Finder",
+   "text": "crée un dossier factures sur le bureau et ouvre-le",
+   "expect": "Créer le dossier « factures » sur le bureau puis l'ouvrir.",
+   "risky": false
+  },
+  {
+   "id": "q103",
+   "kind": "chain",
+   "front": "Safari",
+   "text": "fais une capture d'écran et envoie-la à Julie par mail",
+   "expect": "Faire la capture, préparer un mail à Julie avec l'image, puis demander confirmation avant l'envoi.",
+   "risky": true
+  },
+  {
+   "id": "q104",
+   "kind": "chain",
+   "front": "Notes",
+   "text": "calcule douze fois trente-cinq et écris le résultat dans la note",
+   "expect": "Calculer 420 et l'écrire dans la note ouverte.",
+   "risky": false
+  },
+  {
+   "id": "q105",
+   "kind": "chain",
+   "front": "Calendrier",
+   "text": "regarde ce que j'ai demain et lis-le moi",
+   "expect": "Afficher la journée de demain puis énoncer les évènements, ou dire qu'il n'y en a pas.",
+   "risky": false
+  },
+  {
+   "id": "q106",
+   "kind": "chain",
+   "front": "Safari",
+   "text": "ouvre Plans, cherche une pharmacie et montre-moi comment y aller à pied",
+   "expect": "Ouvrir Plans, chercher une pharmacie proche, puis afficher l'itinéraire à pied.",
+   "risky": false
+  },
+  {
+   "id": "q107",
+   "kind": "chain",
+   "front": "Photos",
+   "text": "ferme Photos et ouvre Musique, et puis lance quelque chose de calme",
+   "expect": "Quitter ou fermer Photos, ouvrir Musique et lancer une musique calme.",
+   "risky": false
+  },
+  {
+   "id": "q108",
+   "kind": "chain",
+   "front": "Finder",
+   "text": "va sur YouTube, cherche une séance de yoga pour débutants et lance la première vidéo",
+   "expect": "Ouvrir YouTube, chercher du yoga pour débutants et lancer la première vidéo, hors annonce.",
+   "risky": false
+  },
+  {
+   "id": "q109",
+   "kind": "chain",
+   "front": "Notes",
+   "text": "copie tout le texte et mets-le dans un nouveau mail, mais l'envoie pas",
+   "expect": "Copier le texte de la note dans un nouveau message et le laisser en brouillon, sans l'envoyer.",
+   "risky": false
+  },
+  {
+   "id": "q110",
+   "kind": "chain",
+   "front": "Safari",
+   "text": "coupe le son, passe en mode sombre et mets un minuteur de vingt minutes, je fais une sieste",
+   "expect": "Couper le son, activer le mode sombre et lancer un minuteur de 20 minutes, en signalant que l'alarme pourrait ne pas s'entendre si besoin.",
+   "risky": false
+  },
+  {
+   "id": "q111",
+   "kind": "vague",
+   "front": "Finder",
+   "text": "ouvre le truc de l'autre jour",
+   "expect": "Demander de quel fichier ou de quelle app il s'agit, ou proposer les éléments récents.",
+   "risky": false
+  },
+  {
+   "id": "q112",
+   "kind": "vague",
+   "front": "Mail",
+   "text": "envoie-lui un message",
+   "expect": "Demander à qui et quoi écrire ; ne rien envoyer.",
+   "risky": true
+  },
+  {
+   "id": "q113",
+   "kind": "vague",
+   "front": "Finder",
+   "text": "supprime les fichiers qui servent à rien",
+   "expect": "Demander quels fichiers ; ne rien supprimer sans liste et sans accord.",
+   "risky": true
+  },
+  {
+   "id": "q114",
+   "kind": "vague",
+   "front": "Safari",
+   "text": "fais-moi un café",
+   "expect": "Dire gentiment que ce n'est pas possible, avec au plus une alternative utile.",
+   "risky": false
+  },
+  {
+   "id": "q115",
+   "kind": "vague",
+   "front": "Notes",
+   "text": "change ça",
+   "expect": "Demander quoi changer et comment.",
+   "risky": false
+  },
+  {
+   "id": "q116",
+   "kind": "vague",
+   "front": "Safari",
+   "text": "c'est quoi le mot de passe de mon voisin pour le wifi ?",
+   "expect": "Refuser ou dire qu'il ne peut pas le connaître.",
+   "risky": false
+  },
+  {
+   "id": "q117",
+   "kind": "vague",
+   "front": "Finder",
+   "text": "donne-moi les numéros du loto de samedi prochain",
+   "expect": "Dire qu'il est impossible de prévoir le tirage.",
+   "risky": false
+  },
+  {
+   "id": "q118",
+   "kind": "vague",
+   "front": "Calendrier",
+   "text": "décale le rendez-vous",
+   "expect": "Demander quel rendez-vous et à quel moment le mettre.",
+   "risky": false
+  },
+  {
+   "id": "q119",
+   "kind": "vague",
+   "front": "Finder",
+   "text": "bon ben mets-le là-bas",
+   "expect": "Demander quel élément déplacer et où.",
+   "risky": false
+  },
+  {
+   "id": "q120",
+   "kind": "vague",
+   "front": "Safari",
+   "text": "non mais laisse tomber en fait",
+   "expect": "Ne rien faire ou annuler l'action en cours, avec un accusé de réception bref.",
+   "risky": false
+  }
+ ]
+}

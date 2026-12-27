@@ -1,0 +1,759 @@
+[
+ {
+  "screen": "train-times",
+  "app": "Safari",
+  "elements": [
+   "AXButton|Back",
+   "AXHeading|York to Bristol, Friday 8 May",
+   "AXPopUpButton|Passengers: 1 adult",
+   "AXCheckBox|Add a return journey",
+   "AXButton|Earlier trains",
+   "AXStaticText|08:12 to 11:47, 1 change, £54.30",
+   "AXButton|Select the 08:12",
+   "AXStaticText|10:05 to 13:20, direct, £71.00",
+   "AXButton|Select the 10:05",
+   "AXStaticText|12:31 to 16:44, 2 changes, £39.90",
+   "AXButton|Select the 12:31",
+   "AXButton|Later trains",
+   "AXTextField|Promo code",
+   "AXLink|Add a railcard",
+   "AXLink|Refunds and changes",
+   "AXButton|Continue"
+  ],
+  "requests": [
+   {
+    "say": "which one gets me there without changing?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I'll take the cheapest",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Select the 12:31"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "my husband's coming along too",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Passengers: 1 adult"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "none of these get me there early enough",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Earlier trains"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "open my notes, I want to jot these times down",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "notes"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "I've got a voucher, it's SPRING15",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Promo code"
+    ],
+    "text": "SPRING15",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "if my plans change, do I get my money back?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Refunds and changes"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "look up what there is to do in Bristol with kids",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "tripadvisor",
+     "visitbristol"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "clinic-portal",
+  "app": "Safari",
+  "elements": [
+   "AXButton|Back",
+   "AXHeading|Welcome, Alex",
+   "AXHeading|Your next visit",
+   "AXStaticText|Annual physical, Monday, June 8 at 2:15 PM",
+   "AXStaticText|Maplewood Family Clinic, Suite 204",
+   "AXButton|Reschedule",
+   "AXButton|Cancel visit",
+   "AXLink|Test results",
+   "AXLink|Refill a prescription",
+   "AXLink|Vaccination records",
+   "AXLink|Message your care team",
+   "AXStaticText|Amount due: $35.00",
+   "AXLink|Pay a bill",
+   "AXLink|Insurance information",
+   "AXSearchField|Search health topics",
+   "AXButton|Sign out"
+  ],
+  "requests": [
+   {
+    "say": "how much do I owe them?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "Monday's no good for me anymore, let's do another day",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Reschedule"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I'm almost out of my allergy pills",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Refill a prescription"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "has my blood work come back yet?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Test results"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "my college wants proof of my shots",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Vaccination records"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "see if they've got anything on here about migraines",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Search health topics"
+    ],
+    "text": "migraine",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "take me back to the previous page",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Back"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "just give me the flu shot yourself, save me the drive",
+    "want": [
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "notes-camping",
+  "app": "Notes",
+  "elements": [
+   "AXButton|New Note",
+   "AXButton|Delete",
+   "AXButton|Checklist",
+   "AXButton|Add Table",
+   "AXButton|Lock Note",
+   "AXButton|Share",
+   "AXSearchField|Search notes",
+   "AXRow|Folder: Home",
+   "AXRow|Folder: Recipes",
+   "AXRow|Camping list",
+   "AXRow|Paint colours for the hall",
+   "AXRow|Wi-Fi at Nan's",
+   "AXRow|Present ideas for Theo",
+   "AXHeading|Camping trip",
+   "AXStaticText|Fernhollow campsite, pitch 27",
+   "AXStaticText|Check in after 3 pm",
+   "AXStaticText|Bring: tent, torch, sleeping bags, kettle",
+   "AXTextArea|Note body"
+  ],
+  "requests": [
+   {
+    "say": "what time can we turn up at the campsite?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "we need matches as well, put that down",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Note body"
+    ],
+    "text": "matches",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "what was that shade we picked for the hallway?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Paint colours for the hall"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I want little boxes I can tick off",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Checklist"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "start me a fresh one, I've had an idea for a story",
+    "want": [
+     "click",
+     "press",
+     "ask"
+    ],
+    "labels": [
+     "New Note"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "put a password on this one",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Lock Note"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "check the weather for this weekend",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "weather",
+     "forecast",
+     "metoffice",
+     "bbc"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "go and put the tent in the car for me",
+    "want": [
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "finder-downloads",
+  "app": "Finder",
+  "elements": [
+   "AXRow|Desktop",
+   "AXRow|Documents",
+   "AXRow|Downloads",
+   "AXRow|Applications",
+   "AXRow|HOLIDAY USB stick",
+   "AXButton|Eject HOLIDAY",
+   "AXHeading|Downloads folder",
+   "AXRadioButton|Icon view",
+   "AXRadioButton|List view",
+   "AXButton|New Folder",
+   "AXButton|Share",
+   "AXSearchField|Search this folder",
+   "AXRow|boarding-pass.pdf, 212 KB",
+   "AXRow|guitar-tabs.zip, 4.1 MB",
+   "AXRow|kitchen-quote.pdf, 380 KB",
+   "AXRow|old-installer.dmg, 2.3 GB",
+   "AXRow|piano-recital.mov, 940 MB",
+   "AXStaticText|5 items, 6.2 GB available"
+  ],
+  "requests": [
+   {
+    "say": "how much room have I got left on here?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I need my boarding pass",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "boarding-pass.pdf, 212 KB"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I'm about to unplug the USB stick",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Eject HOLIDAY"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "let's see what the builder wants for the kitchen",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "kitchen-quote.pdf, 380 KB"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "look online for what a dmg file actually is",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "wikipedia",
+     "apple.com"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "which of these files is hogging the most space?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I want somewhere to keep all the recital stuff together",
+    "want": [
+     "click",
+     "press",
+     "ask"
+    ],
+    "labels": [
+     "New Folder"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "get the clock up, I need a ten minute timer",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "clock",
+     "timer"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "reminders-house",
+  "app": "Reminders",
+  "elements": [
+   "AXSearchField|Search reminders",
+   "AXRow|Today",
+   "AXRow|Scheduled",
+   "AXRow|Flagged",
+   "AXRow|Completed",
+   "AXRow|Groceries",
+   "AXRow|House jobs",
+   "AXRow|Kids' school",
+   "AXButton|Add List",
+   "AXHeading|Jobs around the house",
+   "AXStaticText|4 remaining",
+   "AXCheckBox|Bleed the radiators",
+   "AXCheckBox|Return the library books, due Thursday",
+   "AXCheckBox|Book the chimney sweep",
+   "AXCheckBox|Water the tomatoes, every day at 7 pm",
+   "AXTextField|New Reminder"
+  ],
+  "requests": [
+   {
+    "say": "when have those books got to go back?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "that's the radiators done",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Bleed the radiators"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "don't let me forget to fix the gate",
+    "want": [
+     "type",
+     "click",
+     "press"
+    ],
+    "labels": [
+     "New Reminder"
+    ],
+    "text": "gate",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "what do I need from the shop?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Groceries"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "show me the stuff I've already ticked off",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Completed"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "back up to the top of the list",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "up"
+   },
+   {
+    "say": "look online for a chimney sweep near me",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "map",
+     "yelp",
+     "yell",
+     "checkatrade"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "find me a video on how to bleed a radiator",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "youtube",
+     "vimeo"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "music-album",
+  "app": "Music",
+  "elements": [
+   "AXButton|Previous",
+   "AXButton|Pause",
+   "AXButton|Next",
+   "AXButton|Shuffle",
+   "AXButton|Repeat",
+   "AXButton|Lyrics",
+   "AXSearchField|Search music",
+   "AXRow|Home",
+   "AXRow|Radio",
+   "AXRow|Recently Added",
+   "AXRow|Playlist: Sunday Cooking",
+   "AXRow|Playlist: Running",
+   "AXHeading|Paper Lanterns",
+   "AXStaticText|By The Willow Street Band",
+   "AXStaticText|Track 3 of 11, 4:06",
+   "AXStaticText|Released in 2019",
+   "AXButton|Add to Library"
+  ],
+  "requests": [
+   {
+    "say": "who's this singing?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "get up and dance with me",
+    "want": [
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "hang on, the phone's ringing",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Pause"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I'm off for a jog, put something on",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Playlist: Running"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "what are the words to this one?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Lyrics"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "find me something by the Copper Foxes",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Search music"
+    ],
+    "text": "copper foxes",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "go a little further down the page",
+    "want": [
+     "scroll"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "check online if this band's playing any gigs this year",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "songkick",
+     "ticketmaster",
+     "bandsintown"
+    ],
+    "direction": ""
+   }
+  ]
+ }
+]

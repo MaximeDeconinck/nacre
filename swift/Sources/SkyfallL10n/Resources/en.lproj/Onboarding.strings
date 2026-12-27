@@ -1,7 +1,7 @@
-"window.title" = "Set up Skyfall";
-"app.name" = "Skyfall";
-"menu.hide" = "Hide Skyfall";
-"menu.quit" = "Quit Skyfall";
+"window.title" = "Set up Nacre";
+"app.name" = "Nacre";
+"menu.hide" = "Hide Nacre";
+"menu.quit" = "Quit Nacre";
 "menu.edit" = "Edit";
 "menu.undo" = "Undo";
 "menu.redo" = "Redo";
@@ -14,11 +14,11 @@
 "menu.close" = "Close";
 
 "step.welcome.title" = "Welcome";
-"step.welcome.caption" = "What Skyfall is";
-"step.download.title" = "Download";
-"step.download.caption" = "Choose models";
+"step.welcome.caption" = "Meet Nacre";
+"step.download.title" = "Models";
+"step.download.caption" = "Choose the voice";
 "step.prepare.title" = "Prepare";
-"step.prepare.caption" = "Warm it up";
+"step.prepare.caption" = "Load the model";
 "step.permissions.title" = "Permissions";
 "step.permissions.caption" = "Grant access";
 "step.tryIt.title" = "Try it";
@@ -45,28 +45,28 @@
 "action.repeat" = "Run Again";
 "action.finish" = "Finish";
 
-"welcome.title" = "Welcome to Skyfall";
-"welcome.subtitle" = "Your local-first computer-use agent";
-"welcome.detail" = "Ask for something by voice or text. Skyfall reads the screen, works out what you want with models installed on this Mac, and shows you the action it would take.";
-"welcome.privacy.title" = "Private by default";
-"welcome.privacy.detail" = "Everything stays on your Mac.";
-"welcome.control.title" = "You stay in control";
-"welcome.control.detail" = "It asks before it uses an app, and again before sending, deleting or buying.";
+"welcome.title" = "Welcome to Nacre";
+"welcome.subtitle" = "Say it, your Mac does it.";
+"welcome.detail" = "Ask for something out loud or in writing. Nacre reads the screen, works out what you want with models installed on this Mac, then clicks and types for you.";
+"welcome.privacy.title" = "Private";
+"welcome.privacy.detail" = "Your requests and your screen stay on this Mac.";
+"welcome.control.title" = "You stay in charge";
+"welcome.control.detail" = "Nacre needs your answer before it uses an app, and again before it sends, deletes or buys.";
 "welcome.input.title" = "Voice or text";
-"welcome.input.detail" = "Choose how you ask. Voice is optional.";
+"welcome.input.detail" = "Talk or type, whichever you like.";
 
 "download.title" = "Choose your models";
-"download.detail" = "Models run on this Mac. Each download is verified with SHA-256 before it is used.";
+"download.detail" = "They run on this Mac. Each download is checked (SHA-256) before it is used.";
 "voice.title" = "Voice recognition";
 "voice.parakeet.title" = "Parakeet";
-"voice.parakeet.detail" = "Recommended · best result in Skyfall’s voice benchmark · %@";
+"voice.parakeet.detail" = "Also understands English · %@ to download";
 "voice.qwen3ASR.title" = "Qwen3-ASR 0.6B";
 "voice.qwen3ASR.detail" = "Mandarin, English and mixed speech · %@";
 "voice.qwen3ASR.included" = "Included with Qwen3-ASR";
 "voice.apple.title" = "Apple SpeechAnalyzer";
-"voice.apple.detail" = "On-device Apple speech recognition · no model download";
+"voice.apple.detail" = "Recommended · in English, on this Mac, no model to download";
 "voice.skip.title" = "Skip voice for now";
-"voice.skip.detail" = "Use typed requests. You can add voice later in Settings.";
+"voice.skip.detail" = "Type your requests. You can add the voice later in Settings.";
 "voice.included" = "Included with Parakeet";
 "download.token.detail" = "These files are gated: paste a Hugging Face access token (stored in the Keychain).";
 "download.token.placeholder" = "hf_…";
@@ -97,23 +97,23 @@
 "removal.freed" = "%@ freed";
 
 "prepare.title" = "Prepare the model";
-"prepare.detail" = "Loads the model once and runs a warm-up request, so your first real request starts fast. This takes about 25 seconds the first time.";
+"prepare.detail" = "Nacre loads the model and runs a warm-up request, so your first real one starts fast.";
 "prepare.ready" = "The model is ready";
 "prepare.timing" = "load %.1f s · warm-up %.0f ms";
 "prepare.skip.title" = "In a hurry?";
-"prepare.skip.detail" = "Skip this step and the model prepares on first use instead.";
+"prepare.skip.detail" = "Skip this step: the model loads at your first request.";
 "prepare.starting" = "Starting…";
-"prepare.loading" = "Loading the model (first run compiles the Core AI kernels)…";
+"prepare.loading" = "Loading the model, longer the first time…";
 "prepare.warming" = "Running a warm-up request…";
 "prepare.failed" = "Prepare failed: %@";
 
 "permissions.title" = "Grant access";
-"permissions.detail" = "Skyfall needs Accessibility and Screen Recording to read your screen. The microphone is optional: you can type requests instead.";
+"permissions.detail" = "Nacre needs Accessibility and Screen Recording to read the screen and act. The microphone is optional: you can type your requests.";
 "permissions.accessibility" = "Accessibility";
-"permissions.accessibility.split" = "In System & App Protection Override, click + and choose Skyfall. If macOS asks how much access to give, choose Override System Protections. Then click OK next to every item and Allow. Access to only some apps is not enough.";
-"permissions.accessibility.standard" = "macOS lists this as Device Control and Data Access. Turn on Skyfall there. If it is missing, click + and add Skyfall.app; if it is on but not detected, remove it with − and add it again.";
+"permissions.accessibility.split" = "In System & App Protection Override, click + and choose Nacre. If macOS asks how much access to give, choose Override System Protections. Then click OK next to every item and Allow. Access to only some apps is not enough.";
+"permissions.accessibility.standard" = "macOS lists this as Device Control and Data Access. Turn on Nacre there. If it is missing, click + and add Nacre.app; if it is on but not detected, remove it with − and add it again.";
 "permissions.screen" = "Screen Recording";
-"permissions.screen.steps" = "Turn on Skyfall in Screen & System Audio Recording (if it is missing, click + and add Skyfall.app), then relaunch.";
+"permissions.screen.steps" = "Turn on Nacre in Screen & System Audio Recording (if it is missing, click + and add Nacre.app), then relaunch.";
 "permissions.microphone" = "Microphone";
 "permissions.optional" = "%@ (optional)";
 "permissions.settings" = "Open Settings";
@@ -126,17 +126,17 @@
 "permissions.remaining.other" = "%ld required permissions left";
 
 "tryIt.title" = "Try it";
-"tryIt.detail" = "Run one practice request. Skyfall shows the action it would take in a preview above the Dock. Nothing is executed.";
+"tryIt.detail" = "Run one practice request. Nacre shows what it would do at the top of the screen, and does none of it.";
 "tryIt.request" = "Practice request";
-"tryIt.example" = "“show me the Apple menu”";
+"tryIt.example" = "“open Safari”";
 "tryIt.success" = "You saw it work";
 
-"done.title" = "You're set";
-"done.detail" = "Skyfall lives in the menu bar.";
+"done.title" = "All set";
+"done.detail" = "Nacre lives in the menu bar.";
 "done.input.title" = "Ask for something";
-"done.input.detail" = "Press ⌃Space and type, or un-mute the microphone and speak.";
+"done.input.detail" = "Hold ⌥Space and talk, or press ⌃Space and type.";
 "done.control.title" = "You decide where it acts";
-"done.control.detail" = "The first time it wants to click or type in an app, Skyfall asks. Allow it once, always, or have it just show you. Sending, deleting and buying always ask.";
+"done.control.detail" = "The first time in an app, Nacre asks: once, always, or only show. Sending, deleting and buying always ask.";
 "done.cancel.title" = "Cancel a request";
 "done.cancel.detail" = "Press Esc twice, quickly.";
 "done.login" = "Start at login";
@@ -146,7 +146,7 @@
 "error.busy" = "Another download is running.";
 "model.trial.failed" = "The new model didn't pass its test on this Mac.";
 "error.space" = "Not enough disk space: %@ free, %@ needed.";
-"error.checksum" = "The downloaded file didn't match its checksum; it was removed. Press Download to try again.";
+"error.checksum" = "The downloaded file was damaged and has been removed. Try again.";
 "error.checksum.detail" = "checksum mismatch (expected %@…, got %@…)";
 "error.connection" = "The connection was lost. Check your internet connection, then try again.";
 "error.status" = "The server responded with status %@.";

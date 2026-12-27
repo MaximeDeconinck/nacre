@@ -1,0 +1,152 @@
+[
+ {
+  "split": "dev",
+  "text": "My boiler hasnt worked since Tuesday.",
+  "right": "My boiler hasn't worked since Tuesday."
+ },
+ {
+  "split": "dev",
+  "text": "The engineer came yesterday but he didnt have the right peice.",
+  "right": "The engineer came yesterday but he didn't have the right piece."
+ },
+ {
+  "split": "dev",
+  "text": "Could you sugest a time to come by this week?",
+  "right": "Could you suggest a time to come by this week?"
+ },
+ {
+  "split": "dev",
+  "text": "I am avaliable every morning.",
+  "right": "I am available every morning."
+ },
+ {
+  "split": "dev",
+  "text": "We recieved your letter last week.",
+  "right": "We received your letter last week."
+ },
+ {
+  "split": "dev",
+  "text": "The children has eaten all the biscuits.",
+  "right": "The children have eaten all the biscuits."
+ },
+ {
+  "split": "dev",
+  "text": "I would like to know if you have recieved my aplication.",
+  "right": "I would like to know if you have received my application."
+ },
+ {
+  "split": "dev",
+  "text": "I need to speak to you about tommorow's meeting.",
+  "right": "I need to speak to you about tomorrow's meeting."
+ },
+ {
+  "split": "dev",
+  "text": "Helen Perrin will pick up the keys on Saturday.",
+  "right": "Helen Perrin will pick up the keys on Saturday."
+ },
+ {
+  "split": "dev",
+  "text": "The parcel got to Aberystwyth without a problem.",
+  "right": "The parcel got to Aberystwyth without a problem."
+ },
+ {
+  "split": "dev",
+  "text": "Voltera Energy took £121.37 in October.",
+  "right": "Voltera Energy took £121.37 in October."
+ },
+ {
+  "split": "dev",
+  "text": "Let's meet outside the station, as usual.",
+  "right": "Let's meet outside the station, as usual."
+ },
+ {
+  "split": "dev",
+  "text": "Your going to love this place.",
+  "right": "You're going to love this place."
+ },
+ {
+  "split": "dev",
+  "text": "I think there house is for sale.",
+  "right": "I think their house is for sale."
+ },
+ {
+  "split": "dev",
+  "text": "She should of called before she came.",
+  "right": "She should have called before she came."
+ },
+ {
+  "split": "final",
+  "text": "Thank you for you're quick reply.",
+  "right": "Thank you for your quick reply."
+ },
+ {
+  "split": "final",
+  "text": "The invoice was payed on the 3rd of June.",
+  "right": "The invoice was paid on the 3rd of June."
+ },
+ {
+  "split": "final",
+  "text": "Its the second time the lift has broken down.",
+  "right": "It's the second time the lift has broken down."
+ },
+ {
+  "split": "final",
+  "text": "Me and my wife was very pleased with the hotel.",
+  "right": "Me and my wife were very pleased with the hotel."
+ },
+ {
+  "split": "final",
+  "text": "Pleese find atached the documents you asked for.",
+  "right": "Please find attached the documents you asked for."
+ },
+ {
+  "split": "final",
+  "text": "I definately want to come on Friday.",
+  "right": "I definitely want to come on Friday."
+ },
+ {
+  "split": "final",
+  "text": "The garage said the car will be ready untill noon.",
+  "right": "The garage said the car will be ready until noon."
+ },
+ {
+  "split": "final",
+  "text": "We dont have enough chairs for everybody.",
+  "right": "We don't have enough chairs for everybody."
+ },
+ {
+  "split": "final",
+  "text": "The neighbors complained about the noise again.",
+  "right": "The neighbors complained about the noise again."
+ },
+ {
+  "split": "final",
+  "text": "My favourite colour is still navy.",
+  "right": "My favourite colour is still navy."
+ },
+ {
+  "split": "final",
+  "text": "Order no. 48-2207 left the warehouse on Monday.",
+  "right": "Order no. 48-2207 left the warehouse on Monday."
+ },
+ {
+  "split": "final",
+  "text": "Dr Okonkwo can see you at 10.15.",
+  "right": "Dr Okonkwo can see you at 10.15."
+ },
+ {
+  "split": "final",
+  "text": "He told me he goed to the shop by himself.",
+  "right": "He told me he went to the shop by himself."
+ },
+ {
+  "split": "final",
+  "text": "The meeting is on wenesday at the libary.",
+  "right": "The meeting is on Wednesday at the library."
+ },
+ {
+  "split": "final",
+  "text": "I hope to here from you soon.",
+  "right": "I hope to hear from you soon."
+ }
+]

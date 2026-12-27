@@ -1,4 +1,6 @@
 import AppKit
+import SwiftUI
+import SkyfallOnboarding
 import SkyfallL10n
 import SkyfallSession
 import SwiftUI
@@ -6,6 +8,11 @@ import SwiftUI
 // ---------------------------------------------------------------------------
 // History: searchable local action log, grouped by day. Never leaves the Mac.
 // ---------------------------------------------------------------------------
+
+private extension ActionLogEntry {
+    /// What was done, in French: "a ouvert Notes".
+    var said: String { step.said.map { "Nacre a \($0)" } ?? Display.text(action) }
+}
 
 struct HistoryView: View {
     @Environment(\.l10n) private var l10n
@@ -55,7 +62,7 @@ struct HistoryView: View {
                         ForEach(rows, id: \.0) { index, entry in
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(entry.request).font(.callout).lineLimit(2)
-                                Text(entry.action).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                Text(entry.said).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                             }
                             .tag(index)
                             .accessibilityLabel(l10n.format("history.entry.label", table: .settings, entry.request, entry.action))
@@ -83,6 +90,7 @@ struct HistoryView: View {
                 )
             }
         }
+        .tint(Theme.electric)
         .frame(minWidth: 640, minHeight: 420)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -102,10 +110,10 @@ struct HistoryView: View {
     private func detail(_ entry: ActionLogEntry) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(entry.request).font(.title3.weight(.semibold))
-            labeled(l10n.string("history.action", table: .settings), entry.action)
-            if let target = entry.target { labeled(l10n.string("history.target", table: .settings), target) }
-            if let app = entry.app { labeled(l10n.string("history.app", table: .settings), app) }
-            labeled(l10n.string("history.result", table: .settings), entry.result)
+            labeled("Action", entry.said)
+            if let target = entry.target { labeled("Cible", target) }
+            if let app = entry.app { labeled("App", app) }
+            labeled(L10n.app.say("Résultat", "Result"), Display.result(entry.result))
             if let confirmed = entry.confirmed {
                 labeled(
                     l10n.string("history.confirmed", table: .settings),
@@ -136,7 +144,7 @@ final class HistoryController {
     private var window: NSWindow?
     var l10n: L10n
 
-    init(l10n: L10n = .english) {
+    init(l10n: L10n = .app) {
         self.l10n = l10n
     }
 

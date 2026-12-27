@@ -127,7 +127,8 @@ public enum TargetReader {
     // MARK: Thumbnail
 
     static func thumbnail(pid: Int32, maxWidth: CGFloat = 320) async -> NSImage? {
-        guard let content = try? await SCShareableContent.current else { return nil }
+        // Without the permission macOS would ask for it at every request.
+        guard CGPreflightScreenCaptureAccess(), let content = try? await SCShareableContent.current else { return nil }
         let candidates = content.windows.filter { window in
             window.owningApplication?.processID == pid
         }

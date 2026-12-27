@@ -1,0 +1,651 @@
+[
+ {
+  "site": "picard",
+  "wanted": "épinards",
+  "things": [
+   "Gnocchis au chèvre et aux épinards, sauce tomate",
+   "Epinards hachés à la crème bio",
+   "Epinards hachés, France",
+   "Ravioli ricotta épinard, sauce tomate",
+   "Epinards en branches bio",
+   "4 paniers épinard - chèvre",
+   "Epinards hachés cuisinés à la crème, portionnables",
+   "Linguine au saumon et aux épinards, sauce citron basilic",
+   "Epinards en branches, France",
+   "Lasagnes au saumon et aux épinards"
+  ],
+  "good": [
+   1,
+   2,
+   4,
+   6,
+   8
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "frites",
+  "things": [
+   "Inédites façon rustique",
+   "Les frites",
+   "Frites cuisinées à la graisse de canard",
+   "Les Allumettes",
+   "Les Wedges",
+   "Pommes duchesse",
+   "Poêlée à la sarladaise",
+   "Les frites XL (découpe large)",
+   "Inédites à la patate douce, patates douce enrobées",
+   "Crousti'express frites spéciales micro-ondes"
+  ],
+  "good": [
+   1,
+   2,
+   3,
+   7,
+   9
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "cabillaud",
+  "things": [
+   "4 dos de cabillaud MSC, Norvège ou Islande",
+   "4 filets de cabillaud MSC, panure croustillante",
+   "2 dos de cabillaud façon fish and chips MSC",
+   "8 aiguillettes cabillaud MSC panure multi-grains",
+   "2 dos de cabillaud MSC, Norvège ou Islande",
+   "4 tranches de filets de cabillaud MSC, sans arête",
+   "Filets de cabillaud MSC, Pêche française",
+   "Dos de cabillaud MSC, 3 à 6 pièces",
+   "4 portions filet cabillaud MSC, portions panées",
+   "8 portions de cabillaud MSC panées pré-frites"
+  ],
+  "good": [
+   0,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "pizza margherita",
+  "things": [
+   "Pizza margherita Italia tomate, mozzarella",
+   "Mini pizzas margherita",
+   "Margherita, mozzarella, tomate, origan"
+  ],
+  "good": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "crêpes",
+  "things": [
+   "6 pancakes",
+   "6 crêpes",
+   "2 galettes jambon-emmental",
+   "20 crêpes jambon-emmental",
+   "10 crêpes jambon-emmental",
+   "2 galettes jambon-champignon-emmental",
+   "10 crêpes champignon",
+   "10 crêpes devant ! emmental, mozzarella",
+   "2 galettes noix de Saint-Jacques",
+   "2 pancakes hyperprotéiné aux pépites de chocolat"
+  ],
+  "good": [
+   1
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "sorbet citron",
+  "things": [
+   "Glace citron façon Limoncello à l'italienne",
+   "Bûche glacée façon citron meringuée, 8 parts",
+   "4 citrons givrés",
+   "Bûche glacée citron, fruits rouges, cassis",
+   "Sorbet Fou de Citron",
+   "6 timbales de sorbet, framboise, mangue, citron",
+   "5 bâtonnets citron citron vert gingembre",
+   "Granizado de limon, granité au citron"
+  ],
+  "good": [
+   4
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "champignons",
+  "things": [
+   "Poulet et petites pâtes sauce aux champignons",
+   "Chanterelles des forêts des Landes de Gascogne",
+   "Sauce aux champignons",
+   "Champignons de Paris émincés",
+   "4 nids de polenta, butternut, champignons",
+   "Champignons de Paris émincés bio",
+   "Gnocchi aux cèpes et aux champignons de Paris",
+   "Champignons de Paris émincés",
+   "2 galettes jambon-champignon-emmental",
+   "Penne aux champignons à la crème"
+  ],
+  "good": [
+   1,
+   3,
+   5,
+   7
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "purée de carottes",
+  "things": [
+   "Purée de carotte, potiron, patate douce",
+   "Purée de carotte sans résidu de pesticides",
+   "Merlu blanc MSC, boulghour, purée aux carottes",
+   "Purée carotte violette,carotte jaune, lait de coco",
+   "Purée haricot vert, carotte jaune, petit pois",
+   "Purée potiron, carotte, maïs bio",
+   "Purée pomme de terre, duo de carottes et poulet",
+   "Purée de carotte-lentille corail-lait de coco bio"
+  ],
+  "good": [
+   1
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "soupe de poisson",
+  "things": [],
+  "good": []
+ },
+ {
+  "site": "picard",
+  "wanted": "poulet",
+  "things": [
+   "Cuisses de poulet, 5 à 7 pièces",
+   "Filets de poulet découpés, origine France",
+   "Aiguillettes de poulet, 7 à 11 pièces",
+   "Filets de poulet, 5 à 10 pièces",
+   "Émincés de poulet au miel et au citron",
+   "Poulet et petites pâtes sauce aux champignons",
+   "Aiguillettes poulet marinées aux épices tandoori",
+   "Manchons de poulet caramélisés",
+   "Manchons de poulet rôtis cuits",
+   "Aiguillettes de poulet marinées au citron"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "riz",
+  "things": [
+   "Poulet au curry et au lait de coco, duo de riz",
+   "Colin d'Alaska MSC à la bordelaise et riz légumes",
+   "Riz basmati, cuit",
+   "Butter chicken et riz pilaf",
+   "Blanquette de veau à la crème d'Isigny et riz",
+   "Riz à la thaïlandaise",
+   "Porc au caramel et riz à la coriandre",
+   "Riz cuisiné à l'italienne",
+   "Riz basmati cuisiné aux petits légumes",
+   "Riz cuisiné à l'indienne"
+  ],
+  "good": [
+   2
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "croissants",
+  "things": [
+   "8 croissants pur beurre",
+   "10 mini-croissants, pur beurre",
+   "6 croissants fourrés noisette - cacao"
+  ],
+  "good": [
+   0,
+   1
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "mangue",
+  "things": [
+   "Mangues en morceaux bio, Pérou",
+   "Mangues en tranches, Philippines",
+   "Coulis mangue-passion, portionnable",
+   "Sorbet mangue",
+   "1 mochi glacé mangue",
+   "Sorbet La mangue passion",
+   "Crumble mangue passion",
+   "Riz gluant au lait de coco et à la mangue",
+   "6 timbales de sorbet, framboise, mangue, citron",
+   "6 mochis glacés noix coco, sésame noir, mangue"
+  ],
+  "good": [
+   0,
+   1
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "tarte aux pommes",
+  "things": [
+   "2 tartelettes Tatin pommes caramélisées",
+   "2 tartelettes fines aux pommes"
+  ],
+  "good": [
+   0,
+   1
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "steaks hachés",
+  "things": [
+   "10 steaks hachés, 15% M.G maximum",
+   "4 steaks hachés",
+   "6 biftecks hachés Label Rouge",
+   "10 steaks hachés, 5% M.G maximum",
+   "Haché pur bœuf prêt à cuisiner",
+   "4 biftecks hachés bio (100g) pur boeuf",
+   "8 biftecks hachés (140g), pur boeuf, 8% M.G maxi",
+   "4 biftecks hachés bio, pur boeuf, 15% M.G maximum",
+   "8 biftecks hachés bio, pur boeuf, 15% M.G maximum",
+   "4 biftecks hachés (140g), pur boeuf, 8% M.G maxi"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "courgettes",
+  "things": [
+   "Mini-cake chèvre tomate courgette (à trancher)",
+   "Courgettes en rondelles bio, Italie",
+   "Courgettes sans résidu de pesticides, Italie",
+   "Beignets de fleur de courgette",
+   "Radiatori sce tomate mozzarella courgette grillée",
+   "Gratin courgette, pomme de terre, emmental bio",
+   "Velouté courgette petit pois, fromage blanc",
+   "Courgettes grillées sans résidu pesticides, Italie",
+   "Tarte fine courgettes fromage de chèvre",
+   "Poêlée de légumes grillés courgette, aubergine"
+  ],
+  "good": [
+   1,
+   2,
+   7
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "noix de saint-jacques",
+  "things": [
+   "9 croustilles apéritives aux noix de St-Jacques",
+   "2 galettes noix de Saint-Jacques",
+   "2 coquilles aux noix de St-Jacques sce Sauternes",
+   "2 cassolettes aux Saint-Jacques*, sauce Chardonnay",
+   "Noix de Saint-Jacques France",
+   "4 paniers noix de Saint-Jacques à la bretonne",
+   "Noix de St Jacques France Pecten avec corail",
+   "Noix de Saint-Jacques tomate romarin MSC",
+   "Noix de St-Jacques MSC de la Baie de St-Brieuc",
+   "Noix de Saint-Jacques Argentine MSC"
+  ],
+  "good": [
+   4,
+   6,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "glace chocolat",
+  "things": [
+   "2 oursons glacés chocolat façon guimauve",
+   "Bûche glacée Nuances de chocolat, 4 parts",
+   "Glace Le chocolat",
+   "2 bûchettes glacées chocolat, caramel",
+   "Bûche glacée vanille chocolat, noisette, 8 parts",
+   "6 cônes chocolat",
+   "Crème glacée chocolat avec pépites de chocolat",
+   "6 cônes chocolat-pistache",
+   "10 mini-cônes chocolat",
+   "12 mini-cônes vanille-chocolat"
+  ],
+  "good": [
+   2,
+   6
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "bougie",
+  "things": [
+   "HÖKGÖK Bougie parfumée dans verre",
+   "JUBLA Bougie classique non parfumée",
+   "LOTSFÅGEL Bougie parfumée dans verre",
+   "FENOMEN Bougie bloc non parfumée, lot de 5",
+   "HEMSJÖ Bougie bloc non parfumée",
+   "KRONSÅNGARE Bougie parf 2 mèches ds verre",
+   "HÖKGÖK Bougie parfumée dans verre",
+   "GLIMMA Bougie chauffe-plat non parfumée",
+   "FENOMEN Bougie bloc non parfumée",
+   "LOTSFÅGEL Bougie parf 3 mèches ds verre"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "serviettes de bain",
+  "things": [
+   "VÅGSJÖN Serviette de bain",
+   "GULVIAL Serviette de bain",
+   "BROKGLIM Serviette de bain",
+   "SLÅNHÖSTMAL Serviette de bain",
+   "VÅGSJÖN Serviette de toilette",
+   "LUDDVIAL Serviette de bain",
+   "VALLASÅN Serviette de bain",
+   "SLÅNHÖSTMAL Serviette de toilette",
+   "GULLDYNA Serviette de bain",
+   "GULVIAL Serviette de toilette"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   8
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "planche à découper",
+  "things": [
+   "LÄMPLIG Planche à découper",
+   "APTITLIG Planche à découper",
+   "LÄMPLIG Planche à découper",
+   "APTITLIG Billot",
+   "LEGITIM Planches à découper, 2pces",
+   "FINFÖRDELA Planche à découper flexible",
+   "NORRSJÖN Planche à découper",
+   "SMÅÄTA Planche à découper",
+   "LEGITIM Planche à découper",
+   "GUMMIHAJ Support avec 3 planches à découper"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "lit deux places",
+  "things": [
+   "BRIMNES Lit banquette 2 places (structure)",
+   "HEMNES Lit banquette 2 places (structure)",
+   "BRIMNES Lit banquette 2p (struct + matelas)",
+   "HEMNES Lit banquette 2p (struct + matelas)",
+   "KIVIK Canapé convertible 1 place",
+   "FLEKKE Lit banquette 2 places (structure)",
+   "BRIMNES Mobilier chambre, lot de 3",
+   "BÅRSLÖV Convertible 3 places + méridienne",
+   "BÅRSLÖV Canapé 3 places convertible",
+   "FLEKKE Lit banquette 2p (struct + matelas)"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "housse de couette",
+  "things": [
+   "ÄNGSLILJA Housse de couette et 2 taies",
+   "SOLFIBBLA Housse de couette et 2 taies",
+   "SORGMANTEL Housse de couette et 2 taies",
+   "ÄNGSLILJA Housse de couette et 1 taie",
+   "STRANDLUMMER Housse de couette et 2 taies",
+   "HAMPFLOCKEL Housse de couette et 2 taies",
+   "DAGGSALVIA Housse de couette et 2 taies",
+   "SLÅNHÖSTMAL Housse de couette et 2 taies",
+   "CYMBALBLOMMA Housse de couette et 1 taie",
+   "SCHERSMIN Housse de couette et 2 taies"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "cadre photo",
+  "things": [
+   "RÖDALM Cadre",
+   "RÖDALM Cadre",
+   "YLLEVAD Cadre",
+   "FISKBO Cadre",
+   "SANNAHED Cadre",
+   "HÄCKHAGTORN Cadre",
+   "FISKBO Cadre",
+   "RÖDALM Cadre",
+   "RÖDALM Cadre",
+   "SILVERHÖJDEN Cadre"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "bureau",
+  "things": [
+   "LAGKAPTEN / ALEX Bureau",
+   "MICKE Bureau",
+   "LAGKAPTEN / ALEX Bureau",
+   "ALEX Caisson à tiroirs",
+   "KALLAX Bureau",
+   "LAGKAPTEN / ALEX Bureau",
+   "MICKE Bureau",
+   "MICKE Bureau",
+   "LAGKAPTEN / ALEX Bureau",
+   "LAGKAPTEN / ALEX Bureau"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "tabouret",
+  "things": [
+   "MARIUS Tabouret",
+   "KYRRE Tabouret",
+   "DOMSTEN Tabouret",
+   "TRÄNNÖ Tabouret",
+   "BEKVÄM Marchepied",
+   "KYRRE Tabouret, lot de 2",
+   "HÄGERNÄS Tabouret",
+   "GULTARP Tabouret",
+   "PERJOHAN Tabouret avec rangement",
+   "STACKHOLMEN Tabouret, extérieur"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "boîte de rangement",
+  "things": [
+   "SVARTTRÄDA Boîte avec couvercle",
+   "BESTÅ Boîte",
+   "DRÖNA Rangement tissu",
+   "SKUBB Rangement, 6 pièces",
+   "SAMLA Boîte avec couvercle",
+   "SAMLA Boîte",
+   "UPPDATERA Boîte",
+   "SKUBB Sac de rangement",
+   "DRÖNA Rangement tissu",
+   "KUGGIS Boîte avec couvercle"
+  ],
+  "good": [
+   0,
+   1,
+   4,
+   5,
+   6,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "panier à linge",
+  "things": [
+   "PURRPINGLA Sac à linge et support",
+   "SLIBB Panier à linge",
+   "BRANÄS Panier à linge, intérieur tissu",
+   "KLUNKA Sac à linge",
+   "ENHET Sac à linge sur roulettes",
+   "LJUNGAN Sac à linge",
+   "JÄLL Sac à linge et support",
+   "TORKIS Panier à linge souple, int/ext",
+   "SLIBB Panier à linge souple",
+   "PURRPINGLA Sac à linge"
+  ],
+  "good": [
+   1,
+   2,
+   7,
+   8
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "couverts",
+  "things": [
+   "FÖRNUFT Ménagère 24 pièces",
+   "MOPSIG Ménagère 16 pièces",
+   "SNITTA Couteau",
+   "SJUGÄLSHAJ Ménagère 24 pièces",
+   "PRAKTBOTIA Ménagère 16 pièces",
+   "DRAGON Ménagère 24 pièces",
+   "MARTORP Couverts, 30 pièces",
+   "FÖRNUFT Ménagère 24 pièces",
+   "IKEA 365+ Ménagère 24 pièces",
+   "LÖFTESRIK Ménagère 24 pièces"
+  ],
+  "good": [
+   0,
+   1,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "assiettes",
+  "things": [
+   "FÄRGKLAR Service, 18 pièces",
+   "KRUSTISTEL Assiette",
+   "OFTAST Assiette",
+   "GLADELIG Service, 18 pièces",
+   "GLADELIG Assiette",
+   "GODMIDDAG Assiette",
+   "GODMIDDAG Service, 18 pièces",
+   "FÄRGKLAR Assiette",
+   "FÄRGKLAR Service, 18 pièces",
+   "KRUSTISTEL Petite assiette"
+  ],
+  "good": [
+   1,
+   2,
+   4,
+   5,
+   7
+  ]
+ }
+]

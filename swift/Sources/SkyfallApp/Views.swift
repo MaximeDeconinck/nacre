@@ -1,17 +1,19 @@
 import AppKit
 import SwiftUI
 import SkyfallCore
+import SkyfallOnboarding
 import SkyfallL10n
 import SkyfallSession
 
 // ---------------------------------------------------------------------------
-// The overlay views (mock: GUI.png in the repo root)
+// The overlay views
 //
 // Every view reads a SessionSnapshot value, so the live app (folding events
 // into a snapshot) and the ImageRenderer snapshot harness (bench/gui/) drive
-// the exact same views. Glass, semantic colors and styles only:
-// green for completed steps, red for stop and errors, accent for the current
-// step, progress and the pointer preview.
+// the exact same views. Colors, corners and buttons come from Theme: neutral
+// surfaces, electric blue for what can be pressed, red for errors, and the
+// sheen of `Pearl` for the voice and the work. The session's words go through
+// Display.
 // ---------------------------------------------------------------------------
 
 // MARK: - App Icon
@@ -39,9 +41,9 @@ struct AppIconView: View {
 
             if actsEverywhere {
                 Circle()
-                    .fill(Color.red)
+                    .fill(Theme.error)
                     .frame(width: 7, height: 7)
-                    .overlay { Circle().strokeBorder(.background, lineWidth: 1) }
+                    .overlay { Circle().strokeBorder(.white, lineWidth: 1) }
                     .offset(x: 2, y: -2)
                     .accessibilityLabel(l10n.string("icon.allowed", table: .session))
             }
@@ -87,6 +89,8 @@ public struct SkyfallBarView: View {
     /// A request is being typed: the status line makes room for the field,
     /// which RequestFieldController lays over it.
     var typing = false
+    /// The card is open above and offers the undo itself.
+    var hasCard = false
     /// A click on the folded bar: type a request.
     var onType: () -> Void = {}
 
@@ -163,12 +167,74 @@ public struct SkyfallBarView: View {
         typing || (!snapshot.micEnabled && (snapshot.response != nil || !snapshot.isActive()))
     }
 
+    /// Nothing but listening for whatever is said.
+    var isOnlyListening: Bool {
+        guard !typing, !snapshot.isActive(), !snapshot.paused, snapshot.undoOffer == nil, !snapshot.statusIsError else { return false }
+        return snapshot.statusText == nil && snapshot.state != .speaking
+    }
+
+    /// The bar as a line of the island: the mark is beside the notch, and what
+    /// moves there says that it works.
+    var islandRow: some View {
+        HStack(spacing: 6) {
+            if typing {
+                Color.clear.frame(width: IslandStage.fieldWidth)
+            } else {
+                HStack(spacing: 6) {
+                    if snapshot.statusIsError {
+                        Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 11, weight: .medium))
+                    } else if isDone {
+                        Image(systemName: "checkmark").font(.system(size: 10, weight: .semibold))
+                    }
+                    Text(isDone ? Display.say("C’est fait", "Done") : Display.line(statusWords(l10n: .app), limit: 40))
+                        .font(.system(size: 12, weight: .medium))
+                        .lineLimit(1)
+                        .contentTransition(.identity)
+                }
+                .foregroundStyle(snapshot.statusIsError ? Theme.error : Theme.ink)
+                .help(Display.text(statusWords(l10n: .app)))
+                .accessibilityElement()
+                .accessibilityLabel(isDone ? Display.say("C’est fait", "Done") : Display.text(statusWords(l10n: .app)))
+                .frame(maxHeight: .infinity)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: onType)
+                .allowsHitTesting(canType)
+            }
+            Spacer(minLength: 6)
+            if snapshot.paused {
+                Button(Display.say("Reprendre", "Resume"), action: onResume)
+                    .buttonStyle(TinyPillStyle(prominent: true))
+                    .help(Display.say("Reprendre la demande en pause", "Resume the paused request"))
+                    .accessibilityLabel(Display.say("Reprendre la demande", "Resume the request"))
+            }
+            if let offer = snapshot.undoOffer {
+                Button(action: onUndo) { SmallCircle(symbol: "arrow.uturn.backward", tint: Theme.ink) }
+                    .buttonStyle(QuietButtonStyle())
+                    .help([Display.text(offer.label), offer.shortcut].compactMap { $0 }.joined(separator: " "))
+                    .accessibilityLabel(Display.text(offer.label))
+            }
+            if !typing, snapshot.isActive(), snapshot.isRunning { StopButtonView { PanelController.stopRequested?() } }
+            if !typing, snapshot.isActive(), !snapshot.steps.isEmpty { StepsToggle(isOn: false) }
+            Button(action: onToggleMic) {
+                SmallCircle(symbol: snapshot.micEnabled ? "mic.fill" : "mic.slash.fill", tint: snapshot.micEnabled ? Theme.ink : Theme.inkSoft)
+                    .contentTransition(.symbolEffect(.replace))
+            }
+            .buttonStyle(QuietButtonStyle())
+            .help(snapshot.micEnabled ? Display.say("Couper le micro", "Mute the microphone") : Display.say("Activer le micro", "Turn the microphone on"))
+            .accessibilityLabel(snapshot.micEnabled ? Display.say("Couper le micro", "Mute the microphone") : Display.say("Activer le micro", "Turn the microphone on"))
+        }
+    }
+
+    /// The request is over and went well.
+    private var isDone: Bool {
+        snapshot.isActive() && snapshot.response == .completed && !snapshot.statusIsError
+            && (snapshot.statusText == nil || snapshot.statusText == "Done")
+    }
+
     /// Everything on the bar, without its surface.
     func content(mark: some View, l10n: L10n) -> some View {
         HStack(spacing: BarMorph.spacing) {
             mark
-
-            Divider().frame(width: 1, height: 30)
 
             // Status line + thin progress bar (only during an active request).
             Group {
@@ -179,7 +245,7 @@ public struct SkyfallBarView: View {
                         VStack(alignment: .leading, spacing: 5) {
                             statusLine(l10n: l10n)
                             let isDone = snapshot.response != nil || snapshot.isActionDone
-                            if !isDone, snapshot.progress != nil {
+                            if !isDone, !snapshot.awaitsPerson, snapshot.progress != nil {
                                 ProgressBarView(progress: snapshot.progress)
                                     .frame(width: 240, height: 3)
                             }
@@ -197,80 +263,84 @@ public struct SkyfallBarView: View {
 
             Spacer(minLength: 4)
 
-            TargetChipView(target: snapshot.target, onReveal: onReveal)
-
-            HStack(spacing: 6) {
-                Button(action: onToggleMic) {
-                    Image(systemName: snapshot.micEnabled ? "mic.fill" : "mic.slash.fill")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(snapshot.micEnabled ? Color.accentColor : Color.secondary)
-                        .frame(width: 28, height: 28)
-                        .background(
-                            RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                .fill(Color.primary.opacity(0.06))
-                        )
-                }
-                .buttonStyle(.plain)
-                .help(l10n.string(snapshot.micEnabled ? "mute" : "unmute", table: .common))
-                .accessibilityLabel(l10n.string(snapshot.micEnabled ? "mute" : "unmute", table: .common))
-            }
-
-            if snapshot.paused {
-                Button(action: onResume) {
-                    Text(l10n.string("resume", table: .common))
-                        .font(.callout.weight(.medium))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(Capsule().fill(Color.accentColor))
-                        .foregroundStyle(.white)
-                }
-                .buttonStyle(.plain)
-                .help(l10n.string("bar.resumeHelp", table: .session))
-                .accessibilityLabel(l10n.string("bar.resumeLabel", table: .session))
-            }
-
-            if let offer = snapshot.undoOffer {
-                let label = SessionDisplay(l10n).undo(offer)
-                Button(action: onUndo) {
-                    HStack(spacing: 4) {
-                        Image(systemName: "arrow.uturn.backward")
-                            .font(.system(size: 10, weight: .semibold))
-                        Text(offer.shortcut.map { l10n.format("bar.undoShortcut", table: .session, label, $0) } ?? label)
-                            .font(.callout)
-                    }
-                    .foregroundStyle(Color.accentColor)
-                }
-                .buttonStyle(.plain)
-                .help(label)
-                .accessibilityLabel(label)
-            }
+            controls
+            extras
         }
         .padding(.horizontal, BarMorph.padding)
         .padding(.vertical, 12)
         .fixedSize()
     }
 
+    /// The app it will act in, and the microphone.
+    private var controls: some View {
+        HStack(spacing: 6) {
+            if let target = snapshot.target { TargetChipView(target: target, onReveal: onReveal) }
+            Button(action: onToggleMic) {
+                Image(systemName: snapshot.micEnabled ? "mic.fill" : "mic.slash.fill")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(snapshot.micEnabled ? Theme.ink : Theme.inkSoft)
+                    .contentTransition(.symbolEffect(.replace))
+                    .frame(width: 30, height: 30)
+                    .background(Circle().fill(Theme.tray))
+                    .contentShape(Circle())
+            }
+            .buttonStyle(QuietButtonStyle())
+            .help(l10n.string(snapshot.micEnabled ? "mute" : "unmute", table: .common))
+            .accessibilityLabel(l10n.string(snapshot.micEnabled ? "mute" : "unmute", table: .common))
+        }
+    }
+
+    @ViewBuilder
+    private var extras: some View {
+            if snapshot.paused {
+                Button(action: onResume) {
+                    Text(Display.say("Reprendre", "Resume"))
+                }
+                .buttonStyle(PrimaryPillStyle(.small))
+                .help(Display.say("Reprendre la demande en pause", "Resume the paused request"))
+                .accessibilityLabel(Display.say("Reprendre la demande", "Resume the request"))
+            }
+
+            if !hasCard, let offer = snapshot.undoOffer {
+                Button(action: onUndo) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "arrow.uturn.backward")
+                            .font(.system(size: 10, weight: .semibold))
+                        Text([Display.text(offer.label), offer.shortcut].compactMap { $0 }.joined(separator: " "))
+                    }
+                }
+                .buttonStyle(SecondaryPillStyle(.small))
+                .help(Display.text(offer.label))
+                .accessibilityLabel(Display.text(offer.label))
+            }
+    }
+
     @ViewBuilder
     private func statusLine(l10n: L10n) -> some View {
         let statusWords = statusWords(l10n: l10n)
         HStack(spacing: 7) {
-            if snapshot.state == .acting || snapshot.state == .stopping {
-                SpinnerView()
+            // The mark beside it moves while something is done.
+            if snapshot.statusIsError {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Theme.error)
             }
-            Text(statusWords)
-                .font(.callout)
-                .foregroundStyle(snapshot.statusIsError ? Color.red : .primary)
-                // Errors can contain recovery instructions. Keep them readable
-                // even when the microphone disables hit testing and tooltips.
-                .lineLimit(snapshot.statusIsError ? nil : 3)
+            Text(snapshot.statusIsError ? Display.text(statusWords) : Display.line(statusWords))
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(snapshot.statusIsError ? Theme.error : Theme.ink)
+                // Errors can say how to put things right: they are read whole,
+                // even while the microphone disables hit testing and tooltips.
+                .lineLimit(snapshot.statusIsError ? nil : 1)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .help(Display.text(statusWords))
         .accessibilityElement()
-        .accessibilityLabel(statusWords)
-        .help(statusWords)
+        .accessibilityLabel(Display.text(statusWords))
     }
 
     private func statusWords(l10n: L10n) -> String {
+        // The card asks; saying it twice is noise.
+        if snapshot.awaitsPerson { return Display.say("À toi de répondre", "Your turn") }
         if let text = SessionDisplay(l10n).status(snapshot) { return text }
         let key = shownState == .listening && snapshot.awaitsPhrase ? "bar.wake" : "state." + shownState.rawValue
         return l10n.string(key, table: .session)
@@ -280,7 +350,7 @@ public struct SkyfallBarView: View {
         snapshot.state == .micMuted && snapshot.micEnabled ? .listening : snapshot.state
     }
 
-    static func timerString(_ elapsed: TimeInterval, l10n: L10n = .english) -> String {
+    static func timerString(_ elapsed: TimeInterval, l10n: L10n = .app) -> String {
         let seconds = Int(elapsed)
         return l10n.format("bar.timer", table: .session, Int32(seconds / 60), Int32(seconds % 60))
     }
@@ -368,12 +438,12 @@ struct BarMorph: View, Animatable {
     static let orbSide: CGFloat = 44
     static let markSide: CGFloat = 30
     static let padding: CGFloat = 16
-    static let spacing: CGFloat = 14
+    static let spacing: CGFloat = 12
     static let statusWidth: CGFloat = 250
-    /// Where the status line starts: after the mark and the one-point divider.
-    static let statusX = padding + markSide + spacing + 1 + spacing
-    /// Half the orb, so the same corners make the orb's circle.
-    static let cornerRadius: CGFloat = 22
+    /// Where the status line starts: after the mark.
+    static let statusX = padding + markSide + spacing
+    /// Half the bar, a pill; more than half the orb, whose circle they make too.
+    static let cornerRadius: CGFloat = 28
 
     nonisolated var progress: Double
     var bar: SkyfallBarView
@@ -448,18 +518,6 @@ struct BarMorph: View, Animatable {
     }
 }
 
-/// The working spinner: a blue arc with a gap (an indeterminate
-/// `ProgressView` has no static frame, so the arc is drawn).
-struct SpinnerView: View {
-    var body: some View {
-        Circle()
-            .trim(from: 0.0, to: 0.72)
-            .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 2, lineCap: .round))
-            .frame(width: 14, height: 14)
-            .accessibilityHidden(true)
-    }
-}
-
 /// The idle orb: the bar collapsed to the sparkle.
 public struct SkyfallOrbView: View {
     @Environment(\.l10n) private var l10n
@@ -470,8 +528,8 @@ public struct SkyfallOrbView: View {
     }
 
     public var body: some View {
-        // The app icon's mark, still: it is its own dark orb, so it needs
-        // no panel fill behind it.
+        // The app icon's mark, still: a ball of its own, so it needs no panel
+        // fill behind it.
         SkyfallMarkView(activity: .idle)
             .frame(width: 44, height: 44)
             .contentShape(Circle())
@@ -484,50 +542,25 @@ public struct SkyfallOrbView: View {
 private struct CloseButtonView: View {
     var help: String
     var onClose: () -> Void
-    @State private var hovering = false
 
     var body: some View {
-        Button(action: onClose) {
-            Image(systemName: "xmark")
-                .font(.system(size: 10, weight: .bold))
-                .foregroundStyle(hovering ? .primary : .secondary)
-                .frame(width: 24, height: 24)
-                .background(Circle().fill(Color.primary.opacity(hovering ? 0.14 : 0.07)))
-                .contentShape(Circle())
-        }
-        .buttonStyle(.plain)
-        .onHover { hovering = $0 }
-        .help(help)
-        .accessibilityLabel(help)
+        Button(action: onClose) { SmallCircle(symbol: "xmark") }
+            .buttonStyle(QuietButtonStyle())
+            .help(help)
+            .accessibilityLabel(help)
     }
 }
 
 private struct StopButtonView: View {
     @Environment(\.l10n) private var l10n
     var onStop: () -> Void
-    @State private var hovering = false
 
     var body: some View {
-        Button(action: onStop) {
-            HStack(spacing: 4) {
-                Image(systemName: "stop.fill")
-                    .font(.system(size: 11, weight: .semibold))
-                Text(l10n.string("stop", table: .common))
-                    .font(.callout.weight(.medium))
-            }
-            .foregroundStyle(.white)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .background(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(Color.red.opacity(hovering ? 0.88 : 1.0))
-            )
-        }
-        .buttonStyle(.plain)
-        .onHover { hovering = $0 }
-        .help(l10n.string("stop.help", table: .session))
-        .accessibilityLabel(l10n.string("stop.label", table: .session))
-        .accessibilityHint(l10n.string("stop.hint", table: .session))
+        Button(action: onStop) { SmallCircle(symbol: "stop.fill", tint: Theme.ink) }
+            .buttonStyle(QuietButtonStyle())
+            .help(Display.say("Arrêter la demande en cours", "Stop the request"))
+            .accessibilityLabel(Display.say("Arrêter la demande", "Stop the request"))
+            .accessibilityHint(Display.say("Annule la demande en cours, sans couper le micro.", "Cancels the current request and leaves the microphone on."))
     }
 }
 
@@ -541,13 +574,13 @@ struct ProgressBarView: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Capsule().fill(.quaternary)
+                Capsule().fill(Theme.hairline)
                 Capsule()
-                    .fill(Color.accentColor)
+                    .fill(LinearGradient(colors: Theme.pearl, startPoint: .leading, endPoint: .trailing))
                     .frame(width: geo.size.width * max(0, min(1, progress ?? 0)))
             }
         }
-        .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: progress ?? 0)
+        .animation(reduceMotion ? nil : .smooth(duration: 0.4), value: progress ?? 0)
         .accessibilityElement()
         .accessibilityLabel(l10n.string("progress.label", table: .session))
         .accessibilityValue(
@@ -557,69 +590,46 @@ struct ProgressBarView: View {
     }
 }
 
-/// Target chip: window thumbnail (when ScreenCaptureKit delivered one), the
-/// app icon, the app name and the focused window's location, and the ↗ arrow
-/// that brings that app forward (the only focus change Skyfall makes).
+/// The app and the place in it that a request is about; a click brings it
+/// forward.
 struct TargetChipView: View {
-    @Environment(\.l10n) private var l10n
-    var target: TargetInfo?
+    var target: TargetInfo
     var onReveal: () -> Void
+    @State private var hovering = false
 
     var body: some View {
-        HStack(spacing: 9) {
-            if let thumbnail = target?.windowThumbnail {
-                Image(nsImage: thumbnail)
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(width: 46, height: 30)
-                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .strokeBorder(.separator, lineWidth: Contrast.separatorLineWidth)
-                    }
-                    .accessibilityHidden(true)
-            }
-            HStack(spacing: 7) {
-                if let icon = target?.icon {
-                    Image(nsImage: icon)
-                        .resizable()
-                        .frame(width: 22, height: 22)
-                        .accessibilityHidden(true)
+        let name = target.location ?? target.appName, help = Display.say("Passer à \(target.appName)", "Switch to \(target.appName)")
+        Button(action: onReveal) {
+            HStack(spacing: 6) {
+                if let icon = target.icon {
+                    Image(nsImage: icon).resizable().frame(width: 18, height: 18)
                 }
-                let title = target?.location ?? target?.appName ?? l10n.string("target.placeholder", table: .session)
-                Text(title)
-                    .font(.callout.weight(.medium))
+                Text(name)
+                    .font(.system(size: 12))
+                    .foregroundStyle(hovering ? Theme.ink : Theme.inkSoft)
                     .lineLimit(1)
                     .truncationMode(.tail)
-                    .frame(maxWidth: 200, alignment: .leading)
-                    .help(title)
+                    .frame(maxWidth: 180, alignment: .leading)
             }
-            Button(action: onReveal) {
-                Image(systemName: "arrow.up.forward")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 20, height: 20)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(l10n.format(
-                "target.reveal", table: .session, target?.appName ?? l10n.string("target.name", table: .session)
-            ))
+            .padding(.horizontal, 9)
+            .frame(height: 30)
+            .background(Capsule().fill(hovering ? Theme.tray : .clear))
+            .contentShape(Capsule())
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.primary.opacity(0.05))
-        )
-        .accessibilityElement(children: .contain)
+        .buttonStyle(QuietButtonStyle())
+        .onHover { hovering = $0 }
+        .animation(.smooth(duration: 0.15), value: hovering)
+        .fixedSize()
+        .help(name == target.appName ? help : "\(name) — \(help)")
+        .accessibilityLabel(help)
+        .accessibilityValue(name)
     }
 }
 
 // MARK: - Card
 
 /// The request card: the quote, the step tracker, and the footer (undo, stop,
-/// local-model badge). Anchored above the bar with an arrow pointing at it.
+/// local-model badge). It rests just above the bar.
 public struct SkyfallCardView: View {
     @Environment(\.l10n) private var l10n
     public var snapshot: SessionSnapshot
@@ -632,6 +642,9 @@ public struct SkyfallCardView: View {
     public var onClose: () -> Void = {}
     /// The text field covers the bar's status line: the card says it instead.
     var typing = false
+    var showsSteps = StepsToggle.saved
+    /// Right under the notch, without a status line over it.
+    var underNotch = false
 
     public init(
         snapshot: SessionSnapshot, confirm: @escaping () -> Void = {},
@@ -650,8 +663,8 @@ public struct SkyfallCardView: View {
         self.onStop = onStop
     }
 
-    public static let width: CGFloat = 600
-    private static let spacing: CGFloat = 13
+    public static let width: CGFloat = 372
+    private static let spacing: CGFloat = 8
 
     private var liveHeight: CGFloat?
 
@@ -662,22 +675,17 @@ public struct SkyfallCardView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
                     .clipped()
-                footer
+                if hasFooter { footer }
             }
-            .modifier(CardPadding())
+            .modifier(CardPadding(top: underNotch ? 6 : 12))
             .frame(height: max(0, height))
         } else {
             VStack(alignment: .leading, spacing: Self.spacing) {
                 main
-                footer
+                if hasFooter { footer }
             }
-            .modifier(CardPadding())
+            .modifier(CardPadding(top: underNotch ? 6 : 12))
             .panelSurface(cornerRadius: CardShape.cornerRadius)
-            .overlay(alignment: .bottom) {
-                // The arrow pointing down at the bar.
-                CardArrow()
-                    .offset(y: 5.5)
-            }
         }
     }
 
@@ -692,11 +700,13 @@ public struct SkyfallCardView: View {
     }
 
     private struct CardPadding: ViewModifier {
+        var top: CGFloat
+
         func body(content: Content) -> some View {
             content
-                .padding(.horizontal, 18)
-                .padding(.top, 16)
-                .padding(.bottom, 12)
+                .padding(.horizontal, 16)
+                .padding(.top, top)
+                .padding(.bottom, 14)
                 .frame(width: SkyfallCardView.width)
         }
     }
@@ -709,7 +719,7 @@ public struct SkyfallCardView: View {
 
     var coveredStatus: String? {
         // The finished steps show that a request is done.
-        typing && !snapshot.isActionDone ? snapshot.statusText : nil
+        (typing || (underNotch && snapshot.statusIsError)) && !snapshot.isActionDone ? snapshot.statusText : nil
     }
 
     /// Changes when a part comes or goes.
@@ -719,34 +729,43 @@ public struct SkyfallCardView: View {
             snapshot.proposedAction.map { "\($0.kind)" } ?? "",
             snapshot.permission == nil ? "" : "permission",
             coveredStatus ?? "",
-            "\(snapshot.confirming) \(snapshot.shownOnly) \(snapshot.steps.isEmpty)",
+            "\(snapshot.confirming) \(snapshot.shownOnly) \(snapshot.steps.isEmpty) \(showsSteps)",
         ]
+    }
+
+    /// Something to read or to answer; without it the island needs no card.
+    var hasContent: Bool {
+        if snapshot.partialAnswer != nil || snapshot.permission != nil || snapshot.confirming || snapshot.shownOnly { return true }
+        if let kind = snapshot.proposedAction?.kind, [.answer, .decline, .ask].contains(kind) { return true }
+        return coveredStatus != nil || snapshot.statusIsError || (showsSteps && !snapshot.steps.isEmpty)
     }
 
     private var main: some View {
         CardMain(parts: parts, spacing: Self.spacing) {
-            // The request as a quote: the mic in a tinted tile, the text in
-            // quotation marks, semibold and larger than body (mock).
-            HStack(alignment: .top, spacing: 10) {
-                HStack(alignment: .center, spacing: 10) {
-                    MicTileView(symbol: snapshot.requestedBy == nil ? "mic.fill" : "terminal.fill")
-                    VStack(alignment: .leading, spacing: 1) {
-                        if let agent = snapshot.requestedBy {
-                            Text(l10n.format("card.askedBy", table: .session, agent))
-                                .font(.caption).foregroundStyle(.secondary)
-                        }
-                        Text(l10n.format("card.quote", table: .session, snapshot.request?.text ?? ""))
-                            .font(.title3.weight(.semibold))
-                            .fixedSize(horizontal: false, vertical: true)
+            HStack(alignment: .top, spacing: 6) {
+                VStack(alignment: .leading, spacing: 1) {
+                    if let agent = snapshot.requestedBy {
+                        Text(Display.say("Demandé par \(agent)", "Asked by \(agent)")).font(.system(size: 11)).foregroundStyle(Theme.inkSoft)
                     }
+                    Text(snapshot.request?.text ?? "")
+                        // What was asked steps back once there is an answer.
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(hasContent ? Theme.inkSoft : Theme.ink)
+                        .lineLimit(2)
+                        // Two requests faded over each other cannot be read.
+                        .contentTransition(.identity)
                 }
+                .padding(.top, 4)
+                .help(snapshot.request?.text ?? "")
                 .accessibilityElement()
                 .accessibilityLabel(
                     snapshot.requestedBy.map { l10n.format("card.requestBy", table: .session, $0) }
                         ?? l10n.string("request", table: .common)
                 )
                 .accessibilityValue(snapshot.request?.text ?? "")
-                Spacer(minLength: 0)
+                Spacer(minLength: 4)
+                if snapshot.isRunning, !snapshot.offersNo { StopButtonView(onStop: onStop) }
+                if !snapshot.steps.isEmpty { StepsToggle(isOn: showsSteps) }
                 CloseButtonView(help: closeHelp, onClose: onClose)
             }
             .cardPart(0)
@@ -754,8 +773,8 @@ public struct SkyfallCardView: View {
             Group {
                 if coveredStatus != nil, let status = SessionDisplay(l10n).status(snapshot) {
                     ActionBodyRow(
-                        icon: snapshot.statusIsError ? "exclamationmark.triangle" : "info.circle",
-                        text: status, isError: snapshot.statusIsError
+                        icon: snapshot.statusIsError ? "exclamationmark.triangle.fill" : "info.circle",
+                        text: Display.text(status), isError: snapshot.statusIsError
                     )
                 }
 
@@ -763,7 +782,7 @@ public struct SkyfallCardView: View {
                 // reason, the clarification question. Point-borne kinds (click,
                 // press, type, scroll, open) live on the pointer overlay.
                 if let partial = snapshot.partialAnswer {
-                    ActionBodyRow(icon: "text.bubble", text: partial)
+                    ReplyText(text: partial)
                 } else {
                     ActionBodyView(action: snapshot.proposedAction, answer: answer)
                 }
@@ -786,88 +805,131 @@ public struct SkyfallCardView: View {
                 }
             }
             .cardPart(1)
-            .transition(.opacity)
+            .transition(.cardSwap)
 
-            StepTrackerView(steps: snapshot.steps)
-                .cardPart(2)
-                .transition(.opacity)
+            if showsSteps, !snapshot.steps.isEmpty {
+                StepTrackerView(steps: snapshot.steps)
+                    .padding(.top, 6)
+                    .cardPart(2)
+                    .transition(.cardSwap)
+            }
         }
     }
 
-    private var undoTitle: String {
-        guard let offer = snapshot.undoOffer else { return l10n.string("card.undo", table: .session) }
-        return l10n.format(
-            "card.undoShortcut", table: .session, SessionDisplay(l10n).undo(offer),
-            offer.shortcut ?? l10n.string("undo", table: .common)
-        )
-    }
-
-    private var undoHelp: String {
-        guard let offer = snapshot.undoOffer else { return l10n.string("card.noUndo", table: .session) }
-        return l10n.format(
-            "card.undoHelp", table: .session, SessionDisplay(l10n).undo(offer),
-            offer.appName ?? l10n.string("spoken.app", table: .session)
-        )
-    }
+    /// The undo, and with the steps how long it took and where it ran.
+    private var hasFooter: Bool { snapshot.undoOffer != nil || (showsSteps && !snapshot.steps.isEmpty) }
 
     private var footer: some View {
-        VStack(alignment: .leading, spacing: Self.spacing) {
-            Divider()
-
-            // Footer: undo (live actions where the platform allows it) +
-            // the local-model badge.
-            HStack {
+        HStack(spacing: 8) {
+            if let offer = snapshot.undoOffer {
                 Button(action: undo) {
-                    HStack(spacing: 5) {
-                        Image(systemName: "arrow.uturn.backward")
-                            .font(.system(size: 10, weight: .semibold))
-                        Text(undoTitle)
-                            .font(.callout)
-                    }
-                    .foregroundStyle(Color.accentColor)
-                }
-                // A custom style draws the label as-is: `.disabled(true)`
-                // still blocks clicks, keeps the help text and the AX state,
-                // but the accent does not dim (mock).
-                .buttonStyle(UndoLinkButtonStyle())
-                .disabled(snapshot.undoOffer == nil)
-                .help(undoHelp)
-                .accessibilityLabel(l10n.string("card.undo", table: .session))
-                .accessibilityValue(
-                    snapshot.undoOffer.map(SessionDisplay(l10n).undo)
-                        ?? l10n.string("card.undoDisabled", table: .session)
-                )
-
-                // Action time: the request's elapsed time in the action
-                // view's footer, labeled so a finished action's frozen value
-                // reads as its duration. The card only shows while the
-                // request is on screen, so the timer leaves with the card.
-                if let elapsed = snapshot.elapsedSeconds() {
                     HStack(spacing: 4) {
-                        Text(l10n.string("card.time", table: .session))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        Text(SkyfallBarView.timerString(elapsed, l10n: l10n))
-                            .font(.system(.caption, design: .monospaced))
-                            .foregroundStyle(.primary)
+                        Image(systemName: "arrow.uturn.backward")
+                            .font(.system(size: 9, weight: .bold))
+                        Text([Display.text(offer.label), offer.shortcut].compactMap { $0 }.joined(separator: " "))
                     }
-                    .accessibilityLabel(l10n.format("card.duration", table: .session, Int64(elapsed)))
                 }
-
-                Spacer()
-
-                if snapshot.state == .acting || snapshot.state == .stopping || snapshot.paused {
-                    StopButtonView(onStop: onStop)
-                }
-
-                LocalModelBadgeView()
+                .buttonStyle(TinyPillStyle())
+                .help(Display.say("\(Display.text(offer.label)) dans \(offer.appName ?? "l’app")", "\(Display.text(offer.label)) in \(offer.appName ?? "the app")"))
+                .accessibilityLabel(Display.say("Annuler la dernière action", "Undo the last action"))
+                .accessibilityValue(Display.text(offer.label))
             }
+            if showsSteps, let elapsed = snapshot.elapsedSeconds() {
+                // A long step changes nothing else on the card: the time goes on by itself.
+                if snapshot.responseDoneAt == nil {
+                    TimelineView(.periodic(from: .now, by: 1)) { _ in time(snapshot.elapsedSeconds() ?? elapsed) }
+                } else {
+                    time(elapsed)
+                }
+            }
+            Spacer()
+            if showsSteps { LocalModelBadgeView() }
         }
         .cardPart(3)
     }
+
+    private func time(_ elapsed: TimeInterval) -> some View {
+        Text(SkyfallBarView.timerString(elapsed))
+            .monospacedDigit()
+            .font(.system(size: 11))
+            .foregroundStyle(Theme.inkSoft)
+            .help(Display.say("Durée de la demande", "Time taken"))
+            .accessibilityLabel(Display.say("Durée : \(Int(elapsed)) secondes", "Time taken: \(Int(elapsed)) seconds"))
+    }
+}
+
+/// Shows or hides how the request was worked out. Off until asked for, and
+/// remembered.
+struct StepsToggle: View {
+    static let key = "survole.showsSteps"
+    static var saved: Bool { UserDefaults.standard.bool(forKey: key) }
+
+    var isOn: Bool
+
+    var body: some View {
+        Button {
+            UserDefaults.standard.set(!isOn, forKey: Self.key)
+            PanelController.stepsToggled?()
+        } label: {
+            SmallCircle(symbol: "chevron.down").rotationEffect(.degrees(isOn ? 180 : 0))
+        }
+        .buttonStyle(QuietButtonStyle())
+        .help(isOn ? Display.say("Cacher les étapes", "Hide the steps") : Display.say("Voir les étapes", "Show the steps"))
+        .accessibilityLabel(isOn ? Display.say("Cacher les étapes", "Hide the steps") : Display.say("Voir les étapes", "Show the steps"))
+    }
+}
+
+/// The round controls of the card and of the island's line.
+private struct SmallCircle: View {
+    var symbol: String
+    var tint = Theme.inkSoft
+    @State private var hovering = false
+
+    var body: some View {
+        Image(systemName: symbol)
+            .font(.system(size: 10, weight: .semibold))
+            .foregroundStyle(tint)
+            .frame(width: 22, height: 22)
+            .background(Circle().fill(hovering ? Theme.hairline : Theme.tray))
+            .contentShape(Circle())
+            .onHover { hovering = $0 }
+            .animation(.smooth(duration: 0.15), value: hovering)
+    }
+}
+
+struct TinyPillStyle: ButtonStyle {
+    var tint = Theme.ink
+    var prominent = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 12, weight: prominent ? .semibold : .medium))
+            .lineLimit(1)
+            .foregroundStyle(prominent ? .white : tint)
+            .padding(.horizontal, 13)
+            .frame(height: 26)
+            .background(Capsule().fill(prominent ? Theme.electricFill : configuration.isPressed ? Theme.hairline : Theme.tray))
+            .overlay { if Contrast.enabled, !prominent { Capsule().strokeBorder(Theme.inkSoft, lineWidth: 1) } }
+            .contentShape(Capsule())
+            .pressed(configuration.isPressed)
+    }
+}
+
+private extension SessionSnapshot {
+    var isRunning: Bool { state == .acting || state == .stopping || paused }
 }
 
 /// The parts of the card above its footer; one that comes or goes fades.
+private extension AnyTransition {
+    /// What goes is gone before what comes shows: they share the same place.
+    static var cardSwap: AnyTransition {
+        .asymmetric(
+            insertion: .opacity.animation(.smooth(duration: 0.22).delay(0.1)),
+            removal: .opacity.animation(.easeOut(duration: 0.08))
+        )
+    }
+}
+
 private struct CardMain<Content: View>: View {
     var parts: [String]
     var spacing: CGFloat
@@ -882,55 +944,6 @@ private struct CardMain<Content: View>: View {
     }
 }
 
-/// Draws a disabled button's label as-is (no dimming), for the undo link.
-private struct UndoLinkButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-    }
-}
-
-/// The mic in the card's request row: a small rounded square with a light
-/// accent-tinted background (mock).
-private struct MicTileView: View {
-    var symbol = "mic.fill"
-
-    var body: some View {
-        Image(systemName: symbol)
-            .font(.system(size: 12, weight: .medium))
-            .foregroundStyle(Color.accentColor)
-            .frame(width: 32, height: 32)
-            .background(
-                RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .fill(Color.accentColor.opacity(0.14))
-            )
-            .accessibilityHidden(true)
-    }
-}
-
-private struct CardArrow: View {
-    @Environment(\.skyfallSnapshotSurface) private var snapshotSurface
-
-    var body: some View {
-        // The live panel ends at the card's edge, which would leave a sliver.
-        if snapshotSurface { arrow }
-    }
-
-    private var arrow: some View {
-        CardArrowShape()
-            .frame(width: 14, height: 7)
-            .background(PanelFill().clipShape(CardArrowShape()))
-            .overlay {
-                Path { path in
-                    path.move(to: CGPoint(x: 0, y: 0))
-                    path.addLine(to: CGPoint(x: 7, y: 7))
-                    path.addLine(to: CGPoint(x: 14, y: 0))
-                }
-                .stroke(.separator, lineWidth: 0.5)
-            }
-            .accessibilityHidden(true)
-    }
-}
-
 /// The proposed action's body inside the card: the answer reply, the decline
 /// reason, or the clarification question, with Yes/No when those answer it. Point-borne kinds show
 /// nothing here (the pointer overlay carries them).
@@ -942,40 +955,43 @@ struct ActionBodyView: View {
     var body: some View {
         switch action?.kind {
         case .some(.answer):
-            ActionBodyRow(icon: "text.bubble", text: action?.text ?? "")
+            ReplyText(text: Display.reply(action?.text ?? "")).transition(.cardSwap)
         case .some(.decline):
-            ActionBodyRow(icon: "hand.raised", text: SessionDisplay(l10n).reason(action?.text ?? ""))
-        case .some(.ask) where !isYesNoQuestion(action?.question ?? ""):
-            ActionBodyRow(icon: "questionmark.circle", text: SessionDisplay(l10n).question(action?.question ?? ""))
+            ReplyText(text: Display.text(action?.text ?? "")).transition(.cardSwap)
         case .some(.ask):
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Image(systemName: "questionmark.circle")
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
-                Text(SessionDisplay(l10n).question(action?.question ?? ""))
-                    .font(.callout)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer()
-                Button(l10n.string("no", table: .common)) { answer(false) }
-                    .buttonStyle(.plain)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .accessibilityLabel(l10n.string("answer.no", table: .session))
-                Button { answer(true) } label: {
-                    Text(l10n.string("yes", table: .common))
-                        .font(.callout.weight(.medium))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 4)
-                        .background(Capsule().fill(Color.accentColor))
-                        .foregroundStyle(.white)
+            // The session's own words decide whether yes or no answers it.
+            VStack(alignment: .leading, spacing: 10) {
+                ReplyText(text: Display.text(action?.question ?? ""))
+                if isYesNoQuestion(action?.question ?? "") {
+                    HStack(spacing: 8) {
+                        Spacer(minLength: 0)
+                        Button(Display.say("Non", "No")) { answer(false) }
+                            .buttonStyle(TinyPillStyle())
+                            .accessibilityLabel(Display.say("Répondre non", "Answer no"))
+                        Button(Display.say("Oui", "Yes")) { answer(true) }
+                            .buttonStyle(TinyPillStyle(prominent: true))
+                            .accessibilityLabel(Display.say("Répondre oui", "Answer yes"))
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(l10n.string("answer.yes", table: .session))
             }
+            .transition(.cardSwap)
         default:
             EmptyView()
         }
+    }
+}
+
+/// What Nacre says: the words alone, without a box in the box.
+private struct ReplyText: View {
+    var text: String
+
+    var body: some View {
+        Text(text)
+            .font(.system(size: 13.5))
+            .lineSpacing(2.5)
+            .foregroundStyle(Theme.ink)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -986,15 +1002,17 @@ private struct ActionBodyRow: View {
     var isError = false
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
             Image(systemName: icon)
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(isError ? Color.red : .secondary)
+                .foregroundStyle(isError ? Theme.error : Theme.inkSoft)
                 .accessibilityHidden(true)
             Text(text)
-                .font(.callout)
-                .foregroundStyle(isError ? Color.red : .primary)
+                .font(.system(size: 13))
+                .lineSpacing(2)
+                .foregroundStyle(isError ? Theme.error : Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
         }
     }
 }
@@ -1011,7 +1029,8 @@ struct ConfirmStripView: View {
     private var confirmTitle: String {
         let display = SessionDisplay(l10n)
         if let details {
-            return l10n.format("confirm.title", table: .session, display.summary(details))
+            let act = Display.act(details)
+            return Display.say("\(act.prefix(1).uppercased())\(act.dropFirst()) dans \(Display.app(details.app)) ?", "\(act.prefix(1).uppercased())\(act.dropFirst()) in \(Display.app(details.app))?")
         }
         let name = action?.label ?? action?.visionTarget ?? l10n.string("confirm.fallback", table: .session)
         switch action?.kind {
@@ -1025,43 +1044,43 @@ struct ConfirmStripView: View {
     }
 
     var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "lock.fill")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(confirmTitle)
-                    .font(.callout)
-                if let doubt = details?.doubt {
-                    Text(SessionDisplay(l10n).reason(doubt))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline, spacing: 7) {
+                Image(systemName: "hand.raised.fill")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Theme.inkSoft)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(confirmTitle)
+                        .font(.system(size: 13.5, weight: .semibold))
+                        .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
+                    if let covers = details?.covers {
+                        Text(Display.say("Relis le formulaire : ce oui vaut aussi pour \(covers == 1 ? "le document suivant" : "les \(covers) documents suivants").", "Check the form: this yes also covers the next \(covers == 1 ? "document" : "\(covers) documents")."))
+                            .font(.system(size: 11.5))
+                            .foregroundStyle(Theme.inkSoft)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let doubt = details?.doubt {
+                        Text(Display.text(doubt))
+                            .font(.system(size: 11.5))
+                            .foregroundStyle(Theme.inkSoft)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
             }
-            Spacer()
-            Button(l10n.string("cancel", table: .common), action: cancel)
-                .buttonStyle(.plain)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .accessibilityLabel(l10n.string("confirm.cancel", table: .session))
-            HardwareConfirmControl(
-                title: l10n.string("confirm", table: .common),
-                label: l10n.string("confirm.button", table: .session), action: confirm
-            )
-            .frame(width: 78, height: 24)
+            HStack(spacing: 8) {
+                Spacer(minLength: 0)
+                Button(Display.say("Annuler", "Cancel"), action: cancel)
+                    .buttonStyle(TinyPillStyle())
+                    .accessibilityLabel(Display.say("Annuler la confirmation", "Cancel"))
+                HardwareConfirmControl(title: Display.say("Confirmer", "Confirm"), label: Display.say("Confirmer l’action", "Confirm the action"), action: confirm)
+            }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.primary.opacity(0.05))
-        )
     }
 }
 
-/// "Let Skyfall click and type in Safari?": asked where the action is, so the
+/// "Nacre peut-il cliquer et écrire dans Safari ?": asked where the action is, so the
 /// reason is on screen. Allowing takes a physical click, like Confirm.
 struct PermissionStripView: View {
     @Environment(\.l10n) private var l10n
@@ -1072,31 +1091,35 @@ struct PermissionStripView: View {
     var answer: (PermissionAnswer) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline, spacing: 7) {
                 Image(systemName: "cursorarrow.click")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.accentColor)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Theme.inkSoft)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(SessionDisplay(l10n).permission(app))
-                        .font(.callout.weight(.semibold))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(Display.permission(app))
+                        .font(.system(size: 13.5, weight: .semibold))
+                        .foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                     if let details {
-                        Text(SessionDisplay(l10n).next(details))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        Text(Display.say("Prochaine étape : \(Display.act(details))", "Next step: \(Display.act(details))"))
+                            .font(.system(size: 11.5))
+                            .foregroundStyle(Theme.inkSoft)
                             .lineLimit(1)
                     }
-                    Text(l10n.string(byAgent ? "permission.agent" : "permission.personal", table: .session))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    Text((byAgent ? Display.say("Valable jusqu’à la déconnexion de l’agent. ", "Until the agent disconnects. ") : "")
+                        + Display.say("Il demande toujours avant d’envoyer, de supprimer ou d’acheter.", "It still asks before sending, deleting or buying."))
+                        .font(.system(size: 11.5))
+                        .foregroundStyle(Theme.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             HStack(spacing: 8) {
-                Button(l10n.string("permission.show", table: .session)) { answer(.showOnly) }
-                    .buttonStyle(.plain)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                Button(Display.say("Juste me montrer", "Just show me")) { answer(.showOnly) }
+                    .buttonStyle(QuietButtonStyle())
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Theme.inkSoft)
                 Spacer()
                 if app.bundleId != nil, !byAgent {
                     HardwareConfirmControl(
@@ -1104,7 +1127,6 @@ struct PermissionStripView: View {
                         label: l10n.format("permission.alwaysIn", table: .session, app.name),
                         prominent: false, action: { answer(.always) }
                     )
-                    .frame(width: 106, height: 24)
                 }
                 HardwareConfirmControl(
                     title: byAgent ? l10n.string("allow", table: .common) : l10n.string("permission.once", table: .session),
@@ -1113,14 +1135,8 @@ struct PermissionStripView: View {
                     ),
                     action: { answer(.once) }
                 )
-                .frame(width: 94, height: 24)
             }
         }
-        .padding(12)
-        .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.primary.opacity(0.05))
-        )
         .accessibilityElement(children: .contain)
     }
 }
@@ -1145,6 +1161,11 @@ private struct HardwareConfirmControl: NSViewRepresentable {
         update(nsView)
     }
 
+    /// As wide as its words.
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView: HardwareConfirmNSView, context: Context) -> CGSize? {
+        HardwareConfirmNSView.size(title: title)
+    }
+
     private func update(_ view: HardwareConfirmNSView) {
         view.title = title
         view.prominent = prominent
@@ -1163,7 +1184,7 @@ final class HardwareConfirmNSView: NSView {
     static var refused: (() -> Void)?
 
     var onConfirm: (() -> Void)?
-    var title = L10n.english.string("confirm", table: .common)
+    var title = L10n.app.string("confirm", table: .common)
     var prominent = true
 
     override var acceptsFirstResponder: Bool { true }
@@ -1187,27 +1208,53 @@ final class HardwareConfirmNSView: NSView {
     required init?(coder: NSCoder) { nil }
 
     override func draw(_ dirtyRect: NSRect) {
-        let path = NSBezierPath(roundedRect: bounds.insetBy(dx: 0.5, dy: 0.5), xRadius: 12, yRadius: 12)
-        (prominent ? NSColor.controlAccentColor : NSColor.labelColor.withAlphaComponent(0.1)).setFill()
+        let path = NSBezierPath(roundedRect: bounds, xRadius: bounds.height / 2, yRadius: bounds.height / 2)
+        (prominent ? isPressed ? Theme.NS.electricPressed : Theme.NS.electricFill : isPressed ? Theme.NS.hairline : Theme.NS.tray).setFill()
         path.fill()
         let text = title as NSString
-        let attrs: [NSAttributedString.Key: Any] = [
-            .font: NSFont.systemFont(ofSize: 12, weight: .medium),
-            .foregroundColor: prominent ? NSColor.white : NSColor.labelColor,
-        ]
+        let attrs = Self.attributes(prominent: prominent)
         let size = text.size(withAttributes: attrs)
         let origin = NSPoint(x: (bounds.width - size.width) / 2, y: (bounds.height - size.height) / 2)
         text.draw(at: origin, withAttributes: attrs)
     }
+
+    private static func attributes(prominent: Bool) -> [NSAttributedString.Key: Any] {
+        [
+            .font: NSFont.systemFont(ofSize: 12, weight: prominent ? .semibold : .medium),
+            .foregroundColor: prominent ? NSColor.white : Theme.NS.ink,
+        ]
+    }
+
+    static func size(title: String) -> CGSize {
+        CGSize(width: ceil((title as NSString).size(withAttributes: attributes(prominent: true)).width) + 26, height: 26)
+    }
+
+    /// The click it is held down with; the button shows it at once, and does it
+    /// when it is let go inside. Sliding off gives it up.
+    private var click: TapEvent?
+    private var isPressed = false { didSet { if isPressed != oldValue { needsDisplay = true } } }
 
     override func mouseDown(with event: NSEvent) {
         guard let click = event.cgEvent.map({ TapEvent($0, type: $0.type) }), click.isHardware else {
             Self.refused?()
             return
         }
+        self.click = click
+        isPressed = true
+        Self.clicked?(click)
+    }
+
+    override func mouseDragged(with event: NSEvent) { isPressed = click != nil && holds(event) }
+
+    override func mouseUp(with event: NSEvent) {
+        defer { (click, isPressed) = (nil, false) }
+        guard let click, holds(event), event.cgEvent.map({ TapEvent($0, type: $0.type).isHardware }) == true else { return }
+        // The proof is fresh however long it was held.
         Self.clicked?(click)
         onConfirm?()
     }
+
+    private func holds(_ event: NSEvent) -> Bool { bounds.insetBy(dx: -8, dy: -8).contains(convert(event.locationInWindow, from: nil)) }
 
     override func keyDown(with event: NSEvent) {
         guard let cg = event.cgEvent, TapEvent(cg, type: cg.type).isHardware else { return }
@@ -1225,135 +1272,61 @@ final class HardwareConfirmNSView: NSView {
 
 // MARK: - Step tracker
 
-/// Completed: green check. Current: accent ring, bold label, stage detail.
-/// Upcoming: grey ring. A line connects them, filled up to the current step.
+/// One line for each step, filled once it is done; the one going on is half
+/// filled and bold. As tall as its labels: two lines when a step needs them.
 struct StepTrackerView: View {
     var steps: [Step]
-    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiate
 
     var body: some View {
-        if steps.isEmpty {
-            EmptyView()
-        } else {
-            HStack(alignment: .top, spacing: 0) {
+        if !steps.isEmpty {
+            HStack(alignment: .top, spacing: 6) {
                 ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
-                    StepColumnView(step: step, index: index, total: steps.count)
-                        .frame(maxWidth: .infinity)
+                    StepColumnView(step: step, index: index, total: steps.count).frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
-            .background(alignment: .topLeading) {
-                GeometryReader { geo in
-                    let count = max(steps.count, 1)
-                    let current = steps.firstIndex { $0.status == .current } ?? steps.count
-                    ConnectorLine(
-                        width: geo.size.width,
-                        count: count,
-                        filledUpTo: current,
-                        differentiate: differentiate
-                    )
-                }
-            }
-            .frame(minHeight: 42, alignment: .top)
+            .fixedSize(horizontal: false, vertical: true)
             .accessibilityElement(children: .contain)
         }
     }
 }
 
-private struct ConnectorLine: View {
-    var width: CGFloat
-    var count: Int
-    var filledUpTo: Int
-    var differentiate: Bool
-
-    private static let circleDiameter: CGFloat = 20
-    private var y: CGFloat { Self.circleDiameter / 2 }
-
-    var body: some View {
-        // Column centres sit at (i + 0.5) * stepWidth; the track runs from
-        // the first to the last centre, filled green up to the current
-        // step's centre (the filled portion is min(filledUpTo, count - 1)
-        // segments wide).
-        let stepWidth = width / CGFloat(count)
-        let track = width - stepWidth
-        let filled = min(CGFloat(filledUpTo), CGFloat(count - 1)) * stepWidth
-        ZStack(alignment: .leading) {
-            Capsule()
-                .fill(differentiate ? Color.secondary.opacity(0.6) : Color.secondary.opacity(0.3))
-                .frame(width: track, height: 3)
-            Capsule()
-                .fill(Color.green)
-                .frame(width: filled, height: 3)
-        }
-        // Both capsules start at x = 0; shift them onto the first column
-        // centre so the track runs centre-to-centre across the steps.
-        .frame(width: width, alignment: .leading)
-        .offset(x: stepWidth / 2, y: y - 1.5)
-        .accessibilityHidden(true)
-    }
-}
-
 private struct StepColumnView: View {
     @Environment(\.l10n) private var l10n
+
     var step: Step
     var index: Int
     var total: Int
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiate
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var filled: CGFloat {
+        switch step.status {
+        case .completed: 1
+        case .current: 0.5
+        case .upcoming: 0
+        }
+    }
 
     var body: some View {
-        VStack(spacing: 5) {
-            circle
-                .frame(width: 20, height: 20)
-            VStack(spacing: 1) {
-                Text(SessionDisplay(l10n).step(step.title))
-                    .font(.caption.weight(step.status == .current ? .semibold : .regular))
-                    .foregroundStyle(labelColor)
-                    .lineLimit(1)
-                if let detail = step.detail {
-                    Text(SessionDisplay(l10n).stage(detail))
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
-                        .lineLimit(1)
+        VStack(alignment: .leading, spacing: 5) {
+            Capsule().fill(differentiate ? Theme.inkSoft.opacity(0.5) : Theme.hairline)
+                .overlay(alignment: .leading) {
+                    GeometryReader { geo in
+                        Capsule().fill(Theme.ink).frame(width: geo.size.width * filled)
+                    }
                 }
-            }
+                .frame(height: 2.5)
+                .animation(reduceMotion ? nil : .smooth(duration: 0.35), value: filled)
+            Text(Display.text(step.title))
+                .font(.system(size: 10.5, weight: step.status == .current ? .semibold : .regular))
+                .foregroundStyle(step.status == .current ? Theme.ink : Theme.inkSoft)
+                .lineLimit(2)
+                .truncationMode(.middle)
         }
+        .help([Display.text(step.title), step.detail.map(Display.text)].compactMap { $0 }.joined(separator: " · "))
         .accessibilityElement()
-        .accessibilityLabel(l10n.format(
-            "step.label", table: .session, Int64(index + 1), Int64(total), SessionDisplay(l10n).step(step.title), statusText
-        ))
-        .accessibilityValue(step.detail.map(SessionDisplay(l10n).stage) ?? "")
-    }
-
-    @ViewBuilder
-    private var circle: some View {
-        switch step.status {
-        case .completed:
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 20))
-                // Palette: white check on a green disc, so the check survives
-                // antialiasing at 1x instead of washing into the green.
-                .symbolRenderingMode(.palette)
-                .foregroundStyle(Color.white, Color(nsColor: .systemGreen))
-        case .current:
-            ZStack {
-                Circle().fill(.thinMaterial)
-                Circle().strokeBorder(Color.accentColor, lineWidth: 3)
-                if differentiate {
-                    Image(systemName: "circle.fill")
-                        .font(.system(size: 7))
-                        .foregroundStyle(Color.accentColor)
-                }
-            }
-        case .upcoming:
-            Circle().strokeBorder(Color.secondary.opacity(0.55), lineWidth: 1.5)
-        }
-    }
-
-    private var labelColor: Color {
-        switch step.status {
-        case .completed: Color.completedStepLabel
-        case .current: .primary
-        case .upcoming: .secondary
-        }
+        .accessibilityLabel(Display.say("Étape \(index + 1) sur \(total), \(Display.text(step.title)), \(statusText)", "Step \(index + 1) of \(total), \(Display.text(step.title)), \(statusText)"))
+        .accessibilityValue(step.detail.map(Display.text) ?? "")
     }
 
     private var statusText: String {
@@ -1367,8 +1340,7 @@ private struct StepColumnView: View {
 
 // MARK: - Local model badge
 
-/// "Local model" badge: a popover with only true statements - the model file,
-/// the backend, and the no-network guarantee.
+/// "Sur ce Mac": the models run here. The popover says no more than is true.
 struct LocalModelBadgeView: View {
     @Environment(\.l10n) private var l10n
     @State private var showPopover = false
@@ -1377,31 +1349,23 @@ struct LocalModelBadgeView: View {
         Button(action: { showPopover.toggle() }) {
             HStack(spacing: 5) {
                 Image(systemName: "lock.fill")
-                    .font(.system(size: 9, weight: .semibold))
-                Text(l10n.string("model.title", table: .session))
-                    .font(.caption)
+                    .font(.system(size: 8, weight: .semibold))
+                Text(Display.say("Modèle local", "Local model"))
+                    .font(.system(size: 10, weight: .medium))
             }
-            .foregroundStyle(.primary)
-            .padding(.horizontal, 9)
-            .padding(.vertical, 4)
-            .background(Capsule().fill(Color.primary.opacity(0.07)))
-            .overlay {
-                Capsule().strokeBorder(.separator, lineWidth: Contrast.separatorLineWidth)
-            }
+            .foregroundStyle(Theme.inkSoft)
+            .padding(.horizontal, 8)
+            .frame(height: 20)
+            .background(Capsule().fill(Theme.tray))
+            .contentShape(Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(QuietButtonStyle())
         .popover(isPresented: $showPopover, arrowEdge: .top) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(SkyfallCore.LITERT_MODEL_FILENAME)
-                    .font(.caption.monospaced())
-                Text(l10n.string("model.backend", table: .session))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Text(l10n.string("model.network", table: .session))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            .padding(12)
+            Text(Display.say("Les modèles tournent sur ce Mac. Tes demandes et le contenu de l’écran ne sont pas envoyés sur Internet.", "The models run on this Mac. Your requests and what is on the screen are not sent over the internet."))
+                .font(.system(size: 12))
+                .foregroundStyle(Theme.ink)
+                .frame(width: 240, alignment: .leading)
+                .padding(14)
         }
         .accessibilityLabel(l10n.string("model.title", table: .session))
         .accessibilityHint(l10n.string("model.hint", table: .session))
@@ -1516,6 +1480,8 @@ public struct PointerPreviewView: View {
     /// The cursor glides between targets of one request, not across requests.
     var requestID: String?
     var track: PointerTrack?
+    /// Off under the notch, where the island says it.
+    var showsBanner = true
 
     init(
         action: ProposedAction, phase: ActionPhase = .proposed, look: CursorLook = CursorLook(),
@@ -1564,6 +1530,8 @@ public struct PointerPreviewView: View {
                     } else {
                         banner
                     }
+                case .annotate:
+                    MarksView(marks: action.marks, color: look.tint.color).id(requestID)
                 case .open, .openURL, .key:
                     banner
                 }
@@ -1585,8 +1553,7 @@ public struct PointerPreviewView: View {
     /// an ambiguous cursor in the middle.
     private var banner: some View {
         VStack {
-            SkyfallNotificationBanner(action: action)
-                .id(notificationIdentity)
+            if showsBanner { SkyfallNotificationBanner(action: action).id(notificationIdentity) }
             Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -1603,11 +1570,11 @@ public struct PointerPreviewView: View {
     private func highlight(at point: CGPoint) -> some View {
         let width = max(action.width ?? 80, 24)
         let height = max(action.height ?? 18, 12)
-        return RoundedRectangle(cornerRadius: 3, style: .continuous)
+        return RoundedRectangle(cornerRadius: 6, style: .continuous)
             .strokeBorder(look.tint.color, lineWidth: 2)
             .background(
-                RoundedRectangle(cornerRadius: 3, style: .continuous)
-                    .fill(look.tint.color.opacity(0.18))
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .fill(look.tint.color.opacity(0.16))
             )
             .frame(width: width, height: height)
             .position(x: point.x + width / 2, y: point.y + height / 2)
@@ -1618,21 +1585,32 @@ public struct PointerPreviewView: View {
         let display = SessionDisplay(l10n)
         let target = action.label ?? action.visionTarget ?? l10n.string("target.name", table: .session)
         switch action.kind {
-        case .click: return l10n.format("pointer.click", table: .session, target)
-        case .key: return l10n.format("pointer.key", table: .session, action.keys ?? "")
-        case .type: return l10n.format("pointer.type", table: .session, action.text ?? "")
-        case .scroll: return l10n.format("pointer.scroll", table: .session, display.direction(action.direction))
-        case .drag: return l10n.string("pointer.drag", table: .session)
-        case .open: return l10n.format("pointer.open", table: .session, action.app ?? "")
-        case .openURL: return l10n.format("pointer.open", table: .session, action.label ?? action.text ?? "")
-        case .point: return l10n.format("pointer.point", table: .session, target)
+        case .click:
+            return Display.say("Clic proposé sur \(action.label ?? action.visionTarget ?? "la cible"), rien n’est cliqué", "Would click \(action.label ?? action.visionTarget ?? "the target"), nothing is clicked")
+        case .key:
+            return Display.say("Touches proposées : \(action.keys ?? ""), rien n’est pressé", "Would press \(action.keys ?? ""), nothing is pressed")
+        case .type:
+            return Display.say("Texte proposé : \(action.text ?? ""), rien n’est écrit", "Would type \(action.text ?? ""), nothing is typed")
+        case .scroll:
+            return Display.say("Défilement proposé \(Display.direction(action.direction?.rawValue ?? "")), rien ne défile", "Would scroll \(Display.direction(action.direction?.rawValue ?? "")), nothing moves")
+        case .drag:
+            return Display.say("Dessin proposé, rien n’est dessiné", "Would draw, nothing is drawn")
+        case .open:
+            return Display.say("Ouverture proposée : \(action.app ?? ""), rien ne s’ouvre", "Would open \(action.app ?? ""), nothing is opened")
+        case .openURL:
+            return Display.say("Ouverture proposée : \(action.label ?? action.text ?? ""), rien ne s’ouvre", "Would open \(action.label ?? action.text ?? ""), nothing is opened")
+        case .point:
+            return Display.say("Montre \(action.label ?? action.visionTarget ?? "la cible"), rien n’est cliqué", "Points at \(action.label ?? action.visionTarget ?? "the target"), nothing is clicked")
+        case .annotate:
+            return Display.say("Dessins à l’écran : \(action.marks.count)", "Drawings on the screen: \(action.marks.count)")
         case .highlight:
-            return l10n.format(
-                "pointer.highlight", table: .session, action.label ?? action.text ?? l10n.string("pointer.text", table: .session)
-            )
-        case .answer: return l10n.format("proposal.answer", table: .session, action.text ?? "")
-        case .decline: return l10n.format("proposal.decline", table: .session, display.reason(action.text ?? ""))
-        case .ask: return display.question(action.question ?? "")
+            return Display.say("Surligne \(action.label ?? action.text ?? "le texte"), rien n’est cliqué", "Highlights \(action.label ?? action.text ?? "the text"), nothing is clicked")
+        case .answer:
+            return Display.say("Réponse : \(Display.reply(action.text ?? ""))", "Answer: \(Display.reply(action.text ?? ""))")
+        case .decline:
+            return Display.say("Refusé : \(Display.text(action.text ?? ""))", "Declined: \(Display.text(action.text ?? ""))")
+        case .ask:
+            return Display.text(action.question ?? "")
         }
     }
 }
@@ -1653,7 +1631,7 @@ private func appIcon(named name: String, bundleId: String? = nil) -> NSImage? {
 }
 
 /// A notification-style banner for previews that carry no screen point
-/// (open, open URL, press). It is headlined from Skyfall — orb and app name —
+/// (open, open URL, press). It is headlined from Nacre — mark and app name —
 /// so it never reads as part of the target app, and it slides in when a new
 /// proposal arrives (the pointer view re-creates it per proposal via `.id`).
 private struct SkyfallNotificationBanner: View {
@@ -1664,24 +1642,26 @@ private struct SkyfallNotificationBanner: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            // Skyfall attribution: the orb and the app name.
+            // Who does it: the mark and the app name.
             SkyfallMarkView(activity: .idle)
-                .frame(width: 24, height: 24)
-            Text(l10n.string("appName", table: .common))
-                .font(.callout.weight(.semibold))
-            Divider()
-                .frame(height: 18)
+                .frame(width: 26, height: 26)
+            Text("Nacre")
+                .font(Theme.heading(14))
+                .tracking(-0.2)
+            Rectangle().fill(Theme.hairline)
+                .frame(width: 1, height: 18)
             actionContent
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
+        .foregroundStyle(Theme.ink)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 11)
         .frame(maxWidth: 460)
-        .panelSurface(cornerRadius: 16)
-        .background { PanelShadow(cornerRadius: 16) }
+        .panelSurface(cornerRadius: 24)
+        .background { PanelShadow(cornerRadius: 24) }
         .opacity(appeared ? 1 : 0)
         .offset(y: appeared ? 0 : -14)
         .onAppear {
-            withAnimation(reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.75)) {
+            withAnimation(reduceMotion ? nil : .spring(response: 0.36, dampingFraction: 1)) {
                 appeared = true
             }
         }
@@ -1691,9 +1671,9 @@ private struct SkyfallNotificationBanner: View {
 
     private var summary: String {
         switch action.kind {
-        case .open: return l10n.format("step.open", table: .session, action.label ?? "")
-        case .openURL: return l10n.format("step.open", table: .session, action.text ?? action.label ?? "")
-        case .key: return l10n.format("banner.press", table: .session, action.keys ?? "")
+        case .open: return "Ouvrir \(action.label ?? "")"
+        case .openURL: return Display.opening(action.text ?? action.label ?? "")
+        case .key: return "Appuyer sur \(action.keys ?? "")"
         case .scroll: return scrollText
         case .drag: return l10n.string("verb.draw", table: .session)
         case .type: return l10n.format("banner.type", table: .session, action.text ?? "")
@@ -1724,7 +1704,7 @@ private struct SkyfallNotificationBanner: View {
             HStack(spacing: 8) {
                 Image(systemName: "link")
                     .font(.system(size: 15, weight: .medium))
-                Text(l10n.format("step.open", table: .session, action.text ?? action.label ?? ""))
+                Text(Display.opening(action.text ?? action.label ?? ""))
                     .font(.callout)
                     .lineLimit(1)
                     .truncationMode(.middle)
@@ -1733,23 +1713,18 @@ private struct SkyfallNotificationBanner: View {
             HStack(spacing: 8) {
                 Text(l10n.string("verb.press", table: .session))
                     .font(.callout)
-                PanelFill()
-                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                    .frame(width: 44, height: 26)
-                    .overlay {
-                        Text(action.keys ?? "")
-                            .font(.system(size: 13, weight: .semibold, design: .monospaced))
-                    }
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .strokeBorder(.separator, lineWidth: Contrast.separatorLineWidth)
-                    }
+                Text(action.keys ?? "")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.electric)
+                    .padding(.horizontal, 10)
+                    .frame(minWidth: 40, minHeight: 26)
+                    .background(Capsule().fill(Theme.tray))
             }
         case .scroll:
             HStack(spacing: 8) {
                 Image(systemName: action.direction == .up ? "arrow.up" : "arrow.down")
                     .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(Theme.electric)
                 Text(scrollText)
                     .font(.callout)
             }
@@ -1772,14 +1747,15 @@ struct LabelChipView: View {
 
     var body: some View {
         Text(text)
-            .font(.caption.weight(.medium))
-            .padding(.horizontal, 9)
-            .padding(.vertical, 4)
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
             .background(PanelFill().clipShape(Capsule()))
             .overlay {
-                Capsule().strokeBorder(.separator, lineWidth: Contrast.separatorLineWidth)
+                Capsule().strokeBorder(Theme.hairline, lineWidth: 1)
             }
-            .shadow(color: .black.opacity(0.15), radius: 8, y: 3)
+            .shadow(color: Theme.shadow.opacity(0.2), radius: 8, y: 3)
     }
 }
 
@@ -1792,9 +1768,8 @@ private struct ReduceTransparencyOverrideKey: EnvironmentKey {
 }
 
 /// Snapshot mode: `ImageRenderer` has no window behind the view, so system
-/// materials come out grey. The harness sets this and swaps the materials for
-/// an equivalent translucent fill, over a desktop-like backdrop, so the PNGs
-/// look like the running app. The live app never sets it.
+/// materials come out grey. The harness sets this and leaves the glass out,
+/// over a desktop-like backdrop, so the PNGs look like the running app. The live app never sets it.
 private struct SnapshotSurfaceKey: EnvironmentKey {
     static let defaultValue = false
 }
@@ -1813,8 +1788,7 @@ extension EnvironmentValues {
 
 /// System Settings › Accessibility › Display › Increase Contrast. SwiftUI
 /// has no environment key for it, so the preference domain is read once per
-/// process; under Increase Contrast the separators draw one point thick
-/// instead of half a point.
+/// process; under Increase Contrast the panels have a dark outline.
 private enum Contrast {
     static let enabled: Bool = {
         guard let value = CFPreferencesCopyAppValue(
@@ -1823,49 +1797,56 @@ private enum Contrast {
         ) as? Int else { return false }
         return value != 0
     }()
-
-    static var separatorLineWidth: CGFloat { enabled ? 1.0 : 0.5 }
 }
 
-/// The panel surface: Liquid Glass with a wash of white in Light and black in
-/// Dark over it, so what is behind shows faintly and the text stays readable.
-/// A solid window background under Reduce Transparency; in snapshot mode the
-/// translucent fill that stands in for the glass in ImageRenderer.
+/// The panel surface: white, or navy at night, with just enough glass behind it to belong to the
+/// page, and a hairline of light. Solid white under Reduce Transparency; in
+/// snapshot mode the same white without the glass, which ImageRenderer lacks.
 private struct PanelSurface: View {
     var cornerRadius: CGFloat
     @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
     @Environment(\.skyfallReduceTransparency) private var overrideReduceTransparency
     @Environment(\.skyfallSnapshotSurface) private var snapshotSurface
-    @Environment(\.colorScheme) private var colorScheme
 
     private var reduceTransparency: Bool { systemReduceTransparency || overrideReduceTransparency }
 
-    /// How much of the wash covers the glass.
-    private static let wash = 0.4
-
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let shape = PanelShape(cornerRadius: cornerRadius)
         if reduceTransparency {
-            shape.fill(Color(nsColor: .windowBackgroundColor)).overlay { outline(shape) }
+            shape.fill(Theme.surface).overlay { outline(shape) }
         } else if snapshotSurface {
-            shape.fill(PanelSurface.snapshotFill(colorScheme: colorScheme)).overlay { outline(shape) }
+            shape.fill(Theme.surface.opacity(Theme.surfaceOpacity)).overlay { outline(shape) }
         } else {
-            shape.fill((colorScheme == .dark ? Color.black : .white).opacity(Self.wash))
+            shape.fill(Theme.surface.opacity(Theme.surfaceOpacity))
                 .background { Color.clear.glassEffect(.regular, in: shape) }
-                // The glass lights its own edge.
-                .overlay { if Contrast.enabled { outline(shape) } }
+                .overlay { outline(shape) }
                 // Nothing of the glass outside the shape: the panel would cut it off.
                 .clipShape(shape)
         }
     }
 
-    private func outline(_ shape: RoundedRectangle) -> some View {
-        shape.strokeBorder(.separator, lineWidth: Contrast.separatorLineWidth)
+    private func outline(_ shape: PanelShape) -> some View {
+        shape.strokeBorder(Contrast.enabled ? Theme.inkSoft : Theme.hairline.opacity(0.7), lineWidth: Contrast.enabled ? 1 : 0.5)
+    }
+}
+
+/// Continuous corners, and a true pill once they meet: continuous ones leave a
+/// small flat edge there.
+struct PanelShape: InsettableShape {
+    var cornerRadius: CGFloat
+    var inset: CGFloat = 0
+
+    func path(in rect: CGRect) -> Path {
+        let rect = rect.insetBy(dx: inset, dy: inset), half = min(rect.width, rect.height) / 2, radius = max(0, cornerRadius - inset)
+        return radius >= half
+            ? Path(roundedRect: rect, cornerRadius: max(0, half), style: .circular)
+            : Path(roundedRect: rect, cornerRadius: radius, style: .continuous)
     }
 
-    /// White ~85% in Light, dark ~80% in Dark: the look without a window to blur.
-    static func snapshotFill(colorScheme: ColorScheme) -> Color {
-        colorScheme == .dark ? Color(white: 0.13).opacity(0.80) : Color.white.opacity(0.85)
+    func inset(by amount: CGFloat) -> PanelShape {
+        var shape = self
+        shape.inset += amount
+        return shape
     }
 }
 
@@ -1878,10 +1859,10 @@ struct PanelShadow: View {
     var cornerRadius: CGFloat
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let shape = PanelShape(cornerRadius: cornerRadius)
         ZStack {
-            shape.fill(.black.opacity(0.32)).blur(radius: 16).offset(y: 8)
-            shape.fill(.black.opacity(0.20)).blur(radius: 3).offset(y: 1)
+            shape.fill(Theme.shadow.opacity(0.2)).blur(radius: 18).offset(y: 9)
+            shape.fill(Theme.shadow.opacity(0.12)).blur(radius: 2).offset(y: 0.5)
         }
         .mask {
             Rectangle()
@@ -1895,49 +1876,13 @@ struct PanelShadow: View {
 }
 
 extension View {
-    /// Glass, or a solid background under Reduce Transparency.
+    /// White over glass, or solid white under Reduce Transparency.
     func panelSurface(cornerRadius: CGFloat) -> some View {
         background { PanelSurface(cornerRadius: cornerRadius) }
     }
 }
 
-/// A material fill for small shapes (the card arrow, label chips, keys) that clip a panel-material background.
+/// The fill of small shapes: the card arrow, label chips, keys.
 struct PanelFill: View {
-    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
-    @Environment(\.skyfallReduceTransparency) private var overrideReduceTransparency
-    @Environment(\.skyfallSnapshotSurface) private var snapshotSurface
-    @Environment(\.colorScheme) private var colorScheme
-
-    private var reduceTransparency: Bool { systemReduceTransparency || overrideReduceTransparency }
-
-    var body: some View {
-        Rectangle()
-            .fill(
-                reduceTransparency ? AnyShapeStyle(Color(nsColor: .windowBackgroundColor))
-                : snapshotSurface ? AnyShapeStyle(PanelSurface.snapshotFill(colorScheme: colorScheme))
-                : AnyShapeStyle(.thickMaterial)
-            )
-    }
-}
-
-/// The card's down-pointing arrow.
-struct CardArrowShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-        path.closeSubpath()
-        return path
-    }
-}
-
-extension Color {
-    /// Green for completed-step captions with enough contrast for small text on
-    /// the panel material: a darker green in Light, the system green in Dark.
-    static let completedStepLabel = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .vibrantDark]) != nil
-            ? .systemGreen
-            : NSColor(srgbRed: 0.10, green: 0.50, blue: 0.22, alpha: 1)
-    })
+    var body: some View { Rectangle().fill(Theme.surface) }
 }

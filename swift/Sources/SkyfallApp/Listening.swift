@@ -1,4 +1,5 @@
 import SkyfallCore
+import SkyfallOnboarding
 import SkyfallL10n
 import SkyfallSession
 import SwiftUI
@@ -94,14 +95,14 @@ struct ListeningSections: View {
             }
             .padding(10)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .background(RoundedRectangle(cornerRadius: 9).fill(selected ? Color.accentColor.opacity(0.12) : .clear))
+            .background(RoundedRectangle(cornerRadius: Theme.Radius.tile).fill(selected ? Theme.tray : Theme.surface))
             .overlay(
-                RoundedRectangle(cornerRadius: 9)
-                    .strokeBorder(selected ? Color.accentColor : .secondary.opacity(0.25), lineWidth: selected ? 1.5 : 1)
+                RoundedRectangle(cornerRadius: Theme.Radius.tile)
+                    .strokeBorder(selected ? Theme.electric : Theme.hairline, lineWidth: selected ? 1.5 : 1)
             )
-            .contentShape(RoundedRectangle(cornerRadius: 9))
+            .contentShape(RoundedRectangle(cornerRadius: Theme.Radius.tile))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(QuietButtonStyle())
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
     }
@@ -133,7 +134,7 @@ struct ListeningSections: View {
     private func exampleRow(_ example: Example) -> some View {
         HStack(spacing: 10) {
             Image(systemName: example.does == nil ? "speaker.slash" : "waveform")
-                .foregroundStyle(example.does == nil ? AnyShapeStyle(.tertiary) : AnyShapeStyle(Color.accentColor))
+                .foregroundStyle(example.does == nil ? AnyShapeStyle(.tertiary) : AnyShapeStyle(Theme.inkSoft))
                 .frame(width: 16)
                 .accessibilityHidden(true)
             Text(example.said).foregroundStyle(example.does == nil ? .secondary : .primary)
@@ -152,7 +153,7 @@ private struct ListeningPicture: View {
     let selected: Bool
 
     var body: some View {
-        let tint = selected ? Color.accentColor : .secondary
+        let tint = selected ? Theme.electric : Theme.inkSoft
         Group {
             switch mode {
             case .handsFree:
@@ -177,8 +178,8 @@ private struct ListeningPicture: View {
                 }
             case .holdToTalk:
                 HStack(spacing: 5) {
-                    key(l10n.string("listening.option", table: .settings), width: 26, tint: tint)
-                    key(l10n.string("listening.space", table: .settings), width: 62, tint: tint)
+                    key("⌥", width: 26, tint: tint)
+                    key(L10n.app.say("espace", "space"), width: 66, tint: tint)
                 }
             }
         }

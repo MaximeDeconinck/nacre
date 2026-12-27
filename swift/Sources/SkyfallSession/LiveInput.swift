@@ -65,6 +65,12 @@ public enum KeyCodes {
         }
     }
 
+    /// The keys above the digits (NX_KEYTYPE_… of IOKit). They go to the
+    /// system or to what plays, whatever app is in front.
+    static func mediaKey(for key: String) -> Int? {
+        ["volumeup": 0, "volumedown": 1, "brightnessup": 2, "brightnessdown": 3, "mute": 7, "playpause": 16, "nexttrack": 17, "previoustrack": 18][key]
+    }
+
     public static func usKeyCode(for key: String) -> CGKeyCode? {
         usTable[key.lowercased()]
     }
@@ -75,6 +81,14 @@ public enum KeyCodes {
             return layout
         }
         return usKeyCode(for: key)
+    }
+
+    /// The shortcut these keys are on this keyboard; nil for anything else.
+    static func combo(code: Int64, flags: CGEventFlags) -> KeyCombo? {
+        let names = ["return", "escape", "delete", "space", "tab", "up", "down", "left", "right"] + "abcdefghijklmnopqrstuvwxyz0123456789,.=-[]".map(String.init)
+        guard let key = names.first(where: { keyCode(for: $0).map(Int64.init) == code }) else { return nil }
+        let held: [(CGEventFlags, String)] = [(.maskCommand, "command"), (.maskShift, "shift"), (.maskAlternate, "option"), (.maskControl, "control")]
+        return KeyCombo(modifiers: held.filter { flags.contains($0.0) }.map(\.1), key: key)
     }
 
     private static let usTable: [String: CGKeyCode] = [
@@ -126,7 +140,18 @@ public final class CGEventPoster: InputPosting, @unchecked Sendable {
         event.setIntegerValueField(.eventSourceUserData, value: SKYFALL_EVENT_TAG)
     }
 
+    private func postMedia(_ key: Int, down: Bool) {
+        let state = down ? 0xA : 0xB
+        let event = NSEvent.otherEvent(
+            with: .systemDefined, location: .zero, modifierFlags: NSEvent.ModifierFlags(rawValue: UInt(state << 8)),
+            timestamp: 0, windowNumber: 0, context: nil, subtype: 8, data1: key << 16 | state << 8, data2: -1
+        )?.cgEvent
+        tag(event)
+        event?.post(tap: .cghidEventTap)
+    }
+
     public func keyDown(_ combo: KeyCombo) {
+        if let media = KeyCodes.mediaKey(for: combo.key) { return postMedia(media, down: true) }
         guard let code = KeyCodes.keyCode(for: combo.key) else { return }
         let flags = KeyCodes.flags(for: combo)
         let event = CGEvent(keyboardEventSource: source, virtualKey: code, keyDown: true)
@@ -136,6 +161,7 @@ public final class CGEventPoster: InputPosting, @unchecked Sendable {
     }
 
     public func keyUp(_ combo: KeyCombo) {
+        if let media = KeyCodes.mediaKey(for: combo.key) { return postMedia(media, down: false) }
         guard let code = KeyCodes.keyCode(for: combo.key) else { return }
         let flags = KeyCodes.flags(for: combo)
         let event = CGEvent(keyboardEventSource: source, virtualKey: code, keyDown: false)
@@ -147,16 +173,25 @@ public final class CGEventPoster: InputPosting, @unchecked Sendable {
     public func postText(_ text: String) {
         guard !text.isEmpty else { return }
         for chunk in text.chunkedForUnicodeEvents() {
-            let units = Array(chunk.utf16)
-            let down = CGEvent(keyboardEventSource: source, virtualKey: 0, keyDown: true)
-            down?.keyboardSetUnicodeString(stringLength: units.count, unicodeString: units)
-            tag(down)
-            down?.post(tap: .cghidEventTap)
-            let up = CGEvent(keyboardEventSource: source, virtualKey: 0, keyDown: false)
-            up?.keyboardSetUnicodeString(stringLength: units.count, unicodeString: units)
-            tag(up)
-            up?.post(tap: .cghidEventTap)
+            for isDown in [true, false] {
+                let event = textEvent(chunk, keyDown: isDown)
+                tag(event)
+                event?.post(tap: .cghidEventTap)
+            }
         }
+    }
+
+    /// Without modifiers: the source remembers the ones of the last shortcut,
+    /// and after ⌘L a browser takes text with ⌘ for a shortcut and drops it.
+    func textEvent(_ chunk: String, keyDown: Bool) -> CGEvent? {
+        let units = Array(chunk.utf16)
+        let event = CGEvent(keyboardEventSource: source, virtualKey: 0, keyDown: keyDown)
+        if keyDown, ProcessInfo.processInfo.environment["SURVOL_TRACE"] != nil {
+            FileHandle.standardError.write(Data("[trace] flags before text: \(event?.flags.rawValue ?? 0)\n".utf8))
+        }
+        event?.flags = []
+        event?.keyboardSetUnicodeString(stringLength: units.count, unicodeString: units)
+        return event
     }
 
     public func mouseMove(to point: CGPoint) {
@@ -284,6 +319,7 @@ public struct TapEvent: Sendable {
     public var timestampMs: Double
     /// How far the mouse went, when the event says so.
     public var movedPt: CGFloat?
+    public var flags: CGEventFlags = []
 
     public init(
         type: CGEventType, location: CGPoint = .zero, userData: Int64 = 0,
@@ -312,6 +348,7 @@ public struct TapEvent: Sendable {
             isRepeat: type == .keyDown && event.getIntegerValueField(.keyboardEventAutorepeat) != 0,
             timestampMs: event.timestamp > 0 ? Double(event.timestamp) / 1_000_000 : nil
         )
+        flags = event.flags
         if type == .mouseMoved || type == .leftMouseDragged {
             let distance = hypot(
                 event.getDoubleValueField(.mouseEventDeltaX), event.getDoubleValueField(.mouseEventDeltaY)
@@ -510,6 +547,11 @@ public final class LiveInputController: @unchecked Sendable {
     private var heldKeys: [HeldInput: KeyCombo] = [:]
     private var heldButtons: Set<Int64> = []
     private var lastMousePoint = CGPoint.zero
+    private var storedPace = GesturePace.balanced
+    public var pace: GesturePace {
+        get { lock.withLock { storedPace } }
+        set { lock.withLock { storedPace = newValue } }
+    }
 
     public init(poster: InputPosting) {
         self.poster = poster
@@ -551,6 +593,12 @@ public final class LiveInputController: @unchecked Sendable {
     }
 
     public func press(_ combo: KeyCombo) {
+        // Nothing to hold or let go: the system takes these at once.
+        if KeyCodes.mediaKey(for: combo.key) != nil {
+            poster.keyDown(combo)
+            poster.keyUp(combo)
+            return
+        }
         keyDown(combo)
         keyUp(combo)
     }
@@ -593,7 +641,7 @@ public final class LiveInputController: @unchecked Sendable {
             lock.withLock { lastMousePoint = point }
             return goesOn()
         }
-        let steps = 5
+        let steps = pace.moveSteps
         for step in 1...steps {
             guard goesOn() else { return false }
             let t = CGFloat(step) / CGFloat(steps)

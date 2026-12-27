@@ -195,24 +195,27 @@ struct GrammarTests {
     }
 
     @Test(arguments: [
-        ("Montre-moi mon panier", "panier"), ("Montrez-moi ma liste", "liste"),
-        ("Montre moi mes favoris", "favoris"), ("Montrez moi les commandes", "commandes"),
-        ("Montre-moi le bouton Recherche", "recherche"), ("Montre-moi la facture.", "facture"),
-        ("Montre-moi mon panier, s’il te plaît.", "panier"), ("Montre-moi le panier ?", "panier"),
+        ("Montre-moi le bouton Recherche", "recherche"), ("Montrez-moi le bouton Partager.", "partager"),
+        ("Montre moi le bouton Panier, s’il te plaît.", "panier"), ("Montrez moi le bouton Panier ?", "panier"),
     ])
     func frenchPointRequest(said: String, target: String) {
         #expect(parseRequest(said) == .single(.point(target: target)))
     }
 
     @Test(arguments: [
-        "Ne me montre pas mon panier", "Montre-moi comment payer", "Montre-moi mon panier puis valide",
-        "Montre-moi le panier et clique sur Acheter", "Montre-moi le panier. Clique sur Acheter.",
-        "Montre-moi le panier, clique sur Acheter", "Montre-moi le panier and click Buy",
+        "Ne me montre pas mon panier", "Montre-moi comment payer", "Montre-moi le bouton Panier puis valide",
+        "Montre-moi le bouton Panier et clique sur Acheter", "Montre-moi le bouton Panier. Clique sur Acheter.",
+        "Montre-moi le bouton Panier, clique sur Acheter", "Montre-moi le bouton Panier and click Buy",
         // An app may be meant.
         "Montre-moi le calendrier", "Montre-moi mes notes",
     ])
     func notJustAFrenchPointRequest(_ said: String) {
-        #expect(parseRequest(said) == nil)
+        if case .single(.point)? = parseRequest(said) { Issue.record("Only pointed at: \(said)") }
+    }
+
+    @Test("Shown means opened, except for a button", arguments: ["Montre-moi mon panier", "Montre-moi mes commandes", "Montrez-moi ma liste"])
+    func frenchShownIsOpened(_ said: String) {
+        if case .single(.point)? = parseRequest(said) { Issue.record("Only pointed at: \(said)") }
     }
 
     @Test("A control named with its kind is found by its label")
@@ -401,7 +404,7 @@ struct AppIndexTests {
 
 struct InstantStepTests {
     @Test func frenchPointFindsTheCartWithoutClicking() {
-        let args = actArgs("Montre-moi mon panier")
+        let args = actArgs("Montre-moi le bouton Panier")
         let ids = elementIds()
         var buttons = (0..<40).map { i in
             element(ids[i], role: "AXButton", label: "Produit \(i + 1)", y: Double(i * 24))

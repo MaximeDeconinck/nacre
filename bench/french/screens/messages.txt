@@ -1,0 +1,41 @@
+# Messages en français, 1440x900 points. Conversation avec Maëlle Quéré, volet
+# de détails ouvert, brouillon « J’arrive dans dix minutes » pas encore envoyé.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Messages|30|0|76|24
+AXMenuBarItem|Fichier|112|0|68|24
+AXMenuBarItem|Édition|186|0|68|24
+AXMenuBarItem|Présentation|260|0|108|24
+AXMenuBarItem|Conversation|374|0|108|24
+AXMenuBarItem|Fenêtre|488|0|68|24
+AXMenuBarItem|Aide|562|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre latérale
+AXButton|Filtrer|250|54|30|28
+AXButton|Nouveau message|286|54|30|28
+AXSearchField|Rechercher|24|90|290|28
+AXStaticText|Maëlle Quéré|24|136|290|56
+AXStaticText|Papa|24|204|290|56
+AXStaticText|Club de rando|24|272|290|56
+AXStaticText|Livreur Colis Express|24|340|290|56
+AXStaticText|Yanis Benali|24|408|290|56
+# Conversation
+AXButton|Appel vidéo FaceTime|1010|54|30|28
+AXButton|Détails|1050|54|30|28
+AXStaticText|On se retrouve à 19 h devant le cinéma ?|350|300|380|40
+AXButton|photo-plage.jpg|350|360|220|160
+AXButton|Applications|340|750|30|30
+AXTextField|iMessage|380|750|560|30
+AXButton|Enregistrer un message audio|946|750|30|30
+AXButton|Émojis|980|750|30|30
+AXButton|Envoyer|1016|750|60|30
+# Volet de détails
+AXButton|Envoyer ma position actuelle|1110|220|300|28
+AXButton|Partager ma position|1110|260|300|28
+AXCheckBox|Masquer les alertes|1110|320|300|24
+AXCheckBox|Envoyer les confirmations de lecture|1110|356|300|24
+AXButton|Bloquer ce contact|1110|420|300|28
+AXButton|Supprimer la conversation|1110|460|300|28

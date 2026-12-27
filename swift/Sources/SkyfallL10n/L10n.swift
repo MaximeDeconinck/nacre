@@ -18,6 +18,18 @@ public struct L10n: Sendable, Equatable {
 
     public static let english = L10n(language: .english)
     public static let chinese = L10n(language: .simplifiedChinese)
+    public static let french = L10n(language: .french)
+    /// The language of the running app: set once at launch, before any window.
+    nonisolated(unsafe) public static var app: L10n = .french
+    public var isFrench: Bool { language == .french }
+    /// One of the two Nacre is made for: nothing Chinese is offered.
+    public var isOwn: Bool { UILanguage.spoken.contains(language) }
+    /// As chosen in Settings, else as the Mac speaks: French, or English for all others.
+    public static func spoken(_ preference: UILanguagePreference = .load(), mac: [String] = Locale.preferredLanguages) -> L10n {
+        resolved(preference: preference, preferredLocalizations: mac, available: UILanguage.spoken)
+    }
+    /// Words written where they are used.
+    public func say(_ french: @autoclosure () -> String, _ english: @autoclosure () -> String) -> String { isFrench ? french() : english() }
 
     public var locale: Locale { language.locale }
 
@@ -95,7 +107,8 @@ public struct L10n: Sendable, Equatable {
 }
 
 private struct L10nEnvironmentKey: EnvironmentKey {
-    static let defaultValue: L10n = .english
+    /// Also for a view whose environment is not in place yet.
+    static var defaultValue: L10n { .app }
 }
 
 extension EnvironmentValues {

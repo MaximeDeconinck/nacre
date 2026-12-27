@@ -111,7 +111,7 @@ public struct SessionSnapshot: Sendable {
         guard let responseDoneAt else { return true }
         // A question waits for its answer.
         // An action that was only shown stays while the person finds it.
-        let linger = proposedAction?.kind == .ask ? max(linger, 30) : (shownOnly ? max(linger, 10) : linger)
+        let linger = [.ask, .annotate].contains(proposedAction?.kind ?? performing?.kind) ? max(linger, 30) : (shownOnly ? max(linger, 10) : linger)
         return now.timeIntervalSince(responseDoneAt) < linger
     }
 
@@ -272,6 +272,8 @@ public struct SessionSnapshot: Sendable {
         case let .responseDone(status):
             response = status
             if status != .completed { isActionDone = false }
+            // A question leaves its step open; anything else that ended is done.
+            if status == .completed, proposedAction?.kind != .ask { steps = steps.map { Step(title: $0.title, status: .completed, detail: $0.detail) } }
             partialAnswer = nil
             responseDoneAt = Date()
             if undoOffer != nil { undoShownSince = responseDoneAt }
@@ -299,6 +301,8 @@ public struct SessionSnapshot: Sendable {
             permission = app
             confirming = true
             performing = nil
+        case .makeWay:
+            if response != nil { dismissed = true }
         case .shownOnly:
             shownOnly = true
         case let .livePaused(info):

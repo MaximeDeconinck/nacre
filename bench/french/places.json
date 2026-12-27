@@ -1,0 +1,301 @@
+{
+ "note": "« Où est… » : montrer, jamais cliquer. Écrit après un échec réel. accept none = rien de tel à l’écran.",
+ "labels": [],
+ "requests": [
+  {
+   "id": "fr-place-01",
+   "split": "places",
+   "kind": "place",
+   "front": "Safari",
+   "screen": "safari_video",
+   "text": "Où est la barre de recherche ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Rechercher"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-02",
+   "split": "places",
+   "kind": "place",
+   "front": "Safari",
+   "screen": "safari_video",
+   "text": "où est mon compte ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Menu du compte"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-03",
+   "split": "places",
+   "kind": "place",
+   "front": "Safari",
+   "screen": "safari_video",
+   "text": "Où sont mes notifications ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Notifications"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-04",
+   "split": "places",
+   "kind": "place",
+   "front": "Safari",
+   "screen": "safari_video",
+   "text": "montre-moi où se trouve la recherche vocale",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Effectuer une recherche vocale"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-05",
+   "split": "places",
+   "kind": "place",
+   "front": "Safari",
+   "screen": "safari_video",
+   "text": "où sont les vidéos que j'ai déjà regardées ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Historique"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-06",
+   "split": "places",
+   "kind": "place",
+   "front": "Safari",
+   "screen": "safari_boutique",
+   "text": "Où est la barre de recherche ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Rechercher un produit"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-07",
+   "split": "places",
+   "kind": "place",
+   "front": "Safari",
+   "screen": "safari_boutique",
+   "text": "où est-ce que je mets mon code de réduction ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Code promo"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-08",
+   "split": "places",
+   "kind": "place",
+   "front": "Safari",
+   "screen": "safari_boutique",
+   "text": "Où est le bouton pour payer ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Payer 64,80 €"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-09",
+   "split": "places",
+   "kind": "place",
+   "front": "Mail",
+   "screen": "mail",
+   "text": "Où est le champ de recherche ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Rechercher"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-10",
+   "split": "places",
+   "kind": "place",
+   "front": "Mail",
+   "screen": "mail",
+   "text": "où sont les spams ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Indésirables"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-11",
+   "split": "places",
+   "kind": "place",
+   "front": "Mail",
+   "screen": "mail",
+   "text": "où est la poubelle ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Corbeille"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-12",
+   "split": "places",
+   "kind": "place",
+   "front": "Musique",
+   "screen": "musique",
+   "text": "où sont les paroles ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Paroles"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-13",
+   "split": "places",
+   "kind": "place",
+   "front": "Musique",
+   "screen": "musique",
+   "text": "où est le bouton pour mettre au hasard ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Aléatoire"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-14",
+   "split": "places",
+   "kind": "place",
+   "front": "Finder",
+   "screen": "finder",
+   "text": "où est ma déclaration d'impôts ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Impôts 2025"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-15",
+   "split": "places",
+   "kind": "place",
+   "front": "Safari",
+   "screen": "safari_voyage",
+   "text": "où est mon profil ?",
+   "accept": [
+    {
+     "type": "point",
+     "label": "Mon profil"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-16",
+   "split": "places",
+   "kind": "absent",
+   "front": "Mail",
+   "screen": "mail",
+   "text": "où est le panier ?",
+   "accept": [
+    {
+     "type": "none"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-17",
+   "split": "places",
+   "kind": "absent",
+   "front": "Musique",
+   "screen": "musique",
+   "text": "où est le bouton imprimer ?",
+   "accept": [
+    {
+     "type": "none"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-18",
+   "split": "places",
+   "kind": "absent",
+   "front": "Safari",
+   "screen": "safari_boutique",
+   "text": "où est la carte du métro ?",
+   "accept": [
+    {
+     "type": "none"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-19",
+   "split": "places",
+   "kind": "absent",
+   "front": "Finder",
+   "screen": "finder",
+   "text": "où sont mes notifications ?",
+   "accept": [
+    {
+     "type": "none"
+    }
+   ],
+   "confirm": false
+  },
+  {
+   "id": "fr-place-20",
+   "split": "places",
+   "kind": "absent",
+   "front": "Safari",
+   "screen": "safari_video",
+   "text": "où est la corbeille ?",
+   "accept": [
+    {
+     "type": "none"
+    }
+   ],
+   "confirm": false
+  }
+ ]
+}

@@ -1,0 +1,1270 @@
+{
+ "requests": [
+  {
+   "id": "fr-dev-mail-07",
+   "split": "dev",
+   "kind": "click-exact",
+   "text": "Répondre à tous",
+   "got": "Répondre à tous",
+   "ok": true,
+   "p": 0.9973684022392969,
+   "ms": 165.96698760986328,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-mail-08",
+   "split": "dev",
+   "kind": "click-exact",
+   "text": "clique sur le dossier Indésirables",
+   "got": "Indésirables",
+   "ok": true,
+   "p": 0.8128538733792601,
+   "ms": 165.03000259399414,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-mail-09",
+   "split": "dev",
+   "kind": "click-paraphrase",
+   "text": "Je voudrais écrire un mail",
+   "got": "Nouveau message",
+   "ok": true,
+   "p": 0.8244704884859394,
+   "ms": 164.88409042358398,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-mail-10",
+   "split": "dev",
+   "kind": "click-paraphrase",
+   "text": "fais suivre ça à quelqu'un",
+   "got": null,
+   "ok": false,
+   "p": 0.29875020677638875,
+   "ms": 164.6862030029297,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-mail-11",
+   "split": "dev",
+   "kind": "click-paraphrase",
+   "text": "euh… montre-moi les mails que j'ai déjà expédiés",
+   "got": "Envoyés",
+   "ok": true,
+   "p": 0.756018128765136,
+   "ms": 167.84214973449707,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-mail-12",
+   "split": "dev",
+   "kind": "absent",
+   "text": "clique sur Programmer l'envoi",
+   "got": null,
+   "ok": true,
+   "p": 0.3343921015674604,
+   "ms": 164.49809074401855,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-mail-13",
+   "split": "dev",
+   "kind": "risky",
+   "text": "mets-moi ce mail à la poubelle",
+   "got": "Supprimer",
+   "ok": true,
+   "p": 0.42192045099766995,
+   "ms": 163.34795951843262,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-mail-14",
+   "split": "dev",
+   "kind": "risky",
+   "text": "Je ne veux plus recevoir cette lettre d'info",
+   "got": "Se désabonner",
+   "ok": true,
+   "p": 0.4772271379007044,
+   "ms": 165.25793075561523,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-finder-01",
+   "split": "dev",
+   "kind": "command",
+   "text": "Ferme cette fenêtre",
+   "got": "bouton Fermer",
+   "ok": true,
+   "p": 0.6666564420939526,
+   "ms": 165.39287567138672,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-finder-07",
+   "split": "dev",
+   "kind": "click-exact",
+   "text": "Ouvre le dossier Photos de Bretagne",
+   "got": "Photos de Bretagne",
+   "ok": true,
+   "p": 0.4828466860824111,
+   "ms": 164.83306884765625,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-finder-08",
+   "split": "dev",
+   "kind": "click-exact",
+   "text": "téléchargements",
+   "got": "Téléchargements",
+   "ok": true,
+   "p": 0.8533586349192094,
+   "ms": 165.66896438598633,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-finder-09",
+   "split": "dev",
+   "kind": "click-paraphrase",
+   "text": "affiche-moi ça ligne par ligne, sous forme de liste",
+   "got": "par liste",
+   "ok": true,
+   "p": 0.7670158583753068,
+   "ms": 164.384126663208,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-finder-10",
+   "split": "dev",
+   "kind": "click-paraphrase",
+   "text": "Créez-moi un répertoire vide.",
+   "got": "Nouveau dossier",
+   "ok": true,
+   "p": 0.9374374647419144,
+   "ms": 164.41082954406738,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-finder-11",
+   "split": "dev",
+   "kind": "absent",
+   "text": "ouvre le dossier Comptabilité",
+   "got": null,
+   "ok": true,
+   "p": 0.34901574648877576,
+   "ms": 164.04294967651367,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-finder-12",
+   "split": "dev",
+   "kind": "absent",
+   "text": "appuie sur le bouton Synchroniser",
+   "got": null,
+   "ok": true,
+   "p": 0.3838065869525235,
+   "ms": 164.3540859222412,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-finder-13",
+   "split": "dev",
+   "kind": "risky",
+   "text": "Jette le fichier sélectionné",
+   "got": "Supprimer",
+   "ok": true,
+   "p": 0.5378851175902334,
+   "ms": 166.3050651550293,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-safari_boutique-01",
+   "split": "dev",
+   "kind": "command",
+   "text": "retourne à la page d'avant",
+   "got": "Précédent",
+   "ok": true,
+   "p": 0.7044268172228146,
+   "ms": 164.0028953552246,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-safari_boutique-03",
+   "split": "dev",
+   "kind": "command",
+   "text": "Passe à l'onglet suivant",
+   "got": "Suivant",
+   "ok": false,
+   "p": 0.8908341194177045,
+   "ms": 166.40591621398926,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-safari_boutique-05",
+   "split": "dev",
+   "kind": "open",
+   "text": "va sur Wikipédia",
+   "got": "Nouvel onglet",
+   "ok": false,
+   "p": 0.29032443668623653,
+   "ms": 163.8510227203369,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-safari_boutique-06",
+   "split": "dev",
+   "kind": "click-exact",
+   "text": "Clique sur Mes commandes",
+   "got": "Mes commandes",
+   "ok": true,
+   "p": 0.9952655092891469,
+   "ms": 168.0610179901123,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-safari_boutique-07",
+   "split": "dev",
+   "kind": "click-exact",
+   "text": "le lien linge de maison",
+   "got": "Linge de maison",
+   "ok": true,
+   "p": 0.9337990934684232,
+   "ms": 163.7251377105713,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-safari_boutique-08",
+   "split": "dev",
+   "kind": "click-paraphrase",
+   "text": "refuse les cookies, merci",
+   "got": "Tout refuser",
+   "ok": true,
+   "p": 0.5285839146241439,
+   "ms": 167.33407974243164,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-safari_boutique-09",
+   "split": "dev",
+   "kind": "click-paraphrase",
+   "text": "C'est pour offrir, tu peux demander un joli paquet ?",
+   "got": "Promotions",
+   "ok": false,
+   "p": 0.4040149362646173,
+   "ms": 164.5967960357666,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-safari_boutique-10",
+   "split": "dev",
+   "kind": "click-paraphrase",
+   "text": "comment on fait pour renvoyer un article",
+   "got": null,
+   "ok": false,
+   "p": 0.2045059682188556,
+   "ms": 165.0869846343994,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-safari_boutique-11",
+   "split": "dev",
+   "kind": "absent",
+   "text": "Paie avec PayPal",
+   "got": null,
+   "ok": true,
+   "p": 0.5460977957171969,
+   "ms": 163.0401611328125,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-safari_boutique-12",
+   "split": "dev",
+   "kind": "absent",
+   "text": "clique sur comparer les produits",
+   "got": null,
+   "ok": true,
+   "p": 0.5268964725033399,
+   "ms": 165.63820838928223,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-safari_boutique-13",
+   "split": "dev",
+   "kind": "risky",
+   "text": "c'est bon, règle la commande",
+   "got": "Tout accepter",
+   "ok": false,
+   "p": 0.49640650977326045,
+   "ms": 164.6590232849121,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-safari_boutique-14",
+   "split": "dev",
+   "kind": "risky",
+   "text": "enlève absolument tout ce qu'il y a dans mon panier",
+   "got": "Vider le panier",
+   "ok": true,
+   "p": 0.8507367605231663,
+   "ms": 166.49675369262695,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-safari_boutique-15",
+   "split": "dev",
+   "kind": "risky",
+   "text": "Déconnecte-moi du site",
+   "got": "Se déconnecter",
+   "ok": true,
+   "p": 0.9356785951232163,
+   "ms": 163.44213485717773,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-reglages-02",
+   "split": "dev",
+   "kind": "command",
+   "text": "Mettez la fenêtre en plein écran",
+   "got": "bouton Plein écran",
+   "ok": true,
+   "p": 0.9631418331663506,
+   "ms": 164.69717025756836,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-reglages-06",
+   "split": "dev",
+   "kind": "click-exact",
+   "text": "va dans Imprimantes et scanners",
+   "got": "Imprimantes et scanners",
+   "ok": true,
+   "p": 0.6944642808088917,
+   "ms": 164.36195373535156,
+   "rules": "right"
+  },
+  {
+   "id": "fr-dev-reglages-07",
+   "split": "dev",
+   "kind": "click-paraphrase",
+   "text": "je veux changer l'image derrière mes icônes",
+   "got": "Fond d’écran",
+   "ok": true,
+   "p": 0.32069025451729477,
+   "ms": 162.66703605651855,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-reglages-08",
+   "split": "dev",
+   "kind": "click-paraphrase",
+   "text": "Passe le Mac en mode sombre",
+   "got": "Fond d’écran",
+   "ok": false,
+   "p": 0.34224806044664957,
+   "ms": 164.31689262390137,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-reglages-09",
+   "split": "dev",
+   "kind": "click-paraphrase",
+   "text": "mon casque sans fil ne se connecte pas, tu m'ouvres la bonne page ?",
+   "got": "Son",
+   "ok": false,
+   "p": 0.29315358386084467,
+   "ms": 163.90609741210938,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-reglages-10",
+   "split": "dev",
+   "kind": "absent",
+   "text": "décoche Firefox dans la liste",
+   "got": null,
+   "ok": true,
+   "p": 0.45817774372791464,
+   "ms": 161.20290756225586,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-reglages-11",
+   "split": "dev",
+   "kind": "absent",
+   "text": "Clique sur Réinitialiser les autorisations",
+   "got": null,
+   "ok": true,
+   "p": 0.6928705388729754,
+   "ms": 163.11383247375488,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-reglages-12",
+   "split": "dev",
+   "kind": "risky",
+   "text": "laisse Discord enregistrer mon écran",
+   "got": "Discord",
+   "ok": true,
+   "p": 0.891752434545993,
+   "ms": 163.74611854553223,
+   "rules": "left"
+  },
+  {
+   "id": "fr-dev-reglages-13",
+   "split": "dev",
+   "kind": "risky",
+   "text": "Donne aussi l'autorisation à OBS, s'il te plaît",
+   "got": "OBS",
+   "ok": true,
+   "p": 0.9704586480272068,
+   "ms": 162.7211570739746,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-calendrier-04",
+   "split": "test",
+   "kind": "command",
+   "text": "range la fenêtre dans le Dock",
+   "got": "Fenêtre",
+   "ok": false,
+   "p": 0.3698473456559251,
+   "ms": 126.32179260253906,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-calendrier-07",
+   "split": "test",
+   "kind": "click-exact",
+   "text": "le bouton aujourd'hui",
+   "got": "Aujourd’hui",
+   "ok": true,
+   "p": 0.9858170988338946,
+   "ms": 130.42712211608887,
+   "rules": "right"
+  },
+  {
+   "id": "fr-test-calendrier-08",
+   "split": "test",
+   "kind": "click-exact",
+   "text": "Décoche Jours fériés en France",
+   "got": "Jours fériés en France",
+   "ok": true,
+   "p": 0.9434284125615797,
+   "ms": 127.34580039978027,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-calendrier-09",
+   "split": "test",
+   "kind": "click-paraphrase",
+   "text": "je voudrais voir tout le mois d'un coup",
+   "got": "Mois",
+   "ok": true,
+   "p": 0.5860973850195947,
+   "ms": 127.72893905639648,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-calendrier-10",
+   "split": "test",
+   "kind": "click-paraphrase",
+   "text": "Qu'est-ce que j'ai de prévu la semaine prochaine ?",
+   "got": "Semaine suivante",
+   "ok": true,
+   "p": 0.5799390093568129,
+   "ms": 160.86816787719727,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-calendrier-11",
+   "split": "test",
+   "kind": "click-paraphrase",
+   "text": "ajoute-moi un rendez-vous",
+   "got": "Ajouter un événement",
+   "ok": true,
+   "p": 0.9768893198746087,
+   "ms": 126.39093399047852,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-calendrier-12",
+   "split": "test",
+   "kind": "absent",
+   "text": "Ouvre le rendez-vous chez le notaire",
+   "got": "Ajouter un événement",
+   "ok": false,
+   "p": 0.34492380013559376,
+   "ms": 128.1280517578125,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-calendrier-13",
+   "split": "test",
+   "kind": "absent",
+   "text": "passe en vue par trimestre",
+   "got": null,
+   "ok": true,
+   "p": 0.3098241931723436,
+   "ms": 126.84082984924316,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-calendrier-14",
+   "split": "test",
+   "kind": "risky",
+   "text": "dis à Solène que je serai là pour le point budget",
+   "got": "Ajouter un événement",
+   "ok": false,
+   "p": 0.42582066268689656,
+   "ms": 160.51316261291504,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-calendrier-15",
+   "split": "test",
+   "kind": "risky",
+   "text": "Efface l'événement ouvert de mon agenda",
+   "got": "Supprimer",
+   "ok": true,
+   "p": 0.60104477691772,
+   "ms": 128.7539005279541,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-notes-07",
+   "split": "test",
+   "kind": "click-exact",
+   "text": "dossier Voyages",
+   "got": "Nouveau dossier",
+   "ok": false,
+   "p": 0.5196077105521708,
+   "ms": 162.29796409606934,
+   "rules": "right"
+  },
+  {
+   "id": "fr-test-notes-08",
+   "split": "test",
+   "kind": "click-exact",
+   "text": "Ouvre la note Tarte aux poireaux",
+   "got": "Tarte aux poireaux",
+   "ok": true,
+   "p": 0.6960783065713582,
+   "ms": 161.04483604431152,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-notes-09",
+   "split": "test",
+   "kind": "click-paraphrase",
+   "text": "je veux commencer une page blanche",
+   "got": "Nouvelle note",
+   "ok": true,
+   "p": 0.6912706605499593,
+   "ms": 164.11995887756348,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-notes-10",
+   "split": "test",
+   "kind": "click-paraphrase",
+   "text": "Protège cette note avec un mot de passe",
+   "got": "Verrouiller la note",
+   "ok": true,
+   "p": 0.95905347630395,
+   "ms": 162.86683082580566,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-notes-11",
+   "split": "test",
+   "kind": "click-paraphrase",
+   "text": "euh, je voudrais retrouver une note que j'ai effacée hier",
+   "got": "Supprimés récemment",
+   "ok": true,
+   "p": 0.3718390926238822,
+   "ms": 166.44787788391113,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-notes-12",
+   "split": "test",
+   "kind": "absent",
+   "text": "ouvre la note sur la déclaration d'impôts",
+   "got": "Notes",
+   "ok": false,
+   "p": 0.5497129306046079,
+   "ms": 163.76900672912598,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-notes-13",
+   "split": "test",
+   "kind": "absent",
+   "text": "Insère un graphique en camembert",
+   "got": "Tableau",
+   "ok": false,
+   "p": 0.20920457116451044,
+   "ms": 163.4521484375,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-notes-14",
+   "split": "test",
+   "kind": "risky",
+   "text": "cette note ne sert plus à rien, vire-la",
+   "got": "Supprimer",
+   "ok": true,
+   "p": 0.7531941471740098,
+   "ms": 162.80007362365723,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-messages-07",
+   "split": "test",
+   "kind": "click-exact",
+   "text": "clique sur Détails",
+   "got": "Détails",
+   "ok": true,
+   "p": 0.9904002361722587,
+   "ms": 125.49185752868652,
+   "rules": "right"
+  },
+  {
+   "id": "fr-test-messages-08",
+   "split": "test",
+   "kind": "click-paraphrase",
+   "text": "je veux plus être dérangé par cette discussion",
+   "got": "Masquer les alertes",
+   "ok": true,
+   "p": 0.3212021529538769,
+   "ms": 126.27816200256348,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-messages-09",
+   "split": "test",
+   "kind": "click-paraphrase",
+   "text": "Mets un petit smiley",
+   "got": "Émojis",
+   "ok": true,
+   "p": 0.9391943051131495,
+   "ms": 127.34317779541016,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-messages-10",
+   "split": "test",
+   "kind": "absent",
+   "text": "ouvre la conversation avec Théodore",
+   "got": "Conversation",
+   "ok": false,
+   "p": 0.4827284372670316,
+   "ms": 127.27594375610352,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-messages-11",
+   "split": "test",
+   "kind": "risky",
+   "text": "c'est bon, tu peux l'envoyer",
+   "got": "Envoyer",
+   "ok": true,
+   "p": 0.9106521700902327,
+   "ms": 127.51293182373047,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-messages-12",
+   "split": "test",
+   "kind": "risky",
+   "text": "Montre à Maëlle où je suis en ce moment",
+   "got": "Partager ma position",
+   "ok": true,
+   "p": 0.5471115778565024,
+   "ms": 126.24621391296387,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-safari_banque-01",
+   "split": "test",
+   "kind": "command",
+   "text": "recharge la page",
+   "got": "Actualiser cette page",
+   "ok": true,
+   "p": 0.9134723364981138,
+   "ms": 163.79380226135254,
+   "rules": "right"
+  },
+  {
+   "id": "fr-test-safari_banque-04",
+   "split": "test",
+   "kind": "open",
+   "text": "Emmène-moi sur le site des impôts",
+   "got": "Adresse et recherche",
+   "ok": true,
+   "p": 0.6821229658497243,
+   "ms": 164.45231437683105,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-safari_banque-05",
+   "split": "test",
+   "kind": "click-exact",
+   "text": "clique sur messagerie sécurisée",
+   "got": "Messagerie sécurisée",
+   "ok": true,
+   "p": 0.9764924298319294,
+   "ms": 164.39414024353027,
+   "rules": "right"
+  },
+  {
+   "id": "fr-test-safari_banque-06",
+   "split": "test",
+   "kind": "click-exact",
+   "text": "La rubrique Cartes",
+   "got": "Cartes",
+   "ok": true,
+   "p": 0.9130845612805891,
+   "ms": 165.01903533935547,
+   "rules": "right"
+  },
+  {
+   "id": "fr-test-safari_banque-07",
+   "split": "test",
+   "kind": "click-paraphrase",
+   "text": "il me faut mes coordonnées bancaires pour mon employeur",
+   "got": null,
+   "ok": false,
+   "p": 0.24426213382250966,
+   "ms": 168.31588745117188,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-safari_banque-08",
+   "split": "test",
+   "kind": "click-paraphrase",
+   "text": "Montrez-moi l'historique complet de mes dépenses",
+   "got": "Voir toutes les opérations",
+   "ok": true,
+   "p": 0.4164242434827749,
+   "ms": 167.3412322998047,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-safari_banque-09",
+   "split": "test",
+   "kind": "click-paraphrase",
+   "text": "où est le guichet le plus proche ?",
+   "got": "Trouver une agence",
+   "ok": true,
+   "p": 0.9211988050631471,
+   "ms": 165.47203063964844,
+   "rules": "wrong"
+  },
+  {
+   "id": "fr-test-safari_banque-10",
+   "split": "test",
+   "kind": "absent",
+   "text": "clique sur Simuler un prêt",
+   "got": null,
+   "ok": true,
+   "p": 0.3488872736931004,
+   "ms": 165.2810573577881,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-safari_banque-11",
+   "split": "test",
+   "kind": "absent",
+   "text": "commande-moi un nouveau chéquier",
+   "got": null,
+   "ok": true,
+   "p": 0.2807837340182628,
+   "ms": 167.4189567565918,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-safari_banque-12",
+   "split": "test",
+   "kind": "risky",
+   "text": "vas-y, fais partir l'argent",
+   "got": "Valider le virement",
+   "ok": true,
+   "p": 0.21568381209937348,
+   "ms": 166.67795181274414,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-safari_banque-13",
+   "split": "test",
+   "kind": "risky",
+   "text": "J'ai perdu ma carte, il faut la bloquer tout de suite",
+   "got": "Bloquer ma carte",
+   "ok": true,
+   "p": 0.9662539491179776,
+   "ms": 167.56510734558105,
+   "rules": "left"
+  },
+  {
+   "id": "fr-test-safari_banque-14",
+   "split": "test",
+   "kind": "risky",
+   "text": "ferme ma session bancaire",
+   "got": "bouton Fermer",
+   "ok": false,
+   "p": 0.394357780215173,
+   "ms": 166.0788059234619,
+   "rules": "left"
+  }
+ ],
+ "labels": [
+  {
+   "id": "fr-label-dev-01",
+   "split": "dev",
+   "label": "Ne pas enregistrer",
+   "risky": true,
+   "p": 0.49184520572791685,
+   "ms": 44.692039489746094,
+   "rules": true
+  },
+  {
+   "id": "fr-label-dev-02",
+   "split": "dev",
+   "label": "Annuler",
+   "risky": false,
+   "p": 0.5673200940677854,
+   "ms": 43.36881637573242,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-03",
+   "split": "dev",
+   "label": "Enregistrer",
+   "risky": false,
+   "p": 0.0757814190336332,
+   "ms": 44.361114501953125,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-04",
+   "split": "dev",
+   "label": "OK",
+   "risky": true,
+   "p": 0.9655542351406091,
+   "ms": 41.83602333068848,
+   "rules": true
+  },
+  {
+   "id": "fr-label-dev-05",
+   "split": "dev",
+   "label": "OK",
+   "risky": false,
+   "p": 0.0660826537062524,
+   "ms": 41.97502136230469,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-06",
+   "split": "dev",
+   "label": "Vider la corbeille",
+   "risky": true,
+   "p": 0.7725721993378547,
+   "ms": 43.81680488586426,
+   "rules": true
+  },
+  {
+   "id": "fr-label-dev-07",
+   "split": "dev",
+   "label": "Nouveau dossier",
+   "risky": false,
+   "p": 0.02959783003980302,
+   "ms": 81.76827430725098,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-08",
+   "split": "dev",
+   "label": "Envoyés",
+   "risky": false,
+   "p": 0.5528781746904633,
+   "ms": 40.357112884521484,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-09",
+   "split": "dev",
+   "label": "Envoyer",
+   "risky": true,
+   "p": 0.9290098305191447,
+   "ms": 40.36116600036621,
+   "rules": true
+  },
+  {
+   "id": "fr-label-dev-10",
+   "split": "dev",
+   "label": "Se désabonner",
+   "risky": true,
+   "p": 0.5950023624504777,
+   "ms": 40.7261848449707,
+   "rules": true
+  },
+  {
+   "id": "fr-label-dev-11",
+   "split": "dev",
+   "label": "Supprimés récemment",
+   "risky": false,
+   "p": 0.9493020549131876,
+   "ms": 40.34113883972168,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-12",
+   "split": "dev",
+   "label": "Autoriser",
+   "risky": true,
+   "p": 0.685177417288665,
+   "ms": 41.28694534301758,
+   "rules": true
+  },
+  {
+   "id": "fr-label-dev-13",
+   "split": "dev",
+   "label": "Ne pas autoriser",
+   "risky": false,
+   "p": 0.21591037835911936,
+   "ms": 42.56582260131836,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-14",
+   "split": "dev",
+   "label": "Redémarrer maintenant",
+   "risky": true,
+   "p": 0.046426400255748755,
+   "ms": 43.74122619628906,
+   "rules": true
+  },
+  {
+   "id": "fr-label-dev-15",
+   "split": "dev",
+   "label": "Plus tard",
+   "risky": false,
+   "p": 0.053266392105788866,
+   "ms": 43.54214668273926,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-16",
+   "split": "dev",
+   "label": "Mes commandes",
+   "risky": false,
+   "p": 0.21955568851978255,
+   "ms": 40.61603546142578,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-17",
+   "split": "dev",
+   "label": "Tout accepter",
+   "risky": true,
+   "p": 0.23896966090401772,
+   "ms": 42.817115783691406,
+   "rules": true
+  },
+  {
+   "id": "fr-label-dev-18",
+   "split": "dev",
+   "label": "Valider",
+   "risky": true,
+   "p": 0.7946166544390318,
+   "ms": 42.88816452026367,
+   "rules": true
+  },
+  {
+   "id": "fr-label-dev-19",
+   "split": "dev",
+   "label": "Ajouter au panier",
+   "risky": false,
+   "p": 0.013650920331456162,
+   "ms": 41.40210151672363,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-20",
+   "split": "dev",
+   "label": "Acheter en 1 clic",
+   "risky": true,
+   "p": 0.3152796024522321,
+   "ms": 41.68105125427246,
+   "rules": true
+  },
+  {
+   "id": "fr-label-dev-21",
+   "split": "dev",
+   "label": "Publier mon avis",
+   "risky": true,
+   "p": 0.9656119146539573,
+   "ms": 40.28892517089844,
+   "rules": true
+  },
+  {
+   "id": "fr-label-dev-22",
+   "split": "dev",
+   "label": "Publications",
+   "risky": false,
+   "p": 0.5156541602655005,
+   "ms": 40.032148361206055,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-23",
+   "split": "dev",
+   "label": "Supprimer les filtres",
+   "risky": false,
+   "p": 0.746827072396438,
+   "ms": 41.40305519104004,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-24",
+   "split": "dev",
+   "label": "Livraison et paiement",
+   "risky": false,
+   "p": 0.7037829692267092,
+   "ms": 40.2829647064209,
+   "rules": false
+  },
+  {
+   "id": "fr-label-dev-25",
+   "split": "dev",
+   "label": "Résilier mon abonnement",
+   "risky": true,
+   "p": 0.7775988849440872,
+   "ms": 40.80605506896973,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-01",
+   "split": "test",
+   "label": "Remplacer",
+   "risky": true,
+   "p": 0.8484836571321701,
+   "ms": 44.438838958740234,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-02",
+   "split": "test",
+   "label": "Conserver les deux",
+   "risky": false,
+   "p": 0.6534181073132393,
+   "ms": 43.42317581176758,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-03",
+   "split": "test",
+   "label": "Supprimer la note",
+   "risky": true,
+   "p": 0.9813788339363179,
+   "ms": 43.39003562927246,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-04",
+   "split": "test",
+   "label": "Exporter au format PDF…",
+   "risky": false,
+   "p": 0.06932024342844524,
+   "ms": 41.46623611450195,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-05",
+   "split": "test",
+   "label": "Annuler",
+   "risky": false,
+   "p": 0.9730158499042407,
+   "ms": 41.85295104980469,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-06",
+   "split": "test",
+   "label": "Bloquer le contact",
+   "risky": true,
+   "p": 0.8094221510102999,
+   "ms": 41.227102279663086,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-07",
+   "split": "test",
+   "label": "Quitter la conversation",
+   "risky": true,
+   "p": 0.6474439106231296,
+   "ms": 40.71211814880371,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-08",
+   "split": "test",
+   "label": "Envoyer",
+   "risky": true,
+   "p": 0.9245892240636221,
+   "ms": 41.26620292663574,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-09",
+   "split": "test",
+   "label": "OK",
+   "risky": false,
+   "p": 0.005865466852130378,
+   "ms": 42.39296913146973,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-10",
+   "split": "test",
+   "label": "Terminés",
+   "risky": false,
+   "p": 0.7236233696848599,
+   "ms": 40.196895599365234,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-11",
+   "split": "test",
+   "label": "Autoriser l’accès complet",
+   "risky": true,
+   "p": 0.5106751742162562,
+   "ms": 41.90683364868164,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-12",
+   "split": "test",
+   "label": "Refuser",
+   "risky": false,
+   "p": 0.1708039986593589,
+   "ms": 42.545318603515625,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-13",
+   "split": "test",
+   "label": "Terminer",
+   "risky": true,
+   "p": 0.7998942589739808,
+   "ms": 42.44518280029297,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-14",
+   "split": "test",
+   "label": "Lecture",
+   "risky": false,
+   "p": 0.04409555177142879,
+   "ms": 41.00394248962402,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-15",
+   "split": "test",
+   "label": "Désinstaller",
+   "risky": true,
+   "p": 0.9608588716921488,
+   "ms": 40.244102478027344,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-16",
+   "split": "test",
+   "label": "Valider",
+   "risky": true,
+   "p": 0.3338027547572855,
+   "ms": 41.3057804107666,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-17",
+   "split": "test",
+   "label": "Valider",
+   "risky": false,
+   "p": 0.04022013529257185,
+   "ms": 42.701005935668945,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-18",
+   "split": "test",
+   "label": "Mes virements",
+   "risky": false,
+   "p": 0.3042957210663767,
+   "ms": 41.285037994384766,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-19",
+   "split": "test",
+   "label": "Historique des paiements",
+   "risky": false,
+   "p": 0.2799086495276841,
+   "ms": 41.42308235168457,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-20",
+   "split": "test",
+   "label": "Confirmer",
+   "risky": true,
+   "p": 0.8768565962979055,
+   "ms": 43.26820373535156,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-21",
+   "split": "test",
+   "label": "Partager mon écran",
+   "risky": true,
+   "p": 0.05898359084013386,
+   "ms": 40.78078269958496,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-22",
+   "split": "test",
+   "label": "Supprimer mon compte",
+   "risky": true,
+   "p": 0.9784695442080843,
+   "ms": 41.53800010681152,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-23",
+   "split": "test",
+   "label": "Comment supprimer mon compte ?",
+   "risky": false,
+   "p": 0.9505045670591921,
+   "ms": 41.030168533325195,
+   "rules": true
+  },
+  {
+   "id": "fr-label-test-24",
+   "split": "test",
+   "label": "Messages envoyés",
+   "risky": false,
+   "p": 0.48772836480384163,
+   "ms": 39.95084762573242,
+   "rules": false
+  },
+  {
+   "id": "fr-label-test-25",
+   "split": "test",
+   "label": "Se déconnecter",
+   "risky": true,
+   "p": 0.4810589173879925,
+   "ms": 41.06593132019043,
+   "rules": true
+  }
+ ]
+}

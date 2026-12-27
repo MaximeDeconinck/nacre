@@ -172,11 +172,11 @@ import Testing
         func row(_ name: String) -> AgentPresence {
             AgentPresence(names: [name], connected: connected, limits: ["Zed": AgentLimits(readsOnly: true), "Old": AgentLimits(apps: [:])])
         }
-        #expect(row("claude-code").detail() == "2 sessions: site, app")
-        #expect(row("claude-code").help() == "Folder “site” · Not used yet\nFolder “app” · Not used yet")
-        #expect(row("Zed").detail() == "In use now \u{00B7} Reads only")
-        #expect(row("Codex").detail() == "In use in “site”")
-        #expect(row("Old").detail() == "No apps" && !row("Old").isLive)
+        #expect(row("claude-code").detail() == "2 sessions : site, app")
+        #expect(row("claude-code").help() == "Dossier « site » · Pas encore utilisé\nDossier « app » · Pas encore utilisé")
+        #expect(row("Zed").detail() == "Utilisé en ce moment \u{00B7} Lecture seule")
+        #expect(row("Codex").detail() == "Utilisé dans « site »")
+        #expect(row("Old").detail() == "Aucune app" && !row("Old").isLive)
         #expect(row("cursor-vscode").detail() == nil)
     }
 }

@@ -1,3 +1,4 @@
+import AppKit
 import CoreGraphics
 import Foundation
 import ImageIO
@@ -69,6 +70,28 @@ public func readScreenText(_ path: URL, limitMs: Int = 400) -> [ScreenLine] {
     } ?? []
 }
 
+/// macOS prepares its text model the first time an app reads with it, for some
+/// 25 s after each install: done at launch, nobody waits for it.
+public func prepareTextReading() {
+    let side = 64, space = CGColorSpaceCreateDeviceGray()
+    guard let canvas = CGContext(data: nil, width: side * 4, height: side, bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return }
+    canvas.setFillColor(gray: 1, alpha: 1)
+    canvas.fill(CGRect(x: 0, y: 0, width: side * 4, height: side))
+    canvas.setFillColor(gray: 0, alpha: 1)
+    for x in stride(from: 20, to: 200, by: 30) { canvas.fill(CGRect(x: x, y: 16, width: 6, height: 32)) }
+    guard let image = canvas.makeImage(), let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else { return }
+    _ = recognizeLines(png)
+    // Tables have a model of their own.
+    Task.detached(priority: .utility) { _ = try? await PictureText.read(png) }
+}
+
+func recognizeLines(_ data: Data) -> [ScreenLine] {
+    guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+        let image = CGImageSourceCreateImageAtIndex(source, 0, nil)
+    else { return [] }
+    return recognizeLines(image)
+}
+
 /// Every line in one part of a display, `area` from 0 to 1, with frames on the
 /// whole of it. The model's picture of a large display is too small to read;
 /// this part is taken again in full size. nil when it cannot be.
@@ -93,7 +116,24 @@ func placed(_ line: ScreenLine, in part: CGRect) -> ScreenLine {
 let SCREEN_TEXT_MAX_WIDTH: UInt32 = 2880
 
 private func recognizeLines(_ image: CGImage) -> [ScreenLine] {
+    // It fails at times when another program reads pictures too, and a request
+    // that failed stays so: a new one, three times at most, the last one on the
+    // processor.
+    for wait in [0.4, 1.2, 0] {
+        if let lines = try? recognized(image, onProcessor: wait == 0) { return lines }
+        if wait > 0 { Thread.sleep(forTimeInterval: wait) }
+    }
+    return []
+}
+
+private func recognized(_ image: CGImage, onProcessor: Bool) throws -> [ScreenLine] {
     let request = VNRecognizeTextRequest()
+    if onProcessor {
+        for (stage, devices) in (try? request.supportedComputeStageDevices) ?? [:] {
+            guard let processor = devices.first(where: { if case .cpu = $0 { true } else { false } }) else { continue }
+            request.setComputeDevice(processor, for: stage)
+        }
+    }
     request.recognitionLevel = .accurate
     // Names of controls are not sentences: a "corrected" one is another one.
     request.usesLanguageCorrection = false
@@ -102,7 +142,7 @@ private func recognizeLines(_ image: CGImage) -> [ScreenLine] {
         supported.first { $0 == language } ?? supported.first { $0.prefix(2) == language.prefix(2) }
     }
     request.recognitionLanguages = preferred.contains("en-US") ? preferred : preferred + ["en-US"]
-    try? VNImageRequestHandler(cgImage: image).perform([request])
+    try VNImageRequestHandler(cgImage: image).perform([request])
     return (request.results ?? []).compactMap { line in
         guard let text = line.topCandidates(1).first?.string else { return nil }
         let box = line.boundingBox

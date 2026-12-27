@@ -75,7 +75,7 @@ import Testing
     func frenchPointDoesNotClick(_ count: Int) async throws {
         let carts = (0..<count).map { control("Panier", "AXButton", y: 300 + Double($0 * 40)) }
         let (harness, model) = try harness(elements: screen + carts)
-        _ = try await run(harness, "Montre-moi mon panier")
+        _ = try await run(harness, "Montre-moi le bouton Panier")
         #expect(harness.collector.all.lastProposedAction()?.kind == (count == 1 ? .point : .ask))
         #expect(!harness.postedAnything())
         #expect(model.decideCalls == 0)
@@ -84,7 +84,7 @@ import Testing
     @Test("A second action after a French point request still reaches the model")
     func frenchPointWithAnotherAction() async throws {
         let (harness, model) = try harness()
-        _ = try await run(harness, "Montre-moi le panier puis clique sur New Note")
+        _ = try await run(harness, "Montre-moi le bouton Panier puis clique sur New Note")
         #expect(model.decideCalls > 0)
     }
 
@@ -116,14 +116,16 @@ import Testing
         #expect(!harness.poster.events.contains("mouseDown 140,110"))
     }
 
+    // A "card" from here on: the rules make a "note" by themselves, without a plan.
+    private var cards: [Element] { [control("New Card", "AXButton", y: 100)] + screen.dropFirst() }
 
-    private func askedAboutNewNote() async throws -> LiveHarness {
-        let (harness, model) = try harness(payload: "hello")
+    private func askedAboutNewCard() async throws -> LiveHarness {
+        let (harness, model) = try harness(first: "New Card", payload: "hello", elements: cards)
         model.picker = nil
         model.decideQueue = [ModelDecision(index: 0, p: 0.97)]
         model.shuffledQueue = [ModelDecision(index: 1, p: 0.97)]
-        _ = try await run(harness, "Create a note that says hello")
-        #expect(harness.collector.all.lastProposedAction()?.question?.hasPrefix("Did you mean New Note?") == true)
+        _ = try await run(harness, "Create a card that says hello")
+        #expect(harness.collector.all.lastProposedAction()?.question?.hasPrefix("Did you mean New Card?") == true)
         #expect(!harness.postedAnything())
         return harness
     }
@@ -135,9 +137,9 @@ import Testing
         }
     }
 
-    @Test("Yes to New Note after the picks disagree continues the original request")
+    @Test("Yes to New Card after the picks disagree continues the original request")
     func confirmedFirstStep() async throws {
-        let harness = try await askedAboutNewNote()
+        let harness = try await askedAboutNewCard()
         try await accept(harness)
         #expect(harness.collector.all.lastResponse() == .completed)
         expectNote(harness)
@@ -145,16 +147,16 @@ import Testing
 
     @Test("Yes cannot pick a missing control or choose between two controls", arguments: [false, true])
     func changedBeforeYes(duplicate: Bool) async throws {
-        let harness = try await askedAboutNewNote()
+        let harness = try await askedAboutNewCard()
         let tree = duplicate
-            ? "AXButton|New Note|100|100|80|20\nAXButton|New Note|100|140|80|20"
+            ? "AXButton|New Card|100|100|80|20\nAXButton|New Card|100|140|80|20"
             : "AXButton|Share|100|100|80|20"
         try tree.write(to: harness.treeURL, atomically: true, encoding: .utf8)
         try await accept(harness)
         #expect(!harness.postedAnything())
         let action = harness.collector.all.lastProposedAction()
         if duplicate {
-            #expect(twinLabel(inQuestion: action?.question ?? "") == "New Note")
+            #expect(twinLabel(inQuestion: action?.question ?? "") == "New Card")
         } else {
             #expect(action?.kind == .decline)
         }
@@ -178,29 +180,29 @@ import Testing
 
     @Test("An unsure router still lets the planner start a note")
     func unsureRouter() async throws {
-        let (harness, model) = try harness(payload: "hello")
+        let (harness, model) = try harness(first: "New Card", payload: "hello", elements: cards)
         model.routeDecision = RouteDecision(route: .ask, p: 0.99)
-        _ = try await run(harness, "Create a note that says hello")
+        _ = try await run(harness, "Create a card that says hello")
         #expect(harness.poster.events.contains("mouseDown 140,110"))
     }
 
     @Test("A click can start a note even when it cannot finish the request")
     func unverifiedFirstStep() async throws {
-        let (harness, model) = try harness(payload: "hello")
+        let (harness, model) = try harness(first: "New Card", payload: "hello", elements: cards)
         model.routeDecision = RouteDecision(route: .click, p: 0.3)
         model.verification = VerifyResult(text: "no", pYes: 0.1, firstTokenMs: 0, totalMs: 0)
-        #expect(try await run(harness, "Create a note that says hello") == .completed)
-        #expect(model.verifiedLabels == ["New Note"])
+        #expect(try await run(harness, "Create a card that says hello") == .completed)
+        #expect(model.verifiedLabels == ["New Card"])
         expectNote(harness)
     }
 
     @Test("An uncertain second pick of the same control still lets the planner start a note")
     func weakSecondPick() async throws {
-        let (harness, model) = try harness(payload: "hello")
+        let (harness, model) = try harness(first: "New Card", payload: "hello", elements: cards)
         model.picker = nil
         model.decideQueue = [ModelDecision(index: 0, p: 0.97)]
         model.shuffledQueue = [ModelDecision(index: 0, p: 0.3)]
-        #expect(try await run(harness, "Create a note that says hello") == .completed)
+        #expect(try await run(harness, "Create a card that says hello") == .completed)
         #expect(model.shuffledQueue.isEmpty)
         expectNote(harness)
     }
@@ -214,7 +216,7 @@ import Testing
     @Test("A planned step types the user's text into a field, then finishes")
     func typesAndFinishes() async throws {
         let (harness, _) = try harness(payload: "Fresh milk")
-        #expect(try await run(harness, "Make me a note that says fresh milk") == .completed)
+        #expect(try await run(harness, "Make me a card that says fresh milk") == .completed)
         // The request's own spelling, not the model's.
         #expect(texts(harness) == ["text fresh milk"])
         #expect(harness.poster.events.contains("mouseDown 140,150"))
@@ -231,7 +233,7 @@ import Testing
         // that ran before it is none of its business.
         let gate = DispatchSemaphore(value: 0)
         model.gate = gate
-        harness.driver.submitRequest("Make me a note that says fresh milk")
+        harness.driver.submitRequest("Make me a card that says fresh milk")
         harness.driver.processDecodedFinal(spoken, decodeMs: 0, started: 0)
         for _ in 0..<8 { gate.signal() }
         try await harness.collector.waitUntil(timeout: 15) { $0.lastResponse() != nil }
@@ -250,7 +252,7 @@ import Testing
             return .complete
         }
         harness.driver.holdForTyping(true)
-        harness.driver.submitRequest("Make me a note that says fresh milk")
+        harness.driver.submitRequest("Make me a card that says fresh milk")
         try await harness.collector.waitUntil(timeout: 15) {
             $0.contains { if case .livePaused(.some) = $0 { true } else { false } }
         }
@@ -271,7 +273,7 @@ import Testing
         harness.driver.liveEventPostedHook = { [unowned harness] _, _, _ in
             harness.driver.processDecodedFinal("Stop.", decodeMs: 0, started: 0)
         }
-        harness.driver.submitRequest("Make me a note that says fresh milk")
+        harness.driver.submitRequest("Make me a card that says fresh milk")
         try await harness.collector.waitUntil(timeout: 15) { $0.lastResponse() != nil }
         #expect(harness.collector.all.lastResponse() == .cancelled)
         try await Task.sleep(nanoseconds: 200_000_000)
@@ -381,7 +383,7 @@ import Testing
     @Test("Being stuck is reported as stopped, not done")
     func stuckIsNotDone() async throws {
         let (harness, _) = try harness()
-        #expect(try await run(harness, "Make me a note that sings") == .cancelled)
+        #expect(try await run(harness, "Make me a card that sings") == .cancelled)
         #expect(statuses(harness).last?.hasPrefix("Stopped") == true)
         #expect(harness.collector.all.lastProposedAction()?.kind == .decline)
     }

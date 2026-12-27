@@ -14,7 +14,7 @@ struct DownloadFooter: Equatable {
 
         var title: String { title() }
 
-        func title(l10n: L10n = .english) -> String {
+        func title(l10n: L10n = .app) -> String {
             switch self {
             case .download: return l10n.string("action.download", table: .onboarding)
             case .resume: return l10n.string("action.resume", table: .onboarding)
@@ -32,7 +32,7 @@ struct DownloadFooter: Equatable {
     static func make(
         busy: Bool, checking: Bool, verified: Bool, paused: Bool,
         termsAccepted: Bool, failure: String?, remainingBytes: Int64,
-        l10n: L10n = .english
+        l10n: L10n = .app
     ) -> DownloadFooter {
         // Downloading: the footer shows the progress bar in place of a hint.
         if busy { return DownloadFooter(action: .pause, enabled: true, hint: "") }
@@ -64,7 +64,7 @@ struct DownloadFooter: Equatable {
         )
     }
 
-    static func sizeLabel(_ bytes: Int64, l10n: L10n = .english) -> String {
+    static func sizeLabel(_ bytes: Int64, l10n: L10n = .app) -> String {
         bytes >= 1_000_000_000
             ? l10n.format("size.gb", table: .onboarding, Double(bytes) / 1_000_000_000)
             : l10n.format("size.mb", table: .onboarding, Double(bytes) / 1_000_000)

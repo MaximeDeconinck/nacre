@@ -1,0 +1,47 @@
+# Notes, compte rendu de réunion ouvert, 1440x900 points.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Notes|30|0|52|24
+AXMenuBarItem|Fichier|88|0|68|24
+AXMenuBarItem|Édition|162|0|68|24
+AXMenuBarItem|Format|236|0|60|24
+AXMenuBarItem|Présentation|302|0|108|24
+AXMenuBarItem|Fenêtre|416|0|68|24
+AXMenuBarItem|Aide|490|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils
+AXButton|Supprimer|500|54|30|28
+AXButton|Nouvelle note|560|54|30|28
+AXButton|Tableau|794|54|30|28
+AXButton|Partager la note|1100|54|30|28
+AXSearchField|Rechercher|1220|54|200|28
+# Liste des notes
+AXStaticText|Refonte du site, réunion du 6 janvier|20|110|380|48
+AXStaticText|Idées pour l’affiche du printemps|20|170|380|48
+AXStaticText|Codes du local vélo|20|230|380|48
+AXStaticText|Livres à emprunter|20|290|380|48
+# Texte
+AXHeading|Refonte du site, réunion du 6 janvier|440|100|960|22
+AXStaticText|Mardi 6 janvier 2026, de 14 h à 15 h 20, salle Tilleul.|440|126|960|19
+AXStaticText|Présents : Inès Valcourt (animation), Hugo Brémentin, Salomé Dutreix, Karim Ousfane. Excusé : Paul Estrevin.|440|149|960|19
+AXHeading|Où en est le projet|440|172|960|22
+AXStaticText|Les maquettes de la page d’accueil et du catalogue sont validées. Celles de l’espace adhérent demandent encore une correction : le bouton de renouvellement n’est pas assez visible sur téléphone.|440|198|960|36
+AXStaticText|Les tests menés en décembre auprès de 12 adhérents sont encourageants. Neuf d’entre eux ont trouvé seuls comment réserver un atelier. Le principal reproche porte sur la recherche, jugée trop lente.|440|238|960|36
+AXHeading|Décisions|440|278|960|22
+AXStaticText|La mise en ligne est repoussée du 2 mars au 16 mars. L’équipe préfère prendre deux semaines de plus plutôt que d’ouvrir avec une recherche défaillante.|440|304|960|36
+AXStaticText|L’ancien site restera consultable jusqu’au 30 avril, sans mise à jour. Il sera ensuite fermé définitivement.|440|344|960|19
+AXStaticText|Le forum ne sera pas repris dans la nouvelle version. Il ne reçoit plus que quelques messages par mois. Ses archives seront proposées en téléchargement.|440|367|960|36
+AXHeading|Budget|440|407|960|22
+AXStaticText|L’enveloppe totale est de 38 000 €. À ce jour, 31 500 € sont engagés, dont 9 200 € pour le graphisme. Inès rappelle qu’aucune rallonge n’est prévue cette année.|440|433|960|36
+AXHeading|Qui fait quoi|440|473|960|22
+AXStaticText|Karim demande à l’hébergeur un devis pour un serveur plus rapide, avant le 14 janvier.|440|499|960|19
+AXStaticText|Salomé relit et raccourcit les textes de présentation, avant le 23 janvier.|440|522|960|19
+AXStaticText|Hugo corrige la recherche et prépare une nouvelle série de tests, avant le 30 janvier.|440|545|960|19
+AXStaticText|Inès prévient les adhérents du changement de date dans la prochaine lettre d’information.|440|568|960|19
+AXHeading|Points en suspens|440|591|960|22
+AXStaticText|Faut-il proposer le paiement en trois fois pour les stages d’été ? Paul doit donner son avis, la question est reportée. La traduction du site en anglais est souhaitée, mais elle attendra l’automne.|440|617|960|36
+AXHeading|Prochaine réunion|440|657|960|22
+AXStaticText|Mardi 20 janvier à 10 h, salle Magnolia. Salomé animera, car Inès sera en congé. Chacun apporte la liste des pages qu’il a relues.|440|683|960|19

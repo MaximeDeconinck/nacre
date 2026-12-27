@@ -91,7 +91,12 @@ public func keymapCommand(_ command: Command) -> (name: String, verb: String)? {
 }
 
 /// Parse a request into instant commands. `nil` when nothing matches.
+/// English first; what it does not know is read as French.
 public func parseRequest(_ text: String) -> InstantParse? {
+    parseEnglishRequest(text) ?? French.parse(text)
+}
+
+private func parseEnglishRequest(_ text: String) -> InstantParse? {
     let trimmed = withoutPoliteOpening(text)
     guard !trimmed.isEmpty else { return nil }
     let lowered = normalizeGrammarText(trimmed)
@@ -196,7 +201,7 @@ private let pressPrefixes = ["press ", "hit ", "push "]
 /// nil for "press Save", which is about a button.
 func keyRequest(_ part: String) -> KeyCombo? {
     let said = withoutPoliteEnding(part).lowercased()
-    guard let prefix = pressPrefixes.first(where: { said.hasPrefix($0) }) else { return nil }
+    guard let prefix = pressPrefixes.first(where: { said.hasPrefix($0) }) else { return French.keyRequest(part) }
     var name = said.dropFirst(prefix.count).trimmingCharacters(in: .whitespaces)
     if name.hasPrefix("the ") { name = String(name.dropFirst(4)) }
     if name.hasSuffix(" key") { name = String(name.dropLast(4)) }

@@ -452,7 +452,7 @@ struct AgentPresence {
     }
 
     /// nil when there is nothing to say.
-    func detail(l10n: L10n = .english) -> String? {
+    func detail(l10n: L10n = .app) -> String? {
         var parts: [String] = []
         let folders = sessions.compactMap(\.folder)
         if sessions.count == 1 {
@@ -469,7 +469,7 @@ struct AgentPresence {
     }
 
     /// How much each session was used.
-    func help(l10n: L10n = .english) -> String {
+    func help(l10n: L10n = .app) -> String {
         sessions.map { session in
             let use = session.use(l10n: l10n)
             return session.folder.map { l10n.format("agents.folder", table: .settings, $0, use) } ?? use

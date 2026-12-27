@@ -15,7 +15,7 @@ enum TypeShortcut: String, CaseIterable {
 
     func save(in defaults: UserDefaults = .standard) { defaults.set(rawValue, forKey: Self.defaultsKey) }
 
-    var title: String { title(l10n: .english) }
+    var title: String { title(l10n: .app) }
 
     func title(l10n: L10n) -> String {
         switch self {
@@ -35,7 +35,7 @@ enum TypeShortcut: String, CaseIterable {
         }
     }
 
-    @MainActor func hotKey(l10n: L10n = .english, _ pressed: @escaping () -> Void) -> GlobalHotKey? {
+    @MainActor func hotKey(l10n: L10n = .app, _ pressed: @escaping () -> Void) -> GlobalHotKey? {
         let modifiers: Int
         switch self {
         case .controlSpace: modifiers = controlKey
@@ -44,6 +44,16 @@ enum TypeShortcut: String, CaseIterable {
         case .off: return nil
         }
         return GlobalHotKey(keyCode: UInt32(kVK_Space), modifiers: UInt32(modifiers), l10n: l10n, pressed: pressed)
+    }
+}
+
+extension GlobalHotKey {
+    /// ⌥Space, held to talk.
+    static func holdToTalk(_ held: @escaping (Bool) -> Void) -> GlobalHotKey? {
+        GlobalHotKey(
+            keyCode: UInt32(kVK_Space), modifiers: UInt32(optionKey), l10n: .app,
+            pressed: { held(true) }, released: { held(false) }
+        )
     }
 }
 
@@ -56,18 +66,23 @@ final class GlobalHotKey {
 
     let id: EventHotKeyID
     private let pressed: () -> Void
+    private let released: (() -> Void)?
     // Written once in init and read in deinit.
     nonisolated(unsafe) private var hotKey: EventHotKeyRef?
     nonisolated(unsafe) private var handler: EventHandlerRef?
 
     /// nil when the system refuses the shortcut.
-    init?(keyCode: UInt32, modifiers: UInt32, l10n: L10n = .english, pressed: @escaping () -> Void) {
+    init?(
+        keyCode: UInt32, modifiers: UInt32, l10n: L10n = .app, pressed: @escaping () -> Void,
+        released: (() -> Void)? = nil
+    ) {
         Self.lastId += 1
         id = EventHotKeyID(signature: Self.signature, id: Self.lastId)
         self.pressed = pressed
-        var type = EventTypeSpec(
-            eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed)
-        )
+        self.released = released
+        let types = [kEventHotKeyPressed, kEventHotKeyReleased].map {
+            EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32($0))
+        }
         let installed = InstallEventHandler(GetApplicationEventTarget(), { _, event, context in
             guard let event, let context else { return OSStatus(eventNotHandledErr) }
             var id = EventHotKeyID()
@@ -77,16 +92,17 @@ final class GlobalHotKey {
             )
             guard status == noErr else { return status }
             let (signature, number) = (id.signature, id.id)
+            let isRelease = GetEventKind(event) == UInt32(kEventHotKeyReleased)
             let owner = Unmanaged<GlobalHotKey>.fromOpaque(context).takeUnretainedValue()
             // The application's events arrive on the main thread.
             return MainActor.assumeIsolated {
                 guard signature == owner.id.signature, number == owner.id.id else {
                     return OSStatus(eventNotHandledErr)
                 }
-                owner.pressed()
+                if isRelease { owner.released?() } else { owner.pressed() }
                 return noErr
             }
-        }, 1, &type, Unmanaged.passUnretained(self).toOpaque(), &handler)
+        }, types.count, types, Unmanaged.passUnretained(self).toOpaque(), &handler)
         guard installed == noErr,
             RegisterEventHotKey(keyCode, modifiers, id, GetApplicationEventTarget(), 0, &hotKey) == noErr
         else {

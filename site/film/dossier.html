@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Dossier de location</title><style>
+:root{color-scheme:light;--b:#f3eefb;--i:#2a1d4d;--a:#6338c7}
+*{box-sizing:border-box}body{margin:0;font:15px/1.35 "Avenir Next",system-ui;color:var(--i);background:var(--b)}
+header{height:74px;display:flex;justify-content:space-between;align-items:center;padding:0 34px;font-weight:700;font-size:20px}header span{font-weight:500;font-size:16px;opacity:.75}
+main{width:880px;margin:auto}form{background:#fff;border-radius:22px;padding:11px 24px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px 16px}h1{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}h2{grid-column:1/-1;margin:5px 0 -3px;font-size:15px;color:var(--a)}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:3px}input{width:100%;font:500 15px "Avenir Next",system-ui;padding:6px 11px;border:1.5px solid #d3c7ef;border-radius:10px;background:#fdfcff;color:#42219b}button{font:600 15px "Avenir Next",system-ui;border:0;border-radius:20px;padding:10px 20px;background:var(--a);color:#fff;justify-self:start}
+</style></head><body>
+<header>Agence des Quais<span>Deux pièces, rue Bretonneau</span></header>
+<main><h1>Votre dossier de location</h1><form onsubmit="event.preventDefault()" id="f"></form></main>
+<script>
+const parts={"Vous":["Nom","Prénom","Date de naissance","Adresse actuelle","Code postal","Ville"],"Votre travail":["Employeur","Profession","Type de contrat","Date d’embauche","Salaire net mensuel"],"Vos revenus et votre logement":["Revenu fiscal de référence","Nombre de parts","Loyer actuel","Propriétaire actuel","Assureur","IBAN"]};
+let n=0;document.getElementById('f').innerHTML=Object.entries(parts).map(([t,l])=>`<h2>${t}</h2>`+l.map(x=>`<div><label for="i${++n}">${x}</label><input id="i${n}" spellcheck="false" autocomplete="off"></div>`).join('')).join('')+'<button>Envoyer mon dossier</button>';
+</script></body></html>

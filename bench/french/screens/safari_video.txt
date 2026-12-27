@@ -1,0 +1,23 @@
+# YouTube dans Safari, d’après une capture d’écran réelle, 1190x773 points.
+AXMenuBarItem|Safari|42|0|54|24
+AXMenuBarItem|Fichier|100|0|56|24
+AXTextField|Adresse et recherche|352|32|488|28
+AXButton|Actualiser cette page|816|36|20|20
+AXButton|Télécharger|1072|36|24|24
+AXButton|Guide|18|108|22|22
+AXLink|Accueil YouTube|56|108|76|24
+AXComboBox|Rechercher|346|104|420|30
+AXButton|Rechercher|768|104|48|30
+AXButton|Effectuer une recherche vocale|830|104|30|30
+AXButton|Créer|1018|104|74|30
+AXButton|Notifications|1104|104|24|30
+AXButton|Menu du compte|1148|104|28|28
+AXLink|Accueil|10|150|160|32
+AXLink|Shorts|10|184|160|32
+AXLink|Historique|10|250|160|32
+AXLink|Playlists|10|283|160|32
+AXLink|À regarder plus tard|10|316|160|32
+AXButton|Musique|330|150|68|26
+AXButton|En direct|746|150|64|26
+AXLink|Minecraft Speedrunner contre 6 chasseurs REVANCHE FINALE|892|390|250|34
+AXButton|Acheter maintenant|366|452|154|32

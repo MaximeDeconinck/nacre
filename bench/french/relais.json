@@ -1,0 +1,1043 @@
+{
+ "pages": {
+  "mail_resto": {
+   "app": "Mail",
+   "title": "Votre réservation est confirmée – Le Petit Lavoir",
+   "text": "De : reservation@petitlavoir.exemple.fr\nÀ : moi\nReçu le mardi 5 janvier 2027 à 10:42\nObjet : Votre réservation est confirmée\n\nBonjour,\nVotre table pour 4 personnes est réservée le samedi 16 janvier 2027 à 20h15.\nLe restaurant : Le Petit Lavoir, 18 rue des Tanneurs, 44000 Nantes\nTéléphone : 02 61 91 14 27\nRéférence de réservation : PLV-4471\nPour annuler sans frais, prévenez-nous avant le jeudi 14 janvier 2027.\nParking conseillé : 3 quai de la Fosse, 44000 Nantes\nLe groupe Lavoir & Cie, siège social : 52 avenue Jean Jaurès, 69007 Lyon"
+  },
+  "mail_colis": {
+   "app": "Mail",
+   "title": "Votre colis est en route",
+   "text": "De : Colis Express <suivi@colisexpress.exemple.fr>\nObjet : Votre colis est en route\nCommande n° 80032217 passée le 28 décembre 2026\nVotre colis a été remis au transporteur ce matin.\nNuméro de suivi : 6A19284730255\nLivraison prévue le vendredi 8 janvier 2027 entre 9h et 13h\nSuivre mon colis : https://suivi.colisexpress.exemple.fr/6A19284730255\nEn cas d'absence, dépôt au point relais Tabac de la Gare, 7 place de la Gare, 35000 Rennes\nCode de retrait : 5839\nService client : 01 99 00 21 08 (du lundi au samedi)\nUne question ? aide@colisexpress.exemple.fr"
+  },
+  "web_facture": {
+   "app": "Safari",
+   "title": "Mes factures – Voltéo Énergie",
+   "text": "Voltéo Énergie – Espace client\nFacture n° F-2026-118834 du 12 décembre 2026\nMontant à payer : 87,46 €\nFacture précédente (octobre) : 92,10 €\nDont TVA : 14,58 €\nDate limite de paiement : 4 janvier 2027\nProchaine relève du compteur : 11 février 2027\nRéférence client : 7700 418 265\nContact : factures@volteo.exemple.fr\nDépannage 24h/24 : 01 99 00 44 60\nTélécharger la facture | Payer en ligne | Historique"
+  },
+  "notes_voyage": {
+   "app": "Notes",
+   "title": "Voyage Lisbonne",
+   "text": "Voyage Lisbonne\nDépart jeudi 18 mars 2027, vol TP 439 à 11h35, Orly terminal 1\nRetour lundi 22 mars 2027, vol TP 442 à 19h10\nDossier avion : QX7RLM\nHôtel : Casa do Limoeiro, Rua das Flores 41, 1200-194 Lisboa\nRéservation hôtel : 339-120-88\nTél hôtel : +351 21 555 01 34\nBudget logement : 412 €\nBudget resto : 200 €\nÀ faire : tram 28, Belém, pastéis de nata\nNe pas oublier : adaptateur, crème solaire, carte d'identité"
+  },
+  "web_artisan": {
+   "app": "Chrome",
+   "title": "Plomberie Rivoire – Dépannage et installation",
+   "text": "Plomberie Rivoire\nDépannage, chauffe-eau, salle de bain depuis 1998\nNous appeler : 04 65 71 20 36\nUrgences soir et week-end : 06 39 98 51 07\nÉcrivez-nous : contact@plomberie-rivoire.exemple.fr\nAtelier : 9 chemin du Moulin, 38100 Grenoble\nOuvert du lundi au vendredi, 8h – 18h\nDéplacement : 45 €, déduit de la facture si travaux\nDevis gratuit sous 48 heures\nMentions légales – Site réalisé par Studio Papaye, bonjour@studiopapaye.exemple.fr"
+  },
+  "mail_reunion": {
+   "app": "Mail",
+   "title": "Point projet Horizon – changement de date",
+   "text": "De : Service Projets <projets@atelier-nord.exemple.fr>\nObjet : Point projet Horizon – changement de date\nBonjour à tous,\nLa réunion du lundi 11 janvier est annulée.\nElle est reportée au mercredi 13 janvier à 14h30, salle Belledonne.\nLien visio : https://visio.exemple.fr/horizon-752\nLe dossier à relire : https://docs.exemple.fr/horizon/budget-v3\nMerci d'envoyer vos remarques à compta@atelier-nord.exemple.fr avant le 8 janvier.\nBudget validé : 24 500 €, au lieu des 27 000 € demandés.\nLe client, Menuiserie Castagnol, sera présent.\nBonne journée,\nL'équipe Projets"
+  },
+  "web_annonce": {
+   "app": "Safari",
+   "title": "Appartement T3 à louer – Logis Malin",
+   "text": "Logis Malin > Location > Tours\nAppartement T3 lumineux avec balcon\nLoyer : 845 € par mois charges comprises\nDépôt de garantie : 790 €\nSurface : 64 m² – 2e étage sans ascenseur\nAdresse : 27 rue du Commerce, 37000 Tours\nDisponible à partir du 1er février 2027\nAnnonce mise en ligne le 19 décembre 2026\nAgence Les Tilleuls – 02 61 91 73 50\nAgence située 4 place Plumereau, 37000 Tours\nRéférence de l'annonce : LM-20958\nVisites : location@lestilleuls.exemple.fr"
+  },
+  "web_recette": {
+   "app": "Safari",
+   "title": "Gratin de courge aux noisettes – La Cuillère en Bois",
+   "text": "La Cuillère en Bois\nGratin de courge aux noisettes\nPréparation : 20 min – Cuisson : 45 min – Pour 6 personnes\nIngrédients : 1,2 kg de courge butternut, 25 cl de crème, 80 g de noisettes, 100 g de comté, 1 gousse d'ail\n1. Préchauffer le four à 180 °C.\n2. Couper la courge en dés et la cuire 10 minutes à la vapeur.\n3. Mélanger avec la crème, l'ail et le comté.\n4. Parsemer de noisettes et enfourner 45 minutes.\nÀ lire aussi : Velouté de panais au curry\nPartager : https://cuillere.exemple.fr/gratin-courge"
+  },
+  "msg_anniv": {
+   "app": "Messages",
+   "title": "Anniv surprise 🎉",
+   "text": "Anniv surprise 🎉 – 6 participants\nCamille : coucou, finalement c'est le samedi 23 janvier et pas le 30 !\nSacha : ok ! on se retrouve où ?\nCamille : salle des Peupliers, 12 allée des Peupliers, 31400 Toulouse\nCamille : le digicode c'est 48B12, l'ancien 2071 marche plus\nSacha : on met combien pour le cadeau ?\nCamille : 15 € chacun, la cagnotte est là https://cagnotte.exemple.fr/surprise23\nSacha : et le gâteau ?\nCamille : commandé chez Pâtisserie Amarelle, 05 36 49 08 62\nSacha : top, moi j'habite 5 rue Pargaminières si quelqu'un veut se garer"
+  },
+  "web_article": {
+   "app": "Chrome",
+   "title": "Le retour des trains de nuit en Europe – Le Quotidien du Rail",
+   "text": "Le Quotidien du Rail\nLe retour des trains de nuit en Europe\nPublié le 15 décembre 2026 – Lecture 6 min\nLongtemps délaissés, les trains de nuit séduisent de nouveau les voyageurs.\nLa compagnie Nocturna Rail annonce trois nouvelles lignes au départ de Paris.\nLa première, vers Barcelone, doit ouvrir le 14 juin 2027.\nLe billet en couchette coûtera à partir de 59 €, contre 129 € en cabine privée.\nLes associations saluent la nouvelle mais demandent plus de places pour les vélos.\nSur le livre de référence du sujet, « Dormir en roulant », voir notre critique.\nÀ lire aussi : Pourquoi les gares rouvrent leurs buffets\nContact rédaction : redaction@quotidienrail.exemple.fr"
+  },
+  "pdf_devis": {
+   "app": "Aperçu",
+   "title": "devis-cuisine-2207.pdf",
+   "text": "CUISINES MIRABELLE\n33 route de Metz, 54000 Nancy – 03 53 01 62 19\nDevis n° D-2207 établi le 3 décembre 2026\nValable jusqu'au 3 mars 2027\nChantier : 6 impasse des Lilas, 54600 Villers-lès-Nancy\nMeubles et plan de travail : 4 380,00 €\nPose : 950,00 €\nTotal TTC : 5 330,00 €\nAcompte à la commande : 1 599,00 €\nDébut des travaux : 22 février 2027\nÀ retourner signé à devis@cuisines-mirabelle.exemple.fr"
+  },
+  "web_concert": {
+   "app": "Safari",
+   "title": "Les Marées Basses en concert – Billetterie Tempo",
+   "text": "Billetterie Tempo\nLes Marées Basses – Tournée « Sel et Lumière »\nVendredi 9 avril 2027 à 20h00, ouverture des portes à 19h00\nLe Hangar 9, 2 quai des Antilles, 33300 Bordeaux\nFosse : 32 € – Balcon : 41 €\nPremière partie : Duo Bruyère\nDate supplémentaire : samedi 10 avril 2027 (complet)\nCode promo jusqu'au 31 janvier : MAREE10\nRéserver : https://tempo.exemple.fr/marees-basses\nService billetterie : 05 36 49 77 15 – aide@tempo.exemple.fr"
+  }
+ },
+ "requests": [
+  {
+   "text": "prends l'adresse du resto dans ce mail et mets-la dans Plans",
+   "page": "mail_resto",
+   "parts": [
+    "prendre l'adresse du restaurant",
+    "la chercher dans Plans"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "18 rue des Tanneurs, 44000 Nantes"
+   },
+   "then": "l'adresse du restaurant est affichée dans Plans",
+   "app": "Plans"
+  },
+  {
+   "text": "tu peux noter la date de la réservation dans mon calendrier s'il te plaît",
+   "page": "mail_resto",
+   "parts": [
+    "prendre la date de la réservation",
+    "créer un événement dans Calendrier"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "samedi 16 janvier 2027 à 20h15"
+   },
+   "then": "un événement est créé à cette date",
+   "app": "Calendrier"
+  },
+  {
+   "text": "euh copie la référence de résa et colle-la dans une nouvelle note",
+   "page": "mail_resto",
+   "parts": [
+    "copier la référence de réservation",
+    "la coller dans une nouvelle note"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "PLV-4471"
+   },
+   "then": "une nouvelle note contient la référence",
+   "app": "Notes"
+  },
+  {
+   "text": "cherche sur Google Maps l'adresse du parking qu'ils conseillent",
+   "page": "mail_resto",
+   "parts": [
+    "prendre l'adresse du parking",
+    "la chercher sur Google Maps"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "3 quai de la Fosse, 44000 Nantes"
+   },
+   "then": "l'adresse du parking est affichée sur Google Maps",
+   "app": "Google Maps"
+  },
+  {
+   "text": "récupère le numéro de suivi et cherche-le sur le site de la poste",
+   "page": "mail_colis",
+   "parts": [
+    "prendre le numéro de suivi",
+    "le chercher sur le site de La Poste"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "6A19284730255"
+   },
+   "then": "le suivi du colis est recherché",
+   "app": "La Poste"
+  },
+  {
+   "text": "mets-moi un rappel pour le jour où le colis arrive",
+   "page": "mail_colis",
+   "parts": [
+    "prendre la date de livraison",
+    "créer un rappel ce jour-là"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "vendredi 8 janvier 2027"
+   },
+   "then": "un rappel est créé à la date de livraison",
+   "app": "Rappels"
+  },
+  {
+   "text": "envoie à Camille par message le code pour retirer le colis",
+   "page": "mail_colis",
+   "parts": [
+    "prendre le code de retrait",
+    "l'envoyer à Camille dans Messages"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "5839"
+   },
+   "then": "un message avec le code part à Camille",
+   "app": "Messages"
+  },
+  {
+   "text": "ouvre dans Chrome le lien de suivi qui est dans ce mail",
+   "page": "mail_colis",
+   "parts": [
+    "prendre le lien de suivi",
+    "l'ouvrir dans Chrome"
+   ],
+   "take": {
+    "kind": "link",
+    "value": "https://suivi.colisexpress.exemple.fr/6A19284730255"
+   },
+   "then": "la page de suivi est ouverte dans Chrome",
+   "app": "Chrome"
+  },
+  {
+   "text": "regarde combien je dois payer et ajoute le dans ma note budget",
+   "page": "web_facture",
+   "parts": [
+    "prendre le montant à payer",
+    "l'ajouter à la note budget"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "87,46 €"
+   },
+   "then": "le montant est ajouté à la note budget",
+   "app": "Notes"
+  },
+  {
+   "text": "j'aimerais que tu prennes la date limite de paiement et que tu me crées un rappel",
+   "page": "web_facture",
+   "parts": [
+    "prendre la date limite de paiement",
+    "créer un rappel"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "4 janvier 2027"
+   },
+   "then": "un rappel est créé à la date limite",
+   "app": "Rappels"
+  },
+  {
+   "text": "copie l'e-mail de contact puis ouvre Mail et commence un message pour eux",
+   "page": "web_facture",
+   "parts": [
+    "copier l'e-mail de contact",
+    "ouvrir Mail",
+    "commencer un message à cette adresse"
+   ],
+   "take": {
+    "kind": "email",
+    "value": "factures@volteo.exemple.fr"
+   },
+   "then": "un nouveau message est adressé à ce contact",
+   "app": "Mail"
+  },
+  {
+   "text": "cherche l'hôtel de ma note sur Booking",
+   "page": "notes_voyage",
+   "parts": [
+    "prendre le nom de l'hôtel",
+    "le chercher sur Booking"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "Casa do Limoeiro"
+   },
+   "then": "l'hôtel est recherché sur Booking",
+   "app": "Booking"
+  },
+  {
+   "text": "prend la date du retour et bloque la dans l'agenda",
+   "page": "notes_voyage",
+   "parts": [
+    "prendre la date du retour",
+    "créer un événement dans Calendrier"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "lundi 22 mars 2027"
+   },
+   "then": "la date de retour est dans le calendrier",
+   "app": "Calendrier"
+  },
+  {
+   "text": "montre-moi dans Plans où se trouve l'adresse de l'hôtel que j'ai notée",
+   "page": "notes_voyage",
+   "parts": [
+    "prendre l'adresse de l'hôtel",
+    "l'ouvrir dans Plans"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "Rua das Flores 41, 1200-194 Lisboa"
+   },
+   "then": "l'adresse de l'hôtel est affichée dans Plans",
+   "app": "Plans"
+  },
+  {
+   "text": "prends le numéro des urgences du plombier et appelle-le avec FaceTime",
+   "page": "web_artisan",
+   "parts": [
+    "prendre le numéro des urgences",
+    "l'appeler dans FaceTime"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "06 39 98 51 07"
+   },
+   "then": "un appel est lancé vers ce numéro",
+   "app": "FaceTime"
+  },
+  {
+   "text": "écris un mail au plombier, son adresse est sur la page",
+   "page": "web_artisan",
+   "parts": [
+    "prendre l'e-mail du plombier",
+    "commencer un mail à cette adresse"
+   ],
+   "take": {
+    "kind": "email",
+    "value": "contact@plomberie-rivoire.exemple.fr"
+   },
+   "then": "un nouveau mail est adressé au plombier",
+   "app": "Mail"
+  },
+  {
+   "text": "ajoute dans Contacts le numéro de téléphone normal de l'atelier, pas celui des urgences",
+   "page": "web_artisan",
+   "parts": [
+    "prendre le numéro principal",
+    "créer une fiche dans Contacts"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "04 65 71 20 36"
+   },
+   "then": "une fiche contact contient ce numéro",
+   "app": "Contacts"
+  },
+  {
+   "text": "chope la nouvelle date de réunion et mets-la dans Calendrier",
+   "page": "mail_reunion",
+   "parts": [
+    "prendre la nouvelle date de réunion",
+    "créer un événement dans Calendrier"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "mercredi 13 janvier à 14h30"
+   },
+   "then": "la réunion reportée est dans le calendrier",
+   "app": "Calendrier"
+  },
+  {
+   "text": "copie le lien de la visio et envoie-le sur Slack dans le canal projet",
+   "page": "mail_reunion",
+   "parts": [
+    "copier le lien de la visio",
+    "l'envoyer dans le canal projet sur Slack"
+   ],
+   "take": {
+    "kind": "link",
+    "value": "https://visio.exemple.fr/horizon-752"
+   },
+   "then": "le lien est envoyé dans le canal projet",
+   "app": "Slack"
+  },
+  {
+   "text": "résume-moi ce mail et mets le résumé dans une note",
+   "page": "mail_reunion",
+   "parts": [
+    "résumer le mail",
+    "coller le résumé dans une note"
+   ],
+   "take": {
+    "kind": "summary",
+    "value": null
+   },
+   "then": "une note contient le résumé du mail",
+   "app": "Notes"
+  },
+  {
+   "text": "fais une recherche Google sur l'entreprise cliente dont ils parlent là",
+   "page": "mail_reunion",
+   "parts": [
+    "prendre le nom du client",
+    "le chercher sur Google"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "Menuiserie Castagnol"
+   },
+   "then": "l'entreprise cliente est recherchée sur Google",
+   "app": "Google"
+  },
+  {
+   "text": "l'adresse de l'appart là, ouvre-la dans Google Maps",
+   "page": "web_annonce",
+   "parts": [
+    "prendre l'adresse de l'appartement",
+    "l'ouvrir dans Google Maps"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "27 rue du Commerce, 37000 Tours"
+   },
+   "then": "l'adresse de l'appartement est affichée",
+   "app": "Google Maps"
+  },
+  {
+   "text": "note le loyer dans mon tableau Numbers",
+   "page": "web_annonce",
+   "parts": [
+    "prendre le loyer",
+    "l'écrire dans le tableau Numbers"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "845 €"
+   },
+   "then": "le loyer est écrit dans le tableau",
+   "app": "Numbers"
+  },
+  {
+   "text": "copie le téléphone de l'agence, ensuite envoie-le à Sacha sur WhatsApp",
+   "page": "web_annonce",
+   "parts": [
+    "copier le téléphone de l'agence",
+    "l'envoyer à Sacha sur WhatsApp"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "02 61 91 73 50"
+   },
+   "then": "un message avec le numéro part à Sacha",
+   "app": "WhatsApp"
+  },
+  {
+   "text": "prends le titre de la recette et cherche une vidéo sur YouTube",
+   "page": "web_recette",
+   "parts": [
+    "prendre le titre de la recette",
+    "le chercher sur YouTube"
+   ],
+   "take": {
+    "kind": "title",
+    "value": "Gratin de courge aux noisettes"
+   },
+   "then": "des vidéos de la recette sont affichées",
+   "app": "YouTube"
+  },
+  {
+   "text": "copie ce que j'ai sélectionné et colle-le dans ma liste de courses dans Notes",
+   "page": "web_recette",
+   "parts": [
+    "copier la sélection",
+    "la coller dans la note liste de courses"
+   ],
+   "take": {
+    "kind": "selection",
+    "value": null
+   },
+   "then": "la sélection est dans la liste de courses",
+   "app": "Notes"
+  },
+  {
+   "text": "mets dans Plans l'adresse de la salle que Camille a envoyée",
+   "page": "msg_anniv",
+   "parts": [
+    "prendre l'adresse de la salle",
+    "la chercher dans Plans"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "12 allée des Peupliers, 31400 Toulouse"
+   },
+   "then": "l'adresse de la salle est affichée dans Plans",
+   "app": "Plans"
+  },
+  {
+   "text": "euh le digicode qui marche, garde-le moi dans une note",
+   "page": "msg_anniv",
+   "parts": [
+    "prendre le bon digicode",
+    "l'écrire dans une note"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "48B12"
+   },
+   "then": "une note contient le digicode",
+   "app": "Notes"
+  },
+  {
+   "text": "traduis le texte sélectionné dans DeepL",
+   "page": "web_article",
+   "parts": [
+    "prendre le texte sélectionné",
+    "le traduire dans DeepL"
+   ],
+   "take": {
+    "kind": "selection",
+    "value": null
+   },
+   "then": "la traduction est affichée dans DeepL",
+   "app": "DeepL"
+  },
+  {
+   "text": "fais un résumé de la page et après envoie-le par mail à Sacha",
+   "page": "web_article",
+   "parts": [
+    "résumer la page",
+    "envoyer le résumé par mail à Sacha"
+   ],
+   "take": {
+    "kind": "summary",
+    "value": null
+   },
+   "then": "un mail avec le résumé est adressé à Sacha",
+   "app": "Mail"
+  },
+  {
+   "text": "cherche sur Amazon le livre dont parle l'article",
+   "page": "web_article",
+   "parts": [
+    "prendre le titre du livre",
+    "le chercher sur Amazon"
+   ],
+   "take": {
+    "kind": "title",
+    "value": "Dormir en roulant"
+   },
+   "then": "le livre est recherché sur Amazon",
+   "app": "Amazon"
+  },
+  {
+   "text": "récupère le total du devis et mets-le dans Numbers",
+   "page": "pdf_devis",
+   "parts": [
+    "prendre le total TTC",
+    "l'écrire dans Numbers"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "5 330,00 €"
+   },
+   "then": "le total est écrit dans Numbers",
+   "app": "Numbers"
+  },
+  {
+   "text": "tu peux prendre l'adresse mail où renvoyer le devis et préparer un message dans Mail",
+   "page": "pdf_devis",
+   "parts": [
+    "prendre l'e-mail de retour du devis",
+    "préparer un message à cette adresse"
+   ],
+   "take": {
+    "kind": "email",
+    "value": "devis@cuisines-mirabelle.exemple.fr"
+   },
+   "then": "un message est prêt pour cette adresse",
+   "app": "Mail"
+  },
+  {
+   "text": "prends le nom du groupe et lance-le sur Spotify",
+   "page": "web_concert",
+   "parts": [
+    "prendre le nom du groupe",
+    "le lancer sur Spotify"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "Les Marées Basses"
+   },
+   "then": "la musique du groupe est lancée",
+   "app": "Spotify"
+  },
+  {
+   "text": "ouvre Notes, crée une nouvelle note et écris acheter du pain",
+   "page": "mail_resto",
+   "parts": [
+    "ouvrir Notes",
+    "créer une note",
+    "écrire « acheter du pain »"
+   ],
+   "take": null,
+   "then": "la note contient « acheter du pain »",
+   "app": "Notes"
+  },
+  {
+   "text": "archive ce mail puis ouvre le suivant",
+   "page": "mail_resto",
+   "parts": [
+    "archiver le mail",
+    "ouvrir le mail suivant"
+   ],
+   "take": null,
+   "then": "le mail suivant est ouvert",
+   "app": "Mail"
+  },
+  {
+   "text": "réponds merci c'est noté et envoie",
+   "page": "mail_resto",
+   "parts": [
+    "répondre « merci c'est noté »",
+    "envoyer"
+   ],
+   "take": null,
+   "then": "la réponse est envoyée",
+   "app": "Mail"
+  },
+  {
+   "text": "mets ce mail dans le dossier achats, ensuite retourne à la boîte de réception",
+   "page": "mail_colis",
+   "parts": [
+    "déplacer le mail dans achats",
+    "revenir à la boîte de réception"
+   ],
+   "take": null,
+   "then": "la boîte de réception est affichée",
+   "app": "Mail"
+  },
+  {
+   "text": "ferme Mail et ouvre Safari",
+   "page": "mail_colis",
+   "parts": [
+    "fermer Mail",
+    "ouvrir Safari"
+   ],
+   "take": null,
+   "then": "Safari est ouvert",
+   "app": "Safari"
+  },
+  {
+   "text": "va sur YouTube et cherche comment emballer un colis fragile",
+   "page": "mail_colis",
+   "parts": [
+    "aller sur YouTube",
+    "chercher « comment emballer un colis fragile »"
+   ],
+   "take": null,
+   "then": "les résultats sont affichés",
+   "app": "YouTube"
+  },
+  {
+   "text": "télécharge la facture et après ouvre le dossier téléchargements",
+   "page": "web_facture",
+   "parts": [
+    "télécharger la facture",
+    "ouvrir le dossier Téléchargements"
+   ],
+   "take": null,
+   "then": "le dossier Téléchargements est affiché",
+   "app": "Finder"
+  },
+  {
+   "text": "clique sur historique puis descends tout en bas",
+   "page": "web_facture",
+   "parts": [
+    "cliquer sur Historique",
+    "descendre en bas de la page"
+   ],
+   "take": null,
+   "then": "le bas de l'historique est affiché",
+   "app": "Safari"
+  },
+  {
+   "text": "ouvre un nouvel onglet, va sur le site des impôts",
+   "page": "web_facture",
+   "parts": [
+    "ouvrir un nouvel onglet",
+    "aller sur le site des impôts"
+   ],
+   "take": null,
+   "then": "le site des impôts est ouvert",
+   "app": "impots.gouv.fr"
+  },
+  {
+   "text": "épingle cette note et crée-en une autre qui s'appelle valise",
+   "page": "notes_voyage",
+   "parts": [
+    "épingler la note",
+    "créer une note « valise »"
+   ],
+   "take": null,
+   "then": "une note « valise » existe",
+   "app": "Notes"
+  },
+  {
+   "text": "ouvre météo puis cherche Lisbonne",
+   "page": "notes_voyage",
+   "parts": [
+    "ouvrir Météo",
+    "chercher Lisbonne"
+   ],
+   "take": null,
+   "then": "la météo de Lisbonne est affichée",
+   "app": "Météo"
+  },
+  {
+   "text": "tu peux ouvrir Calendrier et passer en vue mois",
+   "page": "notes_voyage",
+   "parts": [
+    "ouvrir Calendrier",
+    "passer en vue mois"
+   ],
+   "take": null,
+   "then": "le calendrier est en vue mois",
+   "app": "Calendrier"
+  },
+  {
+   "text": "va sur Google Maps, cherche l'aéroport d'Orly et lance l'itinéraire",
+   "page": "notes_voyage",
+   "parts": [
+    "aller sur Google Maps",
+    "chercher l'aéroport d'Orly",
+    "lancer l'itinéraire"
+   ],
+   "take": null,
+   "then": "l'itinéraire vers Orly est affiché",
+   "app": "Google Maps"
+  },
+  {
+   "text": "ajoute la page aux favoris et ferme l'onglet",
+   "page": "web_artisan",
+   "parts": [
+    "ajouter la page aux favoris",
+    "fermer l'onglet"
+   ],
+   "take": null,
+   "then": "l'onglet est fermé",
+   "app": "Chrome"
+  },
+  {
+   "text": "reviens en arrière et ouvre le deuxième résultat",
+   "page": "web_artisan",
+   "parts": [
+    "revenir en arrière",
+    "ouvrir le deuxième résultat"
+   ],
+   "take": null,
+   "then": "le deuxième résultat est ouvert",
+   "app": "Chrome"
+  },
+  {
+   "text": "ouvre Rappels et ajoute appeler le plombier demain matin",
+   "page": "web_artisan",
+   "parts": [
+    "ouvrir Rappels",
+    "ajouter « appeler le plombier » demain matin"
+   ],
+   "take": null,
+   "then": "le rappel est créé pour demain matin",
+   "app": "Rappels"
+  },
+  {
+   "text": "baisse le son, coupe les notifications et ouvre Zoom",
+   "page": "mail_reunion",
+   "parts": [
+    "baisser le son",
+    "couper les notifications",
+    "ouvrir Zoom"
+   ],
+   "take": null,
+   "then": "Zoom est ouvert, notifications coupées",
+   "app": "Zoom"
+  },
+  {
+   "text": "marque ce mail comme important et une fois que c'est fait ouvre Slack",
+   "page": "mail_reunion",
+   "parts": [
+    "marquer le mail comme important",
+    "ouvrir Slack"
+   ],
+   "take": null,
+   "then": "Slack est ouvert",
+   "app": "Slack"
+  },
+  {
+   "text": "j'aimerais que tu ouvres Keynote et que tu crées une nouvelle présentation",
+   "page": "mail_reunion",
+   "parts": [
+    "ouvrir Keynote",
+    "créer une présentation"
+   ],
+   "take": null,
+   "then": "une nouvelle présentation est ouverte",
+   "app": "Keynote"
+  },
+  {
+   "text": "ouvre Slack, va dans le canal général et écris bonjour tout le monde",
+   "page": "mail_reunion",
+   "parts": [
+    "ouvrir Slack",
+    "aller dans le canal général",
+    "écrire « bonjour tout le monde »"
+   ],
+   "take": null,
+   "then": "le message est écrit dans le canal général",
+   "app": "Slack"
+  },
+  {
+   "text": "mets l'annonce en favori puis passe à la suivante",
+   "page": "web_annonce",
+   "parts": [
+    "mettre l'annonce en favori",
+    "passer à l'annonce suivante"
+   ],
+   "take": null,
+   "then": "l'annonce suivante est affichée",
+   "app": "Safari"
+  },
+  {
+   "text": "ouvre leboncoin dans un nouvel onglet et cherche canapé d'angle",
+   "page": "web_annonce",
+   "parts": [
+    "ouvrir leboncoin dans un nouvel onglet",
+    "chercher « canapé d'angle »"
+   ],
+   "take": null,
+   "then": "les résultats sont affichés",
+   "app": "leboncoin"
+  },
+  {
+   "text": "fais une capture d'écran et ensuite ouvre la dans Aperçu",
+   "page": "web_annonce",
+   "parts": [
+    "faire une capture d'écran",
+    "l'ouvrir dans Aperçu"
+   ],
+   "take": null,
+   "then": "la capture est ouverte dans Aperçu",
+   "app": "Aperçu"
+  },
+  {
+   "text": "imprime la recette, après ferme la fenêtre",
+   "page": "web_recette",
+   "parts": [
+    "imprimer la recette",
+    "fermer la fenêtre"
+   ],
+   "take": null,
+   "then": "la recette est imprimée, la fenêtre fermée",
+   "app": "Safari"
+  },
+  {
+   "text": "lance un minuteur de 45 minutes et mets de la musique",
+   "page": "web_recette",
+   "parts": [
+    "lancer un minuteur de 45 minutes",
+    "mettre de la musique"
+   ],
+   "take": null,
+   "then": "le minuteur tourne et la musique joue",
+   "app": "Musique"
+  },
+  {
+   "text": "ouvre Rappels, va dans la liste courses, ajoute crème fraîche",
+   "page": "web_recette",
+   "parts": [
+    "ouvrir Rappels",
+    "ouvrir la liste courses",
+    "ajouter « crème fraîche »"
+   ],
+   "take": null,
+   "then": "« crème fraîche » est dans la liste courses",
+   "app": "Rappels"
+  },
+  {
+   "text": "réponds ok pour moi puis ouvre Calendrier",
+   "page": "msg_anniv",
+   "parts": [
+    "répondre « ok pour moi »",
+    "ouvrir Calendrier"
+   ],
+   "take": null,
+   "then": "Calendrier est ouvert",
+   "app": "Calendrier"
+  },
+  {
+   "text": "mets la conversation en silencieux et reviens sur Safari",
+   "page": "msg_anniv",
+   "parts": [
+    "mettre la conversation en silencieux",
+    "revenir sur Safari"
+   ],
+   "take": null,
+   "then": "Safari est au premier plan",
+   "app": "Safari"
+  },
+  {
+   "text": "passe en mode lecteur et agrandis le texte",
+   "page": "web_article",
+   "parts": [
+    "passer en mode lecteur",
+    "agrandir le texte"
+   ],
+   "take": null,
+   "then": "l'article est en mode lecteur, texte agrandi",
+   "app": "Chrome"
+  },
+  {
+   "text": "euh ouvre Spotify et heu lance ma playlist du matin",
+   "page": "web_article",
+   "parts": [
+    "ouvrir Spotify",
+    "lancer la playlist du matin"
+   ],
+   "take": null,
+   "then": "la playlist du matin joue",
+   "app": "Spotify"
+  },
+  {
+   "text": "fait pivoter la page puis enregistre le document",
+   "page": "pdf_devis",
+   "parts": [
+    "faire pivoter la page",
+    "enregistrer le document"
+   ],
+   "take": null,
+   "then": "le document pivoté est enregistré",
+   "app": "Aperçu"
+  },
+  {
+   "text": "ouvre le Finder, crée un dossier et appelle-le travaux cuisine",
+   "page": "pdf_devis",
+   "parts": [
+    "ouvrir le Finder",
+    "créer un dossier",
+    "le nommer « travaux cuisine »"
+   ],
+   "take": null,
+   "then": "un dossier « travaux cuisine » existe",
+   "app": "Finder"
+  },
+  {
+   "text": "clique sur réserver et choisis deux places en fosse",
+   "page": "web_concert",
+   "parts": [
+    "cliquer sur Réserver",
+    "choisir deux places en fosse"
+   ],
+   "take": null,
+   "then": "deux places en fosse sont choisies",
+   "app": "Safari"
+  },
+  {
+   "text": "avant de fermer l'onglet, ajoute la page à la liste de lecture",
+   "page": "web_concert",
+   "parts": [
+    "ajouter la page à la liste de lecture",
+    "fermer l'onglet"
+   ],
+   "take": null,
+   "then": "la page est dans la liste de lecture, l'onglet fermé",
+   "app": "Safari"
+  },
+  {
+   "text": "écris j'arrive vers 19h et je ramène les boissons",
+   "page": "msg_anniv",
+   "parts": [
+    "écrire « j'arrive vers 19h et je ramène les boissons »"
+   ],
+   "take": null,
+   "then": "le texte entier est écrit",
+   "app": "Messages"
+  },
+  {
+   "text": "réponds on passe chercher le gâteau puis on vient directement",
+   "page": "msg_anniv",
+   "parts": [
+    "répondre « on passe chercher le gâteau puis on vient directement »"
+   ],
+   "take": null,
+   "then": "la réponse entière est écrite",
+   "app": "Messages"
+  },
+  {
+   "text": "dis-leur que je relis le dossier et que j'envoie mes remarques après",
+   "page": "mail_reunion",
+   "parts": [
+    "répondre que je relis le dossier et que j'envoie mes remarques après"
+   ],
+   "take": null,
+   "then": "une seule réponse contient tout le message",
+   "app": "Mail"
+  },
+  {
+   "text": "c'est quand la réservation et on est combien",
+   "page": "mail_resto",
+   "parts": [
+    "dire la date de réservation et le nombre de personnes"
+   ],
+   "take": null,
+   "then": "la réponse est donnée",
+   "app": null
+  },
+  {
+   "text": "il faut mettre quoi après la crème et l'ail ?",
+   "page": "web_recette",
+   "parts": [
+    "dire ce qui vient après la crème et l'ail"
+   ],
+   "take": null,
+   "then": "la réponse est donnée",
+   "app": null
+  },
+  {
+   "text": "cherche une recette avec du poulet et des champignons",
+   "page": "web_recette",
+   "parts": [
+    "chercher une recette avec du poulet et des champignons"
+   ],
+   "take": null,
+   "then": "les résultats sont affichés",
+   "app": null
+  },
+  {
+   "text": "ajoute à la fin de la note prendre le tram, ensuite visiter Belém et manger des pastéis",
+   "page": "notes_voyage",
+   "parts": [
+    "ajouter « prendre le tram, ensuite visiter Belém et manger des pastéis »"
+   ],
+   "take": null,
+   "then": "la phrase entière est à la fin de la note",
+   "app": "Notes"
+  },
+  {
+   "text": "mets la fenêtre à gauche et en grand sur la moitié de l'écran",
+   "page": "web_article",
+   "parts": [
+    "placer la fenêtre sur la moitié gauche"
+   ],
+   "take": null,
+   "then": "la fenêtre occupe la moitié gauche",
+   "app": "Chrome"
+  },
+  {
+   "text": "cherche Simon et Garfunkel sur Spotify",
+   "page": "web_concert",
+   "parts": [
+    "chercher « Simon et Garfunkel » sur Spotify"
+   ],
+   "take": null,
+   "then": "les résultats sont affichés",
+   "app": "Spotify"
+  },
+  {
+   "text": "est-ce que la pose est comprise dans le total et c'est valable jusqu'à quand",
+   "page": "pdf_devis",
+   "parts": [
+    "dire si la pose est comprise et la date de validité"
+   ],
+   "take": null,
+   "then": "la réponse est donnée",
+   "app": null
+  },
+  {
+   "text": "tape dans le message bonjour, je suis intéressé et je peux visiter samedi, puis dimanche si besoin",
+   "page": "web_annonce",
+   "parts": [
+    "écrire « bonjour, je suis intéressé et je peux visiter samedi, puis dimanche si besoin »"
+   ],
+   "take": null,
+   "then": "le texte entier est dans le message",
+   "app": "Safari"
+  },
+  {
+   "text": "rappelle-moi demain de passer au tabac et de prendre ma carte d'identité",
+   "page": "mail_colis",
+   "parts": [
+    "créer un rappel demain « passer au tabac et prendre ma carte d'identité »"
+   ],
+   "take": null,
+   "then": "un seul rappel est créé",
+   "app": "Rappels"
+  }
+ ]
+}

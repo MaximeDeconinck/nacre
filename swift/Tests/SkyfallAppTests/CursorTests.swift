@@ -43,17 +43,17 @@ import SkyfallSession
         func tag() -> String? {
             PointerPreviewView.content(of: snapshot).map { CursorWords(action: $0.action, phase: $0.phase).tag }
         }
-        #expect(tag() == "Click New Folder")
+        #expect(tag() == "Cliquer sur New Folder")
         snapshot.apply(.performing(action(.click, label: "New Folder")))
-        #expect(tag() == "Clicking")
+        #expect(tag() == "Je clique")
         // The next step waits for a yes.
         snapshot.apply(.confirmRequest)
-        #expect(tag() == "Click New Folder")
+        #expect(tag() == "Cliquer sur New Folder")
         snapshot.apply(.confirmResolved)
         snapshot.apply(.performing(action(.type, text: "Finance")))
-        #expect(tag() == "Typing")
+        #expect(tag() == "J’écris")
         snapshot.apply(.responseDone(.completed))
-        #expect(tag() == "Typed")
+        #expect(tag() == "Écrit")
     }
 
     @Test("A stopped request takes the cursor away; an action only shown keeps it")
@@ -74,8 +74,8 @@ import SkyfallSession
         let click = action(.click, label: "New Folder")
         #expect(CursorWords(action: click, phase: .proposed).chip == "New Folder")
         #expect(CursorWords(action: click, phase: .performing).chip == nil)
-        #expect(CursorWords(action: action(.point), phase: .proposed).tag == "Look here")
-        #expect(CursorWords(action: action(.scroll), phase: .performing).tag == "Scrolling down")
+        #expect(CursorWords(action: action(.point), phase: .proposed).tag == "Regarde ici")
+        #expect(CursorWords(action: action(.scroll), phase: .performing).tag == "Je défile vers le bas")
     }
 
     @Test("The words stay on the screen at its right and bottom edges")

@@ -10,7 +10,7 @@ import Testing
         var snapshot = SessionSnapshot()
         snapshot.apply(.error("voice stack unavailable"))
         VoiceHealth().process(.error("voice stack unavailable"), snapshot: &snapshot, modelsRoot: root)
-        #expect(snapshot.statusText?.contains("not installed") == true)
+        #expect(snapshot.statusText?.contains("à installer") == true)
         VoiceHealth.clearMissing(&snapshot)
         #expect(snapshot.statusText == nil)
         #expect(!snapshot.statusIsError)
@@ -20,6 +20,24 @@ import Testing
         #expect(snapshot.statusIsError)
     }
 
+    @Test("Only a dead microphone is reported, not a key that is up")
+    func silence() {
+        func status(level: Double) -> String? {
+            var snapshot = SessionSnapshot()
+            snapshot.apply(.state(.listening))
+            let (health, start) = (VoiceHealth(), Date())
+            for second in 0..<6 {
+                health.process(
+                    .inputLevel(level), snapshot: &snapshot, modelsRoot: URL(fileURLWithPath: "/"),
+                    now: start.addingTimeInterval(Double(second))
+                )
+            }
+            return snapshot.statusText
+        }
+        #expect(status(level: 0)?.hasPrefix("Pas de son") == true)
+        #expect(status(level: RealSession.unheardLevel) == nil)
+    }
+
     @Test("Voice that did not start for want of models says which, and that opens the bar")
     func missingModelsOpenTheBar() {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("none-\(UUID().uuidString)")
@@ -27,7 +45,7 @@ import Testing
         var snapshot = SessionSnapshot()
         snapshot.apply(failed)
         VoiceHealth().process(failed, snapshot: &snapshot, modelsRoot: root)
-        #expect(snapshot.statusText?.contains("not installed") == true)
+        #expect(snapshot.statusText?.contains("à installer") == true)
         #expect(snapshot.isAttending(wakes: true))
         VoiceHealth.clearMissing(&snapshot)
         #expect(!snapshot.isAttending(wakes: true))
@@ -53,7 +71,7 @@ import Testing
         hear(at: start.addingTimeInterval(3.5))
         #expect(snapshot.statusText == "Failed")
         hear(at: start.addingTimeInterval(5))
-        #expect(snapshot.statusText?.hasPrefix("No sound") == true)
+        #expect(snapshot.statusText?.hasPrefix("Pas de son") == true)
         #expect(snapshot.isAttending(wakes: true))
     }
 

@@ -1,0 +1,57 @@
+# Safari, article de presse locale fictif, 1440x900 points.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Safari|30|0|60|24
+AXMenuBarItem|Fichier|96|0|68|24
+AXMenuBarItem|Édition|170|0|68|24
+AXMenuBarItem|Présentation|244|0|108|24
+AXMenuBarItem|Historique|358|0|92|24
+AXMenuBarItem|Signets|456|0|68|24
+AXMenuBarItem|Fenêtre|530|0|68|24
+AXMenuBarItem|Aide|604|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils de Safari
+AXButton|Afficher la barre latérale|120|54|28|28
+AXButton|Précédent|160|54|28|28
+AXButton|Suivant|192|54|28|28
+AXTextField|Adresse et recherche|420|54|600|28
+AXButton|Actualiser cette page|1024|54|28|28
+AXButton|Nouvel onglet|1390|54|28|28
+# Onglets
+AXButton|Le pont de Brévigny rouvrira en avril – La Gazette du Vallon|20|86|690|24
+AXButton|Programme du ciné-club|714|86|690|24
+# Navigation du site
+AXLink|À la une|40|118|76|22
+AXLink|Vallée|130|118|60|22
+AXLink|Sports|204|118|60|22
+AXLink|Culture|278|118|68|22
+AXLink|Annonces|360|118|76|22
+AXLink|S’abonner|450|118|84|22
+# Texte
+AXHeading|Le pont de Brévigny rouvrira avec quatre mois de retard|40|150|900|22
+AXStaticText|Par Lucie Montbazard, publié le 9 décembre 2025 à 17 h 40|40|176|900|19
+AXStaticText|Fermé à la circulation depuis le 3 mars 2025, le pont de Brévigny ne rouvrira pas le 15 décembre comme annoncé. Le département a fixé mardi une nouvelle date : le 18 avril 2026, si la météo ne s’en mêle pas.|40|199|900|36
+AXHeading|Des piles plus abîmées que prévu|40|239|900|22
+AXStaticText|En cause, l’état de deux des cinq piles de l’ouvrage, construit en 1931. « Les plongeurs ont découvert des fissures invisibles depuis la berge. Nous ne pouvions pas rouvrir sans les traiter », explique Rémi Castagnol, vice-président du département chargé des routes.|40|265|900|36
+AXStaticText|Ces réparations alourdissent la facture. Estimé à 2,4 millions d’euros au lancement du chantier, le coût atteint désormais 3,1 millions d’euros. Le département prend en charge 70 % de la somme, la région le reste. Aucune participation ne sera demandée à la commune.|40|305|900|36
+AXHeading|Un détour qui pèse sur le quotidien|40|345|900|22
+AXStaticText|Avant la fermeture, 6 200 véhicules empruntaient le pont chaque jour. Les voitures doivent aujourd’hui passer par Saint-Loup-des-Aulnes, soit un détour de 14 kilomètres. Pour les poids lourds, interdits sur cette petite route, l’itinéraire conseillé s’allonge de 32 kilomètres.|40|371|900|53
+AXStaticText|La maire de Brévigny, Odile Ferrandeau, ne cache pas son agacement. « On nous avait promis un Noël avec le pont. Les commerçants ont fait des efforts, ils ont besoin de visibilité », dit-elle. Au restaurant Le Bief, le patron, Yvon Tressac, évalue la baisse de ses couverts du midi à 30 %.|40|428|900|53
+AXStaticText|Une navette gratuite relie les deux rives depuis septembre. Elle passe toutes les 20 minutes en semaine et toutes les 40 minutes le samedi, de 6 h 30 à 20 h. Elle ne circule pas le dimanche. Le département s’est engagé à la maintenir jusqu’à la fin des travaux.|40|485|900|36
+AXHeading|Les piétons d’abord|40|525|900|22
+AXStaticText|Seule bonne nouvelle, la passerelle provisoire réservée aux piétons et aux cyclistes ouvrira dès le 2 février. Longue de 85 mètres, elle sera démontée après la réouverture du pont.|40|551|900|36
+AXStaticText|Une réunion publique se tiendra le jeudi 15 janvier à 19 h, à la salle des fêtes de Brévigny. Le calendrier détaillé du chantier y sera présenté aux habitants.|40|591|900|36
+# Texte
+AXHeading|À lire aussi|980|150|400|22
+AXLink|Crue de la Sorne : les digues ont tenu|980|176|400|22
+AXLink|Le marché couvert fête ses cent ans|980|202|400|22
+AXLink|Handball : Brévigny s’incline d’un but|980|228|400|22
+AXLink|La médiathèque cherche des bénévoles|980|254|400|22
+AXHeading|Les plus lus|980|280|400|22
+AXLink|Trois idées de balade sous la neige|980|306|400|22
+AXLink|Un renard s’invite à l’école|980|332|400|22
+AXButton|Partager l’article|980|420|160|28
+AXButton|Commenter|1150|420|120|28

@@ -14,6 +14,10 @@ public struct UILanguage: RawRepresentable, Hashable, Sendable {
 
     public static let english = UILanguage(rawValue: "en")
     public static let simplifiedChinese = UILanguage(rawValue: "zh-Hans")
+    public static let french = UILanguage(rawValue: "fr")
+    /// The ones Nacre itself is written in; the others come from Skyfall and
+    /// know nothing of what was added.
+    public static let spoken: [UILanguage] = [.french, .english]
 
     /// All localizations bundled in `SkyfallL10n`, with English first and the
     /// remaining localizations sorted stably by identifier.

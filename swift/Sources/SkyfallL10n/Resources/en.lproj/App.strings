@@ -1,14 +1,14 @@
 // Menu bar
-"menu.toggleBar" = "Show/Hide bar";
-"menu.reset" = "Reset HUD position";
-"menu.policy" = "When Skyfall finds an action";
+"menu.toggleBar" = "Show or hide the bar";
+"menu.reset" = "Put the bar back in place";
+"menu.policy" = "When Nacre finds an action";
 "menu.history" = "History…";
 "menu.settings" = "Settings…";
 "menu.checkUpdates" = "Check for Updates…";
 "menu.updateTo" = "Update to %@…";
 "menu.newModel" = "Update Model to %@…";
 "menu.working" = "Working for %@";
-"menu.quit" = "Quit";
+"menu.quit" = "Quit Nacre";
 
 // App permissions
 "policy.ask" = "Ask for each app";
@@ -16,9 +16,9 @@
 "policy.always" = "Allow in all apps";
 "policy.neverAsk" = "Never ask, not even before sending or deleting";
 "policy.neverTitle" = "Turn off every confirmation?";
-"policy.neverDetail" = "Skyfall will send, delete, buy and close things in any app without asking first. If it mishears you or picks the wrong button, you may not be able to undo it.\n\nMove the mouse or press a key to pause it. ⇧⌘Esc stops it.";
+"policy.neverDetail" = "Nacre will send, delete, buy and close things in any app without asking first. If it mishears you or picks the wrong button, you may not be able to undo it.\n\nMove the mouse or press a key to pause it. ⇧⌘Esc stops it.";
 "policy.neverButton" = "Never Ask";
-"policy.allTitle" = "Let Skyfall act in all apps?";
+"policy.allTitle" = "Let Nacre act in all apps?";
 "policy.allDetail" = "It will click and type without asking about each app. It still asks before sending, deleting or buying.\n\nMove the mouse or press a key to pause it. ⇧⌘Esc stops it.";
 "policy.allButton" = "Allow in All Apps";
 
@@ -27,15 +27,15 @@
 "voice.parakeet" = "Parakeet speech model";
 "voice.qwen3ASR" = "Qwen3-ASR speech model";
 "voice.detector" = "voice detector";
-"voice.missing" = "Voice off: %@ not installed. Download in Settings › Models";
+"voice.missing" = "Voice off: %@ to install. Download it in Settings › Models";
 "voice.microphone" = "the microphone";
 "voice.lidClosed" = "No sound: %@ is off with the lid closed. Choose another one in Settings › Voice.";
 "voice.silence" = "No sound from %@. Check it in Settings › Voice.";
 
 // Another copy
-"copy.title" = "Skyfall is already running";
-"copy.running" = "Skyfall is already running.";
-"copy.runningFrom" = "Skyfall is already running from %@.";
+"copy.title" = "Nacre is already running";
+"copy.running" = "Nacre is already running.";
+"copy.runningFrom" = "Nacre is already running from %@.";
 "copy.detail" = "To use this copy, first quit the other one from the menu bar.";
 "copy.detailFrom" = "It runs from %@. To use this copy, first quit the other one from the menu bar.";
 
@@ -51,7 +51,7 @@
 "sample.pizza" = "pizza";
 "snapshot.languageUsage" = "--snapshot-language requires one of: %@";
 "snapshot.failed" = "snapshots failed: %@";
-"sample.request" = "Put the Q3 receipts in a folder named Finance";
+"sample.request" = "Put the third quarter receipts in a Finance folder";
 "sample.desktop" = "Desktop";
 "sample.weather" = "Weather forecast";
 "sample.weatherLower" = "weather forecast";

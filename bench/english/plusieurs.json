@@ -1,0 +1,198 @@
+[
+ {
+  "id": "hotels",
+  "split": "dev",
+  "pages": [
+   {
+    "name": "The Bridge Hotel",
+    "text": "The Bridge Hotel\nHome | Rooms | Contact\nMicklegate, York\n8.4 / 10 from 1,203 reviews\nDouble room, 14 to 16 February\n£98 per night\nBreakfast £12 per person\n0.4 miles from the station\nParking: £15 a day\nFree cancellation until the day before\nBook now"
+   },
+   {
+    "name": "Minster Rooms",
+    "text": "Minster Rooms\nHome | Rooms | Contact\nPetergate, York\n9.1 / 10 from 640 reviews\nDouble room, 14 to 16 February\n£124 per night\nBreakfast included\n0.9 miles from the station\nNo parking\nFree cancellation up to 48 hours before\nBook now"
+   },
+   {
+    "name": "Ouse View",
+    "text": "Ouse View\nHome | Rooms | Contact\nSkeldergate, York\n7.9 / 10 from 312 reviews\nDouble room, 14 to 16 February\n£79 per night\nBreakfast £9 per person\n0.6 miles from the station\nNon-refundable\nBook now"
+   },
+   {
+    "name": "The Old Grain Store",
+    "text": "The Old Grain Store\nHome | Rooms | Contact\nWalmgate, York\n8.8 / 10 from 951 reviews\nDouble room, 14 to 16 February\n£109 per night\nBreakfast included\n1.2 miles from the station\nFree parking\nFree cancellation until the day before\nBook now"
+   }
+  ],
+  "items": [
+   {
+    "ask": "which of these hotels is the cheapest",
+    "must": "^Ouse View"
+   },
+   {
+    "ask": "which one is closest to the station",
+    "must": "^The Bridge Hotel"
+   },
+   {
+    "ask": "which has the best rating",
+    "must": "^Minster Rooms"
+   },
+   {
+    "ask": "is there one that includes breakfast?",
+    "must": "(Minster.*Grain|2 of 4|Grain.*Minster)"
+   },
+   {
+    "ask": "is there one you can't cancel",
+    "must": "Ouse View"
+   },
+   {
+    "ask": "do any of them have free parking?",
+    "must": "^.{0,60}Old Grain Store"
+   },
+   {
+    "ask": "compare my open tabs",
+    "must": "Ouse View.*£79.*Cheapest: Ouse View"
+   },
+   {
+    "ask": "compare these hotels in my tabs by price and rating",
+    "must": "£79.*£98.*Best rated: Minster"
+   }
+  ]
+ },
+ {
+  "id": "roof",
+  "split": "dev",
+  "pages": [
+   {
+    "name": "Marchmont Roofing",
+    "text": "Marchmont Roofing\nQUOTATION 2026-88, 4 November 2026\nNew roof, 82 m2\nTotal excluding VAT £7,583.33\nVAT at 20% £1,516.67\nTotal including VAT £9,100.00\nTime on site: 3 weeks\nInsurance-backed guarantee: 10 years\nDeposit with order: 30%"
+   },
+   {
+    "name": "Loxley Roofers",
+    "text": "Loxley Roofers\n7 November 2026\nQuote no. 412 for the roof at 8 Harbour Road\nTotal £7,840.00\nWork will take 12 days\nAll work guaranteed for 10 years\nPayment on completion"
+   },
+   {
+    "name": "The Roof Craftsmen",
+    "text": "The Roof Craftsmen\nPrice proposal, 10 November 2026\nAll works £8,420.00 including VAT\nWe expect the job to take 2 weeks.\nPayment on completion.\nOffer valid until 31 January 2027"
+   }
+  ],
+  "items": [
+   {
+    "ask": "do any of them ask for a deposit?",
+    "must": "Marchmont"
+   },
+   {
+    "ask": "what do they say about payment?",
+    "must": "completion"
+   },
+   {
+    "ask": "who offers a guarantee?",
+    "must": "Marchmont.*Loxley"
+   }
+  ]
+ },
+ {
+  "id": "laptops",
+  "split": "final",
+  "pages": [
+   {
+    "name": "Aldo 14",
+    "text": "Hartwell Computers\nAldo 14 laptop\n4.6 out of 5 (212 reviews)\nWas $1,099.00\n$949.00\n14-inch screen, 16 GB memory, 512 GB storage\nWeight: 3.1 lbs\nBattery life: up to 14 hours\n2-year warranty\nFree shipping\nAdd to cart"
+   },
+   {
+    "name": "Corvid Book 13",
+    "text": "Tolley's Electronics\nCorvid Book 13\n4.2 out of 5 (98 reviews)\n$799.00\n13-inch screen, 8 GB memory, 256 GB storage\nWeight: 2.7 lbs\nBattery life: up to 11 hours\n1-year warranty\nShipping $12.00\nAdd to cart"
+   },
+   {
+    "name": "Nimbus Slim 14",
+    "text": "Hartwell Computers\nNimbus Slim 14\n4.8 out of 5 (41 reviews)\n$1,249.00\n14-inch screen, 32 GB memory, 1 TB storage\nWeight: 2.4 lbs\nBattery life: up to 18 hours\n3-year warranty\nFree shipping\nAdd to cart"
+   }
+  ],
+  "items": [
+   {
+    "ask": "which one is the lightest?",
+    "must": "^Nimbus"
+   },
+   {
+    "ask": "which laptop has the longest battery life",
+    "must": "^Nimbus"
+   },
+   {
+    "ask": "which one is the most expensive?",
+    "must": "^Nimbus"
+   },
+   {
+    "ask": "what's the cheapest of them",
+    "must": "^Corvid"
+   },
+   {
+    "ask": "which has the longest warranty",
+    "must": "^Nimbus"
+   },
+   {
+    "ask": "do they all have free shipping?",
+    "must": "(2 of 3|Aldo.*Nimbus)"
+   },
+   {
+    "ask": "make a table of these pages with the price and the weight",
+    "must": "799.*949.*1,249"
+   }
+  ]
+ },
+ {
+  "id": "flats",
+  "split": "final",
+  "pages": [
+   {
+    "name": "814 Maple Street",
+    "text": "814 Maple Street, Apt 2B\nGerman Village, Columbus\n$1,190 per month\n1 bed, 1 bath, 640 sq ft\nCats welcome, no dogs\nAvailable February 1\nLaundry in the building\nContact the landlord"
+   },
+   {
+    "name": "27 Summit Street",
+    "text": "27 Summit Street\nClintonville, Columbus\n$980 per month\n1 bed, 1 bath, 580 sq ft\nNo pets\nAvailable now\nLaundry hookups\nContact the landlord"
+   }
+  ],
+  "items": [
+   {
+    "ask": "which one is bigger?",
+    "must": "^814"
+   },
+   {
+    "ask": "how much cheaper is Summit Street",
+    "must": "210"
+   },
+   {
+    "ask": "which one takes cats?",
+    "must": "814 Maple"
+   },
+   {
+    "ask": "compare them",
+    "must": "980.*1,190"
+   }
+  ]
+ },
+ {
+  "id": "mixed",
+  "split": "final",
+  "pages": [
+   {
+    "name": "Aldo 14",
+    "text": "Hartwell Computers\nAldo 14 laptop\n4.6 out of 5 (212 reviews)\nWas $1,099.00\n$949.00\n14-inch screen, 16 GB memory, 512 GB storage\nWeight: 3.1 lbs\nBattery life: up to 14 hours\n2-year warranty\nFree shipping\nAdd to cart"
+   },
+   {
+    "name": "Corvid Book 13",
+    "text": "Tolley's Electronics\nCorvid Book 13\n4.2 out of 5 (98 reviews)\n$799.00\n13-inch screen, 8 GB memory, 256 GB storage\nWeight: 2.7 lbs\nBattery life: up to 11 hours\n1-year warranty\nShipping $12.00\nAdd to cart"
+   },
+   {
+    "name": "Inbox",
+    "text": "Inbox (3)\nMail\nKaren: lunch on Friday?\nBrightwell Energy: your bill is ready\nCompose\nDrafts 2\nSent\nSpam\nLabels: home, work\nStorage 4.1 GB of 15 GB used"
+   },
+   {
+    "name": "Weather in York",
+    "text": "Weather in York\nToday 14 °C, light rain\nTomorrow 16 °C\nWind 12 mph\nSunrise 7:12\nHourly forecast\n10-day forecast"
+   }
+  ],
+  "items": [
+   {
+    "ask": "compare my open tabs",
+    "must": "^(?!.*(?:Inbox|Weather)).*799.*949"
+   }
+  ]
+ }
+]

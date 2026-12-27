@@ -87,7 +87,9 @@ public func isHighRisk(_ element: Element) -> Bool {
         if element.role == "AXMenuBarItem", isInMenuExtras(x: element.x, on: REFERENCE_DISPLAY) { return true }
         if isInDock(y: element.y, on: REFERENCE_DISPLAY) { return true }
     }
-    return namesTrash(element.label) || Language.namesRiskyAct(element.label)
+    // The Trash window's own button says only "Empty".
+    if ["empty", "vider", "tout vider", "empty all"].contains(French.plain(element.label).joined(separator: " ")) { return true }
+    return namesTrash(element.label) || Language.namesRiskyAct(French.withoutFalseRisks(element.label)) || French.isRisky(label: element.label)
 }
 
 /// True when the request names the element: a shared content word, the same
@@ -97,7 +99,7 @@ public func requestNamesElement(task: String, element: Element) -> Bool {
     let taskWords = Set(words(task))
     let labelWords = words(element.label)
     for word in labelWords where word.count >= 3 && taskWords.contains(word) { return true }
-    if Language.nameSameAct(request: task, label: element.label) { return true }
+    if Language.nameSameAct(request: task, label: element.label) || French.sameVerb(task: task, label: element.label) { return true }
     if let app = AppIndex.shared.resolve(element.label).singleApp {
         let appWords = Set(words(app.name))
         for word in appWords where word.count >= 3 && taskWords.contains(word) { return true }
@@ -112,13 +114,13 @@ public func requestNamesElement(task: String, element: Element) -> Bool {
 
 /// Nouns that name something visible but not in the accessibility tree:
 /// a click miss on these grounds with vision instead of asking.
-public let VISIBLE_TARGET_NOUNS: Set<String> = [
+public let VISIBLE_TARGET_NOUNS: Set<String> = French.visibleNouns.union([
     "photo", "picture", "image", "icon", "banner", "video", "thumbnail",
     "avatar", "wallpaper", "logo", "screenshot", "chart", "graph", "button",
     // Menu bar items often carry no AX label at all (the Apple menu), so
     // vision grounding is the only way to click them.
     "menu",
-]
+])
 
 /// True when the request's object is something only vision can see.
 public func namesVisibleTarget(_ task: String) -> Bool {
@@ -148,14 +150,15 @@ public func isUnaskedChange(task: String, element: Element) -> Bool {
     }
     // "Don't Allow" and "Not Now" change nothing.
     if Language.any(\.refuses, in: element.label) { return false }
-    return Language.makesUnaskedChange(label: element.label, request: task)
+    return Language.makesUnaskedChange(label: element.label, request: task) || French.isUnaskedChange(task: task, label: element.label)
 }
 
 /// True when a dialog says that agreeing does something that cannot be taken
 /// back.
 func isRiskyDialog(_ text: String?) -> Bool {
     guard let text else { return false }
-    return Language.any(\.dialogRisks, in: text)
+    let plain = " " + French.plain(text).joined(separator: " ") + " "
+    return Language.any(\.dialogRisks, in: text) || French.dialogRisks.contains { plain.contains(" \($0) ") }
 }
 
 /// True for the button that agrees to such a dialog: its own label may be
@@ -163,7 +166,7 @@ func isRiskyDialog(_ text: String?) -> Bool {
 public func agreesToRiskyDialog(_ element: Element) -> Bool {
     guard element.role == "AXButton", !words(element.label).isEmpty else { return false }
     // "Don't Save" is the one refusal that loses something.
-    guard Language.any(\.losesWork, in: element.label) || !Language.any(\.backsOut, in: element.label)
+    guard Language.any(\.losesWork, in: element.label) || !(Language.any(\.backsOut, in: element.label) || French.backsOut(element.label))
     else { return false }
     return isRiskyDialog(element.dialog)
 }
@@ -175,6 +178,18 @@ public func needsConfirmationAction(
     focused: FocusedField? = nil, displays: [DisplayGeometry]? = nil,
     dialog: @autoclosure () -> String? = nil
 ) -> Bool {
+    // "Rappelle-moi d'acheter du pain" buys nothing: these are only written
+    // down, in an app where nothing is sent.
+    if Everyday.writesDown(task), ["rappels", "reminders", "notes", "calendrier", "calendar"].contains(frontAppName?.lowercased() ?? "") {
+        switch action {
+        case .type(let text, _) where !isDeniedTypedText(text): return false
+        case .press(let combo) where combo.modifiers.isEmpty && ["return", "escape", "down"].contains(combo.key) && !isRiskyDialog(dialog()): return false
+        case .press(let combo) where combo == KeyCombo(machine: "cmd+n"): return false
+        default: break
+        }
+    }
+    // A stopwatch set back to zero loses nothing.
+    if ["horloge", "clock"].contains(frontAppName?.lowercased() ?? ""), French.plain(task).joined(separator: " ").contains("a zero") { return false }
     switch action {
     case .click(let element, _, _):
         return needsConfirmation(task: task, label: element.label)
@@ -182,6 +197,7 @@ public func needsConfirmationAction(
             || isRiskyControl(element)
             || isUnaskedChange(task: task, element: element)
             || agreesToRiskyDialog(element)
+            || reachesOthers(element, app: frontAppName)
     case .clickPoint(let x, let y, let target):
         if needsConfirmation(task: task, label: target) || isRiskyTarget(target) { return true }
         return isDockOrMenuExtra(x: x, y: y, displays: displays ?? activeDisplays())
@@ -194,10 +210,25 @@ public func needsConfirmationAction(
         if isDeniedTypedText(text) { return true }
         if isTerminalApp(frontAppName, bundleId: bundleId) { return true }
         return needsConfirmation(task: task, label: into?.label ?? "")
-    case .point, .highlight, .openURL:
+    case .openURL(let url, _):
+        return MacControl(address: url)?.needsYes == true
+    case .point, .highlight, .annotate:
         return false
     default:
         return false
+    }
+}
+
+/// Short names that are harmless elsewhere: "Terminer" closes a list, but in a
+/// call it hangs up, and "Accepter" in a calendar answers whoever invited.
+func reachesOthers(_ element: Element, app: String?) -> Bool {
+    let label = element.label.lowercased()
+    switch app {
+    case "FaceTime", "Téléphone", "Phone", "zoom.us", "Zoom", "Microsoft Teams", "Webex":
+        return ["terminer", "raccrocher", "quitter", "end", "leave", "hang up"].contains(label)
+    case "Calendrier", "Calendar", "Mail", "Microsoft Outlook":
+        return ["accepter", "refuser", "décliner", "peut-être", "accept", "decline", "maybe"].contains(label)
+    default: return false
     }
 }
 
@@ -213,7 +244,8 @@ public func needsConfirmationPress(
         if key == "q" { return true }
         if key == "w" {
             if isTerminalApp(frontAppName, bundleId: bundleId) { return true }
-            return true
+            // They just said so, an unsaved document asks by itself, and a tab comes back.
+            return !Everyday.asksToClose(task)
         }
         if key == "delete" { return true }
         if key == "escape" && others.contains("option") { return true }
@@ -226,6 +258,7 @@ public func needsConfirmationPress(
         let spoken = task.lowercased()
         if spoken.contains("press enter") || spoken.contains("press return")
             || spoken.contains("hit enter") || spoken.contains("hit return")
+            || French.asksForReturn(task)
         {
             return false
         }
@@ -251,7 +284,7 @@ public func isHarmlessLabel(_ label: String) -> Bool {
         "ok", "okay", "cancel", "close", "done", "dismiss", "got it",
         "not now", "later", "skip", "back", "next", "continue", "search",
     ]
-    return harmless.contains(trimmed)
+    return harmless.contains(trimmed) || French.harmlessLabels.contains(French.plain(label).joined(separator: " "))
 }
 
 private let terminalBundleIds: Set<String> = [

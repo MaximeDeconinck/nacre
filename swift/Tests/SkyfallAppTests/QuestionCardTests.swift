@@ -29,7 +29,7 @@ import SkyfallSession
         snapshot.apply(.responseDone(.completed))
         var given: Set<Bool> = []
         let view = NSHostingView(rootView: SkyfallCardView(snapshot: snapshot, answer: { given.insert($0) }))
-        view.frame = NSRect(x: 0, y: 0, width: 600, height: view.fittingSize.height)
+        view.frame = NSRect(x: 0, y: 0, width: SkyfallCardView.width, height: view.fittingSize.height)
         let window = NSWindow(contentRect: view.frame, styleMask: .borderless, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
         window.contentView = view
@@ -50,6 +50,23 @@ import SkyfallSession
             }
         }
         return given
+    }
+
+    @Test("Stop goes only when the card has a No or a Cancel of its own")
+    func stopStays() {
+        func asked(_ events: [SessionEvent]) -> SessionSnapshot {
+            var snapshot = SessionSnapshot()
+            ([.requestStarted(id: "1", text: "Send it")] + events).forEach { snapshot.apply($0) }
+            return snapshot
+        }
+        func question(_ words: String) -> SessionEvent {
+            .proposedAction(ProposedAction(action: .ask(question: words), p: nil, stage: .model, needsConfirmation: false))
+        }
+        #expect(asked([.confirmRequest]).offersNo)
+        #expect(asked([question("Did you mean Pay now? Reply yes or no.")]).offersNo)
+        #expect(!asked([question("Which app did you mean?")]).offersNo)
+        #expect(!asked([.permissionRequest(AppPermissionRequest(bundleId: "com.apple.Safari", name: "Safari"))]).offersNo)
+        #expect(!asked([]).offersNo)
     }
 
     @Test("Yes and No give their answer")

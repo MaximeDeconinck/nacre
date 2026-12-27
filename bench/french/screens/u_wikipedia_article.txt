@@ -1,0 +1,45 @@
+# Article « Roger Federer » de Wikipédia dans Safari, haut de l’article, deux onglets, 1190x773 points.
+AXMenuBarItem|Safari|42|0|64|24
+AXMenuBarItem|Fichier|110|0|72|24
+AXMenuBarItem|Édition|186|0|72|24
+AXMenuBarItem|Présentation|262|0|112|24
+AXMenuBarItem|Historique|378|0|96|24
+AXMenuBarItem|Signets|478|0|72|24
+AXMenuBarItem|Fenêtre|554|0|72|24
+AXMenuBarItem|Aide|630|0|48|24
+AXButton|bouton Fermer|18|44|14|14
+AXButton|bouton Réduire|38|44|14|14
+AXButton|bouton Plein écran|58|44|14|14
+AXButton|Afficher la barre latérale|92|36|28|28
+AXButton|Précédent|150|36|24|28
+AXButton|Suivant|178|36|24|28
+AXTextField|Adresse et recherche|352|36|488|28
+AXButton|Actualiser cette page|816|40|20|20
+AXButton|Nouvel onglet|1108|36|28|28
+AXRadioButton|Roger Federer — Wikipédia|8|72|586|26
+AXRadioButton|Horaires de la bibliothèque|596|72|586|26
+AXSearchField|Rechercher sur Wikipédia|250|108|420|32
+AXButton|Rechercher|672|108|96|32
+AXLink|Se connecter|1060|112|90|24
+AXStaticText|Sommaire|20|164|80|22
+AXLink|Début|20|192|60|22
+AXLink|Biographie|20|220|90|22
+AXLink|Carrière|20|248|70|22
+AXLink|Style de jeu|20|276|90|22
+AXLink|Palmarès|20|304|80|22
+AXLink|Vie privée|20|332|80|22
+AXLink|Notes et références|20|360|140|22
+AXHeading|Roger Federer|250|158|240|38
+AXButton|127 langues|1010|164|110|28
+AXLink|Voir l’historique|1002|206|110|24
+AXStaticText|Roger Federer, né le 8 août 1981 à Bâle, est un joueur de tennis suisse, professionnel de 1998 à 2022.|250|240|560|44
+AXStaticText|Il a remporté 103 titres en simple, dont 20 tournois du Grand Chelem, et a passé 310 semaines à la première place mondiale.|250|290|560|44
+AXStaticText|Il a pris sa retraite sportive en septembre 2022, à l’occasion de la Laver Cup à Londres.|250|340|560|44
+AXLink|Bâle|250|400|40|20
+AXLink|Grand Chelem|300|400|100|20
+AXLink|Rafael Nadal|410|400|90|20
+AXLink|Novak Djokovic|510|400|110|20
+AXLink|Tournoi de Wimbledon|630|400|150|20
+AXLink|Coupe Davis|250|428|90|20
+AXImage|Roger Federer en 2015|850|240|260|320
+AXStaticText|Taille : 1,85 m|850|580|260|20

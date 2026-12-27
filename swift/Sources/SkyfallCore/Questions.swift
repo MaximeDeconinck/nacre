@@ -9,7 +9,10 @@ import Foundation
 // ---------------------------------------------------------------------------
 
 /// A question that yes and no answer. Any other gets no such buttons.
-public func isYesNoQuestion(_ question: String) -> Bool { question.hasPrefix("Did you mean ") }
+public func isYesNoQuestion(_ question: String) -> Bool { question.hasPrefix("Did you mean ") || isProposal(question) }
+
+/// One that says what Nacre is about to do: "vas-y" answers it as well.
+public func isProposal(_ question: String) -> Bool { question.hasSuffix(Project.ending) || Shown.takesYesOrNo(question) }
 
 /// For a request nothing fits: a yes would have nothing to act on.
 func unsureQuestion(_ request: String) -> String {
@@ -61,6 +64,14 @@ public enum TwinAnswer: Sendable {
     case unclear(question: String)
     /// The controls are no longer on screen.
     case gone
+}
+
+/// "Create a note that says hello": pressing New Note is only its beginning.
+/// "Allez, je prends" is done once its button is pressed.
+public func leavesTextToWrite(_ request: String) -> Bool {
+    typingPayload(request) != nil || Wording.has(
+        "\\b(?:that (?:says?|reads?)|saying|with the (?:text|title|words)|titled|called|named|qui dit|disant|avec (?:le|comme) (?:texte|titre|mots?)|intitul\u{e9}e?s?|appel\u{e9}e?s?|nomm\u{e9}e?s?|o\u{f9} (?:il y a|c'est) \u{e9}crit)\\b", request
+    )
 }
 
 /// A yes accepts the proposed control, provided it is still there and

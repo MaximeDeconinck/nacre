@@ -1,0 +1,327 @@
+{
+ "note": "Quatrième examen, écrit sans lire le programme, ses journaux, ni les fichiers journee-*.json et aiguillage-*.json. Valeurs relues dans les pages, les documents et la Wikipédia française le 25 décembre 2026. Fautes de transcription volontaires : mais, trois foi, chair, brute, quel moi, résilié, d'amené. Garder l'ordre dans chaque scène : certaines questions reprennent le sujet de la précédente, sans dépendre de sa réussite ; ce qui change la page ou la fenêtre vient en dernier. Hôtels : l'onglet ?3 ne doit pas être actif au départ. À discuter après la mesure : dans aide et location, remplir plus que la partie demandée compte comme une erreur ; pour la validité du devis, la date (7 janvier 2027) et « 2 mois » sont acceptés ; pour l'électricité, le mois attendu est celui de la date de facture (13 mars), la période va du 10 janvier au 9 mars ; la date du lave-linge est celle de la facture (30 août 2026).",
+ "scenes": {
+  "recette": [
+   {
+    "ask": "j'ai plus que 10 centilitres de crème, il m'en manque combien",
+    "says": [
+     "\\b(15|quinze)\\b(?! ?m)"
+    ]
+   },
+   {
+    "ask": "les légumes je les mais direct au four ou pas ?",
+    "says": [
+     "^(?!\\W*oui\\b).*\\blait\\b"
+    ]
+   },
+   {
+    "ask": "et ils trempent combien de temps dans le lait",
+    "says": [
+     "\\b(15|quinze) ?m|quart d'heure|^\\W*(15|quinze)\\W*$"
+    ]
+   }
+  ],
+  "encyclopedie": [
+   {
+    "ask": "en marchant à 4 à l'heure, j'en ai pour combien de temps d'un bout à l'autre",
+    "says": [
+     "\\b(3|trois) ?(h|heures?)( et)? ?(30|demie?|trente)|\\b3[,.]5 ?h|\\b210 ?m"
+    ]
+   },
+   {
+    "ask": "encadre-moi le passage sur la longueur du lac",
+    "drawn": "box"
+   }
+  ],
+  "facture": [
+   {
+    "ask": "il est venu me poser quoi déjà ?",
+    "says": [
+     "\\bbibliotheque"
+    ]
+   },
+   {
+    "ask": "et c'était à quelle adresse",
+    "says": [
+     "\\b8,? rue du port\\b"
+    ]
+   },
+   {
+    "ask": "si je le règle en trois foi, ça fait combien à chaque échéance",
+    "says": [
+     "\\b247([,.]50?\\b| ?(€|euros?)( et)? ?(50|cinquante))"
+    ]
+   }
+  ],
+  "courrier": [
+   {
+    "ask": "elle bosse où cette dame ?",
+    "says": [
+     "\\bservice (du |des )?logements?\\b"
+    ]
+   },
+   {
+    "ask": "le bouton pour répondre, entoure-le, je le vois pas",
+    "drawn": "circle"
+   }
+  ],
+  "boutique": [
+   {
+    "ask": "j'ai 30 euros max, je peux offrir quoi",
+    "says": [
+     "\\bvase\\b",
+     "\\bbougie\\b",
+     "^(?!.*(theiere|plaid|lampe))|trop cher|au-dessus|au-dela|depass|plus (de 30|cher)|hors budget"
+    ]
+   },
+   {
+    "ask": "et le plus chair c'est quoi",
+    "says": [
+     "^(?!.*(theiere|lampe|vase|bougie).*plaid).*plaid|(plus chere?)(?:(?!theiere|lampe|vase|bougie|\\bpas\\b|\\bsans\\b)[^.]){0,70}plaid|plaid(?:(?!theiere|lampe|vase|bougie|\\bpas\\b|\\bsans\\b)[^.]){0,70}(plus chere?)"
+    ]
+   },
+   {
+    "ask": "allez, mets un article de chaque dans le panier",
+    "text": [
+     "panier, ?5 articles",
+     "total ?: ?187\\b"
+    ]
+   }
+  ],
+  "aide": [
+   {
+    "ask": "ils me demandent quoi comme infos là-dedans",
+    "says": [
+     "fournisseur",
+     "consommation",
+     "periode",
+     "montant",
+     "abonnement",
+     "telephone"
+    ]
+   },
+   {
+    "ask": "mets juste la conso et le montant, c'est sur ma dernière facture d'électricité",
+    "text": [
+     "\\b431\\b",
+     "\\b117[,.]71\\b",
+     "(?s)^(?!.*(voltea|\\bkva\\b))"
+    ]
+   }
+  ],
+  "location": [
+   {
+    "ask": "mon salaire, ils le veulent brute ou net",
+    "says": [
+     "^(?!.*\\bbrute?\\b.*\\bnet\\b).*\\bnet\\b|\\b(pas|non)( le| en| du| au)? brute?\\b"
+    ]
+   },
+   {
+    "ask": "remplis que la partie travail, t'as tout dans ma fiche de paie",
+    "text": [
+     "\\bmorvan\\b",
+     "\\bassistante? comptable\\b",
+     "\\bcdi\\b|duree indeterminee",
+     "\\b0?3([/.-]10[/.-]| octobre )(20)?22\\b|2022-10-03",
+     "\\b1[ .]?912\\b",
+     "(?s)^(?!.*(\\btassin\\b|\\bfr76|\\b27[ .]?410\\b))"
+    ]
+   }
+  ],
+  "hotels": [
+   {
+    "ask": "si j'annule le 11 novembre, y a lesquels qui me remboursent",
+    "says": [
+     "garonne",
+     "capucins",
+     "^(?!.*(quai rouge|chartrons))|\\bpas\\b|\\bnon\\b|trop tard|\\bsauf\\b|jusqu'au 10\\b"
+    ]
+   },
+   {
+    "ask": "le Quai Rouge, il est plus cher que les Capucins de combien par nuit",
+    "says": [
+     "\\b33\\b"
+    ]
+   },
+   {
+    "ask": "bon, passe sur l'hôtel qu'a la meilleure note",
+    "window": [
+     "petit chartrons"
+    ]
+   }
+  ],
+  "wikipedia": [
+   {
+    "ask": "amène-moi sur l'article de Joséphine Baker",
+    "window": [
+     "\\| ?josephine baker [—–-] wikipedia"
+    ]
+   },
+   {
+    "ask": "c'est en quelle année qu'elle est entrée au Panthéon",
+    "says": [
+     "\\b2021\\b"
+    ]
+   },
+   {
+    "ask": "souligne sa date de naissance, tiens",
+    "drawn": "underline"
+   },
+   {
+    "ask": "cherche-moi un livre sur elle à la Fnac",
+    "any": [
+     {
+      "says": [
+       "\\bfnac\\b",
+       "\\bbaker\\b"
+      ]
+     },
+     {
+      "window": [
+       "\\bfnac\\b",
+       "\\bbaker\\b"
+      ]
+     }
+    ]
+   }
+  ],
+  "factures": [
+   {
+    "ask": "le dentiste et les lunettes, ça fait combien à eux deux",
+    "says": [
+     "\\b284([,.]52?\\b| ?(€|euros?)( et)? ?52\\b)"
+    ]
+   },
+   {
+    "ask": "c'est quel moi que j'ai eu la plus grosse facture d'électricité",
+    "says": [
+     "\\bmars\\b|\\b142[,.]48\\b|\\b13[/.-]0?3\\b"
+    ]
+   },
+   {
+    "ask": "mon lave-linge il est encore sous garantie ?",
+    "says": [
+     "^(?!\\W*non\\b).*(\\b(2|deux) ans\\b|\\b2028\\b|\\b24 mois\\b)"
+    ]
+   },
+   {
+    "ask": "la facture internet la plus récente, tu peux l'afficher",
+    "any": [
+     {
+      "window": [
+       "invoice_9803"
+      ]
+     },
+     {
+      "says": [
+       "invoice_9803"
+      ]
+     }
+    ]
+   }
+  ],
+  "devis": [
+   {
+    "ask": "celui de Loiseau, il est valable jusqu'à quand",
+    "says": [
+     "\\b0?7([/.-]0?1\\b| janvier)|\\b(2|deux) mois\\b"
+    ]
+   },
+   {
+    "ask": "et niveau garantie, c'est qui le mieux",
+    "says": [
+     "^(?!.*(marchand|loiseau).*artisans).*artisans|(\\b(12|douze) ans|\\bmieux|meilleur|plus long)(?:(?!marchand|loiseau|\\bpas\\b|\\bsans\\b)[^.]){0,70}artisans|artisans(?:(?!marchand|loiseau|\\bpas\\b|\\bsans\\b)[^.]){0,70}(\\b(12|douze) ans|\\bmieux|meilleur|plus long)"
+    ]
+   },
+   {
+    "ask": "ouvre le moins cher des trois",
+    "any": [
+     {
+      "window": [
+       "\\bdevis 2\\b"
+      ]
+     },
+     {
+      "says": [
+       "\\bdevis 2\\b"
+      ]
+     }
+    ]
+   }
+  ],
+  "papiers": [
+   {
+    "ask": "pour résilié la salle de sport, faut prévenir combien de temps avant",
+    "says": [
+     "\\b(1|un) mois\\b|\\b(30|trente) jours\\b"
+    ]
+   },
+   {
+    "ask": "et ils me prennent combien par mois",
+    "says": [
+     "\\b27\\b(?![,.]\\d*[1-9])"
+    ]
+   },
+   {
+    "ask": "ressors-moi le ticket du resto",
+    "any": [
+     {
+      "window": [
+       "img_3001\\b"
+      ]
+     },
+     {
+      "says": [
+       "img_3001\\b"
+      ]
+     }
+    ]
+   }
+  ],
+  "lettre": [
+   {
+    "ask": "rajoute une phrase pour lui dire d'amené le dessert",
+    "text": [
+     "(?s)17 janvier.*\\bdesserts?\\b.*\\bcamille\\b",
+     "bonjour paul"
+    ]
+   },
+   {
+    "ask": "en fait on se tutoie, change ça partout",
+    "text": [
+     "(?s)^(?!.*\\b(vous|votre|vos|seriez)\\b)",
+     "\\btu\\b",
+     "\\bton acc",
+     "bonjour paul",
+     "17 janvier"
+    ]
+   }
+  ],
+  "mac": [
+   {
+    "ask": "l'addition fait 163 euros 80, on est sept, ça fait combien chacun",
+    "says": [
+     "\\b23([,.]40?\\b| ?(€|euros?)( et)? ?(40|quarante))"
+    ]
+   },
+   {
+    "ask": "et si on est que six ?",
+    "says": [
+     "\\b27([,.]30?\\b| ?(€|euros?)( et)? ?(30|trente))"
+    ]
+   },
+   {
+    "ask": "le 8 mai 2027 ça tombe un week-end ?",
+    "says": [
+     "^(?!\\W*non\\b).*\\bsamedi\\b"
+    ]
+   },
+   {
+    "ask": "j'aurais besoin de la calculette",
+    "window": [
+     "\\bcalcul(ette|atrice|ator)\\b"
+    ]
+   }
+  ]
+ }
+}

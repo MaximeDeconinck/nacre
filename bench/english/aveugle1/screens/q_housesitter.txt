@@ -1,0 +1,14 @@
+# Notes: Notes for the house sitter
+AXWindow|Notes for the house sitter|0|38|1200|900
+AXStaticText|Notes for the house sitter|20|60|900|18
+AXStaticText|We're away from Friday, May 7 to Sunday, May 16.|20|82|900|18
+AXStaticText|Wi-Fi: the network is Magnolia, the password is on the fridge.|20|104|900|18
+AXStaticText|Pepper (the cat) eats twice a day: half a cup at 7 AM and half a cup at 6 PM. No milk!|20|126|900|18
+AXStaticText|Biscuit (the dog) gets one and a half cups of dry food in the morning and one cup at night. Two walks a day, at least 30 minutes each.|20|148|900|18
+AXStaticText|Biscuit's pill: one every other day, starting Saturday. Hide it in a bit of cheese.|20|170|900|18
+AXStaticText|Vet: Dr. Okafor, Cedar Animal Clinic, (541) 555-0192. After hours, call the emergency line, (541) 555-0107.|20|192|900|18
+AXStaticText|Trash goes out every Tuesday night. Recycling is every other Tuesday, next one May 11.|20|214|900|18
+AXStaticText|Plants: tomatoes every evening, the fern only on Sunday.|20|236|900|18
+AXStaticText|The back door sticks: lift the handle, then push.|20|258|900|18
+AXStaticText|Mrs. Lindqvist at number 27 has a spare key.|20|280|900|18
+AXStaticText|Thermostat: leave it at 68.|20|302|900|18

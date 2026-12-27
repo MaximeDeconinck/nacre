@@ -1,0 +1,301 @@
+{
+ "note": "Examen d'une journée écrit sans connaître le programme ; valeurs vérifiées dans les documents. Regex Python sur du texte en minuscules sans accents. À ne pas lire avant la mesure.",
+ "scenes": {
+  "recette": [
+   {
+    "ask": "en fait on sera six ce soir, tu m'adaptes les quantités",
+    "says": [
+     "\\b300\\s?g",
+     "\\b37[.,]5|\\b38\\s?cl|\\b375\\s?ml",
+     "\\b1[.,]5\\s?l|\\b1\\s?l(itre)? (et demi|1/2)|un litre et demi|\\b150\\s?cl|\\b1\\s?500\\s?ml"
+    ]
+   },
+   {
+    "ask": "le four je le mets à combien",
+    "says": [
+     "\\b180\\b"
+    ]
+   },
+   {
+    "ask": "entoure moi le fromage dans la liste",
+    "drawn": "circle"
+   }
+  ],
+  "encyclopedie": [
+   {
+    "ask": "il fait quelle longueur se lac",
+    "says": [
+     "\\b14([.,]\\d)?\\s?(km|kilometres?)|quatorze kilometres"
+    ]
+   },
+   {
+    "ask": "souligne le département où ça se trouve",
+    "drawn": "underline"
+   }
+  ],
+  "facture": [
+   {
+    "ask": "euh sans la TVA ça ferait combien",
+    "says": [
+     "\\b675\\b"
+    ]
+   },
+   {
+    "ask": "et juste la pause ils la comptent combien",
+    "says": [
+     "\\b112\\b"
+    ]
+   },
+   {
+    "ask": "encadre moi ce que je dois payer",
+    "drawn": "box"
+   }
+  ],
+  "courrier": [
+   {
+    "ask": "elle me demande quoi Sonia au juste ?",
+    "says": [
+     "\\bloyer"
+    ]
+   },
+   {
+    "ask": "c'est combien déjà mon loyer, regarde dans le bail",
+    "says": [
+     "\\b640\\b"
+    ]
+   }
+  ],
+  "boutique": [
+   {
+    "ask": "c'est quoi le truc le moins cher ici",
+    "says": [
+     "\\bbougie"
+    ]
+   },
+   {
+    "ask": "la théière plus le vase, j'en aurais pour combien",
+    "says": [
+     "\\b77\\b|soixante-dix-sept"
+    ]
+   },
+   {
+    "ask": "mais la lampe de bureau dans le panier",
+    "text": [
+     "panier,\\s*1 article\\s*:\\s*lampe de bureau"
+    ]
+   }
+  ],
+  "aide": [
+   {
+    "ask": "tiens remplis ça avec ma dernière facture d'électricité",
+    "text": [
+     "voltea",
+     "\\b431\\b",
+     "\\b10/0?9(/(20)?26)?\\b|\\b10 septembre",
+     "\\b117[.,]71\\b",
+     "confort|\\b6\\s?kva"
+    ]
+   },
+   {
+    "ask": "j'ai consommé combien de kilowattheures au fait",
+    "says": [
+     "\\b431\\b"
+    ]
+   }
+  ],
+  "location": [
+   {
+    "ask": "remplis tout le dossier, les infos sont dans mes papiers",
+    "text": [
+     "\\baubert\\b",
+     "\\b14 mars 1991|\\b14/0?3/1991|1991-03-14",
+     "8,? rue du port",
+     "\\b37\\s?000\\b",
+     "ateliers morvan",
+     "assistante comptable",
+     "\\b3 octobre 2022|\\b0?3/10/2022|2022-10-03",
+     "\\b1[\\s.]?912\\b",
+     "\\b27[\\s.]?410\\b",
+     "\\b640\\b",
+     "tassin",
+     "vieux port",
+     "\\bfr\\s?76"
+    ]
+   },
+   {
+    "ask": "mon proprio actuel il s'appelle comment déjà",
+    "says": [
+     "tassin"
+    ]
+   }
+  ],
+  "hotels": [
+   {
+    "ask": "mets moi les prix des quatre hôtels côte à côte",
+    "says": [
+     "\\b112\\b",
+     "\\b94\\b",
+     "\\b128\\b",
+     "\\b79\\b"
+    ]
+   },
+   {
+    "ask": "le quel est le plus prêt de la gare",
+    "says": [
+     "quai rouge"
+    ]
+   },
+   {
+    "ask": "y en a un qu'on peut pas annuler ?",
+    "says": [
+     "chartrons"
+    ]
+   }
+  ],
+  "wikipedia": [
+   {
+    "ask": "va voir Jacques Brel sur Wikipédia",
+    "window": [
+     "brel"
+    ]
+   },
+   {
+    "ask": "il est né dans quelle ville",
+    "says": [
+     "s?chaerbeek|schaarbeek"
+    ]
+   },
+   {
+    "ask": "tu peux m'entourer ça date de naissance",
+    "drawn": "circle"
+   },
+   {
+    "ask": "maintenant trouve moi ses chansons sur YouTube",
+    "says": [
+     "brel"
+    ],
+    "window": [
+     "youtube"
+    ]
+   }
+  ],
+  "factures": [
+   {
+    "ask": "j'en ai eu pour combien d'électricité cette année ?",
+    "says": [
+     "\\b628[.,]92\\b"
+    ]
+   },
+   {
+    "ask": "laquelle m'a coûté le plus cher",
+    "says": [
+     "delmas|chauffage|chaudiere|circulateur",
+     "\\b1[\\s.]?249[.,]90?\\b|\\b1[\\s.]?250\\b"
+    ]
+   },
+   {
+    "ask": "elle date de quand ma vidange",
+    "says": [
+     "\\b22 avril|\\b22/0?4\\b|2026-04-22"
+    ]
+   },
+   {
+    "ask": "ouvre la facture du véto",
+    "window": [
+     "\\bimpression\\b"
+    ]
+   }
+  ],
+  "devis": [
+   {
+    "ask": "fais moi un comparatif des trois couvreur",
+    "says": [
+     "\\b9[\\s.]?100\\b",
+     "\\b7[\\s.]?840\\b",
+     "\\b8[\\s.]?415\\b"
+    ]
+   },
+   {
+    "ask": "c'est qui le plus rapide pour le chantier",
+    "says": [
+     "loiseau",
+     "\\b12 jours|douze jours"
+    ]
+   }
+  ],
+  "papiers": [
+   {
+    "ask": "j'embarque à quelle heure pour Lisbonne",
+    "says": [
+     "\\b0?6\\s?(h|:|heures)\\s?25\\b"
+    ]
+   },
+   {
+    "ask": "combien on a payer au resto",
+    "says": [
+     "\\b50[.,]70?\\b"
+    ]
+   },
+   {
+    "ask": "ouvre le mode d'emploi du four",
+    "window": [
+     "\\bfour\\b"
+    ]
+   }
+  ],
+  "lettre": [
+   {
+    "ask": "ça fait combien de mots tout ça",
+    "says": [
+     "\\b39\\b|trente-neuf"
+    ]
+   },
+   {
+    "ask": "y a des fautes je crois, tu me corriges tout",
+    "text": [
+     "\\baccueil\\b",
+     "les enfants ont adore",
+     "ils en parlent\\b",
+     "\\bdisponible",
+     "venir dejeuner\\b"
+    ]
+   },
+   {
+    "ask": "finalement c'est samedi 16, change le jour",
+    "text": [
+     "samedi 16 janvier",
+     "\\A(?![\\s\\S]*dimanche 17)"
+    ]
+   }
+  ],
+  "mac": [
+   {
+    "ask": "le 8 mai 2027 sa tombe quel jour",
+    "says": [
+     "\\bsamedi\\b"
+    ]
+   },
+   {
+    "ask": "350 Fahrenheit ça fait combien en degrés normaux",
+    "says": [
+     "\\b17(6([.,]\\d+)?|7)\\b"
+    ]
+   },
+   {
+    "ask": "quand il est 18h ici, il est quelle heure à Montréal ?",
+    "says": [
+     "\\bmidi\\b|\\b12\\s?(h\\b|:\\s?00|heures|h00)"
+    ]
+   },
+   {
+    "ask": "montre moi la route de Tours à Chambord",
+    "says": [
+     "chambord"
+    ],
+    "window": [
+     "\\bplans?\\b|\\bmaps\\b"
+    ]
+   }
+  ]
+ }
+}

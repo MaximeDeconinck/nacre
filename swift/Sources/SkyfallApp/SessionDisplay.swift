@@ -171,21 +171,27 @@ struct SessionDisplay {
     }
 
     func next(_ details: ConfirmationDetails) -> String {
+        if l10n.isFrench { return "Prochaine étape : \(Display.act(details))" }
         let (action, target) = actionAndTarget(details)
         return l10n.format("permission.next", table: .session, action, target)
     }
 
     func summary(_ details: ConfirmationDetails) -> String {
         guard l10n.language != .english else { return details.summary }
+        // French puts words between the verb and what it acts on.
+        if l10n.isFrench { return "\(Display.act(details)) dans \(Display.app(details.app))" }
         let (action, target) = actionAndTarget(details)
         let app = details.app == "the front app" ? l10n.string("confirm.front", table: .session) : details.app
         return l10n.format("confirm.summary", table: .session, action, target, app)
     }
 
-    /// "Command Shift T" for "⌘⇧T": a voice leaves the signs out. Always in
-    /// English, as the confirmations are.
-    static func spokenKeys(_ keys: String) -> String {
-        let names: [Character: String] = [
+    /// "Command Shift T" for "⌘⇧T": a voice leaves the signs out.
+    static func spokenKeys(_ keys: String, french: Bool = false) -> String {
+        let names: [Character: String] = french ? [
+            "⌘": "Commande", "⇧": "Majuscule", "⌥": "Option", "⌃": "Contrôle", "↩": "Entrée", "⎋": "Échap",
+            "⌫": "Effacer", "␣": "Espace", "⇥": "Tabulation", "↑": "Haut", "↓": "Bas", "←": "Gauche", "→": "Droite",
+            "[": "crochet ouvrant", "]": "crochet fermant", "+": "plus", "-": "moins", ",": "virgule",
+        ] : [
             "⌘": "Command", "⇧": "Shift", "⌥": "Option", "⌃": "Control", "↩": "Return", "⎋": "Escape",
             "⌫": "Delete", "␣": "Space", "⇥": "Tab", "↑": "Up", "↓": "Down", "←": "Left", "→": "Right",
             "[": "left bracket", "]": "right bracket", "+": "plus", "-": "minus", ",": "comma",
@@ -212,7 +218,7 @@ struct SessionDisplay {
         case .click: result = l10n.format("spoken.click", table: .session, action.label ?? word("spoken.item"))
         case .type: result = word("spoken.type")
         case .scroll: result = l10n.format("spoken.scroll", table: .session, direction(action.direction ?? .down))
-        case .key: result = l10n.format("spoken.key", table: .session, action.keys.map(Self.spokenKeys) ?? word("spoken.keys"))
+        case .key: result = l10n.format("spoken.key", table: .session, action.keys.map { Self.spokenKeys($0, french: l10n.isFrench) } ?? word("spoken.keys"))
         case .open: result = l10n.format("spoken.open", table: .session, action.app ?? action.label ?? word("spoken.app"))
         case .openURL: result = word("spoken.link")
         case .point: result = l10n.format("spoken.point", table: .session, action.label ?? word("spoken.it"))

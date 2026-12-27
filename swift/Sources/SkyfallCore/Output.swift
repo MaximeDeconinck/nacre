@@ -8,6 +8,10 @@ import SkyfallLiteRT
 /// Resolve the model path relative to the repo root.
 public func resolvedPaths(model: URL? = nil) -> URL {
     if let model { return model }
+    // The benches compare models: each set lies in its own folder.
+    if let folder = ProcessInfo.processInfo.environment["SKYFALL_MODEL_PATH"], !folder.isEmpty {
+        return URL(fileURLWithPath: folder, isDirectory: true).appendingPathComponent(LITERT_MODEL_FILENAME)
+    }
     return repoRoot().appendingPathComponent(DEFAULT_LITERT_MODEL)
 }
 
@@ -69,7 +73,7 @@ public func act(
     // loads so the first request doesn't pay for the directory walk.
     AppIndex.prewarm()
     let modelPath = resolvedPaths(model: model)
-    guard FileManager.default.fileExists(atPath: modelPath.path) else {
+    guard FileManager.default.fileExists(atPath: modelPath.path) || D1Model.files(besides: modelPath) != nil else {
         throw SkyfallError("model not found: \(modelPath.path) (pass --model)")
     }
 

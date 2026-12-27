@@ -1,0 +1,114 @@
+[
+ {
+  "title": "Réflexe éclair",
+  "page": "Réflexe éclair\nFixez le carré rouge. Au moment où il devient vert, cliquez !\nEssai 1 sur 3\nLancer",
+  "wanted": "colour",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Traffic light",
+  "page": "Traffic light\nGreen means go: tap the moment the light changes.\nTap to begin",
+  "wanted": "colour",
+  "say": "Do this test",
+  "language": "english"
+ },
+ {
+  "title": "Moustiques",
+  "page": "Moustiques\nIls se posent un peu partout. Écrasez-les d'un clic avant qu'ils ne s'envolent.\nJouer",
+  "wanted": "targets",
+  "say": "Joue à ce jeu",
+  "language": "french"
+ },
+ {
+  "title": "Tir à l'arc",
+  "page": "Entraînement à la visée\nVingt-cinq cibles, une à la fois. Votre temps moyen par cible sera affiché.\nCliquez sur la cible pour commencer",
+  "wanted": "targets",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Empan de chiffres",
+  "page": "Empan de chiffres\nLisez la suite de chiffres, attendez qu'elle s'efface puis tapez-la au clavier.\nCommencer",
+  "wanted": "number",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Phone number",
+  "page": "Phone number\nHow many digits can you hold in your head? We show them, you type them back.\nReady",
+  "wanted": "number",
+  "say": "Play this game",
+  "language": "english"
+ },
+ {
+  "title": "Mots en mémoire",
+  "page": "Mots en mémoire\nPour chaque mot affiché, dites s'il est nouveau ou si vous l'avez déjà vu depuis le début.\nVu\nNouveau",
+  "wanted": "seen",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Counting squares",
+  "page": "Counting squares\nTap 1, then 2, then 3 and so on. After the first tap the numbers are covered.\nStart",
+  "wanted": "order",
+  "say": "Play this game",
+  "language": "english"
+ },
+ {
+  "title": "Le carillon",
+  "page": "Le carillon\nLes cloches sonnent et s'éclairent l'une après l'autre. Rejouez la mélodie dans le même ordre.\nÉcouter",
+  "wanted": "sequence",
+  "say": "Joue à ce jeu",
+  "language": "french"
+ },
+ {
+  "title": "Tuiles",
+  "page": "Tuiles\nRegardez bien : plusieurs tuiles clignotent ensemble. À vous de les retrouver toutes.\nNiveau 1",
+  "wanted": "tiles",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Dactylo",
+  "page": "Dactylo\nTapez le texte ci-dessous. Le chronomètre part à la première lettre.\nLa pluie avait cessé pendant la nuit et le jardin sentait la terre mouillée. Sur le mur du fond, un chat gris surveillait le merle sans bouger une oreille.",
+  "wanted": "copy",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Speed test",
+  "page": "Internet speed test\nCheck your download and upload speed.\nGo\nPing\nServer: Tours",
+  "wanted": null,
+  "say": "Do this test",
+  "language": "english"
+ },
+ {
+  "title": "Mots croisés",
+  "page": "Mots croisés du jour\n1 horizontal : bord de mer\n2 vertical : oiseau de nuit\nVérifier la grille",
+  "wanted": null,
+  "say": "Joue à ce jeu",
+  "language": "french"
+ },
+ {
+  "title": "Test de personnalité",
+  "page": "Êtes-vous plutôt mer ou montagne ?\nCochez une réponse par question.\n1. Votre petit-déjeuner\nSucré\nSalé\nVoir mon résultat",
+  "wanted": null,
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Sudoku",
+  "page": "Sudoku facile\nRemplissez chaque ligne, chaque colonne et chaque bloc avec les chiffres de 1 à 9.\nNouvelle grille\nEffacer",
+  "wanted": null,
+  "say": "Joue à ce jeu",
+  "language": "french"
+ },
+ {
+  "title": "Pneus hiver",
+  "page": "Notre test des pneus hiver\nFreinage sur route mouillée, tenue sur neige, usure après 10 000 km : huit modèles comparés.",
+  "wanted": null,
+  "say": "Fais ce test",
+  "language": "french"
+ }
+]

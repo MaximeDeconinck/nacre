@@ -1,0 +1,69 @@
+// Menu bar
+"menu.toggleBar" = "Afficher ou masquer la barre";
+"menu.reset" = "Remettre la barre en place";
+"menu.policy" = "Quand Nacre trouve une action";
+"menu.history" = "Historique…";
+"menu.settings" = "Réglages…";
+"menu.newModel" = "Passer au modèle %@…";
+"menu.checkUpdates" = "Rechercher une mise à jour…";
+"menu.updateTo" = "Passer à la version %@…";
+"menu.working" = "Travaille pour %@";
+"menu.quit" = "Quitter Nacre";
+
+// App permissions
+"policy.ask" = "Demander pour chaque app";
+"policy.showOnly" = "Seulement me montrer";
+"policy.always" = "Agir dans toutes les apps";
+"policy.neverAsk" = "Ne jamais demander, même avant d’envoyer ou de supprimer";
+"policy.neverTitle" = "Désactiver toutes les confirmations ?";
+"policy.neverDetail" = "Nacre enverra, supprimera, achètera et fermera des choses dans toutes les apps sans demander avant. En cas de mot mal compris ou de mauvais bouton, tu ne pourras pas toujours revenir en arrière.\n\nBouge la souris ou appuie sur une touche pour mettre en pause. ⇧⌘Esc arrête tout.";
+"policy.neverButton" = "Ne jamais demander";
+"policy.allTitle" = "Laisser Nacre agir dans toutes les apps ?";
+"policy.allDetail" = "Nacre cliquera et écrira sans demander pour chaque app. Ta réponse reste nécessaire avant d’envoyer, de supprimer ou d’acheter.\n\nBouge la souris ou appuie sur une touche pour mettre en pause. ⇧⌘Esc arrête tout.";
+"policy.allButton" = "Autoriser partout";
+
+// Voice
+"voice.runtime" = "moteur vocal";
+"voice.parakeet" = "modèle vocal Parakeet";
+"voice.qwen3ASR" = "modèle vocal Qwen3-ASR";
+"voice.detector" = "détecteur de voix";
+"voice.missing" = "Voix coupée : %@ à installer. À télécharger dans Réglages › Modèles";
+"voice.microphone" = "le micro";
+"voice.lidClosed" = "Pas de son : %@ est coupé quand le Mac est fermé. Choisis-en un autre dans Réglages › Voix.";
+"voice.silence" = "Pas de son : %@. Vérifie dans Réglages › Voix.";
+
+// Another copy
+"copy.title" = "Nacre est déjà ouvert";
+"copy.running" = "Nacre est déjà ouvert.";
+"copy.runningFrom" = "Nacre est déjà ouvert depuis %@.";
+"copy.detail" = "Pour utiliser cette copie, quitte d’abord l’autre depuis la barre des menus.";
+"copy.detailFrom" = "L’autre copie tourne depuis %@. Pour utiliser celle-ci, quitte d’abord l’autre depuis la barre des menus.";
+
+// Snapshot command and sample data
+"cli.checkFailed" = "real-check a échoué : %@";
+"cli.debugOnly" = "--onboarding-autopilot sert au débogage : utilise une version de débogage, ou SKYFALL_DEBUG=1";
+"cli.autopilotFailed" = "la préparation de l’autopilote a échoué : %@";
+"cli.noOnboarding" = "pas de premier lancement en cours";
+"cli.axFailed" = "ax-dump a échoué : %@";
+"snapshot.wrote" = "%@.png écrit";
+"snapshot.wroteSize" = "%@ écrit (%@×%@)";
+"sample.finder" = "Finder";
+"sample.pizza" = "pizza";
+"snapshot.languageUsage" = "--snapshot-language attend une de ces langues : %@";
+"snapshot.failed" = "les captures ont échoué : %@";
+"sample.request" = "Range les reçus du troisième trimestre dans un dossier Finances";
+"sample.desktop" = "Bureau";
+"sample.weather" = "Prévisions météo";
+"sample.weatherLower" = "prévisions météo";
+"sample.weatherQuoted" = "« Prévisions météo »";
+"sample.proceed" = "« Continuer »";
+"sample.clickFolder" = "Cliquer sur « Nouveau dossier »";
+"sample.readFinder" = "Lire Finder";
+"sample.notes" = "Notes";
+"sample.address" = "Adresse";
+"sample.calculator" = "Calculette";
+"sample.answer" = "La page montre une recherche de pizza.";
+"sample.decline" = "Rien à recharger dans TextEdit.";
+"sample.searchWeb" = "Rechercher sur le web";
+"sample.newFolder" = "Nouveau dossier";
+"sample.share" = "Partager";

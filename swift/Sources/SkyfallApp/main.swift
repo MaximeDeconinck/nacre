@@ -26,26 +26,41 @@ import SkyfallSession
 //                              from a loopback test server)
 // ---------------------------------------------------------------------------
 
-let arguments = Array(CommandLine.arguments.dropFirst())
+SharedBuild.forgetDevelopment()
+let arguments = SharedBuild.arguments(Array(CommandLine.arguments.dropFirst()))
+
+// French or English: as chosen in Settings, else as the Mac speaks. What is
+// asked in the other one is understood and answered in it all the same.
+if isNacre { L10n.app = .spoken() }
+Tongue.preferred = L10n.app.isFrench ? .french : .english
+
+// Before any choice in Settings: speech without a download, only while
+// the key is held, and no updates, which would come from Skyfall.
+if isNacre {
+    UserDefaults.standard.register(defaults: [
+        "skyfall.voiceEngine": "appleSpeechAnalyzer", "skyfall.onboarding.voiceEngine": "appleSpeechAnalyzer",
+        "skyfall.speechLanguage": L10n.app.isFrench ? "fr-FR" : SpokenEnglish.region, "skyfall.voiceActivation": "holdToTalk", "skyfall.checksForUpdates": false,
+    ])
+}
 
 // Started by a coding agent: pass its calls on to the running app. No window,
 // no Dock icon, and nothing but the protocol on stdout.
 if arguments.first == "--mcp" { AgentRelay.run() }
 
-let l10n = L10n.resolved()
+// Not `l10n`: a view that forgot its own would silently read this one.
+let launchLanguage = L10n.app
 var demoMode = false
 var focusTest = false
 var snapshotsRequested = false
 var readmeFramesRequested = false
 var onboardingSnapshotsRequested = false
-var snapshotLanguage = UILanguage.english
+var snapshotLanguage = L10n.app.language
 var snapshotsDir: String? = nil
 var realCheckWav: String? = nil
 var requestText: String? = nil
+var trialFile: String? = nil
 var logEvents = false
 var allowCapture = false
-var darkAppearance = false
-var lightAppearance = false
 var onboardingAutopilot = false
 var axDumpPath: String? = nil
 
@@ -60,10 +75,6 @@ while index < arguments.count {
         logEvents = true
     case "--allow-capture":
         allowCapture = true
-    case "--dark":
-        darkAppearance = true
-    case "--light":
-        lightAppearance = true
     case "--snapshots", "--readme-frames", "--onboarding-snapshots":
         let flag = arguments[index]
         if flag == "--snapshots" { snapshotsRequested = true }
@@ -77,7 +88,7 @@ while index < arguments.count {
         index += 1
         guard index < arguments.count, let language = UILanguage.parse(arguments[index]) else {
             let list = UILanguage.available.map(\.rawValue).joined(separator: ", ")
-            let message = l10n.format("snapshot.languageUsage", table: .app, list)
+            let message = launchLanguage.format("snapshot.languageUsage", table: .app, list)
             FileHandle.standardError.write(Data("\(message)\n".utf8))
             exit(2)
         }
@@ -92,6 +103,9 @@ while index < arguments.count {
     case "--real-check":
         index += 1
         if index < arguments.count { realCheckWav = arguments[index] }
+    case "--trial":
+        index += 1
+        if index < arguments.count { trialFile = arguments[index] }
     case "--request":
         index += 1
         if index < arguments.count { requestText = arguments[index] }
@@ -110,7 +124,7 @@ if let realCheckWav {
         print(transcript)
         exit(0)
     } catch {
-        let message = l10n.format("cli.checkFailed", table: .app, String(describing: error))
+        let message = launchLanguage.format("cli.checkFailed", table: .app, String(describing: error))
         FileHandle.standardError.write(Data("\(message)\n".utf8))
         exit(1)
     }
@@ -118,6 +132,8 @@ if let realCheckWav {
 
 if snapshotsRequested || readmeFramesRequested || onboardingSnapshotsRequested {
     let l10n = L10n(language: snapshotLanguage)
+    L10n.app = l10n
+    Tongue.preferred = l10n.isFrench ? .french : .english
     do {
         let dir: URL
         if let snapshotsDir {
@@ -147,7 +163,7 @@ if snapshotsRequested || readmeFramesRequested || onboardingSnapshotsRequested {
 var autopilotServer: AutopilotModelServer?
 if onboardingAutopilot {
     guard OnboardingAutopilot.allowed else {
-        let message = l10n.string("cli.debugOnly", table: .app)
+        let message = launchLanguage.string("cli.debugOnly", table: .app)
         FileHandle.standardError.write(Data("\(message)\n".utf8))
         exit(2)
     }
@@ -156,7 +172,7 @@ if onboardingAutopilot {
     do {
         autopilotServer = try OnboardingAutopilot.installFakeModel()
     } catch {
-        let message = l10n.format("cli.autopilotFailed", table: .app, String(describing: error))
+        let message = launchLanguage.format("cli.autopilotFailed", table: .app, String(describing: error))
         FileHandle.standardError.write(Data("\(message)\n".utf8))
         exit(1)
     }
@@ -182,7 +198,7 @@ if let axDumpPath {
         )
         print("ax-dump: \(tree.elements.count) elements from \(tree.app?.name ?? "?") -> \(axDumpPath)")
     } catch {
-        let message = l10n.format("cli.axFailed", table: .app, String(describing: error))
+        let message = launchLanguage.format("cli.axFailed", table: .app, String(describing: error))
         FileHandle.standardError.write(Data("\(message)\n".utf8))
         exit(1)
     }
@@ -196,8 +212,9 @@ app.setActivationPolicy(.accessory)
 let delegate = AppDelegate(
     demo: demoMode, focusTest: focusTest,
     logEvents: logEvents, requestText: requestText,
-    allowCapture: allowCapture, darkAppearance: darkAppearance, lightAppearance: lightAppearance,
-    autopilot: onboardingAutopilot, l10n: l10n
+    allowCapture: allowCapture || UserDefaults.standard.bool(forKey: "skyfall.allowCapture"),
+    autopilot: onboardingAutopilot
 )
+delegate.trialFile = trialFile
 app.delegate = delegate
 app.run()

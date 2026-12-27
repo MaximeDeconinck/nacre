@@ -50,7 +50,7 @@ private let synonymGroups: [String: Set<Int>] = {
 let rankingStopWords: Set<String> = STOP_WORDS.union([
     "to", "of", "in", "on", "for", "and", "it", "me", "this", "that", "with", "is", "at",
     "please", "click", "press", "tap",
-])
+]).union(French.rankingWords)
 
 /// How well a label answers the request's words: shared words first, then
 /// words with the same meaning, then shared stems ("receipts" / "Receipt 2").
@@ -280,6 +280,11 @@ public func relocate(_ target: Element, in elements: [Element]) -> Relocation {
     }
     let nearest = candidates.min { distance($0) < distance($1) }!
     if candidates.count == 1 || distance(nearest) <= relocateTolerance { return found(nearest) }
+    // The picture and the title of one book: two links, one page.
+    if target.role == "AXLink", candidates.count <= 4 {
+        let pages = candidates.map { $0.ref.flatMap { axCopyAttribute($0.element, "AXURL").0 }.flatMap { CFGetTypeID($0) == CFURLGetTypeID() ? ($0 as! URL).absoluteString : nil } }
+        if let page = pages[0], pages.allSatisfy({ $0 == page }) { return found(nearest) }
+    }
     return .ambiguous
 }
 

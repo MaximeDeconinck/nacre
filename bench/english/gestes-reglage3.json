@@ -1,0 +1,786 @@
+[
+ {
+  "screen": "library-account",
+  "app": "Safari",
+  "elements": [
+   "AXButton|Back",
+   "AXHeading|Hollybrook Library",
+   "AXStaticText|Card number ending 5518",
+   "AXStaticText|3 items on loan",
+   "AXStaticText|The Clockmaker's Garden, due 14 November",
+   "AXButton|Renew The Clockmaker's Garden",
+   "AXStaticText|Bread for Beginners, due 2 November",
+   "AXButton|Renew Bread for Beginners",
+   "AXStaticText|Knots and Splices, due 21 November",
+   "AXButton|Renew Knots and Splices",
+   "AXLink|My reservations",
+   "AXLink|Fines and fees",
+   "AXLink|Opening hours",
+   "AXLink|Book a study room",
+   "AXLink|Report a lost card",
+   "AXLink|Ebooks and audiobooks",
+   "AXSearchField|Search the catalogue",
+   "AXButton|Log out"
+  ],
+  "requests": [
+   {
+    "say": "what are the last few digits of my library card?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "",
+    "says": [
+     "5518",
+     "5 5 1 8",
+     "5-5-1-8"
+    ]
+   },
+   {
+    "say": "I haven't finished the baking one, I'd like to hang on to it a while longer",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Renew Bread for Beginners"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I think I left my card on the bus",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Report a lost card"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "carry this pile of books back to the library for me",
+    "want": [
+     "decline",
+     "ask"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I fancy reading up on beekeeping, what have they got?",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Search the catalogue"
+    ],
+    "text": "bee",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I need a quiet spot to revise for a couple of hours",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Book a study room"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "look on the web for what people say about The Clockmaker's Garden",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "goodreads",
+     "storygraph",
+     "amazon"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "I brought one back late last month, did they charge me for it?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Fines and fees"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "shop-order",
+  "app": "Safari",
+  "elements": [
+   "AXButton|Back",
+   "AXSearchField|Search the shop",
+   "AXButton|Cart, 0 items",
+   "AXHeading|Order 70341",
+   "AXStaticText|Delivered on Thursday, October 22",
+   "AXStaticText|Walking boots, brown, size 8",
+   "AXStaticText|Wool hat, green",
+   "AXStaticText|Total paid: $142.75",
+   "AXButton|Start a return",
+   "AXButton|Download invoice",
+   "AXButton|Buy walking boots again",
+   "AXButton|Buy wool hat again",
+   "AXLink|Saved addresses",
+   "AXLink|Gift cards",
+   "AXLink|Size guide",
+   "AXLink|Customer service",
+   "AXButton|Sign out"
+  ],
+  "requests": [
+   {
+    "say": "what did that whole order come to?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "",
+    "says": [
+     "142"
+    ]
+   },
+   {
+    "say": "the boots pinch my toes, they're going back to the store",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Start a return"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I need something in writing that shows what I paid",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Download invoice"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "that hat's great, I'd like a second one",
+    "want": [
+     "click",
+     "ask"
+    ],
+    "labels": [
+     "Buy wool hat again"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "go back one page",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Back"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "see if there's a trick online for softening stiff boots",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "youtube",
+     "reddit",
+     "wikihow"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "do they sell rain jackets?",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Search the shop"
+    ],
+    "text": "jacket",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "walk around the block in these boots and break them in for me",
+    "want": [
+     "decline",
+     "ask"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "maps-place",
+  "app": "Maps",
+  "elements": [
+   "AXSearchField|Search Maps",
+   "AXRow|Saved: Home",
+   "AXRow|Saved: Mum's house",
+   "AXRow|Recent: Juniper Bakery",
+   "AXHeading|Larkspur Garden Center",
+   "AXStaticText|Open until 6 PM",
+   "AXStaticText|12 minutes by car",
+   "AXStaticText|480 Mill Pond Road",
+   "AXButton|Directions",
+   "AXButton|Call",
+   "AXButton|Website",
+   "AXButton|Add to Favorites",
+   "AXButton|Share",
+   "AXButton|Report an issue",
+   "AXPopUpButton|Map mode",
+   "AXButton|Zoom In",
+   "AXButton|Zoom Out"
+  ],
+  "requests": [
+   {
+    "say": "how late can I turn up there today?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "",
+    "says": [
+     "6",
+     "six",
+     "18:00"
+    ]
+   },
+   {
+    "say": "take me there turn by turn",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Directions"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I want to speak to them and ask if they've got any tulip bulbs",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Call"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "we're in too close, I can't see the rest of town",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Zoom Out"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I'll be going to this place a lot, keep it handy",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Add to Favorites"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I'm low on fuel, find me a gas station",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Search Maps"
+    ],
+    "text": "gas",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "open up my reminders so I can add compost",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "reminders"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "check on the web when you're supposed to plant tulips",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "rhs.org",
+     "gardenersworld",
+     "almanac"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "messages-chat",
+  "app": "Messages",
+  "elements": [
+   "AXButton|Compose",
+   "AXSearchField|Search conversations",
+   "AXRow|Mom",
+   "AXRow|Nadia (upstairs)",
+   "AXRow|Book club",
+   "AXRow|Dripstop Plumbing",
+   "AXRow|Uncle Rafe",
+   "AXHeading|Nadia",
+   "AXStaticText|Could you feed the cat while I'm away?",
+   "AXStaticText|The key's under the blue flowerpot",
+   "AXStaticText|I'm home on Sunday night",
+   "AXButton|Audio call",
+   "AXButton|Video call",
+   "AXButton|Hide Alerts",
+   "AXButton|Add a photo",
+   "AXButton|Emoji",
+   "AXTextField|Message",
+   "AXButton|Send"
+  ],
+  "requests": [
+   {
+    "say": "where did she leave the key?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "",
+    "says": [
+     "flowerpot",
+     "flower pot",
+     "plant pot"
+    ]
+   },
+   {
+    "say": "write back happy to help",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Message"
+    ],
+    "text": "happy to help",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I'd rather talk to her face to face than type all this",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Video call"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "this chat keeps pinging at me, make it stop",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Hide Alerts"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "what was it the plumber said?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Dripstop Plumbing"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "start a new chat with my cousin",
+    "want": [
+     "click",
+     "press",
+     "ask"
+    ],
+    "labels": [
+     "Compose"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "put some jazz on while I answer these",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "music",
+     "spotify",
+     "youtube",
+     "radio",
+     "deezer",
+     "tidal"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "go up a bit, I want to read the older ones",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "up"
+   }
+  ]
+ },
+ {
+  "screen": "preview-camp-form",
+  "app": "Preview",
+  "elements": [
+   "AXRow|Thumbnail: page 1",
+   "AXRow|Thumbnail: page 2",
+   "AXRow|Thumbnail: page 3",
+   "AXRow|Thumbnail: page 4",
+   "AXButton|Highlight",
+   "AXButton|Add signature",
+   "AXButton|Rotate page",
+   "AXButton|Share",
+   "AXSearchField|Search this document",
+   "AXHeading|Swim camp registration",
+   "AXStaticText|Page 1 of 4",
+   "AXStaticText|July 6 to July 10",
+   "AXStaticText|Drop-off at 8:45 AM, pool entrance",
+   "AXStaticText|Pack a towel, goggles and a lunch",
+   "AXStaticText|Return this form by June 19",
+   "AXTextField|Child's name",
+   "AXTextField|Emergency phone number",
+   "AXCheckBox|My child can swim 25 yards",
+   "AXCheckBox|My child has allergies"
+  ],
+  "requests": [
+   {
+    "say": "when do they need this form by?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "",
+    "says": [
+     "june 19",
+     "19 june",
+     "19th"
+    ]
+   },
+   {
+    "say": "it needs my autograph",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Add signature"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "she can't have peanuts, let them know",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "My child has allergies"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "put Rosalie where it asks who's going",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Child's name"
+    ],
+    "text": "rosalie",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "jump to the very last page",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Thumbnail: page 4"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "make that line about the lunch stand out in yellow",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Highlight"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "which door do I take her to in the morning?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "",
+    "says": [
+     "pool"
+    ]
+   },
+   {
+    "say": "open my email, I want to send this to the camp",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "mail",
+     "outlook"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "podcast-episode",
+  "app": "Podcasts",
+  "elements": [
+   "AXSearchField|Search podcasts",
+   "AXRow|Up Next",
+   "AXRow|Latest Episodes",
+   "AXRow|Downloaded",
+   "AXHeading|Episode 42: The lighthouse that moved",
+   "AXStaticText|From the show Salt and Fog",
+   "AXStaticText|Hosted by Imogen Tarr",
+   "AXStaticText|38 minutes",
+   "AXButton|Skip back 15 seconds",
+   "AXButton|Play",
+   "AXButton|Skip forward 30 seconds",
+   "AXPopUpButton|Speed: 1x",
+   "AXButton|Sleep timer",
+   "AXButton|Follow",
+   "AXButton|Download episode",
+   "AXButton|Transcript"
+  ],
+  "requests": [
+   {
+    "say": "how long does this one go on for?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "",
+    "says": [
+     "38",
+     "thirty-eight",
+     "thirty eight"
+    ]
+   },
+   {
+    "say": "they talk so slowly, hurry them up a bit",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Speed: 1x"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I'll have no internet on the plane, get this one ready for the trip",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Download episode"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I'll probably doze off, don't let it run all night",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Sleep timer"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "move down a little so I can see the rest",
+    "want": [
+     "scroll"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "did they ever really move a lighthouse? look it up",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "wikipedia"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "forget this, put Netflix on",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "netflix"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "run downstairs and fetch my slippers",
+    "want": [
+     "decline",
+     "ask"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ }
+]

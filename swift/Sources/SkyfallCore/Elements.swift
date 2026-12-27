@@ -55,6 +55,9 @@ public struct Element: Sendable {
     public var area: ScrollArea?
     /// What the dialog this element is in says, when it is in one.
     public var dialog: String?
+    /// Where on a web page this is; nil outside of one, as for the tabs and
+    /// bookmarks around it.
+    public var place: PagePlace?
     /// The menus that lead to this command of a closed menu. It has no place
     /// on screen: it is pressed, never clicked.
     public var menu: [String]?
@@ -90,6 +93,24 @@ public struct Element: Sendable {
             ("enabled", .bool(enabled)),
         ] + (on.map { [("on", .bool($0))] } ?? []))
     }
+}
+
+/// The parts of a page, as its author marked them.
+public enum PagePlace: String, Sendable {
+    case page, main, navigation, banner, footer, aside, search
+    init?(subrole: String?) {
+        switch subrole {
+        case "AXLandmarkMain", "AXDocumentArticle": self = .main
+        case "AXLandmarkNavigation": self = .navigation
+        case "AXLandmarkBanner": self = .banner
+        case "AXLandmarkContentInfo": self = .footer
+        case "AXLandmarkComplementary": self = .aside
+        case "AXLandmarkSearch": self = .search
+        default: return nil
+        }
+    }
+    /// Around what the page is about.
+    var isFrame: Bool { self == .navigation || self == .banner || self == .footer }
 }
 
 /// Shared limits with `src/ax.rs`.

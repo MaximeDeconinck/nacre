@@ -1,0 +1,152 @@
+[
+ {
+  "split": "dev",
+  "text": "Ma chaudiere ne marche plus depuis mardi.",
+  "right": "Ma chaudière ne marche plus depuis mardi."
+ },
+ {
+  "split": "dev",
+  "text": "Le technicien est venu hier, mais il n’avait pas la bonne piece.",
+  "right": "Le technicien est venu hier, mais il n’avait pas la bonne pièce."
+ },
+ {
+  "split": "dev",
+  "text": "Pouriez-vous me proposer un rendez-vous cette semaine ?",
+  "right": "Pourriez-vous me proposer un rendez-vous cette semaine ?"
+ },
+ {
+  "split": "dev",
+  "text": "Je suis disponnible tous les matins.",
+  "right": "Je suis disponible tous les matins."
+ },
+ {
+  "split": "dev",
+  "text": "Nous avons reçut votre courier la semaine derniere.",
+  "right": "Nous avons reçu votre courrier la semaine dernière."
+ },
+ {
+  "split": "dev",
+  "text": "Les enfants on mangé tout les gateaux.",
+  "right": "Les enfants ont mangé tous les gâteaux."
+ },
+ {
+  "split": "dev",
+  "text": "Je voudrais savoir si vous avez bien recu mon dossier.",
+  "right": "Je voudrais savoir si vous avez bien reçu mon dossier."
+ },
+ {
+  "split": "dev",
+  "text": "Il faut que je vous parles de la reunion de demain.",
+  "right": "Il faut que je vous parle de la réunion de demain."
+ },
+ {
+  "split": "dev",
+  "text": "Hélène Perrin passera chercher les clés samedi.",
+  "right": "Hélène Perrin passera chercher les clés samedi."
+ },
+ {
+  "split": "dev",
+  "text": "Le colis est arrivé à Quimper sans problème.",
+  "right": "Le colis est arrivé à Quimper sans problème."
+ },
+ {
+  "split": "dev",
+  "text": "Voltéa Énergie a prélevé 121,37 € en octobre.",
+  "right": "Voltéa Énergie a prélevé 121,37 € en octobre."
+ },
+ {
+  "split": "dev",
+  "text": "On se retrouve devant la gare, comme d’habitude.",
+  "right": "On se retrouve devant la gare, comme d’habitude."
+ },
+ {
+  "split": "final",
+  "text": "Je vous remerci pour votre reponse rapide.",
+  "right": "Je vous remercie pour votre réponse rapide."
+ },
+ {
+  "split": "final",
+  "text": "La fenetre de la cuisine ferme mal et l’eau rentre.",
+  "right": "La fenêtre de la cuisine ferme mal et l’eau rentre."
+ },
+ {
+  "split": "final",
+  "text": "Mon fils est malade, il sera abscent jusqu’à jeudi.",
+  "right": "Mon fils est malade, il sera absent jusqu’à jeudi."
+ },
+ {
+  "split": "final",
+  "text": "Est-ce que vous pouvez m’envoyez le devis avant vendredi ?",
+  "right": "Est-ce que vous pouvez m’envoyer le devis avant vendredi ?"
+ },
+ {
+  "split": "final",
+  "text": "Les voisins font beaucoup de bruit la nuit, sa devient penible.",
+  "right": "Les voisins font beaucoup de bruit la nuit, ça devient pénible."
+ },
+ {
+  "split": "final",
+  "text": "J’ai oublier mon parapluie dans votre voiture.",
+  "right": "J’ai oublié mon parapluie dans votre voiture."
+ },
+ {
+  "split": "final",
+  "text": "Le proprietaire doit reparer la serrure de l’entrée.",
+  "right": "Le propriétaire doit réparer la serrure de l’entrée."
+ },
+ {
+  "split": "final",
+  "text": "Nous serons huit a table dimanche, peut-être neuf.",
+  "right": "Nous serons huit à table dimanche, peut-être neuf."
+ },
+ {
+  "split": "final",
+  "text": "Votre comande sera livrée mercredi entre 9 h et 12 h.",
+  "right": "Votre commande sera livrée mercredi entre 9 h et 12 h."
+ },
+ {
+  "split": "final",
+  "text": "Je n’est pas trouvé l’adresse du medecin.",
+  "right": "Je n’ai pas trouvé l’adresse du médecin."
+ },
+ {
+  "split": "final",
+  "text": "Peux-tu acheter du beurre, des oeufs et de la farine ?",
+  "right": "Peux-tu acheter du beurre, des œufs et de la farine ?"
+ },
+ {
+  "split": "final",
+  "text": "Les papiers sont rangé dans le tiroir du bureau.",
+  "right": "Les papiers sont rangés dans le tiroir du bureau."
+ },
+ {
+  "split": "final",
+  "text": "Camille Aubert habite 8 rue du Port depuis février.",
+  "right": "Camille Aubert habite 8 rue du Port depuis février."
+ },
+ {
+  "split": "final",
+  "text": "Le chien de Yannick dort toute la journée.",
+  "right": "Le chien de Yannick dort toute la journée."
+ },
+ {
+  "split": "final",
+  "text": "La bibliothèque ouvre à dix heures le samedi.",
+  "right": "La bibliothèque ouvre à dix heures le samedi."
+ },
+ {
+  "split": "final",
+  "text": "J’ai pris le RER puis un Vélib pour rentrer.",
+  "right": "J’ai pris le RER puis un Vélib pour rentrer."
+ },
+ {
+  "split": "final",
+  "text": "Le plombier a remplacé le joint et testé la pression.",
+  "right": "Le plombier a remplacé le joint et testé la pression."
+ },
+ {
+  "split": "final",
+  "text": "Merci de garer la Twingo près du portail.",
+  "right": "Merci de garer la Twingo près du portail."
+ }
+]

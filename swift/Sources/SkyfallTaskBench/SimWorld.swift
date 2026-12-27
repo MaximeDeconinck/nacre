@@ -352,6 +352,9 @@ final class SimWorld: LiveScreenProbe, InputPosting, @unchecked Sendable {
         }
     }
 
+    /// Changes whenever the front window does.
+    var shown: String { withLock { apps[frontIndex].name + fingerprint(apps[frontIndex]) } }
+
     private func fingerprint(_ app: SimApp) -> String {
         app.nodes().map { "\($0.id)|\($0.text)|\($0.frame.minY)" }.joined(separator: "\n") + "#\(app.focus ?? "")#\(app.selection)"
     }

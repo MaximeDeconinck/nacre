@@ -19,7 +19,7 @@ public enum OnboardingStep: Int, CaseIterable, Identifiable, Sendable {
 
     public var title: String { title() }
 
-    public func title(l10n: L10n = .english) -> String {
+    public func title(l10n: L10n = .app) -> String {
         switch self {
         case .welcome: return l10n.string("step.welcome.title", table: .onboarding)
         case .download: return l10n.string("step.download.title", table: .onboarding)
@@ -33,7 +33,7 @@ public enum OnboardingStep: Int, CaseIterable, Identifiable, Sendable {
     /// The step's one-line purpose (the rail's caption).
     public var caption: String { caption() }
 
-    public func caption(l10n: L10n = .english) -> String {
+    public func caption(l10n: L10n = .app) -> String {
         switch self {
         case .welcome: return l10n.string("step.welcome.caption", table: .onboarding)
         case .download: return l10n.string("step.download.caption", table: .onboarding)

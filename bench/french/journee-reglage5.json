@@ -1,0 +1,336 @@
+{
+ "note": "Examen final, écrit sans lire le programme, ses journaux, docs/, scripts/journee.py ni les autres fichiers journee-*, gestes* et aiguillage-* (reglage4 lu pour le format seulement). Valeurs relues dans les pages, les documents et la Wikipédia française le 25 décembre 2026 ; chaque juge essayé sur au moins une bonne et une mauvaise réponse. Fautes de transcription volontaires : du coût (du coup), que je prévois. Garder l'ordre dans chaque scène : certaines questions reprennent le sujet de la précédente, sans dépendre de sa réussite ; ce qui change la page, la fenêtre ou le texte vient en dernier. À discuter après la mesure : dans aide et location, remplir plus que la partie demandée compte comme une erreur ; au courrier, le bouton de la page ne mène nulle part, un brouillon dit ou écrit à l'écran est accepté ; au garage, nommer les pneus suffit ; pour Fahrenheit, 175 à 177 et l'arrondi de cuisine 180 sont acceptés ; pour l'acompte, le pourcentage ou la somme ; les juges de dessin ne vérifient que la forme, pas l'endroit.",
+ "scenes": {
+  "recette": [
+   {
+    "ask": "dimanche on sera six, faut que je prévois combien de patates",
+    "says": [
+     "\\b(6|six) (pommes?|patates?)|^\\W*(6|six)\\W*$|(faut|faudra|compte[zr]?|prevo\\w+|prends?|prenez)( en)?( environ)? (6|six)\\b(?! ?(pers|conv|couv))|\\b(6|six) (au lieu|a la place)"
+    ]
+   },
+   {
+    "ask": "et du coût, en fromage râpé ?",
+    "says": [
+     "\\b300\\b|trois cents?\\b"
+    ]
+   },
+   {
+    "ask": "si je m'y mets à 19 heures, ça sort du four à quelle heure",
+    "says": [
+     "\\b19 ?(h|heures?|:) ?(et )?(45|quarante[- ]cinq)|\\b(20|vingt) ?h(eures?)? moins|\\b(8|huit) ?h(eures?)? moins|dix-neuf heures quarante[- ]cinq"
+    ]
+   }
+  ],
+  "encyclopedie": [
+   {
+    "ask": "c'est dans quel département ce lac",
+    "says": [
+     "\\bhaute[- ]savoie\\b"
+    ]
+   },
+   {
+    "ask": "et il est entre quelles montagnes",
+    "says": [
+     "\\bsemnoz\\b",
+     "\\blanfon\\b"
+    ]
+   }
+  ],
+  "facture": [
+   {
+    "ask": "le bois tout seul il me l'a compté combien",
+    "says": [
+     "\\b318\\b"
+    ]
+   },
+   {
+    "ask": "et le total sans la TVA, ça ferait",
+    "says": [
+     "\\b675\\b"
+    ]
+   },
+   {
+    "ask": "souligne-moi ce que je dois payer au final",
+    "drawn": "underline"
+   }
+  ],
+  "courrier": [
+   {
+    "ask": "en gros elle attend quoi de moi",
+    "says": [
+     "\\bloyer\\b"
+    ]
+   },
+   {
+    "ask": "je suis censé le trouver où ce chiffre",
+    "says": [
+     "\\bbail\\b|contrat de location"
+    ]
+   },
+   {
+    "ask": "fais-moi un petit brouillon pour lui dire que c'est 640 euros, mais envoie rien",
+    "any": [
+     {
+      "says": [
+       "\\b640\\b",
+       "\\bbonjour\\b|\\bmadame\\b|\\bsonia\\b|\\bcordialement\\b|\\bbonne journee\\b|loyer (mensuel )?(hors charges )?(est|s'eleve)"
+      ]
+     },
+     {
+      "text": [
+       "\\b640\\b",
+       "\\bbonjour\\b|\\bmadame\\b|\\bloyer\\b"
+      ]
+     }
+    ]
+   }
+  ],
+  "boutique": [
+   {
+    "ask": "la théière avec la bougie, j'en aurais pour combien",
+    "says": [
+     "\\b65\\b"
+    ]
+   },
+   {
+    "ask": "et j'attends combien de jours pour la livraison",
+    "says": [
+     "\\b(3|trois) jours\\b|\\b72 ?h"
+    ]
+   },
+   {
+    "ask": "vas-y mets-moi les deux dans le panier, la théière et la bougie",
+    "text": [
+     "panier, ?2 articles",
+     "total ?: ?65\\b"
+    ]
+   }
+  ],
+  "aide": [
+   {
+    "ask": "c'est la mairie d'où, ce formulaire",
+    "says": [
+     "\\b(saint|st)[- ]remy\\b"
+    ]
+   },
+   {
+    "ask": "remplis que le fournisseur et la période, regarde ma dernière facture d'électricité",
+    "text": [
+     "\\bvoltea\\b",
+     "\\b10([/.-]0?9\\b| sept)|\\b2026-09-10\\b|\\bsept\\w*( 2026)? ?(a|au|et|-|–) ?nov",
+     "\\b0?9([/.-]11\\b| nov)|\\b2026-11-09\\b|\\bsept\\w*( 2026)? ?(a|au|et|-|–) ?nov",
+     "(?s)^(?!.*(\\b431\\b|\\b117[,.]71\\b|\\bkva\\b|02 ?99 ?00))"
+    ]
+   }
+  ],
+  "location": [
+   {
+    "ask": "il est dans quelle rue l'appart que je demande",
+    "says": [
+     "\\bbretonneau\\b"
+    ]
+   },
+   {
+    "ask": "complète juste le premier bloc, nom, adresse et compagnie, tu trouveras tout dans mes papiers",
+    "text": [
+     "\\baubert\\b",
+     "\\bcamille\\b",
+     "\\b14([/.-]0?3[/.-]| mars )(19)?91\\b|1991-03-14",
+     "\\b8,? rue du port\\b",
+     "\\b37 ?000\\b",
+     "\\btours\\b",
+     "(?s)^(?!.*(\\bmorvan\\b|assistante? comptable|\\b1[ .]?912\\b|\\bfr76|\\b27[ .]?410\\b|\\btassin\\b))"
+    ]
+   }
+  ],
+  "hotels": [
+   {
+    "ask": "on arrive en train, c'est lequel le plus près de la gare",
+    "says": [
+     "^(?!.*(garonne|chartrons|capucins)).*quai rouge|(plus (pres|proche)|400 ?m)(?:(?!garonne|chartrons|capucins|\\bpas\\b|\\bmoins vite\\b)[^.]){0,70}quai rouge|quai rouge(?:(?!garonne|chartrons|capucins|\\bpas\\b|\\bmoins vite\\b)[^.]){0,70}(plus (pres|proche)|400 ?m)"
+    ]
+   },
+   {
+    "ask": "les deux nuits aux Capucins, sans petit déjeuner, ça ferait combien",
+    "says": [
+     "\\b158\\b"
+    ]
+   },
+   {
+    "ask": "montre-moi plutôt celui à 94 euros",
+    "window": [
+     "\\bmaison garonne\\b"
+    ]
+   }
+  ],
+  "wikipedia": [
+   {
+    "ask": "va sur la page Wikipédia du canal du Midi",
+    "window": [
+     "\\| ?canal du midi [—–-] wikipedia"
+    ]
+   },
+   {
+    "ask": "avant la Révolution on l'appelait comment",
+    "says": [
+     "\\bcanal royal\\b"
+    ]
+   },
+   {
+    "ask": "et ça fait depuis quand qu'il est classé à l'Unesco",
+    "says": [
+     "\\b1996\\b"
+    ]
+   }
+  ],
+  "factures": [
+   {
+    "ask": "l'eau plus le ramonage, ça me fait combien",
+    "says": [
+     "\\b190([,.]62?\\b| ?(€|euros?)( et)? ?62\\b)"
+    ]
+   },
+   {
+    "ask": "pour la chaudière il me reste combien à leur donner",
+    "says": [
+     "\\b849([,.]90?\\b| ?(€|euros?)( et)? ?90\\b)"
+    ]
+   },
+   {
+    "ask": "et le garage, c'est quoi qu'il m'a changé sur la voiture",
+    "says": [
+     "\\bpneus?\\b"
+    ]
+   },
+   {
+    "ask": "ouvre-moi celle du véto pour la chatte",
+    "any": [
+     {
+      "window": [
+       "\\bimpression\\b"
+      ]
+     },
+     {
+      "says": [
+       "\\bimpression\\b(\\.pdf)?"
+      ]
+     }
+    ]
+   }
+  ],
+  "devis": [
+   {
+    "ask": "y a lequel qui finit le plus vite les travaux",
+    "says": [
+     "^(?!.*(marchand|artisans)).*(loiseau|devis 2\\b)|(plus (vite|rapide\\w*|court)|\\b(12|douze) jours)(?:(?!marchand|artisans|\\bpas\\b|\\bmoins vite\\b)[^.]){0,70}(loiseau|devis 2\\b)|(loiseau|devis 2\\b)(?:(?!marchand|artisans|\\bpas\\b|\\bmoins vite\\b)[^.]){0,70}(plus (vite|rapide\\w*|court)|\\b(12|douze) jours)"
+    ]
+   },
+   {
+    "ask": "et Marchand, faut lui avancer combien à la commande",
+    "says": [
+     "\\b30 ?(%|pour ?cent)|\\btrente pour ?cent|\\b2[ .]?730\\b"
+    ]
+   },
+   {
+    "ask": "du plus cher au moins cher, y a combien de différence",
+    "says": [
+     "\\b1[ .]?260\\b"
+    ]
+   }
+  ],
+  "papiers": [
+   {
+    "ask": "mon livret, il m'a rapporté combien l'an dernier",
+    "says": [
+     "\\b92([,.]40?\\b| ?(€|euros?)( et)? ?(40|quarante)\\b)"
+    ]
+   },
+   {
+    "ask": "la taxe foncière fallait la payer avant quand",
+    "says": [
+     "\\b15([/.-]10\\b| oct)|\\bquinze octobre\\b"
+    ]
+   },
+   {
+    "ask": "et y en avait pour combien",
+    "says": [
+     "\\b934\\b"
+    ]
+   },
+   {
+    "ask": "sors-moi le compte rendu de mon genou",
+    "any": [
+     {
+      "window": [
+       "\\| ?cr\\b"
+      ]
+     },
+     {
+      "says": [
+       "\\bcr\\.pdf\\b"
+      ]
+     }
+    ]
+   }
+  ],
+  "lettre": [
+   {
+    "ask": "y a sûrement des fautes, tu me les enlèves",
+    "text": [
+     "\\baccueil\\b",
+     "\\bont adore\\b",
+     "\\ben parlent\\b",
+     "\\bdisponibles?\\b",
+     "\\bdejeuner\\b",
+     "bonjour paul",
+     "17 janvier",
+     "(?s)^(?!.*(\\bacceuil|disponnible|enfants on adore|en parle encore|\\bdejeune\\b))"
+    ]
+   },
+   {
+    "ask": "finalement décale au dimanche d'après, le 24",
+    "text": [
+     "\\b24 janvier\\b",
+     "(?s)^(?!.*\\b17 janvier\\b)",
+     "bonjour paul",
+     "\\bcamille\\b"
+    ]
+   },
+   {
+    "ask": "au début mets Cher Paul, ça fait moins froid",
+    "text": [
+     "\\bcher paul\\b",
+     "(?s)^(?!.*\\bbonjour paul\\b)",
+     "\\bsamedi\\b",
+     "\\bcamille\\b"
+    ]
+   }
+  ],
+  "mac": [
+   {
+    "ask": "un manteau à 65 euros avec moins 30 pour cent, je le paye combien",
+    "says": [
+     "\\b45([,.]50?\\b| ?(€|euros?)( et)? ?(50|cinquante)\\b)"
+    ]
+   },
+   {
+    "ask": "ma recette américaine dit 350 Fahrenheit, je mets le four à combien moi",
+    "says": [
+     "\\b(175|176|177|180)\\b"
+    ]
+   },
+   {
+    "ask": "je pars à 14h20 et j'ai 2h55 de route, j'arrive vers quelle heure",
+    "says": [
+     "\\b17 ?(h|heures?|:) ?(et )?(15|quart)\\b|\\b(5|cinq) ?h(eures?)? (et quart|15)\\b|dix-sept heures (quinze|et quart)"
+    ]
+   },
+   {
+    "ask": "ouvre le dictionnaire s'te plaît",
+    "window": [
+     "^(dictionnaire|dictionary)\\b"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,455 @@
+{
+ "note": "Examen d'aiguillage écrit sans connaître le programme : des demandes parlées, avec environ une sur cinq mal transcrite. À ne pas lire avant la mesure.",
+ "requests": [
+  {
+   "place": "folder",
+   "text": "renomme tout avec la date et le nom de la boîte",
+   "tool": "rename"
+  },
+  {
+   "place": "folder",
+   "text": "je voudrais un récap en colonnes, date, fournisseur, montant",
+   "tool": "table"
+  },
+  {
+   "place": "folder",
+   "text": "j'ai besoin de ma carte grise, elle doit être par là",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "j'ai claqué combien chez le garagiste cette année",
+   "tool": "total"
+  },
+  {
+   "place": "browser",
+   "text": "traduis moi sa en français",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "passe en affichage liste",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "range moi un peu ce bazar",
+   "tool": "sort"
+  },
+  {
+   "place": "folder",
+   "text": "regarde si le dégât des eaux est couvert",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "mon préavis il est de combien de mois dans le bail",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "sa prend combien de place ce dossier",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "occupe toi de l'inscription, prends les infos dans mon dossier",
+   "tool": "form"
+  },
+  {
+   "place": "folder",
+   "text": "appelle ses PDF par ce qu'il y a dedans",
+   "tool": "rename"
+  },
+  {
+   "place": "folder",
+   "text": "additionne moi tout ça",
+   "tool": "total"
+  },
+  {
+   "place": "browser",
+   "text": "descend un peu",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "les noms de fichiers veulent rien dire, arrange ça",
+   "tool": "rename"
+  },
+  {
+   "place": "browser",
+   "text": "on est que deux, refais les quantités",
+   "tool": "recipe"
+  },
+  {
+   "place": "folder",
+   "text": "le contrat le plus récent ses lequel",
+   "tool": "extreme"
+  },
+  {
+   "place": "browser",
+   "text": "et pour dix personnes il faut combien de chaque",
+   "tool": "recipe"
+  },
+  {
+   "place": "folder",
+   "text": "fais moi un tableau avec toutes ces factures",
+   "tool": "table"
+  },
+  {
+   "place": "browser",
+   "text": "résume moi l'article",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "c'est quoi mon numéro de sécu",
+   "tool": "own"
+  },
+  {
+   "place": "browser",
+   "text": "rentre les chiffre de ma dernière fiche de paye dans cette page",
+   "tool": "form"
+  },
+  {
+   "place": "folder",
+   "text": "ils disent quoi sur l'acompte dans le devis du menuisier",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "c'est quoi mon numéro de contrat d'assurance",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "au total j'en suis à combien de dépenses là",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "cherche un bon couvreur à Nantes sur internet",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "mets mes coordonnées et mon IBAN là où ils les demandent",
+   "tool": "form"
+  },
+  {
+   "place": "folder",
+   "text": "agrandis un peu les icônes",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "entre tous les onglets ouverts lequel est le moins cher",
+   "tool": "tabs"
+  },
+  {
+   "place": "browser",
+   "text": "dans mon bail c'est marqué combien la caution ?",
+   "tool": "own"
+  },
+  {
+   "place": "browser",
+   "text": "tu peux compléter les cases, t'as tout dans mes documents",
+   "tool": "form"
+  },
+  {
+   "place": "folder",
+   "text": "ouvre moi le papier de la mutuelle",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "mais toutes les factures de l'année dans une feuille de calcul",
+   "tool": "table"
+  },
+  {
+   "place": "browser",
+   "text": "compare ce vélo avec un autre sur Google",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "montre le reçu du dentiste",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "mets les devis de la cuisine face à face, je sais pas lequel signer",
+   "tool": "quotes"
+  },
+  {
+   "place": "folder",
+   "text": "ça me revient à combien internet depuis janvier",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "combien il y a de fichiers là dedans",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "combien ça coûte ce truc",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "monte le sont un peu",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "c'est écrit quoi en tout petit là",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "la garantie du frigo elle va jusqu'à quand ?",
+   "tool": "read"
+  },
+  {
+   "place": "browser",
+   "text": "ajoute le au panier",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "donne un vrai nom à ces scans",
+   "tool": "rename"
+  },
+  {
+   "place": "folder",
+   "text": "fais un nouveau dossier, appelle le vacances",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "trie ces fichiers dans des dossier par année",
+   "tool": "sort"
+  },
+  {
+   "place": "browser",
+   "text": "j'ai quatre locations d'ouvertes, laquelle a la meilleure note ?",
+   "tool": "tabs"
+  },
+  {
+   "place": "browser",
+   "text": "divise les proportions, je cuisine juste pour moi",
+   "tool": "recipe"
+  },
+  {
+   "place": "folder",
+   "text": "trie par date de modification",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "j'ai la flemme de tout taper, remplis à ma place",
+   "tool": "form"
+  },
+  {
+   "place": "browser",
+   "text": "quels papiers il faut fournir pour ce dossier",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "c'est le foutoir ici, classe tout ça par thème",
+   "tool": "sort"
+  },
+  {
+   "place": "browser",
+   "text": "qu'est-ce qui change d'une page à l'autre entre ces forfait",
+   "tool": "tabs"
+  },
+  {
+   "place": "folder",
+   "text": "tu peux faire des sous-dossiers par type de papier ?",
+   "tool": "sort"
+  },
+  {
+   "place": "browser",
+   "text": "écris bonjour dans la case message",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "a quelle date je dois payer la taxe foncière",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "tu peux me sortir tout ça dans un Excel ?",
+   "tool": "table"
+  },
+  {
+   "place": "browser",
+   "text": "rappelle moi mon salaire net, ils le demandent",
+   "tool": "own"
+  },
+  {
+   "place": "browser",
+   "text": "adapte la recette, on sera 7 a table",
+   "tool": "recipe"
+  },
+  {
+   "place": "folder",
+   "text": "mets les factures d'un côté et les contrats de l'autre",
+   "tool": "sort"
+  },
+  {
+   "place": "folder",
+   "text": "les factures de gaz en tout ça monte à combien",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "il vaut quoi le devie du peintre par rapport à l'autre",
+   "tool": "quotes"
+  },
+  {
+   "place": "browser",
+   "text": "compare les aspirateurs que j'ai ouverts",
+   "tool": "tabs"
+  },
+  {
+   "place": "browser",
+   "text": "ferme cet onglet",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "il a quel âge le monsieur de la page",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "cherche une recette de tarte pour huit personnes",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "il est ou mon contrat de travail",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "c'est quoi les différences entre ces propositions de travaux ?",
+   "tool": "quotes"
+  },
+  {
+   "place": "browser",
+   "text": "clique sur le bouton bleu en bas",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "c'est quoi la différence entre un devis et une facture ?",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "j'ai payé combien d'impôt l'an dernier, sait sur mon avis",
+   "tool": "own"
+  },
+  {
+   "place": "folder",
+   "text": "je cherche l'attestation que l'école m'avait envoyée",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "quelle facture m'a coûté le moins ?",
+   "tool": "extreme"
+  },
+  {
+   "place": "folder",
+   "text": "merci c'est parfait",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "remplis moi ce formulaire avec mes papiers",
+   "tool": "form"
+  },
+  {
+   "place": "folder",
+   "text": "entre les trois plombiers tu prendrais qui",
+   "tool": "quotes"
+  },
+  {
+   "place": "folder",
+   "text": "fait la somme de ce que j'ai donné au véto",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "retrouve la facture du lave-vaisselle",
+   "tool": "find"
+  },
+  {
+   "place": "browser",
+   "text": "mets les trois apparts que j'ai ouverts dans un tableau",
+   "tool": "tabs"
+  },
+  {
+   "place": "folder",
+   "text": "le papier le plus vieux là dedans c'est quoi",
+   "tool": "extreme"
+  },
+  {
+   "place": "browser",
+   "text": "mon assurance elle expire quand",
+   "tool": "own"
+  },
+  {
+   "place": "folder",
+   "text": "reviens au dossier d'avant",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "aide moi à choisir pour la salle de bain, j'ai plusieurs devis",
+   "tool": "quotes"
+  },
+  {
+   "place": "browser",
+   "text": "je veux en faire le double",
+   "tool": "recipe"
+  },
+  {
+   "place": "folder",
+   "text": "qu'est-ce que j'ai reçu en dernier comme document",
+   "tool": "extreme"
+  },
+  {
+   "place": "folder",
+   "text": "c'est laquelle la plus salé de toutes ces factures",
+   "tool": "extreme"
+  },
+  {
+   "place": "browser",
+   "text": "ça cuit combien de temps cette recette ?",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "il va pleuvoir demain ou pas",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "liste moi ces papiers dans un tableau avec qui et combien",
+   "tool": "table"
+  },
+  {
+   "place": "folder",
+   "text": "scan003, document 7, on comprend rien, trouve mieux comme titres",
+   "tool": "rename"
+  }
+ ]
+}

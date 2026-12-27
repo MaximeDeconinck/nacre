@@ -1,0 +1,45 @@
+# Calendrier en français, 1440x900 points. Vue par semaine, fenêtre de détail
+# ouverte sur l’invitation « Point budget » envoyée par une collègue.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Calendrier|30|0|92|24
+AXMenuBarItem|Fichier|128|0|68|24
+AXMenuBarItem|Édition|202|0|68|24
+AXMenuBarItem|Présentation|276|0|108|24
+AXMenuBarItem|Fenêtre|390|0|68|24
+AXMenuBarItem|Aide|464|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils
+AXButton|Calendriers|120|54|100|28
+AXButton|Invitations|228|54|100|28
+AXButton|Ajouter un événement|336|54|30|28
+AXButton|Jour|560|54|80|28
+AXButton|Semaine|644|54|80|28
+AXButton|Mois|728|54|80|28
+AXButton|Année|812|54|80|28
+AXSearchField|Rechercher|1220|54|200|28
+AXButton|Semaine précédente|1240|96|28|26
+AXButton|Aujourd’hui|1272|96|100|26
+AXButton|Semaine suivante|1376|96|28|26
+# Liste des calendriers
+AXCheckBox|Domicile|24|130|190|22
+AXCheckBox|Travail|24|160|190|22
+AXCheckBox|Famille|24|190|190|22
+AXCheckBox|Anniversaires|24|220|190|22
+AXCheckBox|Jours fériés en France|24|250|190|22
+# Événements de la semaine
+AXStaticText|Dentiste|300|200|140|50
+AXStaticText|Cours de poterie|460|560|140|80
+AXStaticText|Déjeuner avec Maëlle|620|380|140|60
+AXStaticText|Train pour Nantes|1100|300|140|90
+AXStaticText|Point budget|780|260|140|60
+# Détail de l’événement
+AXStaticText|Invitation de Solène Carpentier|940|420|360|24
+AXStaticText|Ajouter une note ou une URL|940|460|360|24
+AXButton|Accepter|940|510|90|28
+AXButton|Peut-être|1040|510|90|28
+AXButton|Refuser|1140|510|90|28
+AXButton|Supprimer|1240|510|90|28

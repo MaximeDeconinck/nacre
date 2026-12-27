@@ -62,7 +62,7 @@ public enum CustomWords {
     public static func apply(_ text: String, user: [String: String]? = nil) -> String {
         let lowered = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         if lowered.hasPrefix("type ") || lowered.hasPrefix("type in ") { return text }
-        var result = text
+        var result = Heard.cleaned(text)
         let internetArchive = lowered.contains("internet archive") || lowered.contains("wayback")
         if !internetArchive {
             for (pattern, replacement) in builtIn {

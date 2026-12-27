@@ -640,6 +640,19 @@ private final class OpenedAddresses: @unchecked Sendable {
         #expect(harness.postedAnything())
     }
 
+    @Test("What is said over a paused request takes its place")
+    func speakingReplacesAPausedRequest() async throws {
+        let harness = try makeFixtureHarness()
+        harness.enableLive()
+        harness.driver.holdForTyping(true)
+        harness.driver.submitRequest("Search")
+        try await harness.collector.waitUntil { self.paused($0) }
+        harness.driver.holdForTyping(false)
+        harness.driver.processDecodedFinal("click Search", decodeMs: 0, started: 0)
+        try await harness.collector.waitUntil { $0.lastResponse() == .completed }
+        #expect(requests(harness.collector.all) == ["Search", "click Search"])
+    }
+
     @Test("Typing pauses a plan that is acting")
     func typingPausesAnActingPlan() async throws {
         let harness = try makeFixtureHarness()
@@ -1215,7 +1228,7 @@ private final class OpenedAddresses: @unchecked Sendable {
                 continues: true
             )
         }
-        harness.driver.submitRequest("open calculator and add 2 and 2")
+        harness.driver.submitRequest("open calculator and compute 2 plus 2")
         try await harness.collector.waitUntil(timeout: 20) { $0.lastResponse() != nil }
         checkExplanation(harness, kind: .ask)
         #expect(harness.collector.all.lastResponse() == .cancelled)

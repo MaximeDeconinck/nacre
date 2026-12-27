@@ -16,11 +16,11 @@ final class DownloadFooterTests: XCTestCase {
         let value = footer(terms: false)
         XCTAssertEqual(value.action, .download)
         XCTAssertFalse(value.enabled)
-        XCTAssertEqual(value.hint, "Accept the model license to download")
+        XCTAssertEqual(value.hint, "Accepte la licence du modèle pour télécharger")
     }
 
     func testAcceptedTermsEnableTheDownload() {
-        XCTAssertEqual(footer(), DownloadFooter(action: .download, enabled: true, hint: "3.2 GB to download"))
+        XCTAssertEqual(footer(), DownloadFooter(action: .download, enabled: true, hint: "3,2 Go à télécharger"))
     }
 
     func testRunningPausedAndFailed() {

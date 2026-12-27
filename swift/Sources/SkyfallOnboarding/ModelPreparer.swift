@@ -23,13 +23,13 @@ public final class ModelPreparer: @unchecked Sendable {
     /// phase text for the step's status line.
     public func prepare(
         modelsRoot: URL,
-        l10n: L10n = .english,
+        l10n: L10n = .app,
         progress: @escaping @Sendable (String) -> Void
     ) async throws -> Result {
         let modelURL = modelsRoot.appendingPathComponent(SkyfallCore.LITERT_MODEL_FILENAME)
         return try await Task.detached(priority: .userInitiated) {
-            progress(l10n.string("prepare.loading", table: .onboarding))
-            let model = try FfiModel(model: modelURL, libOverride: nil, dispatchOverride: nil)
+            progress("Chargement du modèle, plus long la première fois…")
+            let model = try spawnModel(model: modelURL, litertLib: nil, dispatchDir: nil)
             let loadMs = try model.ensureReady()
 
             progress(l10n.string("prepare.warming", table: .onboarding))

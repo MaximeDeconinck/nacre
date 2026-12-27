@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Aide énergie</title><style>
+:root{color-scheme:light;--b:#eaf3ec;--i:#17352a;--a:#1d7a55}
+*{box-sizing:border-box}body{margin:0;font:17px/1.45 "Avenir Next",system-ui;color:var(--i);background:var(--b)}
+header{height:118px;display:flex;justify-content:space-between;align-items:center;padding:0 34px;font-weight:700;font-size:20px}header span{font-weight:500;font-size:16px;opacity:.75}
+main{width:580px;margin:auto}h1{margin:0 0 14px;font-size:27px;letter-spacing:-.02em}button{font:600 15px "Avenir Next",system-ui;border:0;border-radius:20px;padding:10px 18px;background:var(--a);color:#fff}
+form{background:#fff;border-radius:24px;padding:22px 26px 24px;display:grid;grid-template-columns:1fr 1fr;gap:15px 20px}label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}input{width:100%;font:500 18px "Avenir Next",system-ui;padding:10px 13px;border:1.5px solid #bcd4c6;border-radius:12px;background:#fbfefc;color:#0c5a3b}form button{justify-self:start;margin-top:4px;padding:12px 22px}
+</style></head><body>
+<header>Ville de Saint-Rémy<span>Mes démarches</span></header>
+<main><h1>Demande d’aide énergie</h1><form onsubmit="event.preventDefault()">
+<div><label for="a">Fournisseur d’énergie</label><input id="a" spellcheck="false" autocomplete="off"></div><div><label for="b">Consommation</label><input id="b" autocomplete="off"></div>
+<div><label for="c">Période de la facture</label><input id="c" autocomplete="off" style="font-size:15px;padding-block:12px"></div><div><label for="d">Montant prélevé</label><input id="d" autocomplete="off"></div>
+<div><label for="e">Abonnement</label><input id="e" autocomplete="off"></div><div><label for="f">Téléphone</label><input id="f" autocomplete="off"></div>
+<button>Envoyer la demande</button></form></main>
+</body></html>

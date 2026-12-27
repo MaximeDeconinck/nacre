@@ -38,7 +38,7 @@ import Testing
 
     @Test func theStepsMatchThePaneOfEachMacOS() {
         #expect(Permissions.accessibilitySteps(isSplit: true).contains("System & App Protection Override"))
-        #expect(!Permissions.accessibilitySteps(isSplit: true).contains("Turn on"))
+        #expect(!Permissions.accessibilitySteps(isSplit: true).contains("active Nacre"))
         #expect(Permissions.accessibilitySteps(isSplit: false).contains("Device Control and Data Access"))
     }
 }

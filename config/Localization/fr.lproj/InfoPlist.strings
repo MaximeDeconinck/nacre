@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "Nacre écoute tes demandes. Le son est traité sur ce Mac.";
+"NSScreenCaptureUsageDescription" = "Nacre regarde la fenêtre quand le texte ne suffit pas. Les images restent sur ce Mac.";
+"NSSpeechRecognitionUsageDescription" = "Nacre transcrit tes demandes sur ce Mac.";

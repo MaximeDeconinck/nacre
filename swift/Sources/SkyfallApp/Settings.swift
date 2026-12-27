@@ -15,7 +15,7 @@ enum SettingsTab: String, CaseIterable {
 
     var snapshotID: String { rawValue }
 
-    var title: String { title(l10n: .english) }
+    var title: String { title(l10n: .app) }
 
     func title(l10n: L10n) -> String {
         switch self {
@@ -47,7 +47,7 @@ enum SettingsTab: String, CaseIterable {
 
     var height: CGFloat {
         switch self {
-        case .general: return 720
+        case .general: return 800
         case .actions: return 560
         case .pointing: return 500
         case .cursor: return 545
@@ -123,7 +123,7 @@ final class SettingsController {
 
     private let echoSettings: VoiceSettings
 
-    init(l10n: L10n = .english, echoSettings: VoiceSettings = VoiceSettings()) {
+    init(l10n: L10n = .app, echoSettings: VoiceSettings = VoiceSettings()) {
         self.l10n = l10n
         self.echoSettings = echoSettings
         speakReplies = echoSettings.speakReplies
@@ -342,6 +342,10 @@ final class SettingsController {
             }),
             agentsModel: agentsModel,
             allowedApps: LiveSettings().allowedApps,
+            onAllowNativeApps: { [weak self] apps in
+                for app in apps { LiveSettings().allowApp(bundleId: app.bundleId, name: appDisplayName(app)) }
+                self?.refresh()
+            },
             onRemoveAllowedApp: { [weak self] bundleId in
                 LiveSettings().removeAllowedApp(bundleId: bundleId)
                 self?.refresh()
@@ -422,6 +426,17 @@ private struct DemoAppEntry: Identifiable {
     }
 }
 
+extension View {
+    /// The grouped form on a pale sky, with the app's pills for buttons.
+    func settingsLook() -> some View {
+        formStyle(.grouped)
+            .scrollContentBackground(.hidden)
+            .background(Theme.backdrop)
+            .buttonStyle(SecondaryPillStyle(.small))
+            .tint(Theme.electric)
+    }
+}
+
 /// One tab of the Settings window.
 private struct SettingsPane: View {
     @Environment(\.l10n) private var l10n
@@ -441,6 +456,7 @@ private struct SettingsPane: View {
     @Binding var agents: AgentSettings
     let agentsModel: AgentsModel
     let allowedApps: [String: String]
+    let onAllowNativeApps: ([AppRef]) -> Void
     let onRemoveAllowedApp: (String) -> Void
     let blockedApps: [String: String]
     let onBlockApp: (String, String) -> Void
@@ -501,7 +517,7 @@ private struct SettingsPane: View {
             case .about: about
             }
         }
-        .formStyle(.grouped)
+        .settingsLook()
     }
 
     // MARK: General
@@ -513,16 +529,18 @@ private struct SettingsPane: View {
                 set: { preference in
                     languagePreference = preference
                     preference.save()
+                    // It listens in the language it is read in; Voice can part them.
+                    VoiceSettings().speechLanguage = L10n.spoken(preference).isFrench ? "fr-FR" : SpokenEnglish.region
                 }
             )) {
                 Text(l10n.string("language.system", table: .settings)).tag(UILanguagePreference.system)
-                ForEach(UILanguage.available, id: \.self) { language in
+                ForEach(UILanguage.spoken, id: \.self) { language in
                     Text(language.nativeName).tag(UILanguagePreference.language(language))
                 }
             }
             .pickerStyle(.menu)
             if languagePreference != launchPreference
-                || L10n.resolved(preference: languagePreference).language != l10n.language {
+                || L10n.spoken(languagePreference).language != l10n.language {
                 LabeledContent(l10n.string("language.notice", table: .settings)) {
                     // Work can finish while the window stays open.
                     TimelineView(.periodic(from: .now, by: 1)) { _ in
@@ -538,6 +556,17 @@ private struct SettingsPane: View {
     private var general: some View {
         if demoMode { demo }
         interfaceLanguage
+        LookSection()
+        Section(l10n.string("idleBar.title", table: .settings)) {
+            BarPlaceRow()
+            Picker(selection: $idleBar) {
+                ForEach(IdleBar.allCases, id: \.self) { Text($0.title(l10n: l10n)).tag($0) }
+            } label: {
+                Text(l10n.string("idleBar.when", table: .settings))
+                Text(idleBar.detail(l10n: l10n))
+            }
+            .pickerStyle(.menu)
+        }
         if let library {
             StartAtLoginSection(state: library.state)
             PermissionsSection(
@@ -569,15 +598,6 @@ private struct SettingsPane: View {
                         .foregroundStyle(.secondary)
                 }
             }
-        }
-        Section(l10n.string("idleBar.title", table: .settings)) {
-            Picker(selection: $idleBar) {
-                ForEach(IdleBar.allCases, id: \.self) { Text($0.title(l10n: l10n)).tag($0) }
-            } label: {
-                Text(l10n.string("idleBar.when", table: .settings))
-                Text(idleBar.detail(l10n: l10n))
-            }
-            .pickerStyle(.menu)
         }
         Section(l10n.string("shortcuts.title", table: .settings)) {
             Picker(selection: $typeShortcut) {
@@ -641,12 +661,15 @@ private struct SettingsPane: View {
                     systemImage: "exclamationmark.triangle.fill"
                 )
                 .font(.caption)
-                .foregroundStyle(.red)
+                .foregroundStyle(Theme.error)
             }
         } header: {
             Text(l10n.string("actions.title", table: .settings))
         } footer: {
-            footnote(l10n.string("actions.pause", table: .settings), symbol: "hand.raised")
+            footnote(L10n.app.say("Bouge la souris ou appuie sur une touche pour mettre Nacre en pause. ⇧⌘Esc l’arrête.", "Move the mouse or press a key to pause Nacre. ⇧⌘Esc stops it."), symbol: "hand.raised")
+        }
+        if policy == .ask {
+            NativeAppsSection(allowed: Set(allowedApps.keys), allow: onAllowNativeApps)
         }
         if policy == .ask, !allowedApps.isEmpty {
             Section(l10n.string("actions.allowed", table: .settings)) {
@@ -659,6 +682,11 @@ private struct SettingsPane: View {
                 }
             }
         }
+        GesturePaceSection()
+        StandingOrdersSection()
+        ShownSection()
+        RoutinesSection()
+        HabitsSection()
         BlockedAppsSection(apps: blockedApps, block: onBlockApp, unblock: onUnblockApp)
         Section {
             Group {
@@ -701,7 +729,8 @@ private struct SettingsPane: View {
         .disabled(!micEnabled)
         Section(l10n.string("voice.speech", table: .settings)) {
             Picker(selection: $voiceEngine) {
-                ForEach(VoiceEngineKind.allCases, id: \.self) { kind in
+                // Qwen3-ASR does not know French.
+                ForEach(VoiceEngineKind.allCases.filter { $0 != .qwen3ASR || voiceEngine == $0 || !l10n.isOwn }, id: \.self) { kind in
                     Text(l10n.string(Self.voiceEngineKey(kind), table: .settings)).tag(kind)
                 }
             } label: {
@@ -783,10 +812,11 @@ private struct SettingsPane: View {
                     .frame(width: 56, height: 56)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(l10n.string("app.name", table: .settings)).font(.title2.weight(.semibold))
+                    Wordmark(height: 19).padding(.bottom, 4)
                     if let version = UpdateModel.installedVersion {
                         Text(l10n.format("about.version", table: .settings, version)).foregroundStyle(.secondary)
                     }
+                    Text(L10n.app.say("Construit à partir du projet libre Skyfall.", "Built on the open source project Skyfall.")).font(.caption).foregroundStyle(.secondary)
                 }
             }
         }
@@ -823,12 +853,12 @@ private struct SettingsPane: View {
                 Text(option.subtitle(l10n: l10n)).font(.caption2).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, minHeight: 50)
-            .background(preset == option ? Color.accentColor.opacity(0.14) : Color.clear)
-            .clipShape(RoundedRectangle(cornerRadius: 8))
-            .overlay(RoundedRectangle(cornerRadius: 8).stroke(preset == option ? Color.accentColor : Color.secondary.opacity(0.25)))
-            .contentShape(RoundedRectangle(cornerRadius: 8))
+            .background(preset == option ? Theme.tray : Theme.surface)
+            .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.tile))
+            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.tile).strokeBorder(preset == option ? Theme.electric : Theme.hairline, lineWidth: preset == option ? 1.5 : 1))
+            .contentShape(RoundedRectangle(cornerRadius: Theme.Radius.tile))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(QuietButtonStyle())
         .accessibilityAddTraits(preset == option ? .isSelected : [])
     }
 
@@ -934,7 +964,17 @@ private struct ModelsSections: View {
     @State private var removing: ModelPackage?
 
     var body: some View {
-        ForEach(controller.packages) { package in
+        if controller.hasOwnModel {
+            Section(L10n.app.say("Modèles de Nacre", "Nacre’s models")) {
+                LabeledContent {
+                    Label(L10n.app.say("Installés", "Installed"), systemImage: "checkmark.circle.fill").foregroundStyle(Theme.electric)
+                } label: {
+                    Text(L10n.app.say("d1 et LFM3", "d1 and LFM3"))
+                    Text(L10n.app.say("d1 trouve où agir, LFM3 répond aux questions sur l’écran.", "d1 finds where to act, LFM3 answers questions about the screen."))
+                }
+            }
+        }
+        ForEach(controller.packages.filter(isOffered)) { package in
             Section(l10n.string("models.\(package.id)", table: .settings)) {
                 row(package, status: controller.status(of: package))
                 if package.kind == .language { ModelUpdateRow(updater: controller.modelUpdater, state: state) }
@@ -1039,10 +1079,10 @@ private struct ModelsSections: View {
         case .partial(let received):
             Text(l10n.format("models.paused", table: .settings, size(received), size(package.bytes))).foregroundStyle(.secondary)
         case .failed(let message):
-            Label(message, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red)
+            Label(message, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.error)
         case .installed:
-            Label(l10n.format("models.installed", table: .settings, size(package.bytes)), systemImage: "checkmark.circle.fill")
-                .foregroundStyle(.green)
+            Label(L10n.app.say("Installé · \(size(package.bytes))", "Installed · \(size(package.bytes))"), systemImage: "checkmark.circle.fill")
+                .foregroundStyle(Theme.electric)
         }
     }
 
@@ -1084,6 +1124,17 @@ private struct ModelsSections: View {
 
     private func needsTerms(_ package: ModelPackage) -> Bool { package.kind == .language }
 
+    /// Gemma is not needed next to Nacre's own models, and Qwen3-ASR and
+    /// Kokoro know no French: they show only where they are already there.
+    private func isOffered(_ package: ModelPackage) -> Bool {
+        switch package.kind {
+        case .language: !controller.hasOwnModel
+        case .voice: true
+        case .qwen3ASR: !l10n.isOwn || controller.status(of: package) == .installed
+        case .tts: !l10n.isFrench || controller.status(of: package) == .installed
+        }
+    }
+
     private func isFailed(_ status: ModelPackageStatus) -> Bool {
         if case .failed = status { return true }
         return false
@@ -1094,7 +1145,7 @@ private struct ModelsSections: View {
             return l10n.string("models.gemma", table: .settings) + " " + version
         }
         let key = switch package.kind {
-        case .language: "models.gemma"
+        case .language: package.artifacts.contains { $0.id.hasPrefix("d1") } ? "models.liquid" : "models.gemma"
         case .voice: "models.parakeet"
         case .qwen3ASR: "models.qwen3"
         case .tts: "models.kokoro"

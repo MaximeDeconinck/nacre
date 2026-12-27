@@ -19,9 +19,9 @@ private let switchFiller: Set<String> = [
     "the", "my", "a", "for", "in", "of", "setting", "settings", "mode", "option", "please",
 ]
 /// How a label may start without meaning anything else.
-private let switchLabelVerbs: Set<String> = ["allow", "enable", "use"]
+private let switchLabelVerbs: Set<String> = ["allow", "enable", "use", "autoriser", "activer", "utiliser"]
 /// A label that starts like this is on when the thing it names is off.
-private let negatedLabelVerbs: Set<String> = ["disable", "hide", "block", "prevent", "pause", "don", "do"]
+private let negatedLabelVerbs: Set<String> = ["disable", "hide", "block", "prevent", "pause", "don", "do", "désactiver", "masquer", "bloquer", "ne"]
 
 private func compileSwitchRegex(_ pattern: String) -> NSRegularExpression {
     try! NSRegularExpression(pattern: pattern, options: [.caseInsensitive])
@@ -47,6 +47,8 @@ func switchRequest(_ part: String) -> SwitchRequest? {
         (name, on) = (found[0], found[1].lowercased() == "on")
     } else if let found = match(enableDisableRegex, part) {
         (name, on) = (found[1], ["enable", "activate"].contains(found[0].lowercased()))
+    } else if let french = French.switchRequest(part) {
+        return SwitchRequest(name: french.name, on: french.on)
     } else {
         return nil
     }
@@ -77,6 +79,10 @@ private let switchBreakingVerbs: Set<String> = [
     "check", "read", "make", "create", "add", "put", "say", "then",
 ]
 
+/// A label's words, without accents when they are French, as a request in
+/// French has them.
+private func switchWords(_ label: String) -> [String] { words(label).map(French.fold) }
+
 func isSwitch(_ element: Element) -> Bool { element.on != nil && element.role != "AXRadioButton" }
 
 private func sameName(_ a: String, _ b: String) -> Bool {
@@ -93,7 +99,7 @@ func switchNamed(
     let led = done.flatMap(words) + words(appName ?? "")
     let hits = elements.filter { element in
         guard isSwitch(element) else { return false }
-        var label = words(element.label).filter { !switchFiller.contains($0) }
+        var label = switchWords(element.label).filter { !switchFiller.contains($0) }
         if let first = label.first, label.count > 1, switchLabelVerbs.contains(first) { label.removeFirst() }
         guard !label.isEmpty else { return false }
         if label.joined() == request.name.joined() { return true }

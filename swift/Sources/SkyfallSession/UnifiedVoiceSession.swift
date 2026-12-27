@@ -180,7 +180,7 @@ public final class UnifiedVoiceSession {
     private var lastApplePartial = ""
     private var pendingAppleFinal: String?
     private var appleTranscriptEvents = 0
-    private var appleFinals: [String] = []
+    private var appleFinals = 0
 
     private var silenceMs: Double = 300
     private var partialIntervalMs: Double = 1000
@@ -306,7 +306,6 @@ public final class UnifiedVoiceSession {
         lastApplePartial = ""
         pendingAppleFinal = nil
         appleTranscriptEvents = 0
-        appleFinals = []
         decodeTail?.cancel()
         decodeTail = nil
 
@@ -528,6 +527,7 @@ public final class UnifiedVoiceSession {
             for try await result in engine.results {
                 appleTranscriptEvents += 1
                 if result.isFinal {
+                    appleFinals += 1
                     lastApplePartial = ""
                     if appleSpeaking {
                         // Hold the settled text until the detector closes
@@ -550,7 +550,6 @@ public final class UnifiedVoiceSession {
     private func emitAppleFinal(_ text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        appleFinals.append(trimmed)
         let started = uptimeMs()
         emit(.final(text: trimmed, decodeMs: 0, startedAt: started))
     }
@@ -564,9 +563,14 @@ public final class UnifiedVoiceSession {
         // events stop changing, not just until the detector looks idle.
         let started = uptimeMs()
         let deadline = started + 3000
+        let finals = appleFinals
+        let settling = Task { [appleEngine] in await appleEngine?.settle() }
+        defer { settling.cancel() }
         var lastCount = appleTranscriptEvents
         var stableSince = started
         while uptimeMs() < deadline {
+            // The final words are there: no silence to wait for.
+            if appleFinals != finals { break }
             if appleTranscriptEvents != lastCount {
                 lastCount = appleTranscriptEvents
                 stableSince = uptimeMs()
@@ -585,10 +589,13 @@ public final class UnifiedVoiceSession {
         if let pending = pendingAppleFinal {
             pendingAppleFinal = nil
             emitAppleFinal(pending)
-        } else if appleFinals.isEmpty, !lastApplePartial.isEmpty {
-            // No settled final arrived: promote the last partial so a
-            // replay that ends mid-utterance still produces a transcript.
-            emitAppleFinal(lastApplePartial)
+        } else if !lastApplePartial.isEmpty {
+            // No settled final arrived: the last partial is what was said. A
+            // new analyzer, or these words come back with the next request.
+            let said = lastApplePartial
+            lastApplePartial = ""
+            appleEngine?.forget()
+            emitAppleFinal(said)
         }
     }
 

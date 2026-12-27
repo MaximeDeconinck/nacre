@@ -33,11 +33,10 @@ extension Language {
             ),
             kinds: ["bouton", "lien", "onglet"]
         ),
+        // "Montre-moi mes commandes" opens them: only a button is asked for to
+        // be shown where it is.
         pointing: PointWords(
-            before: CommandWords.each(
-                ["montre-moi", "montre moi", "montrez-moi", "montrez moi"],
-                ["le bouton", "mon", "ma", "mes", "le", "la", "les"]
-            ),
+            before: CommandWords.each(["montre-moi", "montre moi", "montrez-moi", "montrez moi"], ["le bouton"]),
             endings: ["s'il te plaît", "s'il te plait", "s'il vous plaît", "s'il vous plait", "stp", "merci"],
             joiners: ["et", "puis", "ensuite", "then", "and"]
         ),

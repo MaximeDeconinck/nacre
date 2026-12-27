@@ -1,0 +1,743 @@
+[
+ {
+  "site": "picard",
+  "wanted": "saumon fumé",
+  "things": [
+   "4 tranches de saumon fumé bio",
+   "2 millefeuilles de saumon fumé",
+   "4 paniers saumon fumé, saumon",
+   "8 tranches de saumon fumé Norvège ASC",
+   "Bagel tzatziki, saumon fumé",
+   "2 tartes fines inédites saumon fumé, oignon rouge",
+   "2 pavés de saumon au citron et au poivre",
+   "2 paupiettes de saumon aux poissons, aux poireaux",
+   "Emincés saumon mariné aux échalotes, zestes citron"
+  ],
+  "good": [
+   0,
+   3
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "blinis",
+  "things": [],
+  "good": []
+ },
+ {
+  "site": "picard",
+  "wanted": "foie gras",
+  "things": [
+   "Foie gras cru de canard du Sud-Ouest qualité extra",
+   "Chapon farci, farce au bloc de foie gras de canard et Sauternes",
+   "4 escalopes de foie gras cru de canard du Sud-Ouest",
+   "8 montgolfières apéritives bloc de foie gras",
+   "Le Marbré. Foie gras canard Sud-Ouest à l'Armagnac",
+   "Pintade farcie, farce au bloc de foie gras canard",
+   "Sauce au foie gras de canard",
+   "2 cailles farcies au bloc de foie gras de canard",
+   "L'Originel. Foie gras de canard entier Sud-Ouest",
+   "2 pastillas au poulet, bloc de foie gras de canard, fruits secs"
+  ],
+  "good": [
+   0,
+   2,
+   4,
+   8
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "huîtres",
+  "things": [],
+  "good": []
+ },
+ {
+  "site": "picard",
+  "wanted": "coquilles saint-jacques",
+  "things": [
+   "2 coquilles aux noix de St-Jacques sce Sauternes",
+   "4 coquilles aux noix St Jacques à la bretonne MSC",
+   "2 coquilles colin d'Alaska, noix de St-Jacques MSC",
+   "Coquille St-Jacques Pecten France sauce Noilly"
+  ],
+  "good": [
+   0,
+   1,
+   3
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "crevettes",
+  "things": [
+   "Crevettes décortiquées ASC, HND, ECU ou VNM",
+   "Crevettes panées, 10 à 12 pièces, élevées Equateur",
+   "Crevettes tropicales crues 'Gambas' 16-24 p. ASC",
+   "Crevettes à l'huile d'olive (4%) au persil,à l'ail",
+   "Crevettes sauce vierge",
+   "Crevettes au curry rouge, recette thaï",
+   "Crevettes nordiques cuites décortiquées MSC",
+   "Queues de crevettes cuites, élevées à Madagascar",
+   "Queues crevettes cuites décortiquées cocktail bio",
+   "Crevette tropicale crue 'Gambas' 16-24 p. sauvage"
+  ],
+  "good": [
+   0,
+   2,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "marrons",
+  "things": [
+   "Poêlée marron, pomme, figue",
+   "Velouté châtaigne cèpe cuisiné à la crème fraîche",
+   "Délice forestier aux figues et éclats de châtaignes",
+   "Marrons entiers épluchés",
+   "Rôti de chapon farci aux marrons",
+   "Dinde farcie, farce aux marrons et aux cèpes",
+   "Bûche glacée marron-vanille, 8 parts",
+   "Purée patate douce,marron, agrume, poivre Sichuan",
+   "Purée de marrons",
+   "Ecrasé marron, courge butternut, cranberry"
+  ],
+  "good": [
+   3
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "haricots verts",
+  "things": [
+   "Haricots verts extra-fins, France",
+   "6 fagots d'haricots poitrine de porc fumée",
+   "Duo de haricots verts et haricots beurres bio",
+   "Haricots verts extra-fins bio",
+   "Haricots verts très fins sans résidu de pesticides",
+   "Haricots verts très fins bio, France ou Italie",
+   "Duo haricots plats verts et beurre, coupés",
+   "Haricots verts extra-fins sans résidu de pesticide",
+   "Purée haricot vert, carotte jaune, petit pois",
+   "Flageolets verts fins sans résidu de pesticides, France"
+  ],
+  "good": [
+   0,
+   3,
+   4,
+   5,
+   7
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "pommes dauphine",
+  "things": [
+   "Pommes dauphine"
+  ],
+  "good": [
+   0
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "gratin dauphinois",
+  "things": [
+   "4 mini-gratins dauphinois",
+   "Gratin dauphinois, portionnable",
+   "Gratin dauphinois"
+  ],
+  "good": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "bûche",
+  "things": [
+   "Bûche glacée vitrines de Noël, 8 parts",
+   "Bûche glacée Poudlard Express™, 8 parts",
+   "Bûche pâtissière meringuée à la framboise, 8 parts",
+   "Bûche glacée façon citron meringuée, 8 parts",
+   "2 bûchettes glacées chocolat, caramel",
+   "Bûche glacée Manuel de potions™, 6 à 8 parts",
+   "Bûche glacée façon pavlova exotique, 8 parts",
+   "Bûche pâtissière mousse chocolat-vanille, 8 parts",
+   "2 bûchettes glacées fruits rouges, vanille",
+   "Bûche glacée façon cake marbré, 8 parts"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "macarons",
+  "things": [
+   "16 macarons chocolat, framboise, vanille, pistache",
+   "12 macarons, citron-spéculos-fruits rouges-chocolat",
+   "2 macarons caramel",
+   "2 macarons framboise",
+   "20 mini-macarons,chocolat,cassis, framboise,citron",
+   "Macaron aux framboises",
+   "Macaron aux framboises"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "petits fours",
+  "things": [
+   "12 petites corolles",
+   "16 petits fours",
+   "8 mini-croque festifs,tomate, mozzarella, origan",
+   "10 mini cheeseburgers",
+   "30 mini-feuilletés saveurs du soleil",
+   "2 cassolettes aux Saint-Jacques*, sauce Chardonnay",
+   "6 petits pains à l'italienne, précuits",
+   "4 mini-gratins dauphinois",
+   "Bâtonnets panés à la mozzarella et à la truffe",
+   "4 petits pains aux figues, précuits"
+  ],
+  "good": [
+   1
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "glace vanille",
+  "things": [
+   "Bûche glacée marron-vanille, 8 parts",
+   "Bûche glacée vanille caramel, 10 à 12 parts",
+   "Bûche glacée vanille chocolat, noisette, 8 parts",
+   "Glace La vanille de Madagascar",
+   "2 bûchettes glacées fruits rouges, vanille",
+   "Bûche glacée Douceur de vanille, 4 parts",
+   "Crème glacée Vanille de Madagascar",
+   "4 glaces Best vanille-amande-caramel beurre salé",
+   "10 mini-cônes vanille",
+   "Glace vanille façon bretzel, Voya"
+  ],
+  "good": [
+   3,
+   6
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "chapon",
+  "things": [
+   "Rôti de chapon farci aux marrons",
+   "Chapon farci, farce au bloc de foie gras de canard et Sauternes"
+  ],
+  "good": [
+   0,
+   1
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "escargots",
+  "things": [
+   "12 escargots moyens",
+   "16 mini-feuilletés d'escargots",
+   "36 escargots belle grosseur, de Bourgogne",
+   "12 escargots belle grosseur",
+   "36 escargots moyens de Bourgogne",
+   "12 escargots très gros, Label Rouge",
+   "50 escargots petits gris, moyens, sans tortillon"
+  ],
+  "good": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "framboises",
+  "things": [
+   "16 macarons chocolat, framboise, vanille, pistache",
+   "Framboise entière bio, UE et non UE",
+   "Framboises brisées Bulgarie",
+   "Coulis framboise, portionnable",
+   "Framboises entières, UE et non UE",
+   "Bûche pâtissière meringuée à la framboise, 8 parts",
+   "Nougat glacé framboise",
+   "Bûche glacée choco-craquant, framboises, 8 parts",
+   "8 mini-pavlovas, 4 fruits exotiques, 4 framboise",
+   "Macaron aux framboises"
+  ],
+  "good": [
+   1,
+   2,
+   4
+  ]
+ },
+ {
+  "site": "picard",
+  "wanted": "pain",
+  "things": [
+   "Bûche glacée Poudlard Express™, 8 parts",
+   "Bûche glacée Manuel de potions™, 6 à 8 parts",
+   "8 vifs d'or™ caramel pécan",
+   "Pain surprise au pain spécial campagne",
+   "2 desserts chaudrons magiques™",
+   "6 petits pains à l'italienne, précuits",
+   "4 petits pains aux figues, précuits",
+   "2 petites baguettes classiques",
+   "2 petites baguettes de campagne",
+   "4 glaces surprises de Poudlard™"
+  ],
+  "good": [
+   5,
+   7,
+   8
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "lampe de bureau",
+  "things": [
+   "TERTIAL Lampe de bureau",
+   "RÖDFLIK Lampe de bureau",
+   "NÄVLINGE Lampe de bureau à LED",
+   "FORSÅ Lampe de bureau",
+   "NÄVLINGE Spot à pince à LED",
+   "BRUNBÅGE Lampe de bureau à LED",
+   "FRANSALG Lampe de bureau",
+   "SVALLET Lampe de bureau",
+   "NYMÅNE Lampe bureau+station charge s fil",
+   "TVÄRHAND Lampe de table"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "bibliothèque",
+  "things": [
+   "BILLY Bibliothèque",
+   "BILLY Bibliothèque",
+   "GERSBY Bibliothèque",
+   "HEMNES Bibliothèque",
+   "BAGGEBO Bibliothèque",
+   "KALLAX Étagère",
+   "BILLY Bibliothèque",
+   "BILLY Combi bibliothèque",
+   "GNEDBY Bibliothèque",
+   "BILLY / OXBERG Bibliothèque portes pleines/vitrées"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "canapé",
+  "things": [
+   "FRIHETEN Canapé convertible angle+rangement",
+   "GLOSTAD Canapé 3 places",
+   "GULLVALLA Canapé 3 places",
+   "GLOSTAD Canapé 2 places",
+   "GRUNNARP Canapé 3 places convertible",
+   "GULLVALLA Canapé 2 places",
+   "KIVIK Canapé 2 places",
+   "SÖDERHAMN Canapé 4 places",
+   "EKTORP Canapé 3 places",
+   "KIVIK Canapé 3 places"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "table basse",
+  "things": [
+   "LACK Table basse",
+   "LACK Table d'appoint",
+   "LACK Table basse",
+   "SONHULT Tables gigognes, lot de 2",
+   "STOCKHOLM Table basse",
+   "ÖRTRÄSK Table basse",
+   "VITTSJÖ Table basse",
+   "ÖSTAVALL Table basse réglable",
+   "STOCKHOLM 2025 Table basse",
+   "BORGEBY Table basse"
+  ],
+  "good": [
+   0,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "tapis",
+  "things": [
+   "STOENSE Tapis, poils ras",
+   "ÄRENDE Tapis, poils hauts",
+   "TIPHEDE Tapis tissé à plat",
+   "ONSEVIG Tapis, poils ras",
+   "LOHALS Tapis tissé à plat",
+   "MORUM Tapis tissé à plat, int/extérieur",
+   "JÄRNVÄG Tapis, poils ras",
+   "LOHALS Tapis tissé à plat",
+   "LOKALTÅG Tapis, poils ras",
+   "TIPHEDE Tapis tissé à plat"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "rideaux occultants",
+  "things": [
+   "BENGTA Rideau occultant, 1 pièce",
+   "KORGMOTT Rideaux occultants, 2 pièces",
+   "KORGMOTT Rideaux occultants, 2 pièces",
+   "ROSENMANDEL Rideaux occultants, 2 pièces",
+   "MAJGULL Rideaux occultants, 2 pièces",
+   "VILBORG Rideaux assombrissants, 2 pièces",
+   "GINSTMOTT Rideaux, 2 pièces",
+   "SANELA Rideaux, 2 pièces",
+   "ANNAKAJSA Rideau assombrissant, 1 pièce",
+   "LÖNNSTÄVMAL Rideaux occultants, 2 pièces"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "oreiller",
+  "things": [
+   "SMÅSPORRE Oreiller, haut",
+   "GRÖNAMARANT Oreiller, haut",
+   "SANDGRÄSMAL Oreiller",
+   "LAPPTÅTEL Oreiller, haut",
+   "SKOGSFRÄKEN Oreiller, haut",
+   "SMÅSPORRE Oreiller, haut",
+   "SKOGSFRÄKEN Oreiller, bas",
+   "GAFFELKLOCKA Oreiller, haut",
+   "KLUBBSPORRE Oreiller ergonomique, côté/dos",
+   "SMÅSPORRE Oreiller, bas"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "couette",
+  "things": [
+   "SÄFFEROT Couette, chaude",
+   "SMÅSPORRE Couette toutes saisons",
+   "FJÄLLARNIKA Couette, chaude",
+   "SKOGSFRÄKEN Couette, chaude",
+   "SANDGRÄSMAL Couette, légère",
+   "STRANDMOLKE Couette, légère",
+   "FJÄLLHAVRE Couette, chaude",
+   "FJÄLLBRÄCKA Couette, chaude",
+   "ÄNGSLILJA Housse de couette et 2 taies",
+   "BANANTRÄD Housse de couette et 2 taies"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "miroir",
+  "things": [
+   "LINDBYN Miroir",
+   "BLODLÖNN Miroir",
+   "HOVET Miroir",
+   "NISSEDAL Miroir",
+   "LÖNSÅS Miroir",
+   "IKORNNES Miroir sur pied",
+   "NISSEDAL Miroir",
+   "LÄRBRO Miroir",
+   "LILJETRÄD Miroir",
+   "KNAPPER Miroir sur pied"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "casseroles",
+  "things": [
+   "IKEA 365+ Casserole avec couvercle",
+   "GULDÖRING Casserole avec couvercle",
+   "MIDDAGSMAT Casserole avec couvercle",
+   "IKEA 365+ Casserole",
+   "MIDDAGSMAT Casserole avec couvercle",
+   "HEMKOMST Casserole avec couvercle",
+   "KLIPPFISK Casserole avec couvercle",
+   "MIDDAGSMAT Casserole avec couvercle",
+   "IKEA 365+ Batterie de cuisine, 3 pièces",
+   "GULDÖRING Batterie de cuisine, 4 pièces"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "chaise de bureau",
+  "things": [
+   "RENBERGET Chaise pivotante",
+   "LOBERGET / MALSKÄR Chaise pivotante",
+   "MILLBERGET Chaise pivotante",
+   "LOBERGET / SIBBEN Chaise de bureau enfant",
+   "FLINTAN Chaise de bureau",
+   "MARKUS Chaise de bureau",
+   "TOSSBERG / MALSKÄR Chaise pivotante",
+   "UTKLASSNING Chaise gaming",
+   "BLECKBERGET Chaise pivotante",
+   "FLINTAN Chaise de bureau av accoudoirs"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "poubelle",
+  "things": [
+   "HÅLLBAR Poubelle avec couvercle",
+   "FNISS Poubelle",
+   "GÅRDSBUTIK Poubelle avec couvercle",
+   "LÖVKVAST Poubelle avec couvercle",
+   "DAMMÄNG Poubelle avec couvercle",
+   "KNÖCKLA Poubelle à pédale",
+   "SORTERA Poubelle de tri avec couvercle",
+   "EKOLN Poubelle",
+   "HÅLLBAR Solution tri des déchets",
+   "DRÖNJÖNS Corbeille à papier"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "étagère murale",
+  "things": [
+   "LACK Étagère murale",
+   "KLAVRESTRÖM Étagère murale",
+   "LACK Étagère murale",
+   "MOSSLANDA Tablette pour photos",
+   "LACK Étagère murale",
+   "MOSSLANDA Tablette pour photos",
+   "LACK Étagère",
+   "MOSSLANDA Tablette pour photos",
+   "BURHULT Tablette",
+   "FJÄLLBO Combinaison d'étagères murales"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   4
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "table de chevet",
+  "things": [
+   "STORKLINTA Commode 2 tiroirs",
+   "KNARREVIK Table chevet",
+   "FÅGELFJÄLLET Table chevet",
+   "GLADOM Table/plateau",
+   "TONSTAD Table chevet",
+   "GILLERSBERG Table de chevet",
+   "GRÅFJÄLLET Table de chevet",
+   "KRONÖREN Table de chevet",
+   "EKET Rangement",
+   "BRIMNES Table de chevet"
+  ],
+  "good": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "verres à eau",
+  "things": [
+   "STORSINT Verre",
+   "VARDAGEN Verre",
+   "REKO Verre",
+   "POKAL Verre",
+   "FJÄLLUGGLA Verre",
+   "GODIS Verre",
+   "FRÖJDA Verre",
+   "IKEA 365+ Verre",
+   "IVRIG Verre",
+   "IVRIG Verre"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "site": "ikea",
+  "wanted": "plante",
+  "things": [
+   "FEJKA Plante artificielle",
+   "FEJKA Plante artificielle",
+   "FEJKA Plante artificielle",
+   "FEJKA Plante artificielle",
+   "FEJKA Plante artificielle",
+   "FEJKA Plante artificielle",
+   "FEJKA Plante artificielle",
+   "FEJKA Plante artificielle",
+   "FEJKA Plante artificielle",
+   "FEJKA Plante artificielle"
+  ],
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ }
+]

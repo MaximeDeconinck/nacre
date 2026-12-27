@@ -1,7 +1,6 @@
 import AVFoundation
 import ApplicationServices
 import AppKit
-import ScreenCaptureKit
 import Foundation
 import SkyfallCore
 import SkyfallL10n
@@ -80,21 +79,11 @@ public final class Permissions: @unchecked Sendable {
     }
     var openPane: (String) -> Void = { NSWorkspace.shared.open(URL(string: $0)!) }
 
-    /// Ask macOS to register Skyfall for screen capture.
-    ///
-    /// `CGRequestScreenCaptureAccess()` alone no longer registers an app on
-    /// recent macOS (observed: no prompt and no entry in "Screen & System
-    /// Audio Recording" for this menu-bar app). Asking ScreenCaptureKit for
-    /// shareable content is what makes TCC show its prompt and add Skyfall
-    /// to the list, so do both. The system prompt carries its own "Open
-    /// System Settings" button; opening the pane ourselves would cover it.
-    /// The grant only applies after a relaunch (`CGPreflightScreenCaptureAccess`
-    /// is cached per process).
+    /// Ask macOS to register Skyfall for screen capture. The system prompt
+    /// carries its own "Open System Settings" button; opening the pane
+    /// ourselves would cover it.
     public func requestScreenRecording() {
-        _ = CGRequestScreenCaptureAccess()
-        Task.detached(priority: .userInitiated) {
-            _ = try? await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
-        }
+        requestScreenCapture()
     }
 
     /// Prompt for the microphone (AVCaptureDevice's own dialog).
@@ -107,7 +96,7 @@ public final class Permissions: @unchecked Sendable {
     /// What to do in the Accessibility pane. The one in 27.3 has no switches
     /// and does not list an app before it is added.
     static func accessibilitySteps(
-        isSplit: Bool = AccessibilityAccess.isSplit, l10n: L10n = .english
+        isSplit: Bool = AccessibilityAccess.isSplit, l10n: L10n = .app
     ) -> String {
         l10n.string(
             isSplit ? "permissions.accessibility.split" : "permissions.accessibility.standard",

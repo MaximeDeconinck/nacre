@@ -1,5 +1,6 @@
 import AppKit
 import SkyfallCore
+import SkyfallOnboarding
 import SkyfallL10n
 import SkyfallSession
 import SwiftUI
@@ -30,7 +31,7 @@ struct ConnectedAgent: Identifiable, Equatable {
     var requests = 0
     var lastRequest: Date?
 
-    var use: String { use(l10n: .english) }
+    var use: String { use(l10n: .app) }
 
     func use(l10n: L10n) -> String {
         guard let lastRequest else { return l10n.string("agents.unused", table: .settings) }
@@ -47,7 +48,7 @@ final class AgentsModel: ObservableObject {
     var l10n: L10n
     let connector: AgentConnector
 
-    init(l10n: L10n = .english, connector: AgentConnector? = nil) {
+    init(l10n: L10n = .app, connector: AgentConnector? = nil) {
         self.l10n = l10n
         self.connector = connector ?? AgentConnector()
     }
@@ -176,8 +177,8 @@ struct AgentsSections: View {
         Section {
             Toggle(isOn: $agents.isOn) {
                 SettingsRowLabel(
-                    symbol: "terminal.fill", tint: .indigo, title: l10n.string("agents.allow", table: .settings),
-                    detail: l10n.string("agents.allow.detail", table: .settings)
+                    symbol: "terminal.fill", tint: Theme.electricFill, title: L10n.app.say("Laisser les agents de code utiliser Nacre", "Let coding agents use Nacre"),
+                    detail: L10n.app.say("Claude Code et d’autres outils de ce Mac peuvent lire l’écran et agir dans les apps avec Nacre.", "Claude Code and other tools on this Mac can read the screen and act in apps through Nacre.")
                 )
             }
             if agents.isOn, model.failed {
@@ -256,14 +257,14 @@ struct AgentsSections: View {
             }
             .padding(10)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(RoundedRectangle(cornerRadius: 9).fill(selected ? Color.accentColor.opacity(0.12) : .clear))
+            .background(RoundedRectangle(cornerRadius: Theme.Radius.tile).fill(selected ? Theme.tray : Theme.surface))
             .overlay(
-                RoundedRectangle(cornerRadius: 9)
-                    .strokeBorder(selected ? Color.accentColor : .secondary.opacity(0.25), lineWidth: selected ? 1.5 : 1)
+                RoundedRectangle(cornerRadius: Theme.Radius.tile)
+                    .strokeBorder(selected ? Theme.electric : Theme.hairline, lineWidth: selected ? 1.5 : 1)
             )
-            .contentShape(RoundedRectangle(cornerRadius: 9))
+            .contentShape(RoundedRectangle(cornerRadius: Theme.Radius.tile))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(QuietButtonStyle())
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
     }
@@ -277,15 +278,15 @@ private struct AgentScene: View {
         HStack(spacing: 10) {
             Image(systemName: "terminal.fill")
                 .font(.system(size: 19))
-                .foregroundStyle(.indigo)
+                .foregroundStyle(Theme.electric)
             Image(systemName: acts ? "arrow.left.arrow.right" : "arrow.left")
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 5) {
-                Capsule().fill(.quaternary).frame(width: 62, height: 4)
-                Capsule().fill(.quaternary).frame(width: 46, height: 4)
+                Capsule().fill(Theme.hairline).frame(width: 62, height: 4)
+                Capsule().fill(Theme.hairline).frame(width: 46, height: 4)
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(acts ? Color.accentColor : Color.secondary.opacity(0.25))
+                    .fill(acts ? Theme.electric : Theme.hairline)
                     .frame(width: 34, height: 12)
                     .overlay(alignment: .bottomTrailing) {
                         if acts {
@@ -296,8 +297,8 @@ private struct AgentScene: View {
             }
             .padding(8)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 6).fill(.background))
-            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.separator))
+            .background(RoundedRectangle(cornerRadius: Theme.Radius.small).fill(Theme.surface))
+            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.small).strokeBorder(Theme.hairline))
         }
         .accessibilityHidden(true)
     }
@@ -311,8 +312,8 @@ private struct AgentActivityRow: View {
         HStack(spacing: 10) {
             switch activity.state {
             case .running: ProgressView().controlSize(.small).frame(width: 16)
-            case .done: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green).frame(width: 16)
-            case .failed: Image(systemName: "minus.circle.fill").foregroundStyle(.orange).frame(width: 16)
+            case .done: Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.electric).frame(width: 16)
+            case .failed: Image(systemName: "minus.circle.fill").foregroundStyle(Theme.error).frame(width: 16)
             }
             VStack(alignment: .leading, spacing: 1) {
                 Text(activity.what).lineLimit(1)

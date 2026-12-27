@@ -1,0 +1,1913 @@
+[
+ {
+  "screen": "banque-comptes",
+  "app": "Safari",
+  "elements": [
+   "AXHeading|Bonjour Camille",
+   "AXLink|Mes comptes",
+   "AXLink|Virements",
+   "AXLink|Cartes",
+   "AXLink|Épargne",
+   "AXLink|Documents",
+   "AXLink|Messagerie (2)",
+   "AXStaticText|Compte courant : 1 284,16 €",
+   "AXStaticText|Livret A : 6 350,00 €",
+   "AXHeading|Dernières opérations",
+   "AXSearchField|Rechercher une opération",
+   "AXStaticText|23 déc. – Boulangerie Moreau – 8,40 €",
+   "AXStaticText|22 déc. – Électricité Voltia – 64,90 €",
+   "AXStaticText|21 déc. – Remboursement mutuelle – + 32,50 €",
+   "AXButton|Voir toutes les opérations",
+   "AXButton|Télécharger un RIB",
+   "AXLink|Prendre rendez-vous",
+   "AXButton|Déconnexion"
+  ],
+  "requests": [
+   {
+    "say": "il me reste combien sur mon livret ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "faut que j'envoie des sous à ma sœur",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Virements"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "on me demande mes coordonnées bancaires, sors-les-moi",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Télécharger un RIB"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "retrouve-moi le paiement de la piscine",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Rechercher une opération"
+    ],
+    "text": "piscine",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "c'est bon j'ai fini, sors de mon compte",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Déconnexion"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "descends un chouïa",
+    "want": [
+     "scroll"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "va sur le site des impôts",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "impots"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "les horaires de la déchetterie de Quimper",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "recherche",
+     "maps",
+     "plans"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "forum-velo",
+  "app": "Safari",
+  "elements": [
+   "AXLink|Accueil du forum",
+   "AXLink|Entretien et réparation",
+   "AXSearchField|Rechercher dans le forum",
+   "AXLink|Mon profil",
+   "AXHeading|Dérailleur qui saute sur les petits pignons",
+   "AXStaticText|Posté par Gaspard_35 le 18 décembre à 21 h 07",
+   "AXStaticText|Bonjour, ma chaîne saute dès que je passe sur les deux plus petits pignons. J'ai déjà changé le câble.",
+   "AXButton|J'aime",
+   "AXButton|Citer",
+   "AXButton|Signaler",
+   "AXStaticText|Mirabelle : vérifie d'abord la patte de dérailleur, la mienne était tordue.",
+   "AXStaticText|Tonio_velo : chaîne usée, change-la tous les 3 000 km.",
+   "AXLink|Page précédente",
+   "AXStaticText|Page 2 sur 4",
+   "AXLink|Page suivante",
+   "AXCheckBox|M'avertir des nouvelles réponses",
+   "AXTextArea|Votre réponse",
+   "AXButton|Publier la réponse"
+  ],
+  "requests": [
+   {
+    "say": "passe à la page 3",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Page suivante"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "Mirabelle, elle lui dit de regarder quoi ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "réponds que chez moi aussi la patte était voilée",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Votre réponse"
+    ],
+    "text": "voilée",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "préviens-moi si quelqu'un écrit autre chose",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "M'avertir des nouvelles réponses"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "c'est bon, poste-le",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Publier la réponse"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "fais descendre la page",
+    "want": [
+     "scroll"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "combien ça coûte une chaîne onze vitesses",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "recherche"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "fais-moi couler un café",
+    "want": [
+     "ask",
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "billetterie-concert",
+  "app": "Safari",
+  "elements": [
+   "AXLink|Scène & Billets",
+   "AXSearchField|Artiste, salle ou ville",
+   "AXLink|Panier (0)",
+   "AXHeading|Les Nuits Boréales – Tournée d'hiver",
+   "AXStaticText|Samedi 16 janvier 2027 à 20 h 00",
+   "AXStaticText|Le Grand Hangar, Rennes",
+   "AXStaticText|Ouverture des portes à 19 h 00",
+   "AXRadioButton|Fosse debout – 34 €",
+   "AXRadioButton|Gradins assis – 42 €",
+   "AXRadioButton|Carré or assis – 68 €",
+   "AXPopUpButton|Nombre de places : 1",
+   "AXCheckBox|Assurance annulation (3,50 €)",
+   "AXTextField|Code promo",
+   "AXButton|Appliquer",
+   "AXButton|Ajouter au panier",
+   "AXButton|Voir le plan de salle",
+   "AXLink|Autres dates",
+   "AXButton|Ajouter aux favoris"
+  ],
+  "requests": [
+   {
+    "say": "je veux être assis, mais au moins cher",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Gradins assis – 42 €"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "ils laissent entrer à partir de quelle heure",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "on sera deux",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Nombre de places : 1"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "j'ai une réduction, c'est HIVER10",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Code promo"
+    ],
+    "text": "HIVER10",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "le 16 je peux pas, ils passent pas un autre soir ?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Autres dates"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "allez, je prends",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Ajouter au panier"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "comment on va au Grand Hangar depuis la gare de Rennes",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "recherche",
+     "maps",
+     "plans"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "dictionnaire-mot",
+  "app": "Safari",
+  "elements": [
+   "AXSearchField|Rechercher un mot",
+   "AXButton|Lancer la recherche",
+   "AXLink|Mot du jour",
+   "AXHeading|procrastiner",
+   "AXStaticText|verbe intransitif",
+   "AXButton|Écouter la prononciation",
+   "AXTab|Définitions",
+   "AXTab|Synonymes",
+   "AXTab|Conjugaison",
+   "AXTab|Citations",
+   "AXStaticText|Remettre systématiquement au lendemain ce que l'on pourrait faire le jour même.",
+   "AXStaticText|Étymologie : du latin procrastinare, formé sur cras, demain",
+   "AXLink|Traduire en anglais",
+   "AXButton|Copier le lien",
+   "AXButton|Taille du texte"
+  ],
+  "requests": [
+   {
+    "say": "je sais pas le dire, fais-moi entendre",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Écouter la prononciation"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "ça vient d'où, ce mot ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "et au subjonctif ça donne quoi",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Conjugaison"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "y a pas d'autres mots pour dire pareil ?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Synonymes"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "regarde plutôt velléitaire",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Rechercher un mot"
+    ],
+    "text": "velléitaire",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "les lettres sont trop petites pour moi",
+    "want": [
+     "press",
+     "click"
+    ],
+    "labels": [
+     "Taille du texte"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "y a la suite en dessous, descends",
+    "want": [
+     "scroll"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "sors-moi la calculette",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "calculette",
+     "calculatrice",
+     "calculator"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "demarche-carte-identite",
+  "app": "Safari",
+  "elements": [
+   "AXStaticText|Ce site utilise des cookies pour mesurer son audience.",
+   "AXButton|Tout accepter",
+   "AXButton|Tout refuser",
+   "AXLink|Accueil",
+   "AXLink|Vos démarches",
+   "AXHeading|Renouveler sa carte d'identité",
+   "AXStaticText|Délai moyen constaté : 5 semaines",
+   "AXStaticText|Gratuit, sauf en cas de perte ou de vol (timbre fiscal de 25 €)",
+   "AXHeading|Pièces à fournir",
+   "AXStaticText|Une photo d'identité de moins de 6 mois",
+   "AXStaticText|Un justificatif de domicile de moins d'un an",
+   "AXStaticText|L'ancienne carte",
+   "AXButton|Commencer la pré-demande",
+   "AXLink|Suivre ma demande",
+   "AXLink|Acheter un timbre fiscal",
+   "AXHeading|Trouver une mairie équipée",
+   "AXTextField|Code postal",
+   "AXLink|Une question ? Contactez-nous"
+  ],
+  "requests": [
+   {
+    "say": "ça met combien de temps à arriver ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "la mienne je l'ai perdue, ça va me coûter combien",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "non merci pour les cookies",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Tout refuser"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "j'ai déjà tout envoyé, je veux savoir où ça en est",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Suivre ma demande"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "allez, on s'y met, lance le dossier",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Commencer la pré-demande"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "pour la mairie, je suis dans le 56100",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Code postal"
+    ],
+    "text": "56100",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "remonte au début de la page",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "up"
+   },
+   {
+    "say": "y a un photomaton à Lanester ?",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "recherche",
+     "maps",
+     "plans"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "annonce-appartement",
+  "app": "Safari",
+  "elements": [
+   "AXLink|Retour aux résultats",
+   "AXHeading|Appartement 3 pièces 64 m² – Nantes, quartier Zola",
+   "AXImage|Photo 1 sur 9 : séjour",
+   "AXButton|Photo précédente",
+   "AXButton|Photo suivante",
+   "AXStaticText|Loyer : 890 € charges comprises",
+   "AXStaticText|Dépôt de garantie : 820 €",
+   "AXStaticText|2e étage sans ascenseur",
+   "AXStaticText|Chauffage individuel au gaz",
+   "AXStaticText|Disponible à partir du 1er février",
+   "AXButton|Enregistrer l'annonce",
+   "AXButton|Partager",
+   "AXButton|Contacter l'agence",
+   "AXButton|Afficher le numéro",
+   "AXLink|Voir sur la carte",
+   "AXHeading|Description",
+   "AXStaticText|Séjour lumineux de 24 m², cuisine aménagée, deux chambres, cave et local à vélos.",
+   "AXLink|Signaler cette annonce"
+  ],
+  "requests": [
+   {
+    "say": "faut monter à pied ou y a un ascenseur ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "fais voir les autres pièces",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Photo suivante",
+     "Photo 1 sur 9 : séjour"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "il me plaît, garde-le-moi de côté",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Enregistrer l'annonce"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "je voudrais les avoir au téléphone",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Afficher le numéro",
+     "Contacter l'agence"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "montre-moi où ça se trouve dans Nantes",
+    "want": [
+     "click",
+     "open"
+    ],
+    "labels": [
+     "Voir sur la carte"
+    ],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "recherche",
+     "maps",
+     "plans"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "recharge la page",
+    "want": [
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "descends jusqu'au bas de l'annonce",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "le prix d'un camion de déménagement à la journée",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "recherche"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "photos-phototheque",
+  "app": "Photos",
+  "elements": [
+   "AXSearchField|Rechercher",
+   "AXRow|Photothèque",
+   "AXRow|Favoris",
+   "AXRow|Personnes et animaux",
+   "AXRow|Récemment supprimés",
+   "AXRow|Bretagne été 2026",
+   "AXRow|Anniversaire de Léonie",
+   "AXRadioButton|Années",
+   "AXRadioButton|Mois",
+   "AXRadioButton|Toutes les photos",
+   "AXImage|Photo, plage de Trestraou, 14 août 2026",
+   "AXImage|Photo, chien sur le canapé, 2 novembre 2026",
+   "AXImage|Vidéo, gâteau et bougies, 9 octobre 2026",
+   "AXStaticText|12 408 photos, 316 vidéos",
+   "AXStaticText|1 photo sélectionnée",
+   "AXButton|Faire pivoter",
+   "AXButton|Ajouter aux favoris",
+   "AXButton|Partager",
+   "AXButton|Modifier"
+  ],
+  "requests": [
+   {
+    "say": "elle est couchée celle-là, redresse-la",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Faire pivoter"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "j'ai combien de photos en tout ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "ouvre l'album des vacances en Bretagne",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Bretagne été 2026"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "zut, j'ai effacé une photo hier, faut que je la récupère",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Récemment supprimés"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "trouve celles où y a de la neige",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "neige",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "celle avec le chien, là",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Photo, chien sur le canapé, 2 novembre 2026"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "remonte un peu dans les photos",
+    "want": [
+     "scroll"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "up"
+   },
+   {
+    "say": "emmène-moi sur Pinterest",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "pinterest"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "apercu-notice",
+  "app": "Preview",
+  "elements": [
+   "AXStaticText|notice-lave-vaisselle.pdf",
+   "AXStaticText|Page 12 sur 48",
+   "AXPopUpButton|Présentation",
+   "AXButton|Zoom arrière",
+   "AXButton|Zoom avant",
+   "AXButton|Partager",
+   "AXButton|Surligner",
+   "AXButton|Faire pivoter",
+   "AXButton|Annoter",
+   "AXSearchField|Rechercher",
+   "AXImage|Miniature page 11",
+   "AXImage|Miniature page 12",
+   "AXImage|Miniature page 13",
+   "AXHeading|Codes d'erreur",
+   "AXStaticText|E09 : résistance en panne, appeler le réparateur",
+   "AXStaticText|E15 : fuite détectée, fermer l'arrivée d'eau",
+   "AXStaticText|E24 : évacuation bouchée, nettoyer le filtre"
+  ],
+  "requests": [
+   {
+    "say": "ma machine affiche E24, je dois faire quoi ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "et E15, ça veut dire quoi",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "j'y vois rien, grossis un peu",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Zoom avant"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "passe un coup de fluo sur cette ligne",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Surligner"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "la page d'après",
+    "want": [
+     "scroll",
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Miniature page 13"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "trouve l'endroit où ça parle du sel régénérant",
+    "want": [
+     "type",
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "sel",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "faudrait me l'imprimer",
+    "want": [
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "un réparateur d'électroménager à Lorient",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "recherche",
+     "maps",
+     "plans"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "numbers-budget",
+  "app": "Numbers",
+  "elements": [
+   "AXStaticText|Budget vacances Portugal",
+   "AXTab|Dépenses",
+   "AXTab|Itinéraire",
+   "AXButton|Ajouter une feuille",
+   "AXCell|Avion : 312 €",
+   "AXCell|Hôtel : 540 €",
+   "AXCell|Location de voiture : 186 €",
+   "AXCell|Restaurants : 0 €",
+   "AXCell|Total : 1 038 €",
+   "AXPopUpButton|Zoom : 125 %",
+   "AXMenuButton|Insérer",
+   "AXMenuButton|Tableau",
+   "AXMenuButton|Graphique",
+   "AXMenuButton|Forme",
+   "AXButton|Partager",
+   "AXButton|Format",
+   "AXButton|Trier et filtrer"
+  ],
+  "requests": [
+   {
+    "say": "on en est à combien en tout ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "fais-moi un camembert avec ces chiffres",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Graphique",
+     "Insérer"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "va sur l'autre feuille, celle du trajet",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Itinéraire"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "range tout ça du plus cher au moins cher",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Trier et filtrer"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "mets 250 pour les restos",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Restaurants : 0 €"
+    ],
+    "text": "250",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "oups, annule ce que je viens de faire",
+    "want": [
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "change le montant",
+    "want": [
+     "ask",
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "combien de jours il faut pour visiter Lisbonne",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "recherche"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "musique-lecture",
+  "app": "Music",
+  "elements": [
+   "AXSearchField|Rechercher",
+   "AXRow|Accueil",
+   "AXRow|Radio",
+   "AXRow|Ajoutés récemment",
+   "AXRow|Cuisine du dimanche",
+   "AXRow|Course à pied",
+   "AXStaticText|Les vagues lentes",
+   "AXStaticText|Ana Solvère – Marées (2024)",
+   "AXCheckBox|Aléatoire",
+   "AXButton|Précédent",
+   "AXButton|Pause",
+   "AXButton|Suivant",
+   "AXCheckBox|Répéter",
+   "AXSlider|Volume",
+   "AXButton|Paroles",
+   "AXButton|À suivre",
+   "AXButton|Ajouter aux favoris"
+  ],
+  "requests": [
+   {
+    "say": "c'est qui qui chante, là ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "bof, j'aime pas, passe",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Suivant"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "coupe deux minutes, on sonne à la porte",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Pause"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "mets ma playlist pour aller courir",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Course à pied"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "je veux chanter en même temps, affiche le texte",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Paroles"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "trouve-moi du Django Reinhardt",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "Django",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "mets la fenêtre en plein écran",
+    "want": [
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "elle passe où en concert, Ana Solvère, cette année",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "recherche"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "facetime-recents",
+  "app": "FaceTime",
+  "elements": [
+   "AXButton|Créer un lien",
+   "AXButton|Nouveau FaceTime",
+   "AXSearchField|Rechercher",
+   "AXRadioButton|Tous",
+   "AXRadioButton|Manqués",
+   "AXHeading|Récents",
+   "AXRow|Mamie Jeannette – FaceTime vidéo – hier",
+   "AXRow|Bastien Le Goff – Appel manqué – mardi",
+   "AXRow|Nolwenn – FaceTime audio – dimanche",
+   "AXRow|Garage Abalain – Appel sortant – 17 décembre",
+   "AXButton|Infos sur Mamie Jeannette",
+   "AXButton|Infos sur Bastien Le Goff"
+  ],
+  "requests": [
+   {
+    "say": "appelle mamie",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Mamie Jeannette – FaceTime vidéo – hier"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "la dernière fois que j'ai eu Nolwenn, c'était quel jour ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "fais voir seulement ceux que j'ai ratés",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Manqués"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "il me faut une adresse à coller dans un mail pour qu'on me rejoigne",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Créer un lien"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "tiens, rappelle Bastien",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Bastien Le Goff – Appel manqué – mardi"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "retrouve l'appel avec le plombier",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "plombier",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "finalement je vais lui écrire, ouvre Messages",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "messages"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "fais le truc, là",
+    "want": [
+     "ask",
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "mail-livraison",
+  "app": "Mail",
+  "elements": [
+   "AXButton|Nouveau message",
+   "AXButton|Répondre",
+   "AXButton|Répondre à tous",
+   "AXButton|Transférer",
+   "AXButton|Archiver",
+   "AXButton|Supprimer",
+   "AXSearchField|Rechercher",
+   "AXRow|Boîte de réception (3)",
+   "AXRow|Brouillons (1)",
+   "AXRow|Envoyés",
+   "AXRow|Indésirables",
+   "AXRow|Meubles Kervadec – Livraison de votre canapé",
+   "AXRow|Paul Quéméneur – Randonnée de samedi",
+   "AXRow|Médiathèque – Vos livres sont à rendre",
+   "AXHeading|Livraison de votre canapé",
+   "AXStaticText|De : Meubles Kervadec",
+   "AXStaticText|Votre canapé sera livré mardi 29 décembre entre 9 h et 12 h. Merci de prévoir un accès dégagé.",
+   "AXButton|bon-de-livraison.pdf"
+  ],
+  "requests": [
+   {
+    "say": "il arrive quand, le canapé ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "dis-leur que c'est bon, je serai là",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Répondre",
+     "Répondre à tous"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "fais suivre ça à mon frère",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Transférer"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "et Paul, il raconte quoi pour la rando ?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Paul Quéméneur – Randonnée de samedi"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "j'avais commencé un message sans l'envoyer, retrouve-le",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Brouillons (1)"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "remets la main sur le mail du vétérinaire",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "vétérinaire",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "descends, je veux lire la fin",
+    "want": [
+     "scroll"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "faut que je mette ça dans mon agenda, ouvre-le",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "calendrier",
+     "calendar"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "pages-lettre",
+  "app": "Pages",
+  "elements": [
+   "AXStaticText|Lettre au syndic",
+   "AXPopUpButton|Zoom : 100 %",
+   "AXButton|Ajouter une page",
+   "AXMenuButton|Insérer",
+   "AXMenuButton|Tableau",
+   "AXMenuButton|Média",
+   "AXButton|Commentaire",
+   "AXButton|Partager",
+   "AXButton|Format",
+   "AXButton|Document",
+   "AXPopUpButton|Police : Helvetica Neue",
+   "AXPopUpButton|Taille : 12",
+   "AXCheckBox|Gras",
+   "AXCheckBox|Italique",
+   "AXCheckBox|Souligné",
+   "AXRadioButton|Aligner à gauche",
+   "AXRadioButton|Centrer",
+   "AXRadioButton|Aligner à droite",
+   "AXTextArea|Madame, Monsieur, je vous signale une fuite dans le local à vélos depuis lundi."
+  ],
+  "requests": [
+   {
+    "say": "ajoute à la fin : merci de faire passer un plombier rapidement",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Madame, Monsieur, je vous signale une fuite dans le local à vélos depuis lundi."
+    ],
+    "text": "plombier",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "écris cordialement, Camille Rouault",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Madame, Monsieur, je vous signale une fuite dans le local à vélos depuis lundi."
+    ],
+    "text": "Camille Rouault",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "faut que ça ressorte, mets-le plus épais",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Gras"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "je voudrais glisser une photo de la fuite dedans",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Média",
+     "Insérer"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "sauvegarde-moi tout ça",
+    "want": [
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "prends tout le texte d'un coup",
+    "want": [
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "ça coûte combien d'envoyer un recommandé cette année",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "recherche"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "calendrier-semaine",
+  "app": "Calendar",
+  "elements": [
+   "AXButton|Créer un événement",
+   "AXRadioButton|Jour",
+   "AXRadioButton|Semaine",
+   "AXRadioButton|Mois",
+   "AXRadioButton|Année",
+   "AXSearchField|Rechercher",
+   "AXHeading|28 décembre 2026 – 3 janvier 2027",
+   "AXButton|Précédent",
+   "AXButton|Aujourd'hui",
+   "AXButton|Suivant",
+   "AXCheckBox|Perso",
+   "AXCheckBox|Travail",
+   "AXCheckBox|Jours fériés français",
+   "AXStaticText|Lundi 28 – Contrôle technique, garage Abalain, 8 h 30",
+   "AXStaticText|Mardi 29 – Cours de poterie, 18 h 00",
+   "AXStaticText|Jeudi 31 – Réveillon chez Nolwenn, 20 h 00",
+   "AXStaticText|Vendredi 1 – Jour de l'An"
+  ],
+  "requests": [
+   {
+    "say": "lundi, la voiture, faut l'amener à quelle heure ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "et la semaine d'après, ça donne quoi",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Suivant"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "montre-moi les trente jours d'un coup",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Mois"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "rajoute le dentiste le 6 janvier à 10 heures",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Créer un événement"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "cache tout ce qui est boulot",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Travail"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "c'était quand, mon dernier passage chez le coiffeur ?",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "coiffeur",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "lance Plans, que je voie la route du garage",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "plans",
+     "maps"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "passe le contrôle technique à ma place",
+    "want": [
+     "ask",
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "finder-telechargements",
+  "app": "Finder",
+  "elements": [
+   "AXButton|Précédent",
+   "AXButton|Suivant",
+   "AXStaticText|Téléchargements",
+   "AXRow|Récents",
+   "AXRow|Applications",
+   "AXRow|Bureau",
+   "AXRow|Documents",
+   "AXRow|Téléchargements",
+   "AXRadioButton|Icônes",
+   "AXRadioButton|Liste",
+   "AXMenuButton|Trier par",
+   "AXButton|Partager",
+   "AXButton|Nouveau dossier",
+   "AXSearchField|Rechercher",
+   "AXRow|facture-internet-novembre.pdf",
+   "AXRow|installateur-imprimante.dmg",
+   "AXRow|photo-chat.heic",
+   "AXRow|recette-kouign-amann.pdf",
+   "AXStaticText|46 éléments, 82,6 Go disponibles"
+  ],
+  "requests": [
+   {
+    "say": "il me reste combien de place sur le disque ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "ouvre la recette du kouign-amann",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "recette-kouign-amann.pdf"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "il me faudrait un endroit où ranger les factures, crée-le",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Nouveau dossier"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "le truc de l'imprimante, tu peux le jeter",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "installateur-imprimante.dmg"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "je sais plus où j'ai mis mon CV, trouve-le",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "CV",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "continue plus bas dans la liste",
+    "want": [
+     "scroll"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "tiens, mets-moi la météo",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "météo",
+     "meteo",
+     "weather"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "reglages-batterie",
+  "app": "System Settings",
+  "elements": [
+   "AXSearchField|Rechercher",
+   "AXRow|Wi-Fi",
+   "AXRow|Bluetooth",
+   "AXRow|Réseau",
+   "AXRow|Batterie",
+   "AXRow|Général",
+   "AXRow|Apparence",
+   "AXRow|Fond d'écran",
+   "AXRow|Notifications",
+   "AXRow|Son",
+   "AXHeading|Batterie",
+   "AXStaticText|Niveau de charge : 64 %",
+   "AXStaticText|État de la batterie : Normal",
+   "AXPopUpButton|Mode économie d'énergie : Jamais",
+   "AXRadioButton|Dernières 24 heures",
+   "AXRadioButton|10 derniers jours",
+   "AXButton|Options…"
+  ],
+  "requests": [
+   {
+    "say": "elle est encore en bon état, ma batterie ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "je voudrais tout l'écran en sombre",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Apparence"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "faut que je branche mon casque sans fil",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Bluetooth"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "change-moi l'image derrière les icônes du bureau",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Fond d'écran"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "fais défiler les réglages vers le bas",
+    "want": [
+     "scroll"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "arrange-moi ça",
+    "want": [
+     "ask",
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "va sur YouTube",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "youtube"
+    ],
+    "direction": ""
+   }
+  ]
+ }
+]

@@ -48,7 +48,7 @@ public func readWindow(pid: pid_t, elements: [Element], limit: Int = 20_000, bud
     let window = axCopyAttribute(app, "AXFocusedWindow").0.flatMap(axElement(of:))
         ?? axCopyAttribute(app, "AXMainWindow").0.flatMap(axElement(of:))
     let deadline = DispatchTime.now().uptimeNanoseconds + UInt64(budgetMs * 1_000_000)
-    var length = 0
+    var length = 0, isWeb = false
     /// With each element, the name of the control it is in.
     var pending: [(element: AXUIElement, inside: String)] = window.map { [($0, "")] } ?? []
     while let (element, inside) = pending.popLast() {
@@ -71,7 +71,9 @@ public func readWindow(pid: pid_t, elements: [Element], limit: Int = 20_000, bud
             name = control.label
             // A field without a name is called by what is in it.
             let value = isField && !text.isEmpty && cleanLabel(text) != control.label ? text : nil
-            let isShort = value.map { $0.count <= maxInlineValue && !$0.contains(where: \.isNewline) } ?? true
+            // Named after how it begins: the name is not all there is.
+            let isCutOff = isField && value == nil && text.count > control.label.count
+            let isShort = !isCutOff && (value.map { $0.count <= maxInlineValue && !$0.contains(where: \.isNewline) } ?? true)
             items.append(.control(control, value: isShort ? value : nil))
             if isShort { text = "" }
         }
@@ -88,6 +90,13 @@ public func readWindow(pid: pid_t, elements: [Element], limit: Int = 20_000, bud
             length += text.count + 1
         }
         if secure || isField || role == "AXStaticText" { continue }
+        if role == "AXWebArea" { isWeb = true }
+        // "Prix TTC | 45,17 €": apart, the amounts of a table lose what they are.
+        if role == "AXRow", isWeb, let row = rowText(element) {
+            items.append(.text(row))
+            length += row.count + 1
+            name = row
+        }
         // Of a long list only what shows.
         let children = attrs["AXVisibleRows"].map(cfArrayElements).flatMap { $0.isEmpty ? nil : $0 }
             ?? attrs["AXChildren"].map(cfArrayElements) ?? []
@@ -95,6 +104,54 @@ public func readWindow(pid: pid_t, elements: [Element], limit: Int = 20_000, bud
     }
     items += elements.indices.filter { !placed.contains($0) }.map { .control(elements[$0]) }
     return WindowReading(items: items, isPartial: isPartial)
+}
+
+/// The cells of a row of a web table on one line; nil when it is no such row.
+private func rowText(_ row: AXUIElement) -> String? {
+    let cells = (axCopyAttribute(row, "AXChildren").0.map(cfArrayElements) ?? []).compactMap(axElement(of:))
+    guard (2...12).contains(cells.count) else { return nil }
+    var reads = 0
+    let texts = cells.map { cell -> String in
+        var waiting = [cell], texts: [String] = []
+        while let element = waiting.popLast(), reads < 120 {
+            reads += 1
+            let attrs = axCopyAttributes(element, ["AXRole", "AXValue", "AXChildren"])
+            if cfToString(attrs["AXRole"]) == "AXStaticText" {
+                if let text = cfToString(attrs["AXValue"])?.split(whereSeparator: \.isWhitespace).joined(separator: " "), !text.isEmpty { texts.append(text) }
+            } else { waiting += (attrs["AXChildren"].map(cfArrayElements) ?? []).compactMap(axElement(of:)).reversed() }
+        }
+        return texts.joined(separator: " ")
+    }
+    let row = texts.filter { !$0.isEmpty }.joined(separator: " | ")
+    // A page laid out in a table is no table.
+    return texts.filter { !$0.isEmpty }.count >= 2 && row.count <= 400 && reads < 120 ? row : nil
+}
+
+/// The texts that show in the front window, each with its place. `readWindow`
+/// gives their words only.
+public func shownTexts(pid: pid_t, budgetMs: Double = 1200) -> [Element] {
+    let app = AXUIElementCreateApplication(pid)
+    AXUIElementSetMessagingTimeout(app, axMessagingTimeout)
+    guard let window = axCopyAttribute(app, "AXFocusedWindow").0.flatMap(axElement(of:)) ?? axCopyAttribute(app, "AXMainWindow").0.flatMap(axElement(of:)),
+        let frame = workingWindowFrame(pid: pid) else { return [] }
+    let deadline = DispatchTime.now().uptimeNanoseconds + UInt64(budgetMs * 1_000_000)
+    var pending = [window], found: [Element] = []
+    while let element = pending.popLast(), found.count < 1_500, DispatchTime.now().uptimeNanoseconds < deadline {
+        let attrs = axCopyAttributes(element, ["AXRole", "AXSubrole", "AXValue", "AXPosition", "AXSize", "AXVisibleRows", "AXChildren"])
+        let role = cfToString(attrs["AXRole"]) ?? ""
+        if isSecureField(role: role, subrole: cfToString(attrs["AXSubrole"])) { continue }
+        if role == "AXStaticText" || role == "AXTextArea" {
+            let text = (cfToString(attrs["AXValue"]) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            if !text.isEmpty, let at = axPoint(attrs["AXPosition"]), let size = axSize(attrs["AXSize"]), size.0 > 2, size.1 > 2,
+                frame.contains(CGPoint(x: at.0 + min(size.0, 20) / 2, y: at.1 + min(size.1, 20) / 2)) {
+                found.append(Element(id: "text \(found.count)", role: role, label: text, x: at.0, y: at.1, width: size.0, height: size.1, enabled: true, ref: AXRef(element)))
+            }
+            continue
+        }
+        let children = attrs["AXVisibleRows"].map(cfArrayElements).flatMap { $0.isEmpty ? nil : $0 } ?? attrs["AXChildren"].map(cfArrayElements) ?? []
+        pending += children.compactMap(axElement(of:)).reversed()
+    }
+    return found
 }
 
 /// The window `readWindow` reads. The first one in the window list can be a
@@ -228,6 +285,65 @@ func listingLines(_ items: [WindowItem], frame: CGRect? = nil, id: (Element) -> 
         }
     }
     return lines
+}
+
+/// The window as someone reads it, for a question about it: its text as it is,
+/// and the names of what can be clicked behind a dash. `controls: false`
+/// leaves those out: they are no part of what a document says.
+func pageText(_ items: [WindowItem], controls: Bool = true) -> String {
+    var lines: [String] = []
+    /// The words on the last line that came from the screen, for tables: every
+    /// cell is a text of its own, and only its row says what it is about.
+    var cell: Element?
+    for item in items {
+        let line: String
+        switch item {
+        case .text(let text): line = text
+        case .control(let element, _) where containerRoles.contains(element.role) || element.label.isEmpty: continue
+        case .control(let element, _) where element.role == "AXStaticText":
+            defer { cell = element }
+            if let before = cell, let row = lines.last, element.x > before.x, abs(element.center.y - before.center.y) < 4,
+                element.label != before.label {
+                lines[lines.count - 1] = row + " | " + element.label
+                continue
+            }
+            line = element.label
+        case .control(let element, _) where element.role == "AXHeading": line = "# " + element.label
+        case .control where !controls: continue
+        case .control(let element, let value):
+            line = "- " + element.label + (value.map { ": " + $0 } ?? "") + (element.on == true ? " (\u{2713})" : "")
+        }
+        if case .control(let element, _) = item, element.role == "AXStaticText" {} else { cell = nil }
+        // The same words come twice: as a shortened name, then in full.
+        if let last = lines.last, startsLike(line, last) { lines.removeLast() }
+        lines.append(line)
+    }
+    return lines.joined(separator: "\n")
+}
+
+/// The window's text for a relay; empty for apps that keep secrets.
+public func relayText(pid: pid_t, elements: [Element]) -> String { pageText(readWindow(pid: pid, elements: elements).items, controls: false) }
+
+/// What is selected in the front window of `pid`.
+public func selectedText(pid: pid_t) -> String? {
+    let app = AXUIElementCreateApplication(pid)
+    AXUIElementSetMessagingTimeout(app, axMessagingTimeout)
+    guard let focused = axCopyAttribute(app, "AXFocusedUIElement").0.flatMap(axElement(of:)),
+        cfToString(axCopyAttribute(focused, "AXSubrole").0) != "AXSecureTextField" else { return nil }
+    let text = cfToString(axCopyAttribute(focused, "AXSelectedText").0)?.trimmingCharacters(in: .whitespacesAndNewlines)
+    return text?.isEmpty == false ? text : nil
+}
+
+/// What a question about the front window is answered from.
+public func frontWindowText() -> String {
+    guard let app = NSWorkspace.shared.frontmostApplication, !keepsSecrets(name: app.localizedName, bundleId: app.bundleIdentifier)
+    else { return "" }
+    return pageText(readWindow(pid: app.processIdentifier, elements: []).items)
+}
+
+private func startsLike(_ line: String, _ last: String) -> Bool {
+    let name = last.hasPrefix("- ") ? String(last.dropFirst(2)) : last
+    return cleanLabel(line).hasPrefix(cleanLabel(name.trimmingCharacters(in: ["\u{2026}"])))
 }
 
 /// The lines with every word of `phrase`, each with the two before and after.

@@ -1,0 +1,37 @@
+# Finder ouvert sur Téléchargements en présentation par liste, « facture-edf-decembre.pdf » sélectionné, 1190x773 points.
+AXMenuBarItem|Finder|42|0|64|24
+AXMenuBarItem|Fichier|110|0|72|24
+AXMenuBarItem|Édition|186|0|72|24
+AXMenuBarItem|Présentation|262|0|112|24
+AXMenuBarItem|Aller|378|0|56|24
+AXMenuBarItem|Fenêtre|438|0|72|24
+AXMenuBarItem|Aide|514|0|48|24
+AXButton|bouton Fermer|18|44|14|14
+AXButton|bouton Réduire|38|44|14|14
+AXButton|bouton Plein écran|58|44|14|14
+AXButton|Précédent|220|36|24|28
+AXButton|Suivant|248|36|24|28
+AXButton|Présentation par icônes|560|36|32|28
+AXButton|Présentation par liste|594|36|32|28
+AXButton|Partager|800|36|32|28
+AXButton|Supprimer|840|36|32|28
+AXButton|Action|880|36|32|28
+AXSearchField|Rechercher|960|36|200|28
+AXStaticText|AirDrop|30|90|150|24
+AXStaticText|Récents|30|120|150|24
+AXStaticText|Applications|30|150|150|24
+AXStaticText|Bureau|30|180|150|24
+AXStaticText|Documents|30|210|150|24
+AXStaticText|Téléchargements|30|240|150|24
+AXStaticText|iCloud Drive|30|270|150|24
+AXStaticText|Corbeille|30|300|150|24
+AXButton|Nom|220|76|300|22
+AXButton|Date de modification|620|76|180|22
+AXButton|Taille|820|76|80|22
+AXStaticText|facture-edf-decembre.pdf|250|106|300|22
+AXStaticText|photo-anniversaire.jpg|250|132|300|22
+AXStaticText|CV Camille.docx|250|158|300|22
+AXStaticText|billets-train.pdf|250|184|300|22
+AXStaticText|Zoom.pkg|250|210|300|22
+AXStaticText|notice-lave-linge.pdf|250|236|300|22
+AXStaticText|1 sur 6 sélectionné, 212 Go disponibles|480|745|280|18

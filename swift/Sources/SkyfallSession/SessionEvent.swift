@@ -56,6 +56,7 @@ public enum ActionKind: String, Sendable {
     case openURL
     case point
     case highlight
+    case annotate
     case answer
     case decline
     case ask
@@ -91,6 +92,8 @@ public struct ProposedAction: Sendable {
     /// Highlight rectangle size in points.
     public var width: Double?
     public var height: Double?
+    /// What is drawn over the screen.
+    public var marks: [ScreenMark] = []
 
     public init(
         kind: ActionKind, label: String? = nil, point: CGPoint? = nil, p: Double?,
@@ -183,6 +186,9 @@ extension ProposedAction {
                 needsConfirmation: needsConfirmation, stage: stage, text: text,
                 width: width, height: height
             )
+        case .annotate(let marks, let what):
+            self.init(kind: .annotate, label: what, p: p, needsConfirmation: false, stage: stage, text: what)
+            self.marks = marks
         case .answer(let text):
             self.init(
                 kind: .answer, p: p, needsConfirmation: needsConfirmation, stage: stage,
@@ -296,6 +302,8 @@ public enum SessionEvent: Sendable {
     case permissionRequest(AppPermissionRequest)
     /// The proposed action stays on screen and is not performed.
     case shownOnly
+    /// The person is about to use what lies under the card: it goes away.
+    case makeWay
     /// Live execution paused (reason non-nil) or resumed (nil).
     case livePaused(LivePauseInfo?)
     /// The undo affordance after the latest live action (nil hides it).

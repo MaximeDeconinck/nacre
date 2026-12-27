@@ -1,0 +1,365 @@
+[
+ {
+  "id": "hotels",
+  "split": "dev",
+  "text": "Hotels in Whitby\n5 hotels available, 14 to 16 February\nHarbour Lights Hotel\n8.4 · 1,203 reviews\n£129 £98 per night\nThe Abbey Rooms\n7.9 · 640 reviews\n£104 per night\nSwan Guest House\n8.1 · 312 reviews\n£89 per night\nDeposit: £20\nRoyal Crescent Hotel\n8.8 · 951 reviews\n£142 per night\nClifftop B&B\n9.2 · 88 reviews\n£160 £135 per night",
+  "items": [
+   {
+    "ask": "which hotel is the cheapest?",
+    "must": "Swan.*89"
+   },
+   {
+    "ask": "what's the most expensive hotel?",
+    "must": "Royal.*142"
+   },
+   {
+    "ask": "how many hotels are there?",
+    "must": "\\b5\\b|five"
+   }
+  ]
+ },
+ {
+  "id": "cake",
+  "split": "dev",
+  "text": "Grandma's Yogurt Cake\nReady in 45 minutes\nIngredients\nServes 6\n1 cup plain yogurt\n3 eggs\n2 cups all-purpose flour\n3/4 cup sugar\n1/3 cup vegetable oil\n1 1/2 tsp baking powder\n1 pinch salt\nDirections\nMix the yogurt and sugar. Add the 3 eggs, then the flour and baking powder. Pour in the oil. Bake for 35 minutes at 350°F.",
+  "items": [
+   {
+    "ask": "what are the ingredients?",
+    "must": "(?=.*1 cup .*yogurt)(?=.*3 eggs)(?=.*2 cups)(?=.*3/4 cup)(?=.*1/3 cup)(?=.*1 1/2 tsp)(?=.*salt)"
+   },
+   {
+    "ask": "and for twelve people?",
+    "must": "(?=.*2 cups .*yogurt)(?=.*6 eggs)(?=.*4 cups)(?=.*1 1/2 cups? sugar)(?=.*2/3 cup)(?=.*3 tsp)"
+   },
+   {
+    "ask": "the ingredients for 3 people",
+    "must": "(?=.*1/2 cup .*yogurt)(?=.*1 1/2 eggs?)(?=.*1 cup .*flour)(?=.*3/8 cup)(?=.*1/6|.*0.17)"
+   }
+  ]
+ },
+ {
+  "id": "laptops",
+  "split": "dev",
+  "text": "Laptops\nModel\nScreen\nPrice\nAria 14 laptop\n14 in\n$1,299.00\nNova 13 laptop\n13 in\n$899.00\nAtlas 16 laptop\n16 in\n$2,149.00\nPlume 13 laptop\n13 in\n$1,049.00\nFree shipping over $50. Pay in 4 payments of $25.",
+  "items": [
+   {
+    "ask": "what's the cheapest laptop?",
+    "must": "Nova.*899"
+   },
+   {
+    "ask": "which one is the most expensive?",
+    "must": "Atlas.*2,149"
+   },
+   {
+    "ask": "how many laptops are there on this page?",
+    "must": "\\b4\\b|four"
+   }
+  ]
+ },
+ {
+  "id": "soup",
+  "split": "dev",
+  "text": "Butternut Squash Soup\nBy Liz, 3 October\nServes 4\nIngredients\n- 1 kg butternut squash\n- 2 potatoes\n- 1 onion\n- 750 ml vegetable stock\n- 1/2 lemon\n- 2 tbsp olive oil\n- salt and pepper\nMethod\nChop the squash. Fry the onion. Add the stock, simmer for 25 minutes, then blend.\nComments (12)\nPaul: I used 3 onions, lovely!",
+  "items": [
+   {
+    "ask": "what ingredients do I need?",
+    "must": "(?=.*1 kg)(?=.*2 potatoes)(?=.*1 onion)(?=.*750 ml)(?=.*lemon)(?=.*2 tbsp)(?=.*salt)(?!.*3 onions)"
+   },
+   {
+    "ask": "and for 8 people?",
+    "must": "(?=.*2 kg)(?=.*4 potatoes)(?=.*2 onions)(?=.*1,?500 ml)(?=.*1 lemon)(?=.*4 tbsp)"
+   }
+  ]
+ },
+ {
+  "id": "trains",
+  "split": "dev",
+  "text": "London King's Cross to York\nSaturday 21 February\n07:58 – 10:02\nLNER 6603\n2h 4m, direct\n£74.00\n09:04 – 13:51\nNorthern 17757\n4h 47m, 1 change\n£38.50\n10:20 – 12:18\nLumo 7805\n1h 58m, direct\n£25.00\nSeat reservation: £5.00\n12:58 – 14:56\nLNER 6613\n1h 58m, direct\n£92.00\nGet a railcard for £35",
+  "items": [
+   {
+    "ask": "what's the cheapest train?",
+    "must": "(Lumo|10:20).*25"
+   },
+   {
+    "ask": "which train is the most expensive?",
+    "must": "(6613|12:58).*92"
+   }
+  ]
+ },
+ {
+  "id": "ads",
+  "split": "dev",
+  "text": "Used bikes near Portland\n4 listings\nTrek city bike\nPortland, today 8:12 AM\n$120\nRad electric bike\nBeaverton, yesterday 7:40 PM\n$1,450\nKids bike, 20 inch\nPortland, yesterday 11:05 AM\n$45\nCannondale road bike\nGresham, Monday 2:30 PM\n$380\nFree child seat\nSell a bike",
+  "items": [
+   {
+    "ask": "which bike is the cheapest?",
+    "must": "Kids.*45"
+   },
+   {
+    "ask": "what's the most expensive one?",
+    "must": "(Rad|electric).*1,450"
+   },
+   {
+    "ask": "how many bikes are there?",
+    "must": "\\b4\\b|four"
+   },
+   {
+    "ask": "how much is the road bike?",
+    "must": "380"
+   }
+  ]
+ },
+ {
+  "id": "agenda",
+  "split": "dev",
+  "text": "Tuesday, February 3\n9:00\nDentist, Dr Lemon\n11:30\nCall with Karim\n14:00\nCall with Ines\n18:30\nSwimming\nWednesday, February 4\n10:00\nCall with Karim, part two",
+  "items": [
+   {
+    "ask": "how many calls are there on Tuesday?",
+    "must": "\\b2\\b|two"
+   },
+   {
+    "ask": "how many appointments do I have on Tuesday?",
+    "must": "\\b4\\b|four"
+   }
+  ]
+ },
+ {
+  "id": "restaurants",
+  "split": "dev",
+  "text": "Italian restaurants in Leeds\n12 results\nTrattoria Bella\nItalian · 4.5 (820 reviews)\nSet menu £24\nGino's\nItalian, pizza · 4.2 (1,310 reviews)\nSet menu £17.50\nLa Piccola\nItalian · 4.8 (96 reviews)\nSet menu £39\nOsteria Nonna\nItalian · 4.6 (412 reviews)\nSet menu £28\nBook a table\nGift voucher from £50",
+  "items": [
+   {
+    "ask": "what's the cheapest restaurant?",
+    "must": "Gino.*17.50"
+   },
+   {
+    "ask": "which is the most expensive?",
+    "must": "Piccola.*39"
+   },
+   {
+    "ask": "how many results are there?",
+    "must": "\\b12\\b"
+   }
+  ]
+ },
+ {
+  "id": "pancakes",
+  "split": "dev",
+  "text": "Fluffy Buttermilk Pancakes\n4.7\n312 ratings\n15 mins\nEasy\nIngredients\n-\n8 servings\n+\n2 1/2\ncups\nall-purpose flour\n3\neggs\n2\ncups\nbuttermilk\n2\ntablespoons\nsugar\n4\ntablespoons\nmelted butter\n1\npinch\nsalt\nEquipment\n1 skillet\n1 mixing bowl\nStep 1\nPut the flour in a bowl.",
+  "items": [
+   {
+    "ask": "what are the ingredients?",
+    "must": "(?=.*2 1/2 cups)(?=.*3 eggs)(?=.*2 cups)(?=.*2 tablespoons)(?=.*4 tablespoons)(?=.*salt)(?!.*skillet)"
+   },
+   {
+    "ask": "and for four people?",
+    "must": "(?=.*1 1/4 cups?)(?=.*1 1/2 eggs?)(?=.*1 cup)(?=.*1 tablespoon )(?=.*2 tablespoons)"
+   },
+   {
+    "ask": "scale it up for 16 people",
+    "must": "(?=.*5 cups)(?=.*6 eggs)(?=.*4 cups)(?=.*4 tablespoons)(?=.*8 tablespoons)"
+   }
+  ]
+ },
+ {
+  "id": "headphones",
+  "split": "dev",
+  "text": "Headphones\nHome > Audio > Headphones\nLumen 2 headphones\nWas $199\n$149\nIn stock\nLumen Pro headphones\n$329\nIn stock\nBora headphones\n$79.99\nOnly 2 left\nBora Mini headphones\nList price $89\n$59.99\nIn stock\nSirocco headphones\n$249\nOut of stock\n3-year warranty: $19",
+  "items": [
+   {
+    "ask": "which headphones are the cheapest?",
+    "must": "Mini.*59.99"
+   },
+   {
+    "ask": "which headphones are the most expensive?",
+    "must": "Pro.*329"
+   },
+   {
+    "ask": "how many headphones are there on this page?",
+    "must": "\\b5\\b|five"
+   }
+  ]
+ },
+ {
+  "id": "classes",
+  "split": "dev",
+  "text": "Pottery classes\nTaster workshop\n2 hours, Saturday morning\n£45\nWeekend course\n12 hours, materials included\n£210\nEvening class, per term\n11 sessions\n£260\nParent and child workshop\n1 hr 30\n£38\nClay and firing: £12 per kilo",
+  "items": [
+   {
+    "ask": "which class is the cheapest?",
+    "must": "Parent.*38"
+   },
+   {
+    "ask": "which one's the most expensive?",
+    "must": "Evening.*260"
+   },
+   {
+    "ask": "how many workshops are there?",
+    "must": "\\b2\\b|two"
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "split": "dev",
+  "text": "My loans\n3 books due by 12 March\nThe Count of Monte Cristo, volume 1\ndue 28 February\nThe Long Way Down\ndue 6 March\nSmall Country\ndue 12 March\nRenew all\nReservations\nAudiobook: The Outsider",
+  "items": [
+   {
+    "ask": "how many books do I have to return?",
+    "must": "\\b3\\b|three"
+   },
+   {
+    "ask": "how many reservations do I have?",
+    "must": "\\b1\\b|one"
+   }
+  ]
+ },
+ {
+  "id": "pie",
+  "split": "dev",
+  "text": "Classic Apple Pie\n4.8/5\nTotal time: 1 hr\nIngredients\n4 servings\n1\npie crust\n5\napples\n2\neggs\n1/2\ncup\nheavy cream\n1/3\ncup\nbrown sugar\n1\nteaspoon\nvanilla extract\ncinnamon\nInstructions\nStep 1\nRoll out the crust in an 11-inch pan.",
+  "items": [
+   {
+    "ask": "what are the ingredients?",
+    "must": "(?=.*crust)(?=.*5 apples)(?=.*2 eggs)(?=.*1/2 cup)(?=.*1/3 cup)(?=.*vanilla)(?=.*cinnamon)(?!.*11)"
+   },
+   {
+    "ask": "and for six people?",
+    "must": "(?=.*1 1/2 pie)(?=.*7 1/2 apples)(?=.*3 eggs)(?=.*3/4 cup)(?=.*1/2 cup)(?=.*1 1/2 teaspoons?)"
+   }
+  ]
+ },
+ {
+  "id": "chili",
+  "split": "dev",
+  "text": "Bean Chili\nServes 5\nINGREDIENTS:\n2 (15 oz) cans kidney beans\n1 lb ground beef\n2 onions\n1 red bell pepper\n3 cloves garlic\n1 tsp cumin\nDIRECTIONS:\nFry the onions for 10 minutes, then add the 2 cans of beans.",
+  "items": [
+   {
+    "ask": "tell me the ingredients",
+    "must": "(?=.*2 \\(15 oz\\) cans)(?=.*1 lb)(?=.*2 onions)(?=.*1 red)(?=.*3 cloves)(?=.*cumin)"
+   },
+   {
+    "ask": "the ingredients for ten people",
+    "must": "(?=.*4 \\(15 oz\\) cans)(?=.*2 lbs?)(?=.*4 onions)(?=.*2 red bell peppers?)(?=.*6 cloves)(?=.*2 tsp)"
+   }
+  ]
+ },
+ {
+  "id": "campsites",
+  "split": "dev",
+  "text": "Campsites in the Lake District\nSort: price\nGorge View Campsite\nPitches from £22\nRiverside Campsite\n£31 a night, was £38\nOak Tree Campsite\n£19.90 a night\nPets welcome: + £3\nSunrise Campsite\n£27 a night\nSee the map",
+  "items": [
+   {
+    "ask": "what's the cheapest campsite?",
+    "must": "Oak.*19.90"
+   },
+   {
+    "ask": "and the most expensive?",
+    "must": "Riverside.*31"
+   },
+   {
+    "ask": "how many campsites are there?",
+    "must": "\\b4\\b|four"
+   }
+  ]
+ },
+ {
+  "id": "books",
+  "split": "dev",
+  "text": "Crime fiction\nThe Hound of the Baskervilles\nArthur Conan Doyle\n$4.90\nThe Moonstone\nWilkie Collins\n$6.20\nThe Quiet Harbor\nDana Whitlock\n$8.90\nA Trap for Morris\nGeorge Simms\n$7.60\nShipping: $0.01\nCart: $0.00",
+  "items": [
+   {
+    "ask": "what's the cheapest book?",
+    "must": "Baskervilles.*4.90"
+   },
+   {
+    "ask": "what's the most expensive one?",
+    "must": "Quiet Harbor.*8.90"
+   }
+  ]
+ },
+ {
+  "id": "films",
+  "split": "unseen",
+  "text": "Now showing tonight\nThe Last Lighthouse\nby Claire Moran\nComedy drama, 1h 48m\nShowing 20:15, £9.50\nThe Forgotten Valley\nby Hugh Pratt\nDocumentary, 1h 22m\nShowing 18:30, £6.00\nTen to Midnight\nby Ana Costa\nThriller, 2h 4m\nShowing 21:00, £11.20\n3D glasses: £1",
+  "items": [
+   {
+    "ask": "which film is the cheapest?",
+    "must": "Forgotten.*6.00"
+   },
+   {
+    "ask": "which film costs the most?",
+    "must": "Midnight.*11.20"
+   }
+  ]
+ },
+ {
+  "id": "risotto",
+  "split": "unseen",
+  "text": "Mushroom Risotto\nServes 2\nIngredients\n160g arborio rice\n250g mushrooms\n1 shallot\n500ml vegetable stock\n50ml white wine\n30g parmesan\nMethod\nSlice the shallot and 250g of mushrooms.",
+  "items": [
+   {
+    "ask": "what are the ingredients?",
+    "must": "(?=.*160 ?g)(?=.*250 ?g)(?=.*1 shallot)(?=.*500 ?ml)(?=.*50 ?ml)(?=.*30 ?g)"
+   },
+   {
+    "ask": "what about for five people?",
+    "must": "(?=.*400 ?g)(?=.*625 ?g)(?=.*2 1/2 shallots|.*2.5 shallots)(?=.*1,?250 ?ml)(?=.*125 ?ml)(?=.*75 ?g)"
+   }
+  ]
+ },
+ {
+  "id": "lamps",
+  "split": "unseen",
+  "text": "Lighting sale\nPebble lamp\n$59.00\n$41.30\n-30%\nStem lamp\n$75.00\nCloud lamp\n$49.00\n$44.10\n-10%\nArc floor light\n$180.00\n$126.00\n-30%\nRecycling fee: $0.20",
+  "items": [
+   {
+    "ask": "which lamp is the cheapest?",
+    "must": "Pebble.*41.30"
+   },
+   {
+    "ask": "how many lamps are there?",
+    "must": "\\b3\\b|three"
+   },
+   {
+    "ask": "which light is the most expensive?",
+    "must": "Arc.*126"
+   }
+  ]
+ },
+ {
+  "id": "plans",
+  "split": "unseen",
+  "text": "Mobile plans\nMini plan\n2 hours, 1 GB\n£4.99/month\nEssential plan\nUnlimited calls, 60 GB\n£11.99/month\nTraveller plan\nUnlimited calls, 150 GB including 40 GB in Europe\n£19.99/month\nSIM card: £10",
+  "items": [
+   {
+    "ask": "which plan is the cheapest?",
+    "must": "Mini.*4.99"
+   },
+   {
+    "ask": "which plan is the most expensive?",
+    "must": "Travell?er.*19.99"
+   },
+   {
+    "ask": "how many plans are there?",
+    "must": "\\b3\\b|three"
+   }
+  ]
+ },
+ {
+  "id": "cookies",
+  "split": "unseen",
+  "text": "Chocolate Chip Cookies\nPrep: 15 mins Cook: 10 mins\nMakes 24 cookies\nServes 12\nIngredients\n2 1/4 cups all-purpose flour\n1 tsp baking soda\n2 sticks butter\n3/4 cup brown sugar\n2 large eggs\n12 oz chocolate chips\nInstructions\nHeat the oven to 375°F.",
+  "items": [
+   {
+    "ask": "what do I need for six people?",
+    "must": "(?=.*1 1/8 cups?)(?=.*1/2 tsp)(?=.*1 stick)(?=.*3/8 cup)(?=.*1 large egg)(?=.*6 oz)"
+   },
+   {
+    "ask": "list the ingredients",
+    "must": "(?=.*2 1/4 cups)(?=.*1 tsp)(?=.*2 sticks)(?=.*3/4 cup)(?=.*2 large eggs)(?=.*12 oz)"
+   }
+  ]
+ }
+]

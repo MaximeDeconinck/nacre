@@ -32,6 +32,7 @@ public struct PlannedStep: Sendable {
     public var step: NextStep
     /// The model's probability; nil when a rule decided.
     public var p: Double?
+    public init(step: NextStep, p: Double? = nil) { (self.step, self.p) = (step, p) }
 }
 
 /// Below this the pick is a guess, not a next step.
@@ -303,6 +304,7 @@ func goalPayload(_ goal: String, done: [String] = [], model: any Model) throws -
     // Ask only from the part that types on: "open the issues and find the
     // login bug" types "login bug".
     let asked = goal.range(of: typing).map { String(goal[$0.lowerBound...]) } ?? goal
+    guard model.writesText else { return typingPayload(typing) }
     let reply = try model.generate(payloadPrompt(asked), maxTokens: 32)
     let line = (reply.split(whereSeparator: \.isNewline).first.map(String.init) ?? "")
         .trimmingCharacters(in: CharacterSet(charactersIn: "\"\u{201C}\u{201D}'. "))
@@ -320,7 +322,7 @@ func goalParts(_ goal: String, payload: String?) -> [String] {
         masked.replaceSubrange(range, with: String(repeating: "\u{1}", count: payload.count))
     }
     var parts = [masked]
-    for connector in [" and then ", " then ", " and ", ", "] {
+    for connector in [" and then ", " then ", " and ", " et puis ", " et ensuite ", " puis ", " et ", ", "] {
         parts = parts.flatMap { part -> [String] in
             var pieces: [String] = []
             var rest = part[...]
@@ -346,7 +348,7 @@ func goalParts(_ goal: String, payload: String?) -> [String] {
 /// one step's words.
 public func leadingPart(_ request: String) -> String? {
     guard quotedString(request) == nil, words(request).first != "if" else { return nil }
-    let cut = [" and then ", ", then ", " then "]
+    let cut = [" and then ", ", then ", " then ", " et puis ", ", puis ", " puis "]
         .compactMap { request.range(of: $0, options: .caseInsensitive)?.lowerBound }.min()
     guard let cut else { return nil }
     let part = String(request[..<cut])

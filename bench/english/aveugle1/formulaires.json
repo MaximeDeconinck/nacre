@@ -1,0 +1,227 @@
+[
+ {
+  "split": "final",
+  "id": "water",
+  "text": "SEVERNBROOK WATER\nPO Box 118, Worcester WR1 9ZZ\nWater and sewerage bill, 9 October 2026\nMr Owen Pritchard\n14 Tanyard Lane\nLudlow\nSY8 1QH\nCustomer number: 4402 7719 06\nMeter serial number: 18M550213\nCharges for this period: £142.36\nTo be taken by direct debit on 26 October 2026\nHelpline: 01632 960 142",
+  "fields": [
+   [
+    "First name",
+    [
+     "Owen"
+    ]
+   ],
+   [
+    "Surname",
+    [
+     "Pritchard"
+    ]
+   ],
+   [
+    "Address line 1",
+    [
+     "14 Tanyard Lane"
+    ]
+   ],
+   [
+    "Town",
+    [
+     "Ludlow"
+    ]
+   ],
+   [
+    "Postcode",
+    [
+     "SY8 1QH"
+    ]
+   ],
+   [
+    "Customer number",
+    [
+     "4402 7719 06"
+    ]
+   ],
+   [
+    "Amount",
+    [
+     "142.36",
+     "£142.36"
+    ]
+   ],
+   [
+    "Email address",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "final",
+  "id": "breakdown",
+  "text": "ROOK & VALE BREAKDOWN COVER\nMembership certificate\nMember: Ms Halima Siddiqui\nMembership no. RV-660418\nVehicle: grey hatchback, registration KT19 WDB\nLevel of cover: National Plus\nStarts 1 April 2026, ends 31 March 2027\nCalling from abroad: +44 1632 960 877",
+  "fields": [
+   [
+    "Breakdown provider",
+    [
+     "ROOK & VALE",
+     "ROOK & VALE BREAKDOWN COVER"
+    ]
+   ],
+   [
+    "Membership number",
+    [
+     "RV-660418"
+    ]
+   ],
+   [
+    "Vehicle registration",
+    [
+     "KT19 WDB"
+    ]
+   ],
+   [
+    "Cover end date",
+    [
+     "31 March 2027"
+    ]
+   ],
+   [
+    "Member's name",
+    [
+     "Siddiqui",
+     "Halima Siddiqui",
+     "Ms Halima Siddiqui"
+    ]
+   ],
+   [
+    "Level of cover",
+    [
+     "National Plus"
+    ]
+   ],
+   [
+    "Current mileage",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "final",
+  "id": "pediatric",
+  "text": "LAKEVIEW PEDIATRICS\n2250 Clark Avenue, Suite 3, Evanston, IL 60201 - (847) 555-0164\nVisit summary, 09/14/2026\nPatient: Mateo Reyes, date of birth 05/22/2019\nParent or guardian: Lucia Reyes\nSeen by Dr. Grace Holloway\nAllergies: penicillin\nWeight: 51 lb\nNext checkup due: March 2027",
+  "fields": [
+   [
+    "Child's first name",
+    [
+     "Mateo"
+    ]
+   ],
+   [
+    "Child's last name",
+    [
+     "Reyes"
+    ]
+   ],
+   [
+    "Date of birth",
+    [
+     "05/22/2019"
+    ]
+   ],
+   [
+    "Parent or guardian",
+    [
+     "Lucia Reyes"
+    ]
+   ],
+   [
+    "Doctor's name",
+    [
+     "Holloway",
+     "Grace Holloway",
+     "Dr. Grace Holloway"
+    ]
+   ],
+   [
+    "Doctor's phone",
+    [
+     "(847) 555-0164"
+    ]
+   ],
+   [
+    "Allergies",
+    [
+     "penicillin"
+    ]
+   ],
+   [
+    "Insurance member ID",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "final",
+  "id": "storage",
+  "text": "CASCADE SELF STORAGE\n7710 Foster Road, Boise, ID 83709\nRental agreement, signed 08/03/2026\nTenant: Walter Ames, walter.ames@example.com\nHome address: 418 Juniper Court, Boise, ID 83704\nUnit B-217, 10 x 10 ft\nMonthly rent: $94.00, due on the 1st\nGate hours: 6 AM to 10 PM\nEmergency contact: Joan Ames, (208) 555-0127",
+  "fields": [
+   [
+    "Tenant's full name",
+    [
+     "Walter Ames"
+    ]
+   ],
+   [
+    "Email",
+    [
+     "walter.ames@example.com"
+    ]
+   ],
+   [
+    "Home street address",
+    [
+     "418 Juniper Court",
+     "418 Juniper Court, Boise, ID 83704"
+    ]
+   ],
+   [
+    "Home ZIP code",
+    [
+     "83704"
+    ]
+   ],
+   [
+    "Unit number",
+    [
+     "B-217",
+     "Unit B-217"
+    ]
+   ],
+   [
+    "Monthly rent",
+    [
+     "$94.00",
+     "94.00",
+     "$94",
+     "94"
+    ]
+   ],
+   [
+    "Emergency contact phone",
+    [
+     "(208) 555-0127"
+    ]
+   ],
+   [
+    "Driver's license number",
+    [
+     ""
+    ]
+   ]
+  ]
+ }
+]

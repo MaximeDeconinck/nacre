@@ -1,0 +1,164 @@
+[
+ {
+  "id": "kettles",
+  "split": "final",
+  "text": "Electric kettles\nHome > Kitchen > Kettles\nShowing 5 results\nBriar 1.7 L Kettle\nList price $64.99\n$48.50\nIn stock\nHollis Gooseneck Kettle\n$112.00\nIn stock\nPebble Travel Kettle\n$27.95\nOnly 3 left\nBriar Glass Kettle\n$59.00\nIn stock\nNorthlake Copper Kettle\n$1,149.00\nMade to order\n2-year protection plan: $6.99\nFree shipping over $35",
+  "items": [
+   {
+    "ask": "which kettle's the cheapest?",
+    "must": "(?is)^(?:(?!briar|hollis|gooseneck|northlake|copper|protection).)*?\\b(pebble|travel)\\b"
+   },
+   {
+    "ask": "what's the most expensive one?",
+    "must": "(?is)^(?:(?!briar|hollis|gooseneck|pebble).)*?\\b(northlake|copper)\\b"
+   },
+   {
+    "ask": "how many kettles are there on this page?",
+    "must": "(?i)\\b(5|five)\\b"
+   },
+   {
+    "ask": "what does the gooseneck one cost?",
+    "must": "(?i)\\b112\\b|hundred (and )?twelve"
+   },
+   {
+    "ask": "how much less than the list price is the Briar 1.7?",
+    "must": "(?i)\\b16\\.49\\b|\\b16 dollars (and )?49\\b"
+   }
+  ]
+ },
+ {
+  "id": "guesthouses",
+  "split": "final",
+  "text": "Places to stay in Whitby\n5 places from 12 to 14 March, 2 nights\nHarbour Steps Hotel\n8.6 · 1,204 reviews\n£124 £96 per night\nThe Abbey View\n9.1 · 418 reviews\n£138 per night\nGull Cottage B&B\n9.5 · 97 reviews\n£82 per night\nWest Cliff Lodge\n7.4 · 633 reviews\n£71 per night\nPannett Park House\n8.9 · 156 reviews\n£165 £149 per night\nParking: £8 per day\nShow map",
+  "items": [
+   {
+    "ask": "which one's the cheapest?",
+    "must": "(?is)^(?:(?!harbour steps|abbey|gull|pannett|parking).)*?\\b(west cliff)\\b"
+   },
+   {
+    "ask": "what's the priciest place?",
+    "must": "(?is)^(?:(?!harbour steps|abbey|gull|west cliff).)*?\\b(pannett)\\b"
+   },
+   {
+    "ask": "which has got the best rating?",
+    "must": "(?is)^(?:(?!harbour steps|abbey|pannett|west cliff).)*?\\b(gull)\\b"
+   },
+   {
+    "ask": "what would two nights at the Abbey View come to?",
+    "must": "(?i)\\b276\\b|two hundred (and )?seventy[- ]six"
+   },
+   {
+    "ask": "how many places are there?",
+    "must": "(?i)\\b(5|five)\\b"
+   }
+  ]
+ },
+ {
+  "id": "cornbread",
+  "split": "final",
+  "text": "Skillet cornbread\nReady in 40 minutes\nServings: 8\nIngredients\n1 1/2 cups cornmeal\n1 cup all-purpose flour\n1/4 cup sugar\n2 teaspoons baking powder\n1 teaspoon salt\n2 eggs\n1 1/4 cups buttermilk\n4 oz butter, melted\nInstructions\nHeat the oven to 400°F with a 10-inch skillet inside. Mix the dry ingredients. Beat the eggs with the buttermilk and the butter, stir everything together, pour into the hot skillet and bake for 22 minutes.",
+  "items": [
+   {
+    "ask": "what do i need for this?",
+    "must": "(?is)^(?=.*cornmeal)(?=.*flour)(?=.*sugar)(?=.*baking powder)(?=.*salt)(?=.*eggs)(?=.*buttermilk)(?=.*butter\\b)(?=.*\\b(1|one)[ -]?(and )?(a )?(1/2|½|\\.5|half))(?=.*\\b(4|four) ?(oz|ounces))"
+   },
+   {
+    "ask": "and for sixteen people?",
+    "must": "(?is)^(?=.*\\b(3|three) cups)(?=.*\\b(2|two)[ -]?(and )?(a )?(1/2|½|\\.5|half))(?=.*(\\b(4|four) (large )?eggs|eggs\\W{1,3}4\\b))(?=.*(\\b(8|eight) ?(oz|ounces)|half a pound|1/2 (lb|pound)|2 sticks))(?=.*\\b(4|four) ?(tsp|teaspoons))"
+   },
+   {
+    "ask": "what if it's just four of us?",
+    "must": "(?is)^(?=.*(3/4|¾|\\.75|three[- ]quarters))(?=.*(\\b(1|one|an) (large )?egg\\b|eggs?\\W{1,3}1\\b))(?=.*(\\b(2|two) ?(oz|ounces)|1/8 (lb|pound)|half a stick|1/2 (a )?stick))(?=.*(5/8|⅝|\\.62|\\.63|\\b10 ?(tbsp|tablespoons)|1/2 cup (plus|\\+|and) (2|two)))"
+   },
+   {
+    "ask": "how much flour if there's twelve of us?",
+    "must": "(?i)\\b1[ -]?(1/2|½)|\\b1\\.5\\b|\\bone and a half\\b|\\bcup and a half\\b"
+   },
+   {
+    "ask": "how hot does the oven need to be?",
+    "must": "(?i)\\b400\\b|four hundred"
+   }
+  ]
+ },
+ {
+  "id": "ferries",
+  "split": "final",
+  "text": "Ferry times, Skerry Sound\nSaturday 24 April\nLeaves – arrives\n07:15 – 08:05\nMV Kittiwake, 50 min\n£10.10\n09:40 – 10:55\nMV Razorbill, 1 h 15, calls at Inner Holm\n£6.20\n12:30 – 13:20\nMV Kittiwake, 50 min\n£11.80\n16:05 – 17:20\nMV Razorbill, 1 h 15, calls at Inner Holm\n£6.90\n19:45 – 20:35\nMV Kittiwake, 50 min\n£8.60\nBike: £3\nDogs travel free",
+  "items": [
+   {
+    "ask": "what's the cheapest crossing?",
+    "must": "(?i)\\b0?9[:.]40\\b|\\b6\\.20\\b|twenty to ten"
+   },
+   {
+    "ask": "which one's the dearest?",
+    "must": "(?i)\\b12[:.]30\\b|\\b11\\.80\\b|half (past )?twelve|twelve[- ]thirty"
+   },
+   {
+    "ask": "when does the last one leave?",
+    "must": "(?i)\\b(19|7)[:.]45\\b|quarter to eight|seven forty[- ]five"
+   },
+   {
+    "ask": "how many sailings are there that day?",
+    "must": "(?i)\\b(5|five)\\b"
+   },
+   {
+    "ask": "if i get the 12:30, what time do i land?",
+    "must": "(?i)\\b(13|1)[:.]20\\b|twenty past one|one twenty"
+   }
+  ]
+ },
+ {
+  "id": "bills",
+  "split": "final",
+  "text": "My bills\nHousehold account, November 2026\nThornfield Energy\ndue 3 November\n£118.20\nPaid\nRipple Broadband\ndue 9 November\n£31.00\nPaid\nCouncil tax\ndue 15 November\n£164.00\nPaid\nSevernbrook Water\ndue 20 November\n£38.75\nNot paid yet\nMobile, two lines\ndue 28 November\n£22.50\nNot paid yet\nCharge for paper statements: £1.50\nLast month's total: £362.10",
+  "items": [
+   {
+    "ask": "what's my biggest bill this month?",
+    "must": "(?is)^(?:(?!thornfield|energy|ripple|broadband|water|mobile|last month).)*?\\b(council)\\b"
+   },
+   {
+    "ask": "and which one's the smallest?",
+    "must": "(?is)^(?:(?!thornfield|energy|ripple|broadband|water|council|paper|statement).)*?\\b(mobile)\\b"
+   },
+   {
+    "ask": "how many bills have i got here?",
+    "must": "(?i)\\b(5|five)\\b"
+   },
+   {
+    "ask": "how much have i still got to pay?",
+    "must": "(?i)\\b61\\.25\\b|\\b61 pounds (and )?25\\b"
+   },
+   {
+    "ask": "when's the water one due?",
+    "must": "(?i)\\b(20|20th|twentieth)( of)? nov|\\bnov\\w* (the )?(20|twentieth)|\\b20[/.]11\\b|\\b11/20\\b|\\bon the (20th|twentieth)\\b"
+   }
+  ]
+ },
+ {
+  "id": "cars",
+  "split": "final",
+  "text": "Used cars near Tucson\n4 listings\n2019 Harlow Comet\n19,200 miles\n$14,900\n2016 Vesper Wagon\n88,750 miles\n$9,450\n2021 Harlow Ridge\n23,600 miles\n$22,300 $20,800\n2012 Dorset Mini\n121,000 miles\n$5,990\nFree inspection over $10,000\nSell your car",
+  "items": [
+   {
+    "ask": "what's the cheapest car on here?",
+    "must": "(?is)^(?:(?!comet|vesper|wagon|ridge).)*?\\b(dorset|mini)\\b"
+   },
+   {
+    "ask": "and the most expensive?",
+    "must": "(?is)^(?:(?!comet|vesper|wagon|dorset|mini).)*?\\b(ridge)\\b"
+   },
+   {
+    "ask": "which one's got the fewest miles on it?",
+    "must": "(?is)^(?:(?!ridge|vesper|wagon|dorset|mini).)*?\\b(comet)\\b"
+   },
+   {
+    "ask": "how many cars are they selling?",
+    "must": "(?i)\\b(4|four)\\b"
+   },
+   {
+    "ask": "how much more is the Comet than the Vesper?",
+    "must": "(?i)\\b5[, ]?450\\b|five thousand four hundred (and )?fifty|fifty[- ]four hundred (and )?fifty"
+   }
+  ]
+ }
+]

@@ -56,7 +56,8 @@ final class OnboardingLocalizationTests: XCTestCase {
 
         let actions: [DownloadFooter.Action] = [.download, .pause, .resume, .retry, .next]
         XCTAssertEqual(actions.map { $0.title(l10n: .chinese) }, ["下载", "暂停", "继续下载", "重试", "继续"])
-        XCTAssertEqual(actions.map(\.title), ["Download", "Pause", "Resume", "Try Again", "Continue"])
+        XCTAssertEqual(actions.map { $0.title(l10n: .english) }, ["Download", "Pause", "Resume", "Try Again", "Continue"])
+        XCTAssertEqual(actions.map(\.title), ["Télécharger", "Mettre en pause", "Reprendre", "Réessayer", "Continuer"])
     }
 
     func testAccessibilityInstructionsMatchTheLanguageAndPane() {
@@ -73,28 +74,29 @@ final class OnboardingLocalizationTests: XCTestCase {
         XCTAssertTrue(chineseSplit.contains("请选择“覆盖系统保护”"))
         XCTAssertTrue(chineseStandard.contains("“设备控制和数据访问”中打开 Skyfall 开关"))
         XCTAssertTrue(chineseStandard.contains("点按“−”移除 Skyfall，再重新添加"))
-        XCTAssertEqual(Permissions.accessibilitySteps(isSplit: true), split)
-        XCTAssertEqual(Permissions.accessibilitySteps(isSplit: false), standard)
+        for isSplit in [true, false] {
+            XCTAssertEqual(Permissions.accessibilitySteps(isSplit: isSplit), Permissions.accessibilitySteps(isSplit: isSplit, l10n: .french))
+        }
     }
 
-    func testStepAndDownloadErrorDefaultsStayEnglish() {
+    func testStepAndDownloadErrorDefaultsAreFrench() {
         let error = DownloadManager.ManagerError.unexpectedStatus(503)
         XCTAssertEqual(OnboardingController.describe(error, l10n: .chinese), "服务器返回了状态码 503。")
-        XCTAssertEqual(OnboardingController.describe(error), "The server responded with status 503.")
+        XCTAssertEqual(OnboardingController.describe(error), "Le serveur a répondu par l’erreur 503.")
         let offline = URLError(.notConnectedToInternet)
         XCTAssertEqual(OnboardingController.describe(offline, l10n: .chinese), "网络连接已断开。请检查网络连接，然后重试。")
         XCTAssertEqual(
             OnboardingController.describe(offline),
-            "The connection was lost. Check your internet connection, then try again."
+            "La connexion a été perdue. Vérifie ta connexion à Internet, puis réessaie."
         )
         XCTAssertEqual(OnboardingStep.tryIt.title(l10n: .chinese), "试一试")
-        XCTAssertEqual(OnboardingStep.tryIt.title, "Try it")
+        XCTAssertEqual(OnboardingStep.tryIt.title, "Essai")
         XCTAssertEqual(OnboardingStep.tryIt.caption(l10n: .chinese), "看看效果")
-        XCTAssertEqual(OnboardingStep.tryIt.caption, "See it work")
+        XCTAssertEqual(OnboardingStep.tryIt.caption, "Le voir agir")
     }
 
     @MainActor
-    func testChinesePracticePreviewStillSubmitsTheEnglishCommand() throws {
+    func testChinesePracticePreviewStillSubmitsTheFrenchCommand() throws {
         let suite = NSTemporaryDirectory() + "skyfall.onboarding.language.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -112,6 +114,6 @@ final class OnboardingLocalizationTests: XCTestCase {
         var submitted: String?
         controller.practiceSubmit = { submitted = $0 }
         controller.beginPractice()
-        XCTAssertEqual(submitted, "show me the Apple menu")
+        XCTAssertEqual(submitted, "ouvre Safari")
     }
 }

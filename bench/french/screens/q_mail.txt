@@ -1,0 +1,45 @@
+# Mail, message ouvert à droite et liste des messages à gauche, 1440x900 points.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Mail|30|0|44|24
+AXMenuBarItem|Fichier|80|0|68|24
+AXMenuBarItem|Édition|154|0|68|24
+AXMenuBarItem|Présentation|228|0|108|24
+AXMenuBarItem|BAL|342|0|36|24
+AXMenuBarItem|Message|384|0|68|24
+AXMenuBarItem|Format|458|0|60|24
+AXMenuBarItem|Fenêtre|524|0|68|24
+AXMenuBarItem|Aide|598|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils
+AXButton|Nouveau message|430|54|40|28
+AXButton|Archiver|560|54|40|28
+AXButton|Supprimer|604|54|40|28
+AXButton|Répondre|720|54|40|28
+AXButton|Répondre à tous|764|54|40|28
+AXButton|Transférer|808|54|40|28
+AXSearchField|Rechercher|1200|54|220|28
+# Liste des messages
+AXStaticText|Bastien Lormel – Sortie raquettes des 17 et 18 janvier|20|100|380|52
+AXStaticText|Garage Pélissou – Votre véhicule est prêt, 312 € à régler|20|164|380|52
+AXStaticText|Clémence Avrilleau – Photos de dimanche|20|228|380|52
+AXStaticText|Médiathèque du Lavoir – Deux documents à rendre avant le 12 janvier|20|292|380|52
+AXStaticText|Syndic Orbelle – Coupure d’eau le 7 janvier de 9 h à 11 h|20|356|380|52
+# Texte
+AXHeading|Sortie raquettes des 17 et 18 janvier|430|100|960|22
+AXStaticText|De : Bastien Lormel, pour le club Les Semelles Libres|430|126|960|19
+AXStaticText|Reçu le vendredi 2 janvier 2026 à 9 h 12|430|149|960|19
+AXStaticText|Bonjour à toutes et à tous,|430|172|960|19
+AXStaticText|Bonne année ! Comme promis, voici les informations pratiques pour notre week-end raquettes au col de Vernaysse. Il reste six places, alors ne tardez pas trop.|430|195|960|36
+AXStaticText|Rendez-vous le samedi 17 janvier à 8 h 15 sur le parking du gymnase, pour charger les sacs. Le car partira à 8 h 30 précises. Le retour est prévu le dimanche 18 janvier vers 18 h 45 au même endroit.|430|235|960|36
+AXStaticText|Nous dormirons au chalet Les Airelles, en chambres de quatre. Le dîner du samedi et le petit déjeuner sont compris. En revanche, chacun apporte son pique-nique pour le samedi midi ; celui du dimanche sera préparé par le chalet.|430|275|960|36
+AXStaticText|La participation est de 85 € par adulte et de 60 € pour les moins de 16 ans. Elle couvre le car, la nuit et les repas indiqués. Vous pouvez payer par chèque ou par virement, mais pas en espèces cette fois-ci.|430|315|960|36
+AXStaticText|Les raquettes et les bâtons sont prêtés par le club. Pensez à prendre un sac de couchage, une lampe frontale, des gants et des chaussures montantes imperméables. Les draps ne sont pas fournis.|430|355|960|36
+AXStaticText|La marche du samedi dure environ 4 heures, avec 350 mètres de dénivelé. Celle du dimanche est plus courte, 2 h 30, et convient aux débutants. En cas de risque d’avalanche, nous resterons sur les pistes balisées du plateau.|430|395|960|36
+AXStaticText|Merci de me confirmer votre inscription avant le vendredi 9 janvier, en précisant votre pointure et vos allergies éventuelles. Après cette date, je proposerai les places restantes au club voisin. En cas d’annulation après le 13 janvier, la participation ne sera pas remboursée.|430|435|960|36
+AXStaticText|Pour toute question, vous pouvez aussi appeler Nadège Courtempierre, qui coordonne les repas, au 01 99 00 27 31.|430|475|960|19
+AXStaticText|À très vite sur la neige,|430|498|960|19
+AXStaticText|Bastien|430|521|960|19

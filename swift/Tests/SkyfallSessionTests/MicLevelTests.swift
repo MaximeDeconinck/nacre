@@ -27,4 +27,17 @@ import Testing
         #expect(MicLevel.display(rms: 1) == 1)
         #expect(MicLevel.display(rms: 4) == 1)
     }
+
+    @Test("A voice is told thirty times a second, silence once")
+    func silenceIsToldRarely() {
+        let voice = 0.1, room = 0.000_5, dead = 0.0
+        #expect(!MicLevel.isNews(voice, last: voice, since: 20))
+        #expect(MicLevel.isNews(voice, last: voice, since: 33))
+        // The first word, and the end of the last one, are told at once.
+        #expect(MicLevel.isNews(voice, last: room, since: 33))
+        #expect(MicLevel.isNews(room, last: voice, since: 33))
+        #expect(!MicLevel.isNews(room, last: room, since: 500))
+        #expect(!MicLevel.isNews(dead, last: room, since: 500))
+        #expect(MicLevel.isNews(dead, last: room, since: 1000))
+    }
 }

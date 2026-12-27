@@ -217,7 +217,7 @@ public final class DownloadManager: @unchecked Sendable {
         _ artifact: ModelArtifact, modelsRoot: URL,
         token: String? = nil,
         space: VolumeSpaceProviding = FilesystemVolumeSpace(),
-        l10n: L10n = .english
+        l10n: L10n = .app
     ) async throws {
         control.withLock { state in
             state.cancelRequested = false
@@ -430,7 +430,7 @@ public final class DownloadManager: @unchecked Sendable {
         }
     }
 
-    private func verifyStaged(_ artifact: ModelArtifact, at staging: URL, l10n: L10n = .english) throws {
+    private func verifyStaged(_ artifact: ModelArtifact, at staging: URL, l10n: L10n = .app) throws {
         // Verify the whole file (the streamed digest plus the partial hash
         // would do the same; re-hashing from disk keeps one code path).
         emitPhase(.verifying)

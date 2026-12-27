@@ -1,0 +1,558 @@
+[
+ {
+  "split": "dev",
+  "id": "electricity",
+  "text": "Brightwell Energy\n12 Quay Street, Bristol BS1 4DJ\nCustomer service: 0800 011 2233\nBILL no. 5520187, 12 November 2026\nMrs Camilla Hartley\n8 Harbour Road\nExeter\nEX2 4AB\nAccount number: 30 118 442\nMeter point (MPAN): 14 502 887 113 204\nUsage: 412 kWh\nTotal due including VAT: £96.40\nDirect debit on 28 November 2026",
+  "fields": [
+   [
+    "Surname",
+    [
+     "Hartley"
+    ]
+   ],
+   [
+    "First name",
+    [
+     "Camilla"
+    ]
+   ],
+   [
+    "Address line 1",
+    [
+     "8 Harbour Road"
+    ]
+   ],
+   [
+    "Postcode",
+    [
+     "EX2 4AB"
+    ]
+   ],
+   [
+    "Town or city",
+    [
+     "Exeter"
+    ]
+   ],
+   [
+    "Account number",
+    [
+     "30 118 442"
+    ]
+   ],
+   [
+    "Phone number",
+    [
+     ""
+    ]
+   ],
+   [
+    "Amount",
+    [
+     "96.40",
+     "£96.40"
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "lease",
+  "text": "RESIDENTIAL LEASE AGREEMENT\nThis lease is made between the landlord, Harold Tasker, 3 Pine Avenue, Columbus, OH 43215, and the tenant, Camilla Hartley.\nPremises: 814 Maple Street, Apt 2B, Columbus, OH 43206\nTerm: twelve months beginning February 1, 2026\nMonthly rent: $1,240.00\nSecurity deposit: $1,240.00",
+  "fields": [
+   [
+    "Landlord",
+    [
+     "Harold Tasker",
+     "Tasker"
+    ]
+   ],
+   [
+    "Tenant name",
+    [
+     "Camilla Hartley"
+    ]
+   ],
+   [
+    "Property address",
+    [
+     "814 Maple Street, Apt 2B",
+     "814 Maple Street, Apt 2B, Columbus, OH 43206",
+     "814 Maple Street"
+    ]
+   ],
+   [
+    "Monthly rent",
+    [
+     "1,240.00",
+     "$1,240.00",
+     "1240.00",
+     "1240",
+     "1,240"
+    ]
+   ],
+   [
+    "Move-in date",
+    [
+     "February 1, 2026"
+    ]
+   ],
+   [
+    "Email address",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "ticket",
+  "text": "Your e-ticket\nPassenger: HARTLEY CAMILLA\nExeter St Davids to Bristol Temple Meads\nSaturday 14 November 2026, departs 09:12, arrives 10:18\nTrain 8417, coach G, seat 43, window\nBooking reference: QXTB7L\nPrice: £31.00",
+  "fields": [
+   [
+    "Booking reference",
+    [
+     "QXTB7L"
+    ]
+   ],
+   [
+    "Date of travel",
+    [
+     "14 November 2026",
+     "Saturday 14 November 2026"
+    ]
+   ],
+   [
+    "Departure station",
+    [
+     "Exeter St Davids"
+    ]
+   ],
+   [
+    "Arrival station",
+    [
+     "Bristol Temple Meads"
+    ]
+   ],
+   [
+    "Last name",
+    [
+     "HARTLEY",
+     "Hartley"
+    ]
+   ],
+   [
+    "Railcard number",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "cv",
+  "text": "Camilla HARTLEY\nAccounts Assistant\n8 Harbour Road, Exeter EX2 4AB\n07700 900457 - camilla.hartley@example.com\nExperience\nMorven Workshops, since September 2022\nLorraine & Co, 2019 to 2022\nEducation: BTEC Business and Accounting, 2019\nLanguages: French, Spanish",
+  "fields": [
+   [
+    "Surname",
+    [
+     "HARTLEY",
+     "Hartley"
+    ]
+   ],
+   [
+    "First name",
+    [
+     "Camilla"
+    ]
+   ],
+   [
+    "Email",
+    [
+     "camilla.hartley@example.com"
+    ]
+   ],
+   [
+    "Mobile number",
+    [
+     "07700 900457"
+    ]
+   ],
+   [
+    "Current job title",
+    [
+     "Accounts Assistant"
+    ]
+   ],
+   [
+    "Expected salary",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "final",
+  "id": "warranty",
+  "text": "VALLEY ELECTRO\n4100 Sands Boulevard, Tucson, AZ 85705\nReceipt, June 6, 2026\nOrvane 700 washer, model OV700-B\nSerial number: 7KD20931\nPrice: $429.00\nWarranty: 2 years\nSold to: Bruno Keller, 21 Mill Road, Marana, AZ 85653",
+  "fields": [
+   [
+    "Brand and model",
+    [
+     "Orvane 700",
+     "Orvane 700 washer",
+     "Orvane 700 washer, model OV700-B"
+    ]
+   ],
+   [
+    "Serial number",
+    [
+     "7KD20931"
+    ]
+   ],
+   [
+    "Date of purchase",
+    [
+     "June 6, 2026"
+    ]
+   ],
+   [
+    "Store",
+    [
+     "VALLEY ELECTRO",
+     "Valley Electro"
+    ]
+   ],
+   [
+    "Last name",
+    [
+     "Keller"
+    ]
+   ],
+   [
+    "First name",
+    [
+     "Bruno"
+    ]
+   ],
+   [
+    "State",
+    [
+     "AZ",
+     "Arizona"
+    ]
+   ],
+   [
+    "ZIP code",
+    [
+     "85653"
+    ]
+   ],
+   [
+    "Phone",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "final",
+  "id": "insurance",
+  "text": "Three Rivers Mutual\nCertificate of motor insurance\nPolicy number: 88213 - Member number: 4 556 120\nPolicyholder: Mr Bruno Keller\nVehicle: saloon, registration GH55 2KT\nValid from 1 March 2026 to 28 February 2027\nBreakdown cover: 0800 049 1122",
+  "fields": [
+   [
+    "Insurance company",
+    [
+     "Three Rivers Mutual"
+    ]
+   ],
+   [
+    "Policy number",
+    [
+     "88213"
+    ]
+   ],
+   [
+    "Registration number",
+    [
+     "GH55 2KT"
+    ]
+   ],
+   [
+    "Expiry date",
+    [
+     "28 February 2027"
+    ]
+   ],
+   [
+    "Driver's name",
+    [
+     "Bruno Keller",
+     "Mr Bruno Keller",
+     "Keller"
+    ]
+   ],
+   [
+    "Licence issue date",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "final",
+  "id": "health",
+  "text": "Prescription\nDr. Ines Caron, Family Medicine\n400 Market Street, Denver, CO 80202 - (303) 555-0118\nSeptember 17, 2026\nPatient: Camilla Hartley, DOB 05/09/1996\nAmoxicillin 500 mg, twice a day for 6 days",
+  "fields": [
+   [
+    "Doctor's name",
+    [
+     "Ines Caron",
+     "Dr. Ines Caron",
+     "Caron",
+     "Dr. Ines Caron, Family Medicine"
+    ]
+   ],
+   [
+    "Patient's name",
+    [
+     "Camilla Hartley"
+    ]
+   ],
+   [
+    "Date of birth",
+    [
+     "05/09/1996"
+    ]
+   ],
+   [
+    "Date of visit",
+    [
+     "September 17, 2026"
+    ]
+   ],
+   [
+    "Social Security number",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "final",
+  "id": "hotel",
+  "text": "The Point Hotel\n2 Lighthouse Quay, Falmouth TR11 3XX\nConfirmation no. HP-20931\nGuest: Bruno Keller, bruno.keller@example.com\nArriving 14 November 2026, leaving 16 November 2026\nDouble room, 2 adults, breakfast included\n2 nights: £178",
+  "fields": [
+   [
+    "Booking number",
+    [
+     "HP-20931"
+    ]
+   ],
+   [
+    "Name of the hotel",
+    [
+     "The Point Hotel",
+     "Point Hotel"
+    ]
+   ],
+   [
+    "Check-in date",
+    [
+     "14 November 2026"
+    ]
+   ],
+   [
+    "Check-out date",
+    [
+     "16 November 2026"
+    ]
+   ],
+   [
+    "Number of adults",
+    [
+     "2"
+    ]
+   ],
+   [
+    "Email address",
+    [
+     "bruno.keller@example.com"
+    ]
+   ],
+   [
+    "Arrival time",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "fresh",
+  "id": "parcel",
+  "text": "Swiftly Parcels\nMissed delivery card, 2 December 2026\nRecipient: LEROY Nadia\n5 Lilac Close, Leeds LS6 2AB\nParcel no.: 6A 118 220 945 3\nCollect from 3 December at Bridge News, 12 Station Road",
+  "fields": [
+   [
+    "Parcel number",
+    [
+     "6A 118 220 945 3"
+    ]
+   ],
+   [
+    "Surname",
+    [
+     "LEROY",
+     "Leroy"
+    ]
+   ],
+   [
+    "First name",
+    [
+     "Nadia"
+    ]
+   ],
+   [
+    "Postcode",
+    [
+     "LS6 2AB"
+    ]
+   ],
+   [
+    "Town",
+    [
+     "Leeds"
+    ]
+   ],
+   [
+    "Collection point",
+    [
+     "Bridge News",
+     "Bridge News, 12 Station Road"
+    ]
+   ],
+   [
+    "Email",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "fresh",
+  "id": "flight",
+  "text": "Boarding pass\nPassenger: Mr Idris Bennett\nBoston - Lisbon\nFlight LZ 418, April 3, 2026\nBoarding 6:25 AM, gate B12\nSeat 21F",
+  "fields": [
+   [
+    "Departure airport",
+    [
+     "Boston"
+    ]
+   ],
+   [
+    "Destination city",
+    [
+     "Lisbon"
+    ]
+   ],
+   [
+    "Flight number",
+    [
+     "LZ 418"
+    ]
+   ],
+   [
+    "Travel date",
+    [
+     "April 3, 2026"
+    ]
+   ],
+   [
+    "Seat",
+    [
+     "21F"
+    ]
+   ],
+   [
+    "Last name",
+    [
+     "Bennett"
+    ]
+   ],
+   [
+    "First name",
+    [
+     "Idris"
+    ]
+   ],
+   [
+    "Passport number",
+    [
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "split": "fresh",
+  "id": "work",
+  "text": "EMPLOYMENT AGREEMENT\nBetween Morven Workshops Inc., 9 Factory Lane, Dayton, OH 45402, and Nadia Leroy\nPosition: Accounting Assistant, full-time\nStart date: September 6, 2022\nAnnual salary: $41,600.00\nHours: 40 per week",
+  "fields": [
+   [
+    "Employer",
+    [
+     "Morven Workshops Inc.",
+     "Morven Workshops",
+     "Morven Workshops Inc"
+    ]
+   ],
+   [
+    "Occupation",
+    [
+     "Accounting Assistant",
+     "Accounting Assistant, full-time"
+    ]
+   ],
+   [
+    "Annual income",
+    [
+     "$41,600.00",
+     "41,600.00",
+     "41600.00",
+     "41,600"
+    ]
+   ],
+   [
+    "Start date",
+    [
+     "September 6, 2022"
+    ]
+   ],
+   [
+    "Last name",
+    [
+     "Leroy"
+    ]
+   ],
+   [
+    "First name",
+    [
+     "Nadia"
+    ]
+   ],
+   [
+    "Marital status",
+    [
+     ""
+    ]
+   ]
+  ]
+ }
+]

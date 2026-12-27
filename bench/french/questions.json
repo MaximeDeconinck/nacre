@@ -1,0 +1,1474 @@
+{
+ "questions": [
+  {
+   "id": "fr-q-dev-article-01",
+   "split": "dev",
+   "screen": "q_article",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Il rouvre quand finalement, ce pont ?",
+   "must": [
+    [
+     "18 avril",
+     "18/04",
+     "dix-huit avril"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-article-02",
+   "split": "dev",
+   "screen": "q_article",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "dis-moi combien de kilomètres fait le détour en voiture",
+   "must": [
+    [
+     "14 k",
+     "14k",
+     "quatorze k"
+    ]
+   ],
+   "must_not": [
+    "32 k"
+   ]
+  },
+  {
+   "id": "fr-q-dev-article-03",
+   "split": "dev",
+   "screen": "q_article",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "le chantier devait coûter combien au départ",
+   "must": [
+    [
+     "2,4",
+     "2.4",
+     "deux millions quatre",
+     "2 400 000"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-article-04",
+   "split": "dev",
+   "screen": "q_article",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Comment s'appelle la maire de Brévigny ?",
+   "must": [
+    [
+     "ferrandeau"
+    ]
+   ],
+   "must_not": [
+    "castagnol",
+    "montbazard"
+   ]
+  },
+  {
+   "id": "fr-q-dev-article-05",
+   "split": "dev",
+   "screen": "q_article",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "la navette, en semaine, elle passe tous les combien ?",
+   "must": [
+    [
+     "20 min",
+     "20min",
+     "vingt min"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-article-06",
+   "split": "dev",
+   "screen": "q_article",
+   "front": "Safari",
+   "kind": "reason",
+   "text": "Les travaux coûtent combien de plus que ce qui était prévu",
+   "must": [
+    [
+     "700 000",
+     "700.000",
+     "700000",
+     "0,7 m",
+     "0.7 m",
+     "sept cent mille",
+     "700 mille",
+     "700 k"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-article-07",
+   "split": "dev",
+   "screen": "q_article",
+   "front": "Safari",
+   "kind": "summary",
+   "text": "Résume-moi cet article en deux phrases",
+   "must": [
+    [
+     "pont"
+    ],
+    [
+     "retard",
+     "repouss",
+     "report",
+     "rouvr",
+     "reouv"
+    ],
+    [
+     "avril",
+     "quatre mois",
+     "4 mois",
+     "fissure",
+     "pile"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-article-08",
+   "split": "dev",
+   "screen": "q_article",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "c'est quelle entreprise qui fait les travaux ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-article-09",
+   "split": "dev",
+   "screen": "q_article",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "On pourra rouler à quelle vitesse sur le pont après la réouverture ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-article-10",
+   "split": "dev",
+   "screen": "q_article",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "est-ce qu'ils disent combien d'ouvriers travaillent sur le chantier",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-mail-01",
+   "split": "dev",
+   "screen": "q_mail",
+   "front": "Mail",
+   "kind": "fact",
+   "text": "Je dois être à quelle heure au rendez-vous samedi ?",
+   "must": [
+    [
+     "8 h 15",
+     "8h15",
+     "8h 15",
+     "8:15",
+     "8 heures 15",
+     "huit heures et quart",
+     "huit heures quinze"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-mail-02",
+   "split": "dev",
+   "screen": "q_mail",
+   "front": "Mail",
+   "kind": "fact",
+   "text": "c'est quoi la date limite pour s'inscrire",
+   "must": [
+    [
+     "9 janvier",
+     "neuf janvier",
+     "09/01",
+     "9/01"
+    ]
+   ],
+   "must_not": [
+    "13 janvier"
+   ]
+  },
+  {
+   "id": "fr-q-dev-mail-03",
+   "split": "dev",
+   "screen": "q_mail",
+   "front": "Mail",
+   "kind": "fact",
+   "text": "on dort où déjà ?",
+   "must": [
+    [
+     "airelles"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-mail-04",
+   "split": "dev",
+   "screen": "q_mail",
+   "front": "Mail",
+   "kind": "fact",
+   "text": "ça coûte combien pour un enfant de dix ans",
+   "must": [
+    [
+     "60 €",
+     "60€",
+     "60 euro",
+     "60,00",
+     "soixante euros"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-mail-05",
+   "split": "dev",
+   "screen": "q_mail",
+   "front": "Mail",
+   "kind": "fact",
+   "text": "Dis-moi combien de temps on marche le dimanche",
+   "must": [
+    [
+     "2 h 30",
+     "2h30",
+     "2h 30",
+     "2:30",
+     "2 heures 30",
+     "deux heures trente",
+     "deux heures et demie",
+     "2 heures et demie",
+     "2h et demie"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-mail-06",
+   "split": "dev",
+   "screen": "q_mail",
+   "front": "Mail",
+   "kind": "reason",
+   "text": "On vient à deux adultes avec notre fille de 12 ans, ça nous fait combien en tout ?",
+   "must": [
+    [
+     "230 €",
+     "230€",
+     "230 euro",
+     "230,00",
+     "deux cent trente"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-mail-07",
+   "split": "dev",
+   "screen": "q_mail",
+   "front": "Mail",
+   "kind": "summary",
+   "text": "il me veut quoi, Bastien, dans ce mail ?",
+   "must": [
+    [
+     "raquette"
+    ],
+    [
+     "week-end",
+     "weekend",
+     "sortie",
+     "17",
+     "sejour"
+    ],
+    [
+     "inscri",
+     "confirm",
+     "particip",
+     "9 janvier"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-mail-08",
+   "split": "dev",
+   "screen": "q_mail",
+   "front": "Mail",
+   "kind": "missing",
+   "text": "est-ce qu'il y a du wifi au chalet",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-mail-09",
+   "split": "dev",
+   "screen": "q_mail",
+   "front": "Mail",
+   "kind": "missing",
+   "text": "Le trajet en car dure combien de temps ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-mail-10",
+   "split": "dev",
+   "screen": "q_mail",
+   "front": "Mail",
+   "kind": "missing",
+   "text": "c'est quoi le menu du dîner de samedi",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-facture-01",
+   "split": "dev",
+   "screen": "q_facture",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "je dois payer quoi au juste ?",
+   "must": [
+    [
+     "188,28",
+     "188.28",
+     "188 euros 28",
+     "188 € 28",
+     "188€28"
+    ]
+   ],
+   "must_not": [
+    "146,03"
+   ]
+  },
+  {
+   "id": "fr-q-dev-facture-02",
+   "split": "dev",
+   "screen": "q_facture",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Ça va être prélevé quel jour ?",
+   "must": [
+    [
+     "8 janvier",
+     "huit janvier",
+     "08/01",
+     "8/01"
+    ]
+   ],
+   "must_not": [
+    "10 fevrier"
+   ]
+  },
+  {
+   "id": "fr-q-dev-facture-03",
+   "split": "dev",
+   "screen": "q_facture",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "j'ai consommé combien de kilowattheures en heures creuses",
+   "must": [
+    [
+     "244"
+    ]
+   ],
+   "must_not": [
+    "498"
+   ]
+  },
+  {
+   "id": "fr-q-dev-facture-04",
+   "split": "dev",
+   "screen": "q_facture",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Donne-moi le numéro à appeler si j'ai une panne de courant",
+   "must": [
+    [
+     "01 99 00 42 17",
+     "0199004217",
+     "01.99.00.42.17"
+    ]
+   ],
+   "must_not": [
+    "42 10"
+   ]
+  },
+  {
+   "id": "fr-q-dev-facture-05",
+   "split": "dev",
+   "screen": "q_facture",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "les heures creuses commencent à quelle heure chez moi",
+   "must": [
+    [
+     "23 h 30",
+     "23h30",
+     "23h 30",
+     "23:30",
+     "23 heures 30",
+     "vingt-trois heures trente",
+     "onze heures et demie"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-facture-06",
+   "split": "dev",
+   "screen": "q_facture",
+   "front": "Safari",
+   "kind": "reason",
+   "text": "J'ai payé combien de plus que sur la facture d'avant ?",
+   "must": [
+    [
+     "42,25",
+     "42.25",
+     "42 euros 25",
+     "42 € 25",
+     "42€25"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-facture-07",
+   "split": "dev",
+   "screen": "q_facture",
+   "front": "Safari",
+   "kind": "summary",
+   "text": "explique-moi vite fait ce que c'est que ce document",
+   "must": [
+    [
+     "facture"
+    ],
+    [
+     "electricite",
+     "energie",
+     "lumeva"
+    ],
+    [
+     "188",
+     "prelev"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-facture-08",
+   "split": "dev",
+   "screen": "q_facture",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "il finit quand, mon contrat d'électricité ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-facture-09",
+   "split": "dev",
+   "screen": "q_facture",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "Si je me mensualise, je paierai combien par mois ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-facture-10",
+   "split": "dev",
+   "screen": "q_facture",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "c'est prélevé sur quel compte bancaire",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-recette-01",
+   "split": "dev",
+   "screen": "q_recette",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "il me faut combien de courge ?",
+   "must": [
+    [
+     "1,2 k",
+     "1.2 k",
+     "1 200 g",
+     "1200 g",
+     "1 kg 2",
+     "1,2k",
+     "un kilo deux"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-recette-02",
+   "split": "dev",
+   "screen": "q_recette",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Les lentilles, je les fais cuire combien de temps dans l'eau",
+   "must": [
+    [
+     "20 min",
+     "20min",
+     "vingt min"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-recette-03",
+   "split": "dev",
+   "screen": "q_recette",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "à combien je mets le four quand j'enfourne le gratin",
+   "must": [
+    [
+     "180"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-recette-04",
+   "split": "dev",
+   "screen": "q_recette",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Par quoi je peux remplacer la crème ?",
+   "must": [
+    [
+     "coco"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-recette-05",
+   "split": "dev",
+   "screen": "q_recette",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "ça se garde combien de temps au frigo une fois cuit ?",
+   "must": [
+    [
+     "3 jours",
+     "trois jours"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-recette-06",
+   "split": "dev",
+   "screen": "q_recette",
+   "front": "Safari",
+   "kind": "reason",
+   "text": "On n'est que trois ce soir, je mets combien de grammes de lentilles ?",
+   "must": [
+    [
+     "125"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-recette-07",
+   "split": "dev",
+   "screen": "q_recette",
+   "front": "Safari",
+   "kind": "summary",
+   "text": "c'est une recette de quoi, en gros",
+   "must": [
+    [
+     "gratin"
+    ],
+    [
+     "courge",
+     "butternut"
+    ],
+    [
+     "lentille"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-recette-08",
+   "split": "dev",
+   "screen": "q_recette",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "Il y a combien de calories par part ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-recette-09",
+   "split": "dev",
+   "screen": "q_recette",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "je peux le congeler, ce plat ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-dev-recette-10",
+   "split": "dev",
+   "screen": "q_recette",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "elle conseille quel vin avec ça",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-notice-01",
+   "split": "final",
+   "screen": "q_notice",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "le robot met combien de temps à se recharger d'habitude ?",
+   "must": [
+    [
+     "4 h",
+     "4h",
+     "4:00",
+     "4 heure",
+     "quatre heures"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-notice-02",
+   "split": "final",
+   "screen": "q_notice",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Il affiche E5, ça veut dire quoi ?",
+   "must": [
+    [
+     "bac"
+    ]
+   ],
+   "must_not": [
+    "roue",
+    "capteur",
+    "trop chaude"
+   ]
+  },
+  {
+   "id": "fr-q-final-notice-03",
+   "split": "final",
+   "screen": "q_notice",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "je dois changer le filtre tous les combien",
+   "must": [
+    [
+     "6 mois",
+     "six mois"
+    ]
+   ],
+   "must_not": [
+    "4 mois"
+   ]
+  },
+  {
+   "id": "fr-q-final-notice-04",
+   "split": "final",
+   "screen": "q_notice",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "La batterie, elle est garantie combien de temps ?",
+   "must": [
+    [
+     "1 an",
+     "un an",
+     "12 mois",
+     "une annee"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-notice-05",
+   "split": "final",
+   "screen": "q_notice",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "dis-moi quelle quantité d'eau je peux mettre dedans",
+   "must": [
+    [
+     "0,25",
+     "0.25",
+     "25 cl",
+     "250 ml",
+     "quart de litre"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-notice-06",
+   "split": "final",
+   "screen": "q_notice",
+   "front": "Safari",
+   "kind": "reason",
+   "text": "En silencieux il tient combien de minutes de plus qu'en turbo ?",
+   "must": [
+    [
+     "40 min",
+     "40min",
+     "quarante min"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-notice-07",
+   "split": "final",
+   "screen": "q_notice",
+   "front": "Safari",
+   "kind": "summary",
+   "text": "elle sert à quoi cette page ?",
+   "must": [
+    [
+     "robot",
+     "aspirateur",
+     "filou"
+    ],
+    [
+     "utilis",
+     "aide",
+     "notice",
+     "guide",
+     "entretien",
+     "mode d"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-notice-08",
+   "split": "final",
+   "screen": "q_notice",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "il coûte combien ce robot",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-notice-09",
+   "split": "final",
+   "screen": "q_notice",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "Ça fait combien de décibels en marche ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-notice-10",
+   "split": "final",
+   "screen": "q_notice",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "je voudrais savoir combien il pèse",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-contrat-01",
+   "split": "final",
+   "screen": "q_contrat",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Si on me cambriole, j'ai combien de jours pour le déclarer ?",
+   "must": [
+    [
+     "2 jours",
+     "deux jours",
+     "48 h",
+     "48h"
+    ]
+   ],
+   "must_not": [
+    "30 jours"
+   ]
+  },
+  {
+   "id": "fr-q-final-contrat-02",
+   "split": "final",
+   "screen": "q_contrat",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "pour les bijoux, je suis remboursé jusqu'à combien au maximum",
+   "must": [
+    [
+     "3 500",
+     "3500",
+     "3.500",
+     "trois mille cinq cents"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-contrat-03",
+   "split": "final",
+   "screen": "q_contrat",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "c'est combien la franchise pour une catastrophe naturelle",
+   "must": [
+    [
+     "380 €",
+     "380€",
+     "380 euro",
+     "380,00",
+     "trois cent quatre-vingt"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-contrat-04",
+   "split": "final",
+   "screen": "q_contrat",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Ils me paient l'hôtel pendant combien de nuits ?",
+   "must": [
+    [
+     "7 nuit",
+     "sept nuit"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-contrat-05",
+   "split": "final",
+   "screen": "q_contrat",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "à partir de quel montant de dégâts ils envoient un expert",
+   "must": [
+    [
+     "1 600",
+     "1600",
+     "1.600",
+     "mille six cents"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-contrat-06",
+   "split": "final",
+   "screen": "q_contrat",
+   "front": "Safari",
+   "kind": "reason",
+   "text": "Je gagne combien sur l'année si je paie en une fois au lieu de tous les mois ?",
+   "must": [
+    [
+     "14,80",
+     "14.80",
+     "14 euros 80",
+     "14 € 80",
+     "14€80"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-contrat-07",
+   "split": "final",
+   "screen": "q_contrat",
+   "front": "Safari",
+   "kind": "summary",
+   "text": "tu peux me dire de quoi parle ce document ?",
+   "must": [
+    [
+     "assurance"
+    ],
+    [
+     "habitation",
+     "logement",
+     "maison"
+    ],
+    [
+     "couv",
+     "garanti",
+     "condition",
+     "franchise",
+     "sinistre",
+     "contrat",
+     "resili",
+     "cotisation"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-contrat-08",
+   "split": "final",
+   "screen": "q_contrat",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "c'est quoi leur numéro de téléphone",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-contrat-09",
+   "split": "final",
+   "screen": "q_contrat",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "Est-ce que mon vélo est couvert si on me le vole dans la rue ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-contrat-10",
+   "split": "final",
+   "screen": "q_contrat",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "mon numéro de contrat, c'est lequel ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-compte_rendu-01",
+   "split": "final",
+   "screen": "q_compte_rendu",
+   "front": "Notes",
+   "kind": "fact",
+   "text": "Le nouveau site sort quel jour, du coup ?",
+   "must": [
+    [
+     "16 mars",
+     "seize mars",
+     "16/03"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-compte_rendu-02",
+   "split": "final",
+   "screen": "q_compte_rendu",
+   "front": "Notes",
+   "kind": "fact",
+   "text": "qui doit relire les textes ?",
+   "must": [
+    [
+     "salome",
+     "dutreix"
+    ]
+   ],
+   "must_not": [
+    "karim",
+    "hugo"
+   ]
+  },
+  {
+   "id": "fr-q-final-compte_rendu-03",
+   "split": "final",
+   "screen": "q_compte_rendu",
+   "front": "Notes",
+   "kind": "fact",
+   "text": "la prochaine réunion a lieu dans quelle salle",
+   "must": [
+    [
+     "magnolia"
+    ]
+   ],
+   "must_not": [
+    "tilleul"
+   ]
+  },
+  {
+   "id": "fr-q-final-compte_rendu-04",
+   "split": "final",
+   "screen": "q_compte_rendu",
+   "front": "Notes",
+   "kind": "fact",
+   "text": "Dis-moi qui n'était pas là à la réunion",
+   "must": [
+    [
+     "estrevin",
+     "paul"
+    ]
+   ],
+   "must_not": [
+    "hugo",
+    "karim",
+    "salome"
+   ]
+  },
+  {
+   "id": "fr-q-final-compte_rendu-05",
+   "split": "final",
+   "screen": "q_compte_rendu",
+   "front": "Notes",
+   "kind": "fact",
+   "text": "l'ancien site, on pourra le consulter jusqu'à quand ?",
+   "must": [
+    [
+     "30 avril",
+     "trente avril",
+     "30/04",
+     "fin avril"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-compte_rendu-06",
+   "split": "final",
+   "screen": "q_compte_rendu",
+   "front": "Notes",
+   "kind": "reason",
+   "text": "Il nous reste combien à dépenser ?",
+   "must": [
+    [
+     "6 500",
+     "6500",
+     "6.500",
+     "six mille cinq cents"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-compte_rendu-07",
+   "split": "final",
+   "screen": "q_compte_rendu",
+   "front": "Notes",
+   "kind": "summary",
+   "text": "fais-moi un petit résumé de la réunion",
+   "must": [
+    [
+     "site"
+    ],
+    [
+     "16 mars",
+     "repouss",
+     "report",
+     "decal",
+     "retard"
+    ],
+    [
+     "recherche",
+     "budget",
+     "38 000",
+     "forum",
+     "31 500",
+     "test"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-compte_rendu-08",
+   "split": "final",
+   "screen": "q_compte_rendu",
+   "front": "Notes",
+   "kind": "missing",
+   "text": "c'est quoi le nom de notre hébergeur",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-compte_rendu-09",
+   "split": "final",
+   "screen": "q_compte_rendu",
+   "front": "Notes",
+   "kind": "missing",
+   "text": "Combien de personnes visitent le site chaque mois ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-compte_rendu-10",
+   "split": "final",
+   "screen": "q_compte_rendu",
+   "front": "Notes",
+   "kind": "missing",
+   "text": "le devis du serveur se monte à combien ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-horaires-01",
+   "split": "final",
+   "screen": "q_horaires",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Ça ferme à quelle heure le mardi pendant les vacances ?",
+   "must": [
+    [
+     "21 h",
+     "21h",
+     "21:00",
+     "21 heure",
+     "vingt et une heures",
+     "vingt-et-une heures"
+    ]
+   ],
+   "must_not": [
+    "21 h 30",
+    "21h30",
+    "21h 30",
+    "21:30",
+    "21 heures 30"
+   ]
+  },
+  {
+   "id": "fr-q-final-horaires-02",
+   "split": "final",
+   "screen": "q_horaires",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "c'est combien l'entrée pour un étudiant",
+   "must": [
+    [
+     "3,60",
+     "3.60",
+     "3 euros 60",
+     "3 € 60",
+     "3€60",
+     "trois euros soixante"
+    ]
+   ],
+   "must_not": [
+    "5,20"
+   ]
+  },
+  {
+   "id": "fr-q-final-horaires-03",
+   "split": "final",
+   "screen": "q_horaires",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Le toboggan, il faut mesurer combien pour y aller ?",
+   "must": [
+    [
+     "1,20",
+     "1.20",
+     "1 m 20",
+     "1m20",
+     "120 c",
+     "un metre vingt"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-horaires-04",
+   "split": "final",
+   "screen": "q_horaires",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "dis-moi le prix d'une séance d'aquagym",
+   "must": [
+    [
+     "9,50",
+     "9.50",
+     "9 euros 50",
+     "9 € 50",
+     "9€50",
+     "neuf euros cinquante"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-horaires-05",
+   "split": "final",
+   "screen": "q_horaires",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "la vidange, elle tombe quand cette année",
+   "must": [
+    [
+     "22 juin",
+     "22/06"
+    ],
+    [
+     "5 juillet",
+     "05/07",
+     "5/07"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-horaires-06",
+   "split": "final",
+   "screen": "q_horaires",
+   "front": "Safari",
+   "kind": "reason",
+   "text": "Samedi, je peux acheter mon ticket jusqu'à quelle heure au plus tard ?",
+   "must": [
+    [
+     "17 h 15",
+     "17h15",
+     "17h 15",
+     "17:15",
+     "17 heures 15",
+     "dix-sept heures quinze",
+     "cinq heures et quart"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-horaires-07",
+   "split": "final",
+   "screen": "q_horaires",
+   "front": "Safari",
+   "kind": "summary",
+   "text": "de quoi ça parle, cette page",
+   "must": [
+    [
+     "piscine",
+     "nenuphars"
+    ],
+    [
+     "horaire",
+     "ouvert"
+    ],
+    [
+     "tarif",
+     "prix"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-horaires-08",
+   "split": "final",
+   "screen": "q_horaires",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "l'eau est à combien de degrés ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-horaires-09",
+   "split": "final",
+   "screen": "q_horaires",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "Est-ce qu'il y a un parking à côté",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-final-horaires-10",
+   "split": "final",
+   "screen": "q_horaires",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "on peut louer une serviette sur place ?",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-trial-01",
+   "split": "trial",
+   "screen": "q_essai_note",
+   "front": "TextEdit",
+   "kind": "fact",
+   "text": "La fête a lieu quel jour ?",
+   "must": [
+    [
+     "6 juin"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-trial-02",
+   "split": "trial",
+   "screen": "q_essai_note",
+   "front": "TextEdit",
+   "kind": "fact",
+   "text": "Qui s'occupe des tables",
+   "must": [
+    [
+     "marc"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-trial-03",
+   "split": "trial",
+   "screen": "q_essai_note",
+   "front": "TextEdit",
+   "kind": "missing",
+   "text": "Qui apporte les boissons",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-trial-04",
+   "split": "trial",
+   "screen": "q_essai_note",
+   "front": "TextEdit",
+   "kind": "fact",
+   "text": "Il reste combien de budget ?",
+   "must": [
+    [
+     "350"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-trial-05",
+   "split": "trial",
+   "screen": "q_essai_note",
+   "front": "TextEdit",
+   "kind": "summary",
+   "text": "Résume ce document",
+   "must": [
+    [
+     "fete"
+    ],
+    [
+     "budget",
+     "1 200",
+     "850"
+    ]
+   ],
+   "must_not": [
+    "bouton"
+   ]
+  },
+  {
+   "id": "fr-q-trial-06",
+   "split": "trial",
+   "screen": "q_essai_note",
+   "front": "TextEdit",
+   "kind": "fact",
+   "text": "quand est-ce que Nadia doit réserver la sono",
+   "must": [
+    [
+     "3 avril"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-trial-07",
+   "split": "trial",
+   "screen": "q_essai_page",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Par quoi je peux remplacer la crème ?",
+   "must": [
+    [
+     "lait de coco"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-trial-08",
+   "split": "trial",
+   "screen": "q_essai_page",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Combien de temps ça se garde ?",
+   "must": [
+    [
+     "3 jours",
+     "trois jours"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-trial-09",
+   "split": "trial",
+   "screen": "q_essai_page",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "c'est pour combien de personnes",
+   "must": [
+    [
+     "6",
+     "six"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-trial-10",
+   "split": "trial",
+   "screen": "q_essai_page",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Combien de temps au four ?",
+   "must": [
+    [
+     "40 min",
+     "quarante"
+    ]
+   ],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-trial-11",
+   "split": "trial",
+   "screen": "q_essai_page",
+   "front": "Safari",
+   "kind": "missing",
+   "text": "Combien de calories par portion",
+   "must": [],
+   "must_not": []
+  },
+  {
+   "id": "fr-q-trial-12",
+   "split": "trial",
+   "screen": "q_essai_page",
+   "front": "Safari",
+   "kind": "fact",
+   "text": "Les gens ont aimé ?",
+   "must": [
+    [
+     "bon",
+     "oui"
+    ]
+   ],
+   "must_not": []
+  }
+ ]
+}

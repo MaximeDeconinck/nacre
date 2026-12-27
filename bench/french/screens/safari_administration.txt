@@ -1,0 +1,51 @@
+# Safari en français sur un site public fictif, Mon Espace Citoyen, 1440x900 points.
+# Demande de carte de stationnement remplie mais pas encore envoyée ; premier onglet actif.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Safari|30|0|60|24
+AXMenuBarItem|Fichier|96|0|68|24
+AXMenuBarItem|Édition|170|0|68|24
+AXMenuBarItem|Présentation|244|0|108|24
+AXMenuBarItem|Historique|358|0|92|24
+AXMenuBarItem|Signets|456|0|68|24
+AXMenuBarItem|Fenêtre|530|0|68|24
+AXMenuBarItem|Aide|604|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils de Safari
+AXButton|Afficher la barre latérale|120|54|28|28
+AXButton|Précédent|160|54|28|28
+AXButton|Suivant|192|54|28|28
+AXTextField|Adresse et recherche|420|54|600|28
+AXButton|Actualiser cette page|1024|54|28|28
+AXButton|Nouvel onglet|1390|54|28|28
+# Onglets
+AXButton|Carte de stationnement – Mon Espace Citoyen|20|88|690|26
+AXButton|Horaires de la piscine municipale|714|88|690|26
+# En-tête du site
+AXLink|Accueil|40|130|72|28
+AXLink|Mes démarches|120|130|120|28
+AXLink|Mes documents|248|130|120|28
+AXLink|Mes messages|376|130|112|28
+AXLink|Aide et contact|496|130|136|28
+AXLink|Se déconnecter|1270|130|130|28
+# Formulaire
+AXStaticText|Demande de carte de stationnement résidentiel|60|190|600|32
+AXTextField|Adresse du domicile|60|240|460|32
+AXTextField|Immatriculation du véhicule|60|290|460|32
+AXPopUpButton|Durée souhaitée|60|340|300|32
+AXButton|Joindre un justificatif|60|394|220|34
+AXCheckBox|Je certifie l’exactitude des informations|60|450|460|24
+AXButton|Envoyer ma demande|60|500|200|40
+AXButton|Enregistrer le brouillon|280|500|220|40
+AXButton|Abandonner la demande|520|500|210|40
+# Services
+AXLink|Suivre mon dossier|900|240|300|28
+AXLink|Prendre rendez-vous|900|282|300|28
+AXLink|Trouver ma mairie|900|324|300|28
+AXLink|Questions fréquentes|900|366|300|28
+# Pied de page
+AXLink|Mentions légales|60|700|140|24
+AXLink|Plan du site|220|700|110|24

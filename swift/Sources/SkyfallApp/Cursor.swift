@@ -1,11 +1,12 @@
 import AppKit
 import SkyfallCore
+import SkyfallOnboarding
 import SkyfallL10n
 import SkyfallSession
 import SwiftUI
 
 // ---------------------------------------------------------------------------
-// Skyfall's cursor: how it looks (Settings › Cursor), what it says, and the
+// Nacre's cursor: how it looks (Settings › Cursor), what it says, and the
 // view that draws it on the click-through overlay and in Settings.
 // ---------------------------------------------------------------------------
 
@@ -14,7 +15,7 @@ import SwiftUI
 enum CursorStyle: String, CaseIterable {
     case tag, ring, glow
 
-    var title: String { title(l10n: .english) }
+    var title: String { title(l10n: .app) }
 
     func title(l10n: L10n) -> String {
         switch self {
@@ -24,7 +25,7 @@ enum CursorStyle: String, CaseIterable {
         }
     }
 
-    var detail: String { detail(l10n: .english) }
+    var detail: String { detail(l10n: .app) }
 
     func detail(l10n: L10n) -> String {
         switch self {
@@ -36,9 +37,10 @@ enum CursorStyle: String, CaseIterable {
 }
 
 enum CursorTint: String, CaseIterable {
+    /// `accent` is Nacre's own electric blue.
     case accent, blue, purple, pink, orange, green, graphite
 
-    var title: String { title(l10n: .english) }
+    var title: String { title(l10n: .app) }
 
     func title(l10n: L10n) -> String {
         switch self {
@@ -54,7 +56,7 @@ enum CursorTint: String, CaseIterable {
 
     var nsColor: NSColor {
         switch self {
-        case .accent: return .controlAccentColor
+        case .accent: return Theme.NS.electricFill
         case .blue: return .systemBlue
         case .purple: return .systemPurple
         case .pink: return .systemPink
@@ -66,8 +68,7 @@ enum CursorTint: String, CaseIterable {
 
     var color: Color { Color(nsColor: nsColor) }
 
-    /// Black or white, whichever reads better on the tint: the accent color
-    /// can be yellow.
+    /// Black or white, whichever reads better on the tint.
     var ink: Color { Self.prefersBlackInk(on: nsColor) ? .black : .white }
 
     static func prefersBlackInk(on color: NSColor) -> Bool {
@@ -146,7 +147,7 @@ struct CursorWords: Equatable {
         self.pointsOut = pointsOut
     }
 
-    init(action: ProposedAction, phase: ActionPhase, l10n: L10n = .english) {
+    init(action: ProposedAction, phase: ActionPhase, l10n: L10n = .app) {
         let name = [action.label, action.visionTarget].compactMap { $0 }.first { !$0.isEmpty }
         func phaseKey(_ proposed: String, _ performing: String, _ performed: String) -> String {
             switch phase {
@@ -179,7 +180,7 @@ struct CursorWords: Equatable {
             symbol = action.direction == .up ? "arrow.up" : "arrow.down"
         case .drag:
             tag = l10n.string(phaseKey("action.draw", "cursor.drawing", "cursor.drawn"), table: .settings)
-        case .point, .highlight:
+        case .point, .highlight, .annotate:
             tag = name ?? l10n.string("cursor.look", table: .settings)
             pointsOut = true
         default:
@@ -239,7 +240,7 @@ struct AgentCursorView: View {
         }
         .frame(width: 0, height: 0)
         .position(point)
-        .animation(look.glides && !reduceMotion ? .easeInOut(duration: 0.2) : nil, value: point)
+        .animation(look.glides && !reduceMotion ? .easeInOut(duration: GesturePace.saved().glide) : nil, value: point)
         .allowsHitTesting(false)
     }
 
@@ -293,7 +294,7 @@ struct AgentCursorView: View {
             .overlay(CursorArrow().stroke(line, style: StrokeStyle(lineWidth: 1.8 * look.size, lineJoin: .round)))
             .frame(width: width, height: height)
             .fixedSize()
-            .shadow(color: .black.opacity(0.35), radius: 2.5, y: 1.5)
+            .shadow(color: Theme.shadow.opacity(0.45), radius: 3, y: 2)
             .offset(x: width / 2, y: height / 2)
     }
 
@@ -319,7 +320,7 @@ struct AgentCursorView: View {
                 .padding(.horizontal, 10 * look.size)
                 .padding(.vertical, 4 * look.size)
                 .background(Capsule().fill(look.tint.color))
-                .shadow(color: .black.opacity(0.25), radius: 3, y: 1.5)
+                .shadow(color: Theme.shadow.opacity(0.35), radius: 4, y: 2)
             } else if let chip = words.chip {
                 LabelChipView(text: chip).lineLimit(1).truncationMode(.middle)
             }
@@ -433,10 +434,10 @@ struct CursorSections: View {
             }
             .padding(.horizontal, 8)
             .frame(maxHeight: .infinity)
-            .background(RoundedRectangle(cornerRadius: 7).fill(.primary.opacity(selected ? 0.1 : 0)))
+            .background(RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous).fill(selected ? Theme.tray : .clear))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(QuietButtonStyle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(l10n.format("cursor.style.label", table: .settings, style.title(l10n: l10n), style.detail(l10n: l10n)))
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
@@ -499,8 +500,8 @@ private struct CursorPreview: View {
                 )
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 8))
-        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.separator))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.tile))
+        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.tile).strokeBorder(Theme.hairline))
         .accessibilityElement()
         .accessibilityLabel(l10n.string("cursor.preview", table: .settings))
     }
@@ -509,7 +510,7 @@ private struct CursorPreview: View {
         let line = Color(white: dark ? 0.3 : 0.87)
         return VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 6) {
-                ForEach([Color.red, .yellow, .green], id: \.self) { Circle().fill($0).frame(width: 8, height: 8) }
+                ForEach([Theme.pink, Theme.sky, Theme.electric], id: \.self) { Circle().fill($0).frame(width: 8, height: 8) }
                 Spacer()
             }
             .padding(.horizontal, 11)
@@ -521,7 +522,7 @@ private struct CursorPreview: View {
             Text(l10n.string("cursor.newFolder", table: .settings))
                 .font(.system(size: 12))
                 .foregroundStyle(dark ? .white : .black)
-                .frame(width: 100, height: 26)
+                .frame(width: 112, height: 26)
                 .background(RoundedRectangle(cornerRadius: 6).fill(line))
                 .frame(maxWidth: .infinity)
                 .padding(.top, 6)

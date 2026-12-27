@@ -65,6 +65,8 @@ final class ActiveRequest: @unchecked Sendable {
     /// the same click separately, before or after.
     var reportedClickMs: Double?
     var approvedIndex: Int?
+    /// The buttons one yes was given to for every document of the run.
+    var agreedInRun: Set<String> = [], askedInRun: String?
     /// The step under way moves the person's own mouse.
     var usesMouse = false
     /// Where the person left the pointer, to put it back there after the
@@ -91,6 +93,17 @@ final class ActiveRequest: @unchecked Sendable {
     /// The live loop re-reads the screen after a non-instant plan and decides
     /// the next step from the original request.
     var screenFollowUp = false
+    /// Read once: on the screen it leads to, the same words may mean less.
+    var fieldTask: FieldTask?
+    var relay: RelayRun?
+    /// Set once d1 steers, see `Pilot`.
+    var pilot: PilotRun?
+    /// The first part of what is still being said.
+    var isEarly = false
+    /// The person carries out the steps, see `Lesson`.
+    var teaches = false
+    /// What the person did since a step was shown to them.
+    var lessonInput: [TapEvent]?
     var performedSummaries: [String] = []
     /// What the user clicked while the plan was paused, and in which process.
     var userClicks: [(name: String, pid: Int32)] = []
@@ -126,7 +139,9 @@ final class ActiveRequest: @unchecked Sendable {
     let agent: AgentTask?
     /// What is to be done: the request's text, or for an answer the request
     /// that led to the question.
-    var goal: String { choice?.request ?? info.text }
+    /// A follow-up with the words it leans on.
+    var fullText: String?
+    var goal: String { choice?.request ?? fullText ?? info.text }
     /// The history says who asked.
     var loggedText: String { agent.map { "\($0.client): \(info.text)" } ?? info.text }
 
@@ -261,6 +276,18 @@ func isCompleteRequest(_ text: String) -> Bool {
         || SkyfallCore.OPERATION_VERBS.contains(words[0])
 }
 
+/// To show where something is is all of it: a next step would click it. So is
+/// a shortcut: looking for more to do after "bigger" only ends in doubt.
+private func isWhole(_ decision: Decision) -> Bool {
+    switch decision.actions.first {
+    case .point: decision.actions.count == 1
+    // ⌘L with an address is a page, like an opened one: the page is all of it.
+    case .press(let combo): decision.actions.count == 1 || combo.keys == "cmd+l"
+    case .openURL: decision.actions.count == 1 && !decision.continues
+    default: false
+    }
+}
+
 /// The step-tracker title of one planned action.
 /// "Export as PDF…" already ends in the dots a status line adds.
 private func withoutDots(_ name: String) -> String {
@@ -279,6 +306,7 @@ private func stepTitle(_ action: PlannedAction) -> String {
     case .openURL(let url, _): return "Open \(url)"
     case .point(_, _, _, let target): return "Point at \(target)"
     case .highlight(let text, _, _, _, _): return "Highlight \(text)"
+    case .annotate(_, let what): return what
     case .answer: return "Answer"
     case .decline: return "Decline"
     case .ask: return "Ask"
@@ -301,6 +329,7 @@ private func liveActionSignature(_ action: PlannedAction) -> String {
     case .openURL(let url, let browser): return "openURL:\(url):\(browser?.bundleId ?? "")"
     case .point(_, let x, let y, let target): return "point:\(Int(x)),\(Int(y)):\(target)"
     case .highlight(let text, let x, let y, _, _): return "highlight:\(text):\(Int(x)),\(Int(y))"
+    case .annotate(let marks, let what): return "annotate:\(what):\(marks.count)"
     case .answer(let text): return "answer:\(text)"
     case .decline(let reason): return "decline:\(reason)"
     case .ask(let question): return "ask:\(question)"
@@ -316,7 +345,7 @@ private func isRepeatableStep(_ action: PlannedAction) -> Bool {
     case .press(let combo):
         return combo.modifiers.isEmpty && ["up", "down", "left", "right", "tab"].contains(combo.key)
     case .click(let element, _, _):
-        return ["next", "continue", "next page", "previous", "previous page", "show more", "load more"]
+        return ["next", "continue", "next page", "previous", "previous page", "show more", "load more", "suivant", "suivante", "continuer", "page suivante", "précédent", "page précédente", "afficher plus", "voir plus", "charger plus"]
             .contains(element.label.lowercased())
     default: return false
     }
@@ -334,7 +363,7 @@ private func isCharacterKey(_ action: PlannedAction?) -> Bool {
 }
 
 /// One line of live-loop history for the next decide prompt.
-private func livePerformedSummary(_ action: PlannedAction) -> String {
+func livePerformedSummary(_ action: PlannedAction) -> String {
     switch action {
     case .click(let element, _, _):
         return "click \(element.label)" + (element.context.map { " (\($0))" } ?? "") + switchNote(element)
@@ -352,6 +381,7 @@ private func livePerformedSummary(_ action: PlannedAction) -> String {
         return "open \(url)"
     case .point(_, _, _, let target): return "point at \(target)"
     case .highlight(let text, _, _, _, _): return "highlight \(text)"
+    case .annotate(_, let what): return "annotate \(what)"
     case .answer(let text): return "answer \(text)"
     case .decline(let reason): return "decline \(reason)"
     case .ask(let question): return "ask \(question)"
@@ -371,6 +401,7 @@ private func actionSummary(_ action: PlannedAction) -> String {
     case .openURL(let url, _): return "Proposed: open \(url)"
     case .point(_, _, _, let target): return "Proposed: point at \(target)"
     case .highlight(let text, _, _, _, _): return "Proposed: highlight \(text)"
+    case .annotate(_, let what): return what
     case .answer:
         // The card owns the answer. Its first line can be an entire paragraph.
         return "Answering…"
@@ -387,6 +418,22 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
     /// A model to use instead of spawning the FFI backend (fake models in
     /// tests, the real one in production when nil).
     public var modelOverride: (any Model)?
+    /// What the person wants every time; nil keeps none.
+    public var standingOrders: StandingOrderStore?
+    /// The yeses that are remembered; nil remembers none.
+    public var habits: HabitStore?
+    /// Nil: what is shown is forgotten when Nacre quits.
+    public var shownStore: ShownStore?
+    /// The requests made again on their day.
+    public var routines: RoutineStore?
+    /// How fast steps are carried out, read before each one.
+    public var gesturePace: @Sendable () -> GesturePace = { .balanced }
+    /// Test seams for what a relay reads and copies.
+    public var pageTextOverride: String?
+    public var selectionOverride: String?
+    public var clipboardOverride: (@Sendable (String) -> Void)?
+    /// How long a message window or a page may take to open.
+    public var fieldWaitMs = 8_000.0
     /// A tree file to walk instead of the live AX tree (fixture trees).
     public var treeFileOverride: URL?
     /// Tests and the benchmark: the commands of an app's closed menus, and
@@ -491,6 +538,8 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
     public var screenFollowUpProvider: (@Sendable (String, [String]) async -> LiveNextStep)?
     /// Confirmation auto-cancel timeout (15 s in production).
     public var confirmationTimeoutMs: Double = 15_000
+    /// A whole form is to be read before the first one of several is sent.
+    public var runTimeoutMs: Double = 120_000
     /// The question about an app is new to the reader: it waits longer.
     public var permissionTimeoutMs: Double = 60_000
     /// How long any question about an agent's request waits.
@@ -626,6 +675,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
     /// utterance, so it only runs with no speech buffered.
     private var speechBuffered = false
     private var lastLevelMs: Double = 0
+    private var lastLevel: Double = 0
     private var partialGeneration = 0
     /// Absolute input samples since the current VAD was created/reset.
     private var audioSamplesProcessed = 0
@@ -633,6 +683,73 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
     private var samePartialCount = 0
     private var earlyEndpointTriggered = false
     private var speculativeJob: SpeculativeJob?
+    private var earlyClause: String?
+    private var earlyStep: String?
+    private var earlyOpening: Task<Void, Never>?
+    private var earlyOpened: String?
+    /// The first order of a request, carried out before its last word.
+    private var earlyDone: String?
+    /// A plan that was shown, and the one the person said yes to.
+    private var offeredProject: (goal: String, project: Project)?
+    /// The routine whose hour has come: first to be asked about, then the one
+    /// a yes starts.
+    private var dueRoutine: Routine?
+    private var offeredRoutine: (routine: Routine, question: String)?
+    /// Looking on while the person shows a task; what was shown last, with the
+    /// documents that are left. See Shown.swift.
+    private var shownWatch: ShownWatch?
+    private var lastShown: (shown: Shown, left: [URL])?
+    /// The table it was shown with, or last done for.
+    private var lastTable: [[String]]?
+    private var offeredShown: String?
+    /// What a yes to the pending question teaches.
+    private var pendingHabit: Habit?
+    /// Learnt or used a moment ago: "non, pas ça" forgets it.
+    private var lastHabit: (habit: Habit, atMs: Double)?
+    private var agreedProject: (goal: String, project: Project)?
+    /// The same for the files of a folder, or one file that may be the right one.
+    private var offeredTidy: (request: String, question: String, plan: Tidy)?
+    private var agreedTidy: (request: String, plan: Tidy)?
+    /// What the last step did, said in place of "Done": "3 mots corrigés".
+    private var doneNote: String?
+    /// For a page with a button for each thing: since when it is looked at for
+    /// this line, what it had before the search and a moment ago; and what the
+    /// page looked like when the last button was pressed. See ShownEach.swift.
+    private var sought: (mark: String?, since: Double, before: [String], last: [String]?)?
+    private var pressedOn: (names: Set<String>, since: Double)?
+    /// The things that were not found, out of how many, and the rest of the note.
+    private var soughtNone: [String] = []
+    private var toDo = 0
+    private var afterDone = ""
+    /// It names what is left to the person: an answer to read, not a line that goes away.
+    private var doneNoteStays = false
+    /// What is missing for some documents is asked after it.
+    private var doneAsks = false
+    /// The shown task and the document it is being done for, until that one is finished.
+    private var underWay: (shown: String, mark: String, request: ObjectIdentifier?)?
+    /// The documents that lack one value, each to be asked about in turn, and
+    /// the question that is open.
+    private var gaps: [Shown.Gap] = []
+    /// The document that is being attached, for a task shown by hand.
+    private var toGive: URL?
+    /// The documents a site did not take, left to the person.
+    private var refused: Set<String> = []
+    /// What the page said before the first document, and before the one of
+    /// `linesMark`: what is new after that is what the site answers.
+    private var linesFirst: Set<String>?, linesBefore: Set<String>?, linesMark: String?
+    /// The document that seemed to go through just before: a site may still say no.
+    private var justTaken: (paper: String, mark: String, values: [String], before: Set<String>)?
+    /// What the fields held as they were last sent, and for which document.
+    private var lastHeld: (fields: [String], values: [String])?, paperUnderWay: String?
+    /// The step whose control is not there, and since when.
+    private var lostSince: (step: Shown.Step, ms: Double)?
+    private static let refusedNote = "refused by the site"
+    private static func lines(_ page: String) -> [String] { page.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) } }
+    private var askedGap: (gap: Shown.Gap, question: String)?
+    /// What to say once this table is open.
+    /// `stays`: it says what was found, and is there until it was read.
+    private var tableNote: (url: String, note: String, stays: Bool)?
+    private var lessonStepMsValue: Double = 90_000
     /// A held fragment (round 10b item 1): a final with no request phrase,
     /// kept for the join window while the rest of the utterance may follow.
     private var heldFragment: HeldFragment?
@@ -705,7 +822,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
 
     /// False when the person turned every confirmation off.
     /// That choice was made for the person's own requests, not for an agent's.
-    private func confirms(_ active: ActiveRequest) -> Bool { actingPolicy != .neverAsk || active.agent != nil }
+    private func confirms(_ active: ActiveRequest) -> Bool { !active.withLock({ $0.teaches }) && actingPolicy != .neverAsk || active.agent != nil }
 
     private func send(_ event: SessionEvent) {
         if case .inputLevel = event {} else { agentBox.value?.note(event) }
@@ -1109,6 +1226,8 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             } else {
                 $0.approvedIndex = $0.planIndex
                 $0.approvedBy = byClick ? .click : .yes
+                if let key = $0.askedInRun { $0.agreedInRun.insert(key) }
+                $0.askedInRun = nil
             }
             $0.confirmationGeneration += 1
             if byClick {
@@ -1120,6 +1239,15 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         send(.confirmResolved)
         return startOrResumeConfirmed(active)
     }
+
+    #if DEBUG
+    /// The click on "Confirmer", for a trial with nobody at the Mac. The
+    /// installed app is a release build and has no such thing.
+    public func agreeInTrial() {
+        reportConfirmingClick(TapEvent(type: .leftMouseDown))
+        _ = confirmPendingRequest()
+    }
+    #endif
 
     @discardableResult
     public func confirmPendingRequestByVoice() -> Bool {
@@ -1266,7 +1394,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             let mic = MicSource(deviceUID: choice.deviceUID, cancelsEcho: choice.cancelsEcho)
             mic.onChunk = { [weak self] sound, rms in
                 // It may be turned off while it is still starting.
-                guard let self, withLock({ self.micEnabled }) else { return }
+                guard let self, !ignoresMicrophone, withLock({ self.micEnabled }) else { return }
                 handleMic(sound, rms: rms)
             }
             mic.onEchoCancellation = { [weak self] missing in
@@ -1402,6 +1530,10 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         await session?.reset()
     }
 
+    public static let unheardLevel = 0.000_001
+    /// A trial run plays recordings: the room must not be heard with them.
+    public var ignoresMicrophone = false
+
     /// The audio thread's view of the mic: level for the waveform, samples
     /// handed to the @MainActor voice session.
     private func handleMic(_ sound: CleanedSound, rms: Double) {
@@ -1410,9 +1542,12 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         let pointer = pointerNow()
         let feeder = withLock { () -> VoiceAudioFeeder? in
             if let pointer { pointerTrail.note(pointer, atMs: now) }
-            if now - lastLevelMs >= 33 {
-                lastLevelMs = now
-                send(.inputLevel(holdBlocked ? 0 : rms))
+            // Flat while the key is up, but not zero: that means a dead
+            // microphone.
+            let level = holdBlocked ? min(rms, Self.unheardLevel) : rms
+            if MicLevel.isNews(level, last: lastLevel, since: now - lastLevelMs) {
+                (lastLevelMs, lastLevel) = (now, level)
+                send(.inputLevel(level))
             }
             guard voiceFeeder != nil else { return nil }
             if holdBlocked { return nil }
@@ -1433,6 +1568,8 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         // The phrase was just said: read the screen while the rest comes.
         if forUs != text, withLock({ lastPartialText == nil }) { prefetchTree() }
         let text = forUs.isEmpty ? text : forUs
+        openEarly(text)
+        beginEarly(text)
         var stable = false
         withLock {
             if timeline == nil {
@@ -1477,6 +1614,59 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
 
         if speculativeDecide { startSpeculativeDecision(text: text) }
         if earlyEndpoint { closeEndpointEarly() }
+    }
+
+    /// "Ouvre Notes et crée une…": the app opens while the person still
+    /// speaks. Only an app, only once they went on to another order, and only
+    /// when it would open without a question: opening it again does nothing.
+    private func openEarly(_ spoken: String) {
+        let first = Relay.opensFirst(spoken)
+        let isSteady = withLock { () -> Bool in
+            defer { earlyClause = first?.clause }
+            return first != nil && earlyClause == first?.clause && earlyOpened != first?.clause && request == nil
+        }
+        guard isSteady, let first, canAct, actingPolicy != .showOnly, !confirmAppLaunches,
+            let app = AppIndex.shared.resolve(first.app).singleApp,
+            actingPolicy.actsEverywhere || liveSettings.allowedApps[app.bundleId] != nil,
+            blockedReason(.open(app: app), expectedName: "", expectedPid: 0) == nil else { return }
+        withLock { earlyOpened = first.clause }
+        vadDebugLog("early: \(first.clause)")
+        let opening = Task { [weak self] in
+            guard let self else { return }
+            _ = if let opener = self.liveAppOpener { await opener(app) } else { await self.openApplication(app) }
+        }
+        withLock { earlyOpening = opening }
+    }
+
+    /// Any other first order: a search, a click, a new tab.
+    private func beginEarly(_ spoken: String) {
+        let first = Relay.beginsWith(spoken)
+        let isSteady = withLock { () -> Bool in
+            defer { earlyStep = first }
+            return first != nil && earlyStep == first && earlyDone == nil && request == nil && pendingAsk == nil
+        }
+        guard isSteady, let first, canAct, actingPolicy != .showOnly, !confirmRoutineActions else { return }
+        if let url = Relay.page(of: first) {
+            guard let address = URL(string: url), let browser = NSWorkspace.shared.urlForApplication(toOpen: address).flatMap({ Bundle(url: $0)?.bundleIdentifier }),
+                actingPolicy.actsEverywhere || liveSettings.allowedApps[browser] != nil,
+                blockedReason(.openURL(url: url, browser: nil), expectedName: "", expectedPid: 0) == nil else { return }
+            withLock { earlyDone = first }
+            vadDebugLog("early: \(first)")
+            _ = liveURLOpener?(address, nil) ?? NSWorkspace.shared.open(address)
+            return
+        }
+        Task { [weak self] in
+            guard let self else { return }
+            let target = if let targetOverride { targetOverride } else { await TargetReader.read(excludePid: ownPid) }
+            let bundle = frontAppInfo(for: target)?.bundleId ?? ""
+            guard actingPolicy.actsEverywhere || liveSettings.allowedApps[bundle] != nil else { return }
+            let isFree = withLock { () -> Bool in
+                guard request == nil, earlyDone == nil else { return false }
+                earlyDone = first
+                return true
+            }
+            if isFree, !submit(first, previewOnly: false, asWritten: true, agent: nil, isEarly: true) { withLock { earlyDone = nil } }
+        }
     }
 
     private func heardWhileReplying(_ text: String, spoken: ClosedRange<Double>? = nil) -> ReplyEcho.Heard {
@@ -1592,7 +1782,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         guard target.pid > 0 else { return nil }
         return FrontAppInfo(
             name: target.appName,
-            bundleId: NSRunningApplication(processIdentifier: target.pid)?.bundleIdentifier
+            bundleId: NSRunningApplication(processIdentifier: target.pid)?.bundleIdentifier, title: target.location
         )
     }
 
@@ -1609,6 +1799,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             lastScroll: withLock { lastScrollMemory }
         )
         args.overflow = overflow
+        if let steps = actionLog.pastSteps { args.readHistory = steps }
         return args
     }
 
@@ -1624,25 +1815,362 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
     /// need no model, so an instant command never waits for one to load or
     /// for a prefill.
     private func decide(
-        _ task: String, elements: [Element], frontApp: FrontAppInfo?, pid: pid_t? = nil, noVision: Bool = false,
+        _ request: String, elements: [Element], frontApp: FrontAppInfo?, pid: pid_t? = nil, noVision: Bool = false,
         followUp: FollowUpContext? = nil, timings: inout Timings,
-        publish: ((Decision) -> Void)? = nil, answerProgress: ReplyProgress? = nil
+        publish: ((Decision) -> Void)? = nil, answerProgress: ReplyProgress? = nil, isPart: Bool = false, isLesson: Bool = false
     ) async throws -> Decision {
+        // "Utilise Gmail pour les mails": the same steps, in that app.
+        let orders = standingOrders?.orders ?? StandingOrders()
+        func adapted(_ decision: Decision) -> Decision {
+            var decision = decision
+            decision.actions = decision.actions.map { orders.adapted($0, request: request) }
+            return decision
+        }
         let started = DispatchTime.now()
-        let screen = screenCandidates(elements, task: task)
-        var args = actArgs(task, noVision: noVision, overflow: screen.overflow, followUp: followUp)
-        args.answerProgress = answerProgress
-        if let decision = cascadeRules(
-            args, elements: screen.top, frontApp: frontApp, timings: &timings, totalStarted: started
-        ) {
+        if !isPart, !isLesson, let decision = kept(request, elements: elements, frontApp: frontApp, pid: pid, timings: timings, started: started) {
             publish?(decision)
             return decision
         }
-        // A command the app has in a menu, said by its name.
-        if let pid, let decision = menuDecision(
-            task, screen: elements, frontApp: frontApp, timings: timings, totalStarted: started,
-            menus: { menuCommands(pid: pid) }
-        ) {
+        let decision = adapted(try await decidePlainly(
+            request, elements: elements, frontApp: frontApp, pid: pid, noVision: noVision, followUp: followUp, timings: &timings,
+            publish: publish.map { publish in { publish(adapted($0)) } }, answerProgress: answerProgress, isPart: isPart, isLesson: isLesson
+        ))
+        // About to ask what a yes given before answers.
+        guard !isPart, !isLesson, case .ask? = decision.actions.first, let yeses = habits?.all, !yeses.isEmpty, let model = await readyModel() as? any ChoosingModel else { return decision }
+        return (try? modelWork.withLock {
+            try Habits.settled(decision, request, habits: yeses, elements: elements, frontApp: frontApp, model: model, started: started, menus: { pid.map { menuCommands(pid: $0) } ?? [] })
+        }) ?? decision
+    }
+
+    /// What Nacre keeps of the person: routines and the yeses they gave.
+    private func kept(_ request: String, elements: [Element], frontApp: FrontAppInfo?, pid: pid_t?, timings: Timings, started: DispatchTime) -> Decision? {
+        func said(_ action: PlannedAction, _ note: String, _ keeps: Keeping? = nil) -> Decision {
+            var decision = Decision(task: request, stage: .rule, p: 1, timings: timings, note: note, actions: [action])
+            decision.keeps = keeps
+            return decision
+        }
+        // Its hour has come: asked first, started by a yes.
+        if let due = withLock({ () -> Routine? in
+            defer { dueRoutine = nil }
+            return dueRoutine
+        }), CustomWords.apply(due.what) == request {
+            let question = due.question
+            withLock { offeredRoutine = (due, question) }
+            return said(.ask(question: question), Self.routineNote)
+        }
+        if let store = routines, let change = Routine.read(request) { return said(.answer(text: store.apply(change, keeps: false)), "routine kept", .routine(change)) }
+        guard let store = habits else { return nil }
+        if let change = Habits.read(request) {
+            return said(.answer(text: change == .forgetHabits ? Tongue.say("C’est oublié. Je te redemanderai.", "Forgotten. I\u{2019}ll ask you again.") : Habits.told(store.all)), "habits", change)
+        }
+        guard store.isOn else { return nil }
+        return Habits.decision(request, habits: store.all, elements: elements, frontApp: frontApp, timings: timings, started: started, menus: { pid.map { menuCommands(pid: $0) } ?? [] })
+    }
+    private static let routineNote = "routine: its hour has come"
+
+    /// Once this is what was asked for, not while it is still being said.
+    private func keep(_ decision: Decision) {
+        if let habit = decision.habit, let habits {
+            var habit = habit
+            habit.last = Date()
+            habits.learn(habit)
+            withLock { lastHabit = (habit, uptimeMs()) }
+        }
+        switch decision.keeps {
+        case .forgetHabits?: habits?.clear()
+        case .routine(let change)?:
+            guard let store = routines else { return }
+            let named: Routine? = if case .start(let words) = change, store.about(words).count == 1 { store.about(words).first } else { nil }
+            _ = store.apply(change)
+            if let named { startRoutine(named) }
+            guard case .add(let routine) = change, RoutineStore.namesPlace(routine.what) else { return }
+            Task { @MainActor in
+                let place = DeskControls.placeInFront()
+                store.update(routine.id) { $0.place = place }
+            }
+        case .listHabits?, nil: break
+        }
+    }
+
+    /// Asks whether to start this routine now. False when something else is
+    /// going on: it can be offered again in a moment.
+    public func offer(_ routine: Routine) -> Bool {
+        let free = withLock { () -> Bool in
+            guard request == nil, pendingAsk == nil, pendingChoice == nil else { return false }
+            dueRoutine = routine
+            return true
+        }
+        guard free else { return false }
+        Tongue.hear(routine.what)
+        let taken = submit(routine.what, previewOnly: false, asWritten: true, agent: nil)
+        if !taken { withLock { dueRoutine = nil } }
+        return taken
+    }
+
+    /// Makes the request of the routine, in the folder or on the page it was
+    /// said about.
+    public func startRoutine(_ routine: Routine) {
+        Task { [weak self] in
+            if let place = routine.place {
+                let app = NSWorkspace.shared.urlForApplication(toOpen: place).flatMap { Bundle(url: $0)?.bundleIdentifier }
+                guard place.isFileURL ? FileManager.default.fileExists(atPath: place.path) : true, NSWorkspace.shared.open(place) else {
+                    self?.send(.statusText(Tongue.say("Je ne trouve plus « \(place.lastPathComponent) », le dossier de cette routine.", "I can’t find “\(place.lastPathComponent)” any more, the folder of this routine.")))
+                    return
+                }
+                for _ in 0..<20 where NSWorkspace.shared.frontmostApplication?.bundleIdentifier != app { try? await Task.sleep(for: .milliseconds(150)) }
+                try? await Task.sleep(for: .milliseconds(place.isFileURL ? 500 : 1500))
+            }
+            // The answer that started it is still being shown.
+            for _ in 0..<40 where self?.withLock({ self?.request != nil }) == true { try? await Task.sleep(for: .milliseconds(100)) }
+            self?.submitRequest(routine.what)
+        }
+    }
+
+    /// "Non, pas ça", right after a habit was followed: it is forgotten.
+    /// True when nothing else was said.
+    private func refusesHabit(_ text: String) -> Bool {
+        guard let last = withLock({ () -> Habit? in
+            guard request == nil, pendingAsk == nil, let lastHabit, uptimeMs() - lastHabit.atMs < 60_000 else { return nil }
+            return lastHabit.habit
+        }), Habits.refuses(text) else { return false }
+        withLock { lastHabit = nil }
+        habits?.forget(last)
+        // "Annule" also takes back what was done.
+        if !Set(words(text)).isDisjoint(with: ["annule", "undo", "reviens"]) { return false }
+        let reply = Tongue.say("D’accord, je te redemanderai la prochaine fois.", "All right, I\u{2019}ll ask you next time.")
+        send(.proposedAction(ProposedAction(action: .answer(text: reply), p: nil, stage: .rule, needsConfirmation: false)))
+        send(.statusText(reply))
+        return true
+    }
+
+    private func decidePlainly(
+        _ request: String, elements: [Element], frontApp: FrontAppInfo?, pid: pid_t?, noVision: Bool,
+        followUp: FollowUpContext?, timings: inout Timings,
+        publish: ((Decision) -> Void)?, answerProgress: ReplyProgress?, isPart: Bool, isLesson: Bool
+    ) async throws -> Decision {
+        let started = DispatchTime.now()
+        let request = isLesson ? request : isPart ? Plainly.said(request, app: frontApp?.name) : completed(request, front: frontApp)
+        let asked = Relay.inItsApp(request, frontApp: frontApp?.bundleId)
+        let task = isWebBrowser(frontApp?.bundleId) ? Counting.withNames(asked, elements: Pilot.onPage(elements, goal: asked)) ?? asked : asked
+        // "Signe toujours Max".
+        if !isPart, let store = standingOrders, let change = StandingOrders.read(task) {
+            var orders = store.orders
+            var decision = Decision(task: task, stage: .rule, p: 1, timings: timings, note: "standing order", actions: [.answer(text: orders.apply(change))])
+            decision.orders = change
+            publish?(decision)
+            return decision
+        }
+        if !isPart, !isLesson, let decision = await shown(task, elements: elements, app: frontApp, pid: pid, timings: &timings) {
+            publish?(decision)
+            return decision
+        }
+        // The project the person just agreed to.
+        if !isPart, let project = withLock({ () -> Project? in
+            defer { agreedProject = nil }
+            return agreedProject?.goal == request ? agreedProject?.project : nil
+        }), let decision = await relayDecision(RelayRun(Relay(parts: project.steps)), elements: elements, app: frontApp, pid: pid, timings: &timings) {
+            publish?(decision)
+            return decision
+        }
+        if !isPart, !isLesson, let decision = await game(task, app: frontApp, pid: pid, timings: timings) {
+            publish?(decision)
+            return decision
+        }
+        if !isPart, !isLesson, let decision = await lookup(task, app: frontApp, timings: timings) {
+            publish?(decision)
+            return decision
+        }
+        if !isPart, !isLesson, let decision = await offers(task, app: frontApp, pid: pid, timings: timings) {
+            publish?(decision)
+            return decision
+        }
+        if !isPart, !isLesson, !noVision, let decision = await pile(task, app: frontApp, pid: pid, timings: timings) {
+            publish?(decision)
+            return decision
+        }
+        if !isPart, !isLesson, let decision = await anywhere(task, noVision: noVision, app: frontApp, timings: timings) {
+            publish?(decision)
+            return decision
+        }
+        if !isPart, !isLesson, let decision = await papers(task, request: request, app: frontApp, timings: timings) {
+            publish?(decision)
+            return decision
+        }
+        if !isPart, !isLesson, let decision = await pictureText(task, app: frontApp, pid: pid, timings: timings) {
+            publish?(decision)
+            return decision
+        }
+        if !isPart, !isLesson, let decision = await pageTable(task, elements: elements, app: frontApp, pid: pid, timings: timings) {
+            publish?(decision)
+            return decision
+        }
+        // "Entoure le total".
+        if let drawing = Drawing.read(task) ?? withLock({ lastDrawing.flatMap { uptimeMs() - $0.at < 90_000 ? $0.drawing.changed(by: task) : nil } }) {
+            withLock { lastDrawing = drawing.target == .nothing ? nil : (drawing, uptimeMs()) }
+            let decision = await drawn(drawing, task: task, elements: elements, app: frontApp, pid: pid, timings: timings)
+            publish?(decision)
+            return decision
+        }
+        // "Apprends-moi à créer un rappel".
+        if !isPart, let lesson = Lesson.read(task) {
+            var decision = try await decide(
+                lesson, elements: elements, frontApp: frontApp, pid: pid, noVision: noVision, followUp: followUp, timings: &timings, isLesson: true
+            )
+            decision.teaches = !isQuestion(decision)
+            if decision.teaches { decision.needsConfirmation = false }
+            publish?(decision)
+            return decision
+        }
+        // "Prends l'adresse dans ce mail et ouvre-la dans Plans".
+        // "Rappelle-moi d'appeler Paul" calls nobody.
+        let isDesk = Everyday.isAtTheDesk(task, elements: elements, front: frontApp)
+        let isWhole = isDesk || Everyday.namesFolder(task) || Everyday.isReminder(task)
+        var relay = isPart || isWhole ? nil : Relay.read(task)
+        if let cut = relay, !isLesson, !Relay.isInstant(task), Relay.leavesOut(task), let model = await readyModel() as? any ChoosingModel,
+            let other = try? modelWork.withLock({ try model.relay(insteadOf: cut, task) { relayPage(elements: elements, app: frontApp, pid: pid) } }) { relay = other }
+        if let relay, relay.takesSomething,
+            let decision = await relayDecision(RelayRun(relay), elements: elements, app: frontApp, pid: pid, timings: &timings) {
+            publish?(decision)
+            return decision
+        }
+        let screen = screenCandidates(elements, task: task)
+        var args = actArgs(task, noVision: noVision, overflow: screen.overflow, followUp: followUp)
+        args.answerProgress = answerProgress
+        args.earlier = withLock { conversation }?.exchange(before: task, now: uptimeMs())
+        if let pid, pid > 0, treeFileOverride == nil, screenProbeOverride == nil,
+            !keepsSecrets(name: frontApp?.name, bundleId: frontApp?.bundleId) {
+            args.readPage = { SkyfallCore.readWindow(pid: pid, elements: elements).items }
+            if isWebBrowser(frontApp?.bundleId) { args.readWhole = { LongPage.text(pid: pid) } }
+            args.seeWindow = { try Eyes.picture(ofWindowOf: pid) }
+        }
+        // "Remplis que le nom et l'adresse, c'est dans mes documents".
+        if !isPart, !isLesson, !noVision, let part = PaperForm.part(task), PaperForm.labels(elements).count >= 2 {
+            let only = PaperForm.chosen(part.only, in: elements)
+            if only != nil || part.isStrict {
+                var decision = Decision(task: task, stage: .rule, p: 1, timings: timings, note: "part of a form", actions: [.decline(reason: Tongue.say("Je ne vois pas « \(part.only) » parmi les champs vides : \(PaperForm.labels(elements).joined(separator: ", ")).", "I can't see “\(part.only)” among the empty fields: \(PaperForm.labels(elements).joined(separator: ", "))."))])
+                if let only { decision = await filled(task, words: part.words, elements: elements.filter { !FieldTask.isField($0) || only.contains($0.label) }, app: frontApp, pid: pid, timings: timings) }
+                decision.timings.totalMs = elapsedMsPublic(started)
+                publish?(decision)
+                return decision
+            }
+        }
+        // "Quel est le loyer dans mon bail ?"
+        if !isPart, !isLesson, !noVision, treeFileOverride == nil, screenProbeOverride == nil, let asked = PaperTask.asked(task), let answer = await fromPaper(asked, progress: answerProgress) {
+            var decision = Decision(task: task, stage: .rule, p: 1, timings: timings, note: "a file of the Mac", actions: [answer])
+            decision.timings.totalMs = elapsedMsPublic(started)
+            publish?(decision)
+            return decision
+        }
+        // "Remplis ce formulaire avec ma facture d'électricité".
+        if !isPart, !isLesson, !noVision, let words = PaperForm.read(task) {
+            var decision = await filled(task, words: words, elements: elements, app: frontApp, pid: pid, timings: timings)
+            decision.timings.totalMs = elapsedMsPublic(started)
+            publish?(decision)
+            return decision
+        }
+        // Several fields to fill: "envoie à … objet … et rédige …".
+        if !isDesk, let fieldTask = FieldTask.read(task, app: frontApp, elements: elements),
+            let step = await firstFieldStep(fieldTask, elements: elements, app: frontApp, pid: pid), let action = Self.action(step) {
+            var decision = Decision(task: task, stage: .rule, p: 1, timings: timings, note: "\(fieldTask.kind.rawValue): field by field", actions: [action.0])
+            decision.element = action.0.targetElement
+            action.0.targetElement.map { decision.follow($0) }
+            decision.fieldTask = fieldTask
+            decision.needsConfirmation = action.sends
+            decision.isFirstPart = true
+            decision.timings.totalMs = elapsedMsPublic(started)
+            publish?(decision)
+            return decision
+        }
+        // No rule is sure of it: d1 may hear one of the tools in it. Two orders
+        // in one sentence are one tool only when that is certain.
+        if !isPart, !isLesson, !noVision, !isWhole {
+            let rule = cascadeRules(args, elements: screen.top, frontApp: frontApp, timings: &timings, totalStarted: started)
+            if rule.map(isLastResort) ?? true, var decision = await picked(task, request: request, elements: elements, app: frontApp, pid: pid, timings: timings, atLeast: relay == nil ? 0 : 0.7) {
+                decision.timings.totalMs = elapsedMsPublic(started)
+                publish?(decision)
+                return decision
+            }
+        }
+        // "Ouvre Notes, crée une note et écris …": part by part. When the first
+        // one leads nowhere, the words may not have been a chain.
+        if let relay, !Relay.isInstant(task),
+            let decision = await relayDecision(RelayRun(relay), elements: elements, app: frontApp, pid: pid, timings: &timings), !isQuestion(decision) {
+            publish?(decision)
+            return decision
+        }
+        if !isPart, !isLesson, !isWhole, relay == nil, let taken = await modelRelay(task, elements: elements, app: frontApp, pid: pid),
+            let decision = await relayDecision(RelayRun(taken, isGuess: true), elements: elements, app: frontApp, pid: pid, timings: &timings), !isQuestion(decision) {
+            publish?(decision)
+            return decision
+        }
+        let rule = cascadeRules(args, elements: screen.top, frontApp: frontApp, timings: &timings, totalStarted: started)
+        if var rule, !isLastResort(rule) || isLesson {
+            if case .openURL(let url, _)? = rule.actions.first, MacControl(address: url) == .timeLeft { rule.actions = [.answer(text: await MacControls.timeLeft())] }
+            // "Annule" with "Enregistrer sous" open closes that, there is nothing to undo.
+            if case .press(let combo)? = rule.actions.first, combo.keys == "cmd+z", rule.actions.count == 1, screenProbeOverride == nil, treeFileOverride == nil, await DeskControls.isDialogOpen() {
+                rule.actions = [.press(KeyCombo(modifiers: [], key: "escape"))]
+            }
+            // The files moved or renamed for them just before: the Finder knows nothing of it.
+            if case .press(let combo)? = rule.actions.first, combo.keys == "cmd+z", rule.actions.count == 1, frontApp?.bundleId == "com.apple.finder", await DeskControls.lastTidy != nil {
+                rule.actions = [.openURL(url: MacControl.untidy.address, browser: nil)]
+            }
+            if case .openURL(let url, _)? = rule.actions.first, MacControl(address: url) == .countWords { rule.actions = [.answer(text: await DeskControls.countedWords())] }
+            publish?(rule)
+            return rule
+        }
+        // A command the app has in a menu, said by its name or by what it does.
+        if let pid, !asksWhere(task) {
+            if let model = await readyModel() as? any ChoosingModel, menusComeLater(elements, frontApp: frontApp) {
+                if let named = menuDecision(task, screen: elements, frontApp: frontApp, timings: timings, totalStarted: started, menus: { menuCommands(pid: pid) }) {
+                    publish?(named)
+                    return named
+                }
+                args.menusLater = { [self] in
+                    var spent = Timings()
+                    let found = try? menuByMeaning(
+                        task, screen: elements, frontApp: frontApp, model: model, menus: { menuCommands(pid: pid) }, timings: &spent, totalStarted: started
+                    )
+                    return (found?.decision, found?.maybe)
+                }
+            } else if let model = await readyModel() as? any ChoosingModel {
+                let found = try? modelWork.withLock({
+                    try menuByMeaning(
+                        task, screen: elements, frontApp: frontApp, model: model, menus: { menuCommands(pid: pid) },
+                        timings: &timings, totalStarted: started
+                    )
+                })
+                if let decision = found?.decision {
+                    publish?(decision)
+                    return decision
+                }
+                args.maybeMenu = found?.maybe
+            } else if let decision = menuDecision(
+                task, screen: elements, frontApp: frontApp, timings: timings, totalStarted: started, menus: { menuCommands(pid: pid) }
+            ) {
+                publish?(decision)
+                return decision
+            }
+        }
+        if let rule {
+            publish?(rule)
+            return rule
+        }
+        // "Trouve ce que j'ai payé pour l'eau", in front of a folder.
+        if !isPart, !isLesson, relay == nil, let decision = await papers(task, request: request, app: frontApp, timings: timings, loosely: true) {
+            publish?(decision)
+            return decision
+        }
+        // "Organise mon week-end à Lille": the steps are asked about first.
+        if !isPart, !isLesson, !noVision, relay == nil, Project.mayBe(task), let model = await readyModel() as? any ChoosingModel,
+            let project = try? modelWork.withLock({ try model.project(task) }) {
+            withLock { offeredProject = (request, project) }
+            let decision = Decision(task: task, stage: .rule, p: 1, timings: timings, note: "project", actions: [.ask(question: project.question)])
+            publish?(decision)
+            return decision
+        }
+        // No rule knows it: something to read here first, or several orders?
+        if !isPart, relay == nil, let guess = await modelRelay(task, elements: elements, app: frontApp, pid: pid, freely: true),
+            let decision = await relayDecision(RelayRun(guess, isGuess: true), elements: elements, app: frontApp, pid: pid, timings: &timings), !isQuestion(decision) {
             publish?(decision)
             return decision
         }
@@ -1659,13 +2187,1379 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         }
         var model = await readyModel()
         return try modelWork.withLock {
-            let decision = try cascadeDecide(
+            var decision = try cascadeDecide(
                 args, elements: screen.top, frontApp: frontApp, model: &model,
                 timings: &timings, totalStarted: started
             )
+            // "Je ne le vois pas" would leave the person there.
+            if !isPart, !isLesson, case .answer(let text)? = decision.actions.first, let offer = Project.lookUp(task, insteadOf: text, elements: elements) {
+                withLock { offeredProject = (request, offer) }
+                decision.actions = [.ask(question: offer.question)]
+            }
             publish?(decision)
             return decision
         }
+    }
+
+    // MARK: Conversation
+
+    /// When a page was last opened in a tab of its own.
+    private var openedTab: Double?
+    /// The page that was in front then.
+    private var tabBefore: String?
+
+    /// The last request, for "encore" and "et à Tokyo ?".
+    private var conversation: Conversation?
+    /// The tool heard last, for "et la fibre ?".
+    private var lastPicked: (tool: ToolPick.Tool, when: Pile.When?, place: ToolPick.Place, at: Double)?
+    private var lastPaper: (url: URL, at: Double)?
+    /// The offer told last, for "ouvre-le".
+    private var lastOffer: (address: String, at: Double)?
+    /// What was said and what it stood for; a speculation finds it too.
+    private var completion: (said: String, full: String)?
+
+    private func completed(_ request: String, front: FrontAppInfo?) -> String {
+        if let known = withLock({ completion }), known.said == request { return known.full }
+        let plain = Plainly.said(request, app: isWebBrowser(front?.bundleId) ? nil : front?.name)
+        guard let conversation = withLock({ conversation }) else { return plain }
+        // "Et ils me prennent combien par mois ?" is about the paper just read,
+        // not about who was spoken of before it.
+        if front?.bundleId == "com.apple.finder", withLock({ lastPaper.map { uptimeMs() - $0.at < 180_000 } }) == true, request.range(of: Tongue.current == .english ? "^(?:and|what about|how about) " : "^et ", options: [.regularExpression, .caseInsensitive]) != nil { return request }
+        let full = conversation.complete(request, now: uptimeMs(), title: isWebBrowser(front?.bundleId) ? front?.title : nil)
+        withLock { completion = (request, full ?? plain) }
+        return full ?? plain
+    }
+
+    /// Returns the request in full when it was a follow-up.
+    private func remember(_ request: String, _ decision: Decision) -> String? {
+        withLock {
+            let full = completion?.said == request ? completion!.full : request
+            completion = nil
+            var answer: String?
+            if case .answer(let text)? = decision.actions.first { answer = text }
+            // What led nowhere is not what the next words lean on.
+            if isQuestion(decision), conversation != nil { return full == request ? nil : full }
+            conversation = Conversation(request: full, answer: answer, at: uptimeMs(), after: conversation)
+            return full == request ? nil : full
+        }
+    }
+
+    // MARK: Over the screen
+
+    /// For "plus gros", "en vert" just after.
+    private var lastDrawing: (drawing: Drawing, at: Double)?
+
+    private func drawn(_ drawing: Drawing, task: String, elements: [Element], app: FrontAppInfo?, pid: pid_t?, timings: Timings) async -> Decision {
+        var found = ""
+        func decided(_ action: PlannedAction) -> Decision { Decision(task: task, stage: .rule, p: 1, timings: timings, note: "drawing" + found, actions: [action]) }
+        if drawing.target == .nothing { return decided(.annotate(marks: [], what: Tongue.say("J'ai effacé les dessins", "I rubbed out the drawings"))) }
+        if case .unknown(let name) = drawing.target {
+            return decided(.decline(reason: Tongue.say("Je ne sais pas dessiner « \(name) ». Je sais faire un smiley, un cœur, une maison, un animal, un objet courant, ou entourer ce qui est à l'écran.", "I can't draw “\(name)”. I can do a smiley, a heart, a house, an animal, an everyday object, or circle something on the screen.")))
+        }
+        let isPrivate = keepsSecrets(name: app?.name, bundleId: app?.bundleId)
+        let texts = pid.map { isPrivate || $0 <= 0 || treeFileOverride != nil || screenProbeOverride != nil ? [] : shownTexts(pid: $0) } ?? []
+        let screen = CGDisplayBounds(CGMainDisplayID())
+        // The texts first: a link and its text have the same words.
+        var marks = drawing.marks(on: texts + elements.filter { $0.menu == nil }, screen: (screen.width, screen.height))
+        if marks.isEmpty, case .named(let name) = drawing.target {
+            // Not in these words: the control that is called so, or what it says there.
+            if let element = Drawing.control(called: name, in: elements) {
+                marks = [drawing.mark(around: element)]
+            } else if let model = await readyModel() as? any ChoosingModel {
+                let page = relayPage(elements: elements, app: app, pid: pid)
+                let whole = withLock { conversation }?.owned(name) ?? name
+                let value = page.isEmpty ? nil : (try? modelWork.withLock({ try model.find(Relay.kind(of: name), said: Tongue.say("montre ", "show ") + whole, on: page) })) ?? nil
+                found = ": \(whole) = \(value ?? "-")"
+                if let value, let element = Drawing.element(called: value, in: texts + elements) {
+                    marks = [drawing.mark(around: element, part: value)]
+                } else if model.canSee, !isPrivate, let pid, pid > 0, treeFileOverride == nil, screenProbeOverride == nil {
+                    // "Entoure le chat": nothing says it in words, the picture shows it.
+                    guard CGPreflightScreenCaptureAccess() else { return decided(.decline(reason: Eyes.needsPermission)) }
+                    if let place = try? modelWork.withLock({ try Eyes.find(name, in: Eyes.picture(ofWindowOf: pid), model: model) }) {
+                        marks = [drawing.mark(around: place)]
+                    }
+                }
+            }
+        }
+        guard !marks.isEmpty else {
+            if case .named(let name) = drawing.target { return decided(.decline(reason: Tongue.say("Je ne vois pas « \(name) » à l'écran.", "I can't see “\(name)” on the screen."))) }
+            return decided(.decline(reason: Tongue.say("Je n'en vois pas à l'écran.", "I can't see any on the screen.")))
+        }
+        return decided(.annotate(marks: marks, what: marks.count == 1 ? Tongue.say("C'est dessiné", "Drawn") : Tongue.say("\(marks.count) endroits marqués", "\(marks.count) places marked")))
+    }
+
+    // MARK: The files of a folder
+
+    /// Sorts, names or finds the files of the folder in front by what is in
+    /// them. Nil when the request is something else.
+    private func papers(_ task: String, request: String, app: FrontAppInfo?, timings: Timings, loosely: Bool = false, picked: PaperTask? = nil) async -> Decision? {
+        func decided(_ action: PlannedAction) -> Decision { Decision(task: task, stage: .rule, p: 1, timings: timings, note: "files by content", actions: [action]) }
+        guard app?.bundleId == "com.apple.finder", treeFileOverride == nil, screenProbeOverride == nil else { return nil }
+        if let agreed = withLock({ () -> Tidy? in
+            defer { agreedTidy = nil }
+            return agreedTidy?.request == request ? agreedTidy?.plan : nil
+        }) {
+            await MainActor.run { DeskControls.agreedTidy = agreed }
+            return decided(.openURL(url: MacControl.tidy(rename: agreed.isRename).address, browser: nil))
+        }
+        guard let wish = picked ?? PaperTask.read(task, loosely: loosely), let model = await readyModel() as? any ChoosingModel, let here = await DeskControls.papersInFront() else { return nil }
+        if case .find(let words, _) = wish, here.files.isEmpty || !FileNames.matching(words, in: here.files.map(\.lastPathComponent)).isEmpty { return nil }
+        guard !here.files.isEmpty else { return decided(.decline(reason: Tongue.say("Il n’y a pas de fichier à ranger ici.", "There are no files to sort here."))) }
+        guard here.files.count <= 300 else { return decided(.decline(reason: Tongue.say("Il y a \(here.files.count) fichiers ici, c’est trop d’un coup. Sélectionnes-en une partie.", "There are \(here.files.count) files here, too many at once. Select some of them."))) }
+        if case .find = wish {} else if !Tidy.mayTouch(here.folder, inside: here.names) {
+            return decided(.decline(reason: Tongue.say("Je ne touche pas à ce dossier : ses fichiers servent à une app ou à un programme.", "I leave this folder alone: an app or a program needs its files.")))
+        }
+        send(.statusText("Je lis \(here.files.count) fichier\(here.files.count > 1 ? "s" : "")…"))
+        let papers = await Task.detached { Paper.read(here.files) }.value
+        func exists(_ url: URL) -> Bool { FileManager.default.fileExists(atPath: url.path) }
+        func offer(_ plan: Tidy) -> Decision {
+            withLock { offeredTidy = (request, plan.question, plan) }
+            return decided(.ask(question: plan.question))
+        }
+        switch wish {
+        case .sort(let own, let named):
+            if own, here.folders.count < 2 { return decided(.decline(reason: Tongue.say("Il n’y a pas encore de dossiers ici. Dis « range ces fichiers » et j’en crée.", "There are no folders here yet. Say “sort these files” and I will make some."))) }
+            var goals: [(url: URL, folder: String?)] = []
+            for (index, paper) in papers.enumerated() {
+                if Task.isCancelled { return nil }
+                if index % 5 == 0 { send(.statusText("Je choisis un dossier : \(index + 1) sur \(papers.count)…")) }
+                goals.append((paper.url, try? modelWork.withLock { try Folders.pick(for: paper, own: own ? here.folders : [], model: model).folder }))
+            }
+            var names: [URL: String] = [:]
+            if named {
+                for (index, paper) in papers.enumerated() where goals[index].folder != nil {
+                    if Task.isCancelled { return nil }
+                    send(.statusText("Je cherche un nom : \(index + 1) sur \(papers.count)…"))
+                    names[paper.url] = (try? modelWork.withLock { try model.name(for: paper) }) ?? nil
+                }
+            }
+            let plan = Tidy.sorted(goals, names: names, in: here.folder, exists: exists)
+            return plan.moves.isEmpty ? decided(.decline(reason: Tongue.say("Je ne sais pas où ranger ces fichiers.", "I don’t know where to put these files."))) : offer(plan)
+        case .rename:
+            var names: [(url: URL, name: String?)] = []
+            for (index, paper) in papers.enumerated() {
+                if Task.isCancelled { return nil }
+                send(.statusText("Je cherche un nom : \(index + 1) sur \(papers.count)…"))
+                names.append((paper.url, (try? modelWork.withLock { try model.name(for: paper) }) ?? nil))
+            }
+            let plan = Tidy.renamed(names, in: here.folder, exists: exists)
+            return plan.moves.isEmpty ? decided(.decline(reason: Tongue.say("Je ne trouve pas de meilleur nom à ces fichiers.", "I can’t find better names for these files."))) : offer(plan)
+        case .find(let words, let open):
+            var found = try? modelWork.withLock { try PaperSearch.find(words, in: papers, model: model) }
+            // "Le véto" is written nowhere: LFM3 knows what such a paper says.
+            if found?.p ?? 0 < PaperSearch.threshold, let again = try? modelWork.withLock({ try PaperSearch.find(words, near: model.wordsIn(paper: PaperSearch.known(words)), in: papers, model: model) }), again.p > found?.p ?? 0 { found = again }
+            // Not a word for a paper, nor sure: it may be something else.
+            if loosely, found?.p ?? 0 < PaperSearch.threshold { return nil }
+            guard let index = found?.index else { return decided(.decline(reason: Tongue.say("Je ne vois rien qui ressemble à « \(words) » dans ce dossier.", "I see nothing like “\(words)” in this folder."))) }
+            let url = papers[index].url
+            _ = await DeskControls.show(url)
+            if found?.p ?? 0 < PaperSearch.threshold { return decided(.answer(text: Tongue.say("Peut-être « \(url.lastPathComponent) » ? Je l’ai sélectionné.", "Maybe “\(url.lastPathComponent)”? I selected it."))) }
+            if open { var steps = decided(.openURL(url: MacControl.select(url.lastPathComponent, .one).address, browser: nil)); steps.actions.append(.press(KeyCombo(machine: "cmd+o")!)); return steps }
+            return decided(.answer(text: Tongue.say("C’est « \(url.lastPathComponent) ». Je l’ai sélectionné.", "It’s “\(url.lastPathComponent)”. I selected it.")))
+        }
+    }
+
+    /// "Fais un tableau de toutes ces factures", "combien j'ai payé
+    /// d'électricité cette année ?", "compare ces devis", "compare les hôtels
+    /// que j'ai ouverts". See Pile.swift and OpenTabs.swift.
+    private func pile(_ task: String, app: FrontAppInfo?, pid: pid_t?, timings: Timings, picked: Pile.Wish? = nil, tabs: OpenTabs.Wish? = nil) async -> Decision? {
+        guard treeFileOverride == nil, screenProbeOverride == nil else { return nil }
+        func said(_ action: PlannedAction) -> Decision { Decision(task: task, stage: .rule, p: 1, timings: timings, note: "a pile of papers", actions: [action]) }
+        if isWebBrowser(app?.bundleId), let pid, let wish = tabs ?? OpenTabs.read(task) {
+            guard let model = await readyModel() as? any ChoosingModel else { return nil }
+            send(.statusText("Je lis tes onglets…"))
+            let front = LongPage.text(pid: pid)
+            let pages = await OpenTabs.pages(pid: pid) { [self] in send(.statusText(Tongue.say("Je lis l’onglet \($0) sur \($1)…", "Reading tab \($0) of \($1)…"))) }
+            guard pages.count > 1 else { return said(.decline(reason: Tongue.say("Je ne vois qu’un onglet ici. Ouvre les pages à comparer dans la même fenêtre.", "I only see one tab here. Open the pages to compare in the same window."))) }
+            send(.statusText(Tongue.say("Je compare…", "Comparing…")))
+            guard let table = try? modelWork.withLock({ try OpenTabs.table(wish, pages: pages, model: model, front: front) }), table.rows.count > 2 else { return said(.decline(reason: Tongue.say("Je n’ai pas trouvé de quoi comparer ces onglets.", "I found nothing to compare these tabs by."))) }
+            if let place = wish.app { return handOver(table, to: place, said: said, note: Tongue.say("\(table.rows.count - 1) onglets comparés dans", "\(table.rows.count - 1) tabs compared in")) }
+            return said(.answer(text: OpenTabs.compared(table)))
+        }
+        guard let wish = picked ?? Pile.read(task), let model = await readyModel() as? any ChoosingModel else { return nil }
+        var files: [URL] = []
+        let isFolder = app?.bundleId == "com.apple.finder"
+        if isFolder, let here = await DeskControls.papersInFront() { files = here.files }
+        if files.isEmpty {
+            // Not in front of a folder: all of the Mac, for one kind of bill.
+            guard let about = wish.about ?? (isFolder ? "" : nil) else { return nil }
+            guard !about.isEmpty else { return said(.decline(reason: Tongue.say("Il n’y a pas de document dans ce dossier.", "There are no documents in this folder."))) }
+            send(.statusText(Tongue.say("Je cherche dans tes fichiers…", "Looking through your files…")))
+            let scope = finderScope
+            files = await Task.detached { FileFinder.bills(about, in: scope) }.value
+        }
+        guard files.count <= 200 else { return said(.decline(reason: Tongue.say("Il y a \(files.count) fichiers ici, c’est trop d’un coup. Sélectionnes-en une partie.", "There are \(files.count) files here, too many at once. Select some of them."))) }
+        send(.statusText("Je lis \(files.count) document\(files.count > 1 ? "s" : "")…"))
+        let list = files
+        let papers = await Task.detached { Paper.read(list, most: Paper.wholeText) }.value
+        var entries: [(entry: Pile.Entry, text: String)] = []
+        for (index, paper) in papers.enumerated() {
+            if Task.isCancelled { return nil }
+            if index % 3 == 0 { send(.statusText(Tongue.say("Je lis les documents : \(index + 1) sur \(papers.count)…", "Reading the documents: \(index + 1) of \(papers.count)…"))) }
+            if let entry = (try? modelWork.withLock { try Pile.entry(paper, wish.kind, about: wish.about, model: model) }) ?? nil { entries.append((entry, paper.text)) }
+        }
+        let found = Pile.sorted(entries, when: wish.when)
+        let things = wish.kind == .quotes ? Tongue.say("devis", "a quote") : Tongue.say("facture", "a bill") + (wish.about.map { Tongue.say(" pour « \($0) »", " for “\($0)”") } ?? "") + (wish.when.map { " " + $0.said } ?? "")
+        guard !found.entries.isEmpty else { return said(.decline(reason: Tongue.say("Je ne trouve pas de \(things) ici.", "I can’t find \(things) here."))) }
+        switch wish {
+        case .table(let kind, _, _, let place):
+            let count = found.entries.count, sum = Pile.summed(found.entries)
+            let note = kind == .quotes ? Tongue.say("\(count) devis comparés dans", "\(count) quotes compared in") : Tongue.say("\(count) facture\(count > 1 ? "s" : ""), \(sum) en tout, dans", "\(count) bill\(count > 1 ? "s" : ""), \(sum) in all, in")
+            return handOver(Pile.table(found.entries, kind), to: place, said: said, note: note)
+        case .total(let about, let when): return said(.answer(text: Pile.total(found.entries, about: about, when: when, twice: found.twice, undated: found.undated)))
+        case .compare:
+            guard found.entries.count > 1 else { return said(.decline(reason: Tongue.say("Je ne vois qu’un devis ici : « \(found.entries[0].url.lastPathComponent) ».", "I only see one quote here: “\(found.entries[0].url.lastPathComponent)”."))) }
+            if ToolPick.wantsItOpen(task), let one = Pile.chosen(found.entries, task) { return said(.openURL(url: one.url.absoluteString, browser: nil)) }
+            return said(.answer(text: Pile.compared(found.entries)))
+        case .extreme(let end, _, _):
+            if ToolPick.wantsItOpen(task), [.latest, .oldest].contains(end), let one = (end == .latest ? found.entries.last { $0.day != nil } : found.entries.first) { return said(.openURL(url: one.url.absoluteString, browser: nil)) }
+            return said(Pile.extreme(found.entries, end).map { .answer(text: $0) } ?? .decline(reason: Tongue.say("Je ne trouve pas de quoi les départager.", "I find nothing to tell them apart by.")))
+        }
+    }
+
+    // MARK: Words no rule knows
+
+    /// The tool a small model hears in them, see ToolPick.swift: "l'électricité
+    /// m'a coûté combien ?", in front of a folder of bills. Nil when it is
+    /// none of them, and the request goes on its way.
+    private func picked(_ task: String, request: String, elements: [Element], app: FrontAppInfo?, pid: pid_t?, timings: Timings, atLeast: Double = 0) async -> Decision? {
+        guard treeFileOverride == nil, screenProbeOverride == nil, let place: ToolPick.Place = app?.bundleId == "com.apple.finder" ? .folder : isWebBrowser(app?.bundleId) ? .browser : .text,
+            !keepsSecrets(name: app?.name, bundleId: app?.bundleId), let model = await readyModel() as? any ChoosingModel else { return nil }
+        let here = place == .folder ? await DeskControls.papersInFront() : nil
+        if place == .folder, here?.files.count ?? 0 < 2 { return nil }
+        let written = place == .text ? await DeskControls.writtenText() : nil
+        if place == .text, written == nil { return nil }
+        // "Au début mets Cher Paul".
+        if let written, let change = ToolPick.greeting(task, in: written) {
+            return Decision(task: task, stage: .rule, p: 1, timings: timings, note: "tool: greeting", actions: [.openURL(url: MacControl.replace(change.old, change.new).address, browser: nil)])
+        }
+        let open = place == .browser ? pid.map(OpenTabs.titles) ?? [] : []
+        // "Montre-moi plutôt celui à 94 euros": the tab with that price.
+        if open.count > 1, let price = OpenTabs.pricedAt(task), let pid {
+            send(.statusText("Je lis tes onglets…"))
+            let pages = await OpenTabs.pages(pid: pid) { _, _ in }
+            if let hit = OpenTabs.withPrice(price, in: pages), case let name = OneByOne.named(pages[hit], titles: open), let tab = open.firstIndex(of: name), OpenTabs.show(tab, pid: pid) {
+                return Decision(task: task, stage: .rule, p: 1, timings: timings, note: "tool: tab by its price", actions: [.answer(text: Tongue.say("C’est « \(name) ».", "It’s “\(name)”."))])
+            }
+        }
+        // Two of the tabs, by their names: both are read.
+        let both = OpenTabs.allNamed(in: task, titles: open).map { open[$0] }
+        if both.count > 1, ToolPick.wantsToldOnly(task), let pid {
+            send(.statusText("Je lis tes onglets…"))
+            let pages = await OpenTabs.pages(pid: pid) { _, _ in }.map { (OneByOne.named($0, titles: both), $0) }.filter { both.contains($0.0) }
+            if pages.count > 1, let said = (try? modelWork.withLock { try OneByOne.answer(task, pages, model: model) }) ?? nil { return Decision(task: task, stage: .rule, p: 1, timings: timings, note: "tool: tabs by name", actions: [.answer(text: said)]) }
+        }
+        // Another of the tabs, by its name: that one is shown, then asked.
+        if open.count > 1, ToolPick.wantsToldOnly(task), let pid, let other = OpenTabs.named(in: task, titles: open, front: app?.title), OpenTabs.show(other, pid: pid) {
+            try? await Task.sleep(for: .milliseconds(300))
+            var text = ""
+            for _ in 0..<20 where text.count < 80 { text = LongPage.text(pid: pid) ?? ""; if text.count < 80 { try? await Task.sleep(for: .milliseconds(150)) } }
+            let part = LongPage.passages(Planted.without(text).text, for: task)
+            if text.count > 80, let said = (try? modelWork.withLock { try model.answer(task, from: part, progress: nil) })?.text { return Decision(task: task, stage: .model, p: 1, timings: timings, note: "tool: another tab", actions: [.answer(text: said)]) }
+        }
+        // "Et ils me prennent combien par mois ?": the paper just read.
+        if place == .folder, ToolPick.onlyAsks(request), let more = ToolPick.goesOn(request),
+            let paper = withLock({ lastPaper.flatMap { uptimeMs() - $0.at < 180_000 ? $0.url : nil } }), here?.files.contains(paper) == true,
+            ToolPick.isStillAbout(Paper.read([paper], most: Paper.wholeText).first?.text ?? "", request),
+            let told = await fromFolder(more, files: [paper], model: model, timings: timings) { return told }
+        // "Et la fibre ?", after the electricity: the same question.
+        let last = withLock { lastPicked.flatMap { uptimeMs() - $0.at < 180_000 && $0.place == place ? $0 : nil } }
+        var tool: ToolPick.Tool, about: String?, when = ToolPick.when(task), isGuess = false
+        if let last, let next = ToolPick.next(request), [.total, .extreme].contains(last.tool) {
+            (tool, about, when) = (last.tool, next, when ?? last.when)
+        } else if let found = (try? modelWork.withLock { try ToolPick.pick(task, in: place, title: app?.title, tabs: open, model: model) }) ?? nil, found.p >= atLeast {
+            tool = found.tool
+        } else if let written, let change = ToolPick.moved(task, in: written) {
+            return Decision(task: task, stage: .rule, p: 1, timings: timings, note: "tool: a day moved", actions: [.openURL(url: MacControl.replace(change.old, change.new).address, browser: nil)])
+        } else if place == .folder, ToolPick.asks(task), atLeast == 0 || ToolPick.onlyAsks(task) {
+            tool = Pile.speaksOfQuotes(app?.title ?? "") && Pile.compares(task) ? .quotes : .read
+        } else if place == .browser, open.count > 2, ToolPick.meansOneOfThem(task) {
+            (tool, isGuess) = (.tabs, true)
+        } else if place == .browser, ToolPick.onlyAsks(task), ToolPick.isOwn(task), let pid, let page = LongPage.text(pid: pid),
+            let said = try? modelWork.withLock({ try model.sure(["Does the text on the screen contain the answer to this question?"], about: "Question in \(Tongue.current == .english ? "English" : "French"): \"\(task)\"\nText on the screen:\n\(page.prefix(4_000))") })[0], said < 0.3 {
+            tool = .own
+        } else { return nil }
+        // A command the Finder has under that very name.
+        if [.table, .sort, .rename].contains(tool), let pid, menuDecision(task, screen: elements, frontApp: app, timings: timings, totalStarted: .now(), menus: { menuCommands(pid: pid) }) != nil { return nil }
+        func words() -> String? { (try? modelWork.withLock { try ToolPick.about(task, model: model) }) ?? nil }
+        func remembered(_ decision: Decision?) -> Decision? {
+            if decision != nil { withLock { lastPicked = (tool, when, place, uptimeMs()) } }
+            return decision
+        }
+        switch tool {
+        case .total:
+            return remembered(await pile(task, app: app, pid: pid, timings: timings, picked: .total(about: about ?? ToolPick.spentOn(task) ?? words().flatMap { ToolPick.saysNothing($0) ? nil : $0 }, when: when)))
+        case .extreme:
+            // Quotes have no bill among them: they are compared.
+            if Pile.speaksOfQuotes((app?.title ?? "") + " " + task) { return await pile(task, app: app, pid: pid, timings: timings, picked: .compare) }
+            return remembered(await pile(task, app: app, pid: pid, timings: timings, picked: .extreme(ToolPick.end(task), about: about ?? ToolPick.billFor(task), when: when)))
+        case .quotes:
+            // "Y en a un qui veut un acompte ?": neither the price nor the time.
+            if ToolPick.asks(task), !Pile.compares(task), let told = await fromEach(task, files: here?.files ?? [], model: model, timings: timings) { return told }
+            return await pile(task, app: app, pid: pid, timings: timings, picked: .compare)
+        case .table:
+            let said = task.lowercased(), isQuotes = Pile.speaksOfQuotes(task)
+            return await pile(task, app: app, pid: pid, timings: timings, picked: .table(isQuotes ? .quotes : .bills, about: nil, when: when, app: said.contains("excel") ? "Excel" : "Numbers"))
+        case .read:
+            if let told = await fromFolder(task, files: here?.files ?? [], model: model, timings: timings) { return told }
+            return await fromEach(task, files: here?.files ?? [], model: model, timings: timings)
+        case .find: return await papers(task, request: request, app: app, timings: timings, picked: .find(words() ?? task, open: false))
+        case .sort: return await papers(task, request: request, app: app, timings: timings, picked: .sort(own: false))
+        case .rename: return await papers(task, request: request, app: app, timings: timings, picked: .rename)
+        case .form:
+            guard elements.filter({ ["AXTextField", "AXTextArea", "AXComboBox"].contains($0.role) && $0.place != nil }).count >= 2 else { return nil }
+            return await filled(task, words: ToolPick.with(task) ?? words() ?? "mes papiers", elements: elements, app: app, pid: pid, timings: timings)
+        case .tabs:
+            guard open.count > 1 else { return nil }
+            if ToolPick.asks(task) || ToolPick.meansOneOfThem(task), let pid {
+                send(.statusText("Je lis tes onglets…"))
+                let front = LongPage.text(pid: pid)
+                let pages = await OpenTabs.pages(pid: pid) { [self] in send(.statusText(Tongue.say("Je lis l’onglet \($0) sur \($1)…", "Reading tab \($0) of \($1)…"))) }
+                let alike = (try? modelWork.withLock { try OpenTabs.alike(pages, front: front, model: model) }) ?? pages
+                if alike.count > 1, let said = (try? modelWork.withLock {
+                    try OneByOne.answer(task, alike.map { (OneByOne.named($0, titles: open), $0) }, model: model) ?? OpenTabs.answer(task, pages: alike, front: nil, model: model)
+                }) ?? nil {
+                    // "Reviens sur celui qui a la meilleure note": there, too.
+                    if !ToolPick.onlyAsks(task), let best = OpenTabs.named(in: said.split(separator: "\n").first.map(String.init) ?? "", titles: open, front: nil) { _ = OpenTabs.show(best, pid: pid) }
+                    return Decision(task: task, stage: .model, p: 1, timings: timings, note: "tool: tabs asked", actions: [.answer(text: said)])
+                }
+            }
+            if isGuess || ToolPick.onlyAsks(task) { return nil }
+            return await pile(task, app: app, pid: pid, timings: timings, tabs: OpenTabs.Wish(things: nil, columns: [], app: nil))
+        case .words: return Decision(task: task, stage: .model, p: 1, timings: timings, note: "tool: words", actions: [.answer(text: await DeskControls.countedWords())])
+        case .proofread: return Decision(task: task, stage: .model, p: 1, timings: timings, note: "tool: proofread", actions: [.openURL(url: MacControl.proofread.address, browser: nil)])
+        case .change:
+            guard let written, let change = (try? modelWork.withLock { try ToolPick.change(task, in: written, model: model) }) ?? nil else { return nil }
+            return Decision(task: task, stage: .model, p: 1, timings: timings, note: "tool: change", actions: [.openURL(url: MacControl.replace(change.old, change.new).address, browser: nil)])
+        case .own:
+            guard let answer = await fromPaper((task, words() ?? task), progress: nil), case .answer = answer else { return nil }
+            return Decision(task: task, stage: .model, p: 1, timings: timings, note: "tool: own", actions: [answer])
+        case .recipe:
+            // Answered from the page, by the same code as "pour six personnes".
+            guard let people = Recipe.people(in: task), let page = pid.flatMap({ LongPage.text(pid: $0) }),
+                let told = try? modelWork.withLock({ try Recipe.answer(Tongue.current == .english ? "the ingredients for \(people) people" : "les ingrédients pour \(people) personnes", page: { page }, table: { try model.table($0, from: $1) }) }) else { return nil }
+            return Decision(task: task, stage: .model, p: 1, timings: timings, note: "tool: recipe", actions: [.answer(text: told)])
+        }
+    }
+
+    /// "Regarde, je te montre", "c'est fini", "fais pareil pour les autres".
+    private func shown(_ task: String, elements: [Element], app: FrontAppInfo?, pid: pid_t?, timings: inout Timings) async -> Decision? {
+        let watch = withLock { shownWatch }, started = timings
+        func said(_ text: String, asks: Bool = false) -> Decision {
+            Decision(task: task, stage: .rule, p: 1, timings: started, note: "shown by hand", actions: [asks ? .ask(question: text) : .answer(text: text)])
+        }
+        let all = shownStore?.all ?? [], last = withLock { lastShown }
+        // What was missing for one document: said now, or left.
+        if let (gap, _) = withLock({ () -> (gap: Shown.Gap, question: String)? in defer { askedGap = nil }; return askedGap }) {
+            if task.contains(gap.paper), task.lowercased().hasPrefix(Tongue.say("laisse", "leave")) {
+                guard let next = nextGap() else { return said(Tongue.say("D’accord, je te le laisse.", "All right, I’ll leave it to you.")) }
+                return said(next, asks: true)
+            }
+            if let value = gap.value(in: task) {
+                withLock {
+                    doneNote = last?.shown.rows == nil ? Tongue.say("« \(gap.paper) » est fait.", "“\(gap.paper)” is done.") : Tongue.say("« \(gap.paper) » : c’est fait.", "“\(gap.paper)”: done.")
+                    (doneNoteStays, doneAsks, underWay) = (true, true, nil)
+                }
+                // Said once for all the lines that call it so, and for the next time.
+                if gap.unlisted != nil, var shown = last?.shown {
+                    shown.learn(gap, is: value)
+                    shown.done = shownStore?.all.first { $0.id == shown.id }?.done ?? shown.done
+                    shownStore?.keep(shown)
+                    let alike = withLock { () -> [Shown.Gap] in
+                        defer { gaps.removeAll { $0.field == gap.field && $0.unlisted == gap.unlisted } }
+                        lastShown?.shown = shown
+                        return gaps.filter { $0.field == gap.field && $0.unlisted == gap.unlisted }
+                    }
+                    if !alike.isEmpty {
+                        return await carryOut(shown, times: ([gap] + alike).map { shown.sending($0.with(value), paper: $0.paper) }, left: [], lacking: [], already: "", goesOn: true, task, elements: elements, app: app, pid: pid, timings: &timings)
+                    }
+                }
+                return await relayDecision(RelayRun(Relay(parts: Shown.run([(last?.shown).map { $0.sending(gap.with(value), paper: gap.paper).map { var step = $0; (step.mark, step.turn) = (gap.steps.first?.mark, last?.shown.turn(1, of: 1)); return step } } ?? gap.with(value)]))), elements: elements, app: app, pid: pid, timings: &timings)
+            }
+            // Something else was said: it stays to be asked.
+            withLock { gaps.insert(gap, at: 0) }
+        }
+        guard let ask = Shown.read(task, watching: watch != nil) ?? Shown.named(task, in: all).map({ _ in .again }) else { return nil }
+        let known = Shown.named(task, in: all) ?? last?.shown ?? all.max { $0.made < $1.made }
+        switch ask {
+        case .watch(let name):
+            guard canAct, configureLiveTap() else { return said(Self.liveTapUnavailableMessage) }
+            let new = ShownWatch(name: name, ownPid: ownPid) { [weak self] step in self?.send(.statusText(Tongue.say("Je regarde : \(step.title)", "Watching: \(step.title)"))) }
+            withLock { shownWatch = new }
+            // Read by then; and what is to be shown may lie under it.
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(2.2))
+                guard let self, withLock({ shownWatch === new }) else { return }
+                send(.makeWay)
+            }
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(ShownWatch.longest))
+                guard let self else { return }
+                withLock { if shownWatch === new { shownWatch = nil } }
+            }
+            return said(Tongue.say("Je regarde. Fais-le une fois, puis dis « c’est fini ».", "I’m watching. Do it once, then say “done”."))
+        case .done:
+            guard let watch else { return nil }
+            withLock { shownWatch = nil }
+            let seen = await watch.finish()
+            guard !seen.steps.isEmpty else { return said(Tongue.say("Je n’ai rien vu que je sache refaire.", "I saw nothing I could do again.")) }
+            var shown = Shown(name: watch.name ?? app?.title ?? seen.steps[0].appName, steps: seen.steps)
+            let written = seen.steps.reduce(into: [String: String]()) { if case .write(let text, let field) = $1.act { $0[field] = text } }
+            // Looked at in the app it was sent from, or not known.
+            if let last = seen.steps.last, app?.bundleId?.lowercased() == last.app.lowercased() { shown.empties = !written.isEmpty && !Shown.isStillThere(Array(written.keys), Array(written.values), screen: elements) { $0.ref.flatMap { AXActions.text($0.element) } } }
+            var left: [URL] = [], unread = "", lines = 0
+            if let (table, found) = seen.tables.lazy.compactMap({ table in shown.read(from: table).map { (table, $0) } }).first {
+                shown = found
+                lines = found.lines(of: table).filter { found.done?.contains($0.mark) != true }.count
+                withLock { lastTable = table }
+            } else if let list = seen.list, let found = shown.read(from: list.lines, list: list.app) {
+                shown = found
+                lines = found.lines(of: list.lines).filter { found.done?.contains($0.mark) != true }.count
+                withLock { lastTable = list.lines }
+            } else if let paper = seen.paper {
+                send(.statusText(Tongue.say("Je lis « \(paper.lastPathComponent) »…", "Reading “\(paper.lastPathComponent)”…")))
+                let text = await Task.detached { Paper.read(paper, most: Paper.wholeText).text }.value
+                shown = shown.read(from: paper, text: text)
+                if !shown.isBlind, !shown.blanks.isEmpty {
+                    if let model = await readyModel() as? any ChoosingModel { shown = (try? modelWork.withLock { try shown.judging(text, model: model) }) ?? shown }
+                    left = seen.folder.filter { $0.standardizedFileURL != paper.standardizedFileURL && Paper.isReadable($0) }
+                } else if shown.steps.contains(where: { if case .write = $0.act { true } else { false } }) {
+                    // Nothing ties what was typed to it: the others would all get the same.
+                    unread = text.count > 20
+                        ? Tongue.say("\nJe n’ai rien retrouvé de ce que tu as écrit dans « \(paper.lastPathComponent) » : je ne le ferai pas pour les autres documents.", "\nI found nothing of what you wrote in “\(paper.lastPathComponent)”, so I won’t do it for the other documents.")
+                        : Tongue.say("\nJe n’arrive pas à lire « \(paper.lastPathComponent) » : je ne le ferai pas pour les autres documents. Montre-moi avec un autre.", "\nI can’t read “\(paper.lastPathComponent)”, so I won’t do it for the other documents. Show me with another one.")
+                }
+            }
+            // Another file than the document: which one, nobody would know the next time.
+            if let file = shown.otherFile {
+                return said(shown.told + Tongue.say("\nTu as joint « \(file) », qui n’est pas le document ouvert : je ne sais pas le refaire. Ouvre d’abord dans Aperçu le document à joindre, puis montre-moi.", "\nYou attached “\(file)”, which isn\u{2019}t the document that was open, so I can\u{2019}t do it again. Open the document to attach in Preview first, then show me."))
+            }
+            // Done by hand is done.
+            if let paper = shown.paper, let mark = Shown.mark(of: paper) { shown.done = [mark] }
+            withLock { lastShown = (shown, left) }
+            shownStore?.keep(shown)
+            let doubt = seen.unclear == 0 ? "" : Tongue.say("\nJe n’ai pas compris \(seen.unclear) de tes clics : vérifie que rien ne manque.", "\nI didn’t understand \(seen.unclear) of your clicks: check that nothing is missing.")
+            guard !left.isEmpty || lines > 0 else { return said(shown.told + doubt + unread + Tongue.say("\nPour le refaire, dis « \(shown.name) ».", "\nTo do it again, say “\(shown.name)”.")) }
+            let question = shown.told + doubt + "\n" + shown.goOn(max(left.count, lines))
+            withLock { offeredShown = question }
+            return said(question, asks: true)
+        case .others:
+            guard let last else { return nil }
+            if last.shown.rows != nil, let table = withLock({ lastTable }) { return await redo(last.shown, in: table, goesOn: true, task, elements: elements, app: app, pid: pid, timings: &timings) }
+            let done = Set(shownStore?.all.first { $0.id == last.shown.id }?.done ?? []).union(withLock { refused })
+            let left = last.left.filter { Shown.mark(of: $0).map(done.contains) != true }
+            if left.isEmpty, let question = nextGap() { return said(question, asks: true) }
+            guard !left.isEmpty else { return said(Tongue.say("Il ne reste aucun document à faire.", "There are no documents left to do.")) }
+            return await redo(last.shown, for: left, goesOn: true, task, elements: elements, app: app, pid: pid, timings: &timings)
+        case .with(let words):
+            guard let known, let times = Optional(words.map { known.with($0) }), !times.contains(where: { $0 == nil }) else { return nil }
+            return await relayDecision(RelayRun(Relay(parts: Shown.run(times.compactMap { $0 }))), elements: elements, app: app, pid: pid, timings: &timings)
+        case .again:
+            guard let known else { return nil }
+            if known.rows != nil {
+                guard let table = await Task.detached(operation: { SheetTable.read(for: known) }).value else { return said(known.rows?.list != nil ? Tongue.say("Ouvre ta liste, puis redis-le.", "Open your list, then say it again.") : Tongue.say("Ouvre ton tableau dans Numbers, puis redis-le.", "Open your table in Numbers, then say it again.")) }
+                return await redo(known, in: table, task, elements: elements, app: app, pid: pid, timings: &timings)
+            }
+            // Of documents: the one that is open, the one that is chosen, or all of the folder.
+            if !known.blanks.isEmpty {
+                let open = app?.bundleId?.lowercased() == "com.apple.preview" ? await MainActor.run { pid.flatMap { DeskControls.placeInFront(pid: $0) } } : nil
+                if let open, open.isFileURL, Paper.isReadable(open) { return await redo(known, for: [open], task, elements: elements, app: app, pid: pid, timings: &timings) }
+                let here = await DeskControls.pickedInFront()
+                guard let here, !here.files.isEmpty else { return said(Tongue.say("Ouvre le document dans Aperçu, ou son dossier dans le Finder, puis redis-le.", "Open the document in Preview, or its folder in the Finder, then say it again.")) }
+                return await redo(known, for: (here.picked.map { [$0] } ?? here.files).filter(Paper.isReadable), rest: here.picked.map { one in here.files.filter { $0 != one && Paper.isReadable($0) } } ?? [], task, elements: elements, app: app, pid: pid, timings: &timings)
+            }
+            return await relayDecision(RelayRun(Relay(parts: Shown.run([known.steps]))), elements: elements, app: app, pid: pid, timings: &timings)
+        case .list: return said(Shown.listed(all))
+        case .forget(let name):
+            guard let name else { shownStore?.clear(); withLock { lastShown = nil }; return said(Tongue.say("C’est oublié.", "Forgotten.")) }
+            guard let one = Shown.named(name, in: all) else { return nil }
+            shownStore?.forget(one.id)
+            return said(Tongue.say("« \(one.name) » : oublié.", "“\(one.name)”: forgotten."))
+        }
+    }
+
+    /// Read first, all of them, then done one after the other.
+    private func redo(_ shown: Shown, for papers: [URL], rest others: [URL] = [], goesOn: Bool = false, _ task: String, elements: [Element], app: FrontAppInfo?, pid: pid_t?, timings: inout Timings) async -> Decision? {
+        guard let model = await readyModel() as? any ChoosingModel, let example = shown.paper else { return nil }
+        nonisolated(unsafe) let mind = model
+        // None is entered twice, unless that is what is asked.
+        let done = Set(Shown.insists(task) ? [] : (shownStore?.all.first { $0.id == shown.id } ?? shown).done ?? [])
+        let marks = Dictionary(papers.map { ($0, Shown.mark(of: $0)) }, uniquingKeysWith: { one, _ in one })
+        let before = papers.filter { paper in marks[paper]?.map(done.contains) ?? false }, papers = papers.filter { !before.contains($0) }
+        let already = switch before.count {
+        case 0: ""
+        case 1: Tongue.say(" « \(before[0].lastPathComponent) » était déjà fait.", " “\(before[0].lastPathComponent)” was already done.")
+        default: Tongue.say(" \(before.count) étaient déjà faits.", " \(before.count) were already done.")
+        }
+        guard !papers.isEmpty else {
+            let all = before.count == 1 ? Tongue.say("« \(before[0].lastPathComponent) » est déjà fait.", "“\(before[0].lastPathComponent)” is already done.") : Tongue.say("Ces \(before.count) documents sont déjà faits.", "These \(before.count) documents are already done.")
+            return Decision(task: task, stage: .rule, p: 1, timings: timings, note: "shown by hand", actions: [.answer(text: before.isEmpty ? Tongue.say("Je ne vois aucun document à lire ici.", "I see no document to read here.") : all + Tongue.say(" Pour le refaire : « \(shown.name) quand même ».", " To do it again: “\(shown.name) anyway”."))])
+        }
+        let (times, left, lacking) = await Task.detached { [self] () -> ([[Shown.Step]], [String], [Shown.Gap]) in
+            let first = Paper.read(example, most: Paper.wholeText).text
+            var times: [[Shown.Step]] = [], left: [String] = [], lacking: [Shown.Gap] = []
+            // Only to be sent as they are.
+            if !shown.needsReading { return (papers.map { Shown.placed(shown.sending(shown.steps, paper: $0.lastPathComponent), for: $0, mark: marks[$0] ?? nil) }, [], []) }
+            // Without the example there is nothing to go by.
+            guard first.count > 20 else { return ([], papers.map { "« \($0.lastPathComponent) »" }, []) }
+            for (index, url) in papers.enumerated() {
+                if Task.isCancelled { return ([], [], []) }
+                send(.statusText(Tongue.say("Je lis « \(url.lastPathComponent) » (\(index + 1) sur \(papers.count))…", "Reading “\(url.lastPathComponent)” (\(index + 1) of \(papers.count))…")))
+                let text = Paper.read(url, most: Paper.wholeText).text
+                guard text.count > 20, let done = try? modelWork.withLock({ try shown.filled(from: text, shown: first, model: mind) }) else { left.append("« \(url.lastPathComponent) »"); continue }
+                let mark = marks[url] ?? nil
+                if done.missing.isEmpty { times.append(Shown.placed(shown.sending(done.steps, paper: url.lastPathComponent), for: url, mark: mark)) } else if let gap = try? modelWork.withLock({ try shown.gap(in: url.lastPathComponent, text: text, shown: first, done: (Shown.placed(done.steps, for: url, mark: mark), done.missing), model: mind) }) {
+                    lacking.append(gap)
+                } else { left.append("« \(url.lastPathComponent) » (\(done.missing.joined(separator: ", ")))") }
+            }
+            return (times, left, lacking)
+        }.value
+        withLock { lastShown = (shown, papers + others) }
+        return await carryOut(shown, times: times, left: left, lacking: lacking, already: already, goesOn: goesOn, task, elements: elements, app: app, pid: pid, timings: &timings)
+    }
+
+    /// The same for the lines of a table: nothing to read, each cell has its field.
+    private func redo(_ shown: Shown, in table: [[String]], goesOn: Bool = false, _ task: String, elements: [Element], app: FrontAppInfo?, pid: pid_t?, timings: inout Timings) async -> Decision? {
+        func said(_ text: String) -> Decision { Decision(task: task, stage: .rule, p: 1, timings: timings, note: "shown by hand", actions: [.answer(text: text)]) }
+        let done = Set(Shown.insists(task) ? [] : (shownStore?.all.first { $0.id == shown.id } ?? shown).done ?? []).union(goesOn ? withLock { refused } : [])
+        let all = shown.lines(of: table), lines = all.filter { !done.contains($0.mark) }, before = all.count - lines.count
+        guard !all.isEmpty else { return said(Tongue.say("Je ne vois aucune ligne à saisir dans ce tableau.", "I see no line to enter in this table.")) }
+        if lines.isEmpty, goesOn, let question = nextGap() { return Decision(task: task, stage: .rule, p: 1, timings: timings, note: "shown by hand", actions: [.ask(question: question)]) }
+        guard !lines.isEmpty else { return said(Tongue.say("Toutes les lignes sont déjà faites. Pour les refaire : « \(shown.name) quand même ».", "All the lines are already done. To do them again: “\(shown.name) anyway”.")) }
+        var times: [[Shown.Step]] = [], left: [String] = [], lacking: [Shown.Gap] = []
+        for line in lines {
+            let filled = shown.filled(line, in: table)
+            if filled.missing.isEmpty { times.append(shown.sending(filled.steps, paper: line.name)) } else if let gap = shown.gap(in: line, of: table, done: filled) { lacking.append(gap) } else { left.append("« \(line.name) » (\(filled.missing.joined(separator: ", ")))") }
+        }
+        withLock { (lastShown, lastTable) = ((shown, []), table) }
+        let already = before == 0 || goesOn ? "" : before == 1 ? Tongue.say(" Une ligne était déjà faite.", " One line was already done.") : Tongue.say(" \(before) lignes étaient déjà faites.", " \(before) lines were already done.")
+        return await carryOut(shown, times: times, left: left, lacking: lacking, already: already, goesOn: goesOn, task, elements: elements, app: app, pid: pid, timings: &timings)
+    }
+
+    /// One after the other, then what is left and what is missing.
+    private func carryOut(_ shown: Shown, times: [[Shown.Step]], left: [String], lacking: [Shown.Gap], already: String, goesOn: Bool, _ task: String, elements: [Element], app: FrontAppInfo?, pid: pid_t?, timings: inout Timings) async -> Decision? {
+        var times = times
+        withLock {
+            // What was missing for the ones read before is still to be asked.
+            gaps = (goesOn ? gaps.filter { gap in !lacking.contains { $0.paper == gap.paper } } : []) + lacking
+            if !goesOn { refused = [] }
+            askedGap = nil
+        }
+        let rest = left.isEmpty ? "" : Tongue.say(" Je te laisse \(left.joined(separator: ", ")) : je n’y ai pas trouvé ce qu’il faut.", " I’m leaving you \(left.joined(separator: ", ")): I didn’t find what is needed there.")
+        if times.isEmpty, let question = nextGap(after: (already + rest).trimmingCharacters(in: .whitespaces)) { return Decision(task: task, stage: .model, p: 1, timings: timings, note: "shown by hand", actions: [.ask(question: question)]) }
+        guard !times.isEmpty else { return Decision(task: task, stage: .model, p: 1, timings: timings, note: "shown by hand", actions: [.answer(text: (already.isEmpty ? shown.rows != nil ? Tongue.say("Je n’ai rien trouvé à saisir dans ce tableau.", "I found nothing to enter in this table.") : Tongue.say("Je n’ai rien trouvé à saisir dans ces documents.", "I found nothing to enter in these documents.") : Tongue.say("Rien de nouveau à saisir.", "Nothing new to enter.")) + already + rest)]) }
+        withLock {
+            (sought, pressedOn, soughtNone) = (nil, nil, [])
+            afterDone = rest + already
+            toDo = times.count
+            doneNote = Tongue.say("C’est fait pour \(shown.counted(times.count)).", "Done for \(shown.counted(times.count)).") + rest + already
+            // It says what was entered: the person may look later.
+            doneNoteStays = true
+            doneAsks = true
+            (underWay, linesFirst, linesBefore, linesMark, lastHeld, lostSince, paperUnderWay, justTaken) = (nil, nil, nil, nil, nil, nil, nil, nil)
+        }
+        for index in times.indices {
+            for place in times[index].indices { times[index][place].turn = shown.turn(index + 1, of: times.count) }
+        }
+        return await relayDecision(RelayRun(Relay(parts: Shown.run(times))), elements: elements, app: app, pid: pid, timings: &timings)
+    }
+
+    /// The question about the next document that lacks one value, after what
+    /// there is to say; nil when there is none.
+    private func nextGap(after note: String = "") -> String? {
+        withLock {
+            guard !gaps.isEmpty else { return nil }
+            let gap = gaps.removeFirst(), question = (note.isEmpty ? "" : note + "\n") + gap.question
+            askedGap = (gap, question)
+            return question
+        }
+    }
+
+    /// A document the site refused: it is the person's, and the others go on if
+    /// they say so.
+    private func notTaken(_ why: String, _ run: RelayRun, mark: String? = nil) -> PlannedAction {
+        func marks(_ parts: some Sequence<Relay.Part>) -> [String] {
+            parts.reduce(into: []) { if case .redo(let step) = $1, let mark = step.mark, $0.last != mark { $0.append(mark) } }
+        }
+        if let mark, let id = withLock({ lastShown?.shown.id }) { shownStore?.undid(mark, id) }
+        let this = mark ?? withLock { underWay?.mark }, all = marks(run.relay.parts), place = this.flatMap(all.firstIndex) ?? 0, after = all.count - place - 1
+        withLock {
+            if let this { refused.insert(this) }
+            (doneNote, doneNoteStays, doneAsks, underWay) = (nil, false, false, nil)
+        }
+        let shown = withLock { lastShown?.shown }, count = shown?.counted(place) ?? "\(place)"
+        let text = (place == 0 ? "" : Tongue.say("C’est fait pour \(count). ", "Done for \(count). ")) + why + Tongue.say(" Je te le laisse.", " I’m leaving it to you.")
+        guard after > 0 else { return nextGap(after: text).map { .ask(question: $0) } ?? .answer(text: text) }
+        let question = text + "\n" + (shown?.goOn(after) ?? "")
+        withLock { offeredShown = question }
+        return .ask(question: question)
+    }
+
+    private static func notThrough(_ paper: String, _ line: String) -> String {
+        Tongue.say("« \(paper) » n’est sans doute pas passé. Le site dit : « \(line) »", "“\(paper)” probably did not go through. The site says: “\(line)”")
+    }
+
+    /// The steps for this document are all done: it is not to be entered again.
+    private func finishedUnderWay() {
+        guard let one = withLock({ () -> (shown: String, mark: String, request: ObjectIdentifier?)? in defer { underWay = nil }; return underWay }) else { return }
+        shownStore?.did(one.mark, one.shown)
+    }
+
+    /// The document it is at, for a task that is done for several.
+    private static func turned(_ turn: String) -> [Step] {
+        [Step(title: "Understand", status: .completed), Step(title: "Find target", status: .completed), Step(title: turn, status: .current)]
+    }
+
+    /// "Fais ce test": how to play is in the rules on the page. See Game.swift.
+    private func game(_ task: String, app: FrontAppInfo?, pid: pid_t?, timings: Timings) async -> Decision? {
+        guard treeFileOverride == nil, screenProbeOverride == nil, Game.isAsked(task), isWebBrowser(app?.bundleId), let pid,
+            let page = LongPage.text(pid: pid), let model = await readyModel() as? any ChoosingModel else { return nil }
+        send(.statusText(Tongue.say("Je lis les règles…", "Reading the rules…")))
+        guard let read = (try? modelWork.withLock { try Game.read(task, title: app?.title, page: page, model: model) }) ?? nil else { return nil }
+        let hue = read.game == .colour ? Game.awaited(task, page: page) : nil
+        return Decision(task: task, stage: .model, p: read.p, timings: timings, note: "game: \(read.game.rawValue)", actions: [.openURL(url: MacControl.play(read.game, hue).address, browser: nil)])
+    }
+
+    /// "Il finit quand, mon contrat de travail ?", in front of the folder it is
+    /// in. Nil when no paper there says it.
+    private func fromFolder(_ question: String, files: [URL], model: any ChoosingModel, timings: Timings) async -> Decision? {
+        guard files.count <= 200 else { return nil }
+        send(.statusText("Je lis \(files.count) document\(files.count > 1 ? "s" : "")…"))
+        let papers = await Task.detached { Paper.read(files, most: Paper.wholeText) }.value
+        guard let likely = papers.count == 1 ? [0] : try? modelWork.withLock({ try PaperSearch.likely(question, in: papers, model: model) }) else { return nil }
+        for index in likely {
+            if Task.isCancelled { return nil }
+            // "Elle date de quand, ma vidange": what a bill is dated is what is
+            // meant, and the code reads that better than a model.
+            let day = Pile.dated(papers[index].text).map { (Tongue.current == .english ? "Date of this document: " : "Date de ce document : ") + $0 + "\n" } ?? ""
+            let part = day + LongPage.passages(Planted.without(papers[index].text).text, for: question)
+            guard let p = try? modelWork.withLock({ try model.holdsAnswer(part, to: question) }), p >= (likely.count == 1 ? 0.3 : 0.5),
+                let said = try? modelWork.withLock({ try model.answer(question, from: part, progress: nil) }).text, !Eyes.missedIt(said) else { continue }
+            withLock { lastPaper = (papers[index].url, uptimeMs()) }
+            return Decision(task: question, stage: .model, p: p, timings: timings, note: "tool: read", actions: [.answer(text: said + Tongue.say("\n(D’après « \(papers[index].url.lastPathComponent) ».)", "\n(From “\(papers[index].url.lastPathComponent)”.)"))])
+        }
+        return nil
+    }
+
+    /// The same thing looked up in each of a few papers, then answered.
+    private func fromEach(_ question: String, files: [URL], model: any ChoosingModel, timings: Timings) async -> Decision? {
+        guard (2...8).contains(files.count) else { return nil }
+        send(.statusText("Je compare \(files.count) documents…"))
+        let texts = await Task.detached { Paper.read(files, most: Paper.wholeText) }.value.map { Planted.without($0.text).text }.filter { $0.count > 40 }
+        guard texts.count > 1, let said = (try? modelWork.withLock {
+            try OneByOne.answer(question, texts.map { (try model.issuer(of: $0) ?? OneByOne.named($0, titles: []), $0) }, model: model) ?? OpenTabs.answer(question, pages: texts, front: nil, model: model)
+        }) ?? nil else { return nil }
+        return Decision(task: question, stage: .model, p: 1, timings: timings, note: "tool: each paper", actions: [.answer(text: said)])
+    }
+
+    /// The form in front, filled from their papers.
+    private func filled(_ task: String, words: String, elements: [Element], app: FrontAppInfo?, pid: pid_t?, timings: Timings) async -> Decision {
+        let made = await formFromPaper(words, elements: elements, app: app)
+        var decision = Decision(task: task, stage: .rule, p: 1, timings: timings, note: "a file of the Mac", actions: [.decline(reason: made.problem ?? Tongue.say("Je ne vois pas de champ vide à remplir ici.", "I see no empty field to fill in here."))])
+        if let fieldTask = made.task, let step = await firstFieldStep(fieldTask, elements: elements, app: app, pid: pid), let action = Self.action(step) {
+            decision = Decision(task: task, stage: .rule, p: 1, timings: timings, note: "form: from a file", actions: [action.0])
+            decision.element = action.0.targetElement
+            action.0.targetElement.map { decision.follow($0) }
+            (decision.fieldTask, decision.isFirstPart) = (fieldTask, true)
+        }
+        return decision
+    }
+
+    /// "Retrouve mon CV", "joins ma facture d'eau à ce mail": a file of the
+    /// Mac, found through the index of macOS. Nil when none is sure enough
+    /// and the request may be about what is in front.
+    private func anywhere(_ task: String, noVision: Bool, app: FrontAppInfo?, timings: Timings) async -> Decision? {
+        guard let wish = PaperTask.anywhere(task), !noVision, treeFileOverride == nil, screenProbeOverride == nil else { return nil }
+        // The folder in front first, as far as names go.
+        if app?.bundleId == "com.apple.finder", let here = await DeskControls.papersInFront(), !here.files.isEmpty, !FileNames.matching(wish.words, in: here.files.map(\.lastPathComponent)).isEmpty { return nil }
+        guard let model = await readyModel() as? any ChoosingModel else { return nil }
+        send(.statusText(Tongue.say("Je cherche dans tes fichiers…", "Looking through your files…")))
+        let scope = finderScope
+        let words = wish.words
+        nonisolated(unsafe) let mind = model
+        let found = await Task.detached { [self] in
+            FileFinder.look(for: words, in: scope, model: mind, asks: { work in try? modelWork.withLock { try work() } }, progress: { self.send(.statusText($0)) })
+        }.value
+        func decided(_ actions: [PlannedAction]) -> Decision { Decision(task: task, stage: .rule, p: found.p, timings: timings, note: "a file of the Mac", actions: actions) }
+        guard let url = found.url else {
+            guard let maybe = found.others.first else { return decided([.decline(reason: Tongue.say("Je ne trouve pas « \(wish.words) » dans tes fichiers.", "I can’t find “\(wish.words)” in your files."))]) }
+            let names = found.others.prefix(3).map { Tongue.say("« \($0.lastPathComponent) »", "“\($0.lastPathComponent)”") }.joined(separator: ", ")
+            await MainActor.run { (DeskControls.foundFile, DeskControls.foundNote) = (maybe, Tongue.say("Je n’en suis pas sûr. Le plus proche : \(names).", "I’m not sure. The closest: \(names).")) }
+            return decided([.openURL(url: MacControl.reveal(maybe.lastPathComponent).address, browser: nil)])
+        }
+        let name = url.lastPathComponent, folder = url.deletingLastPathComponent().lastPathComponent
+        await MainActor.run { (DeskControls.foundFile, DeskControls.foundSays, DeskControls.foundNote) = (url, found.says, Tongue.say("C’est « \(name) », dans « \(folder) ».", "It’s “\(name)”, in “\(folder)”.") + (found.says.map { Tongue.say(" Il commence par : « \($0) ».", " It starts with: “\($0)”.") } ?? "")) }
+        switch wish {
+        case .show: return decided([.openURL(url: MacControl.reveal(name).address, browser: nil)])
+        case .open: return decided([.openURL(url: url.absoluteString, browser: nil)])
+        case .attach: return decided([.openURL(url: MacControl.attach(name).address, browser: nil)])
+        }
+    }
+
+    /// What a file of theirs says to a question; the file is named with it.
+    private func fromPaper(_ asked: (question: String, words: String), progress: ReplyProgress?) async -> PlannedAction? {
+        guard let model = await readyModel() as? any ChoosingModel else { return nil }
+        send(.statusText(Tongue.say("Je cherche dans tes fichiers…", "Looking through your files…")))
+        let scope = finderScope
+        nonisolated(unsafe) let mind = model
+        return await Task.detached { [self] () -> PlannedAction in
+            let found = FileFinder.look(for: asked.words, in: scope, model: mind, asks: { work in try? modelWork.withLock { try work() } }, progress: { self.send(.statusText($0)) })
+            guard let url = found.url else {
+                let near = found.others.first.map { Tongue.say(" Le plus proche est « \($0.lastPathComponent) ».", " The closest is “\($0.lastPathComponent)”.") } ?? ""
+                return .decline(reason: Tongue.say("Je ne trouve pas « \(asked.words) » dans tes fichiers.", "I can’t find “\(asked.words)” in your files.") + near)
+            }
+            let name = url.lastPathComponent
+            send(.statusText(Tongue.say("Je lis « \(name) »…", "Reading “\(name)”…")))
+            let text = Planted.without(Paper.read(url, most: 200_000).text).text
+            guard !text.isEmpty else { return .decline(reason: Tongue.say("Je n’arrive pas à lire « \(name) ».", "I can’t read “\(name)”.")) }
+            if asked.question.isEmpty {
+                guard let said = try? modelWork.withLock({ try mind.summarize(text) }) else { return .decline(reason: Tongue.say("Je n’arrive pas à résumer « \(name) ».", "I can’t sum up “\(name)”.")) }
+                return .answer(text: said + Tongue.say("\n(D’après « \(name) ».)", "\n(From “\(name)”.)"))
+            }
+            let part = LongPage.passages(text, for: asked.question)
+            guard let p = try? modelWork.withLock({ try mind.holdsAnswer(part, to: asked.question) }), p >= 0.4,
+                let said = try? modelWork.withLock({ try mind.answer(asked.question, from: part, progress: nil) }).text, !Eyes.missedIt(said)
+            else { return .decline(reason: Tongue.say("« \(name) » ne le dit pas.", "“\(name)” doesn’t say.")) }
+            return .answer(text: said + Tongue.say("\n(D’après « \(name) ».)", "\n(From “\(name)”.)"))
+        }.value
+    }
+
+    /// The fields of the form in front, with what a file of theirs says.
+    private func formFromPaper(_ words: String, elements: [Element], app: FrontAppInfo?) async -> (task: FieldTask?, problem: String?) {
+        guard treeFileOverride == nil, screenProbeOverride == nil, let model = await readyModel() as? any ChoosingModel else { return (nil, Tongue.say("Le modèle n’est pas prêt.", "The model is not ready.")) }
+        guard !keepsSecrets(name: app?.name, bundleId: app?.bundleId) else { return (nil, Tongue.say("Je n’écris pas dans cette app.", "I don’t type in this app.")) }
+        send(.statusText(Tongue.say("Je cherche dans tes fichiers…", "Looking through your files…")))
+        let scope = finderScope
+        nonisolated(unsafe) let mind = model
+        if PaperForm.isAll(words) {
+            return await Task.detached { [self] () -> (FieldTask?, String?) in
+                let task = PaperForm.task(elements, in: scope, model: mind, asks: { work in try? modelWork.withLock { try work() } }, progress: { self.send(.statusText($0)) })
+                return (task, task == nil ? Tongue.say("Je ne trouve pas dans tes fichiers de quoi remplir cette page.", "I find nothing in your files to fill in this page with.") : nil)
+            }.value
+        }
+        return await Task.detached { [self] () -> (FieldTask?, String?) in
+            let found = FileFinder.look(for: words, in: scope, model: mind, asks: { work in try? modelWork.withLock { try work() } }, progress: { self.send(.statusText($0)) })
+            guard let url = found.url else {
+                // Named by the person, it is the one: nothing is written from a guess.
+                let near = found.others.first.map { Tongue.say(" Le plus proche est « \($0.lastPathComponent) » : si c’est lui, dis « remplis ce formulaire avec le fichier \($0.deletingPathExtension().lastPathComponent) ».", " The closest is “\($0.lastPathComponent)”: if that’s the one, say “fill in this form with the file \($0.deletingPathExtension().lastPathComponent)”.") }
+                return (nil, Tongue.say("Je ne trouve pas « \(words) » dans tes fichiers.", "I can’t find “\(words)” in your files.") + (near ?? ""))
+            }
+            send(.statusText(Tongue.say("Je lis « \(url.lastPathComponent) »…", "Reading “\(url.lastPathComponent)”…")))
+            let paper = Paper.read(url, most: Paper.wholeText)
+            guard let task = try? modelWork.withLock({ try PaperForm.task(elements, from: paper, model: mind) }) else { return (nil, Tongue.say("« \(url.lastPathComponent) » ne dit rien pour les champs de cette page.", "“\(url.lastPathComponent)” says nothing for the fields of this page.")) }
+            return (task, nil)
+        }.value
+    }
+
+    /// Where the person's files are; a try keeps to one folder.
+    private var finderScope: [URL] {
+        ProcessInfo.processInfo.environment["SURVOLE_FILES"].map { [URL(fileURLWithPath: $0)] } ?? [FileManager.default.homeDirectoryForCurrentUser]
+    }
+
+    // MARK: Through several apps
+
+    /// "Copie le texte de cette photo", "mets ce tableau dans Numbers".
+    private func pictureText(_ task: String, app: FrontAppInfo?, pid: pid_t?, timings: Timings) async -> Decision? {
+        guard let wish = PictureText.Wish.read(task, pictured: Eyes.isPicture(window: app?.title)), let pid, pid > 0, treeFileOverride == nil, screenProbeOverride == nil else { return nil }
+        func said(_ action: PlannedAction) -> Decision { Decision(task: task, stage: .rule, p: 1, timings: timings, note: "words of a picture", actions: [action]) }
+        guard !keepsSecrets(name: app?.name, bundleId: app?.bundleId) else { return said(.decline(reason: "Je ne lis pas cette app.")) }
+        // On a web page the browser knows the cells: nothing to read off a picture.
+        if case .table(let place) = wish, isWebBrowser(app?.bundleId) {
+            send(.statusText(Tongue.say("Je lis le tableau…", "Reading the table…")))
+            let tables = await Task.detached { WebTables.read(pid: pid) }.value
+            // None in view: the one the page is made of, when it is clear which.
+            let largest = tables.max { $0.table.rows.count < $1.table.rows.count }.flatMap { most in most.table.rows.count >= 5 && tables.filter { $0.table.rows.count * 2 > most.table.rows.count }.count == 1 ? most : nil }
+            if let found = tables.first(where: { $0.shown > 10_000 }) ?? (tables.count == 1 ? tables.first : largest) { return handOver(found.table, to: place, said: said) }
+        }
+        send(.statusText(Tongue.say("Je lis l’image…", "Reading the picture…")))
+        let model = await readyModel() as? any ChoosingModel
+        guard let picture = try? await Task.detached(operation: { try PictureText.picture(ofWindowOf: pid) }).value,
+            let read = try? await PictureText.read(picture, look: { [self] cell in try? modelWork.withLock { try model?.look(PictureText.cellQuestion, at: cell, progress: nil).text } })
+        else { return said(.decline(reason: Tongue.say("Je n’ai pas réussi à regarder cette fenêtre.", "I couldn’t look at this window."))) }
+        switch wish {
+        case .text:
+            guard !read.text.isEmpty else { return said(.decline(reason: Tongue.say("Je ne vois pas de texte ici.", "I see no text here."))) }
+            let lines = read.text.split(separator: "\n")
+            let shown = lines.prefix(12).joined(separator: "\n") + (lines.count > 12 ? "\n…" : "")
+            var decision = said(.answer(text: Tongue.say("Copié, \(lines.count) ligne\(lines.count > 1 ? "s" : "") :\n\(shown)", "Copied, \(lines.count) line\(lines.count > 1 ? "s" : ""):\n\(shown)")))
+            decision.copies = read.text
+            return decision
+        case .table(let place):
+            guard let table = read.tables.max(by: { $0.rows.count * ($0.rows.first?.count ?? 0) < $1.rows.count * ($1.rows.first?.count ?? 0) }) else { return said(.decline(reason: Tongue.say("Je ne vois pas de tableau ici.", "I see no table here."))) }
+            return handOver(table, to: place, said: said)
+        }
+    }
+
+    /// "Cherche le prix de chaque jeu sur Vinted", with a table open in Numbers.
+    /// See Lookup.swift.
+    private func lookup(_ task: String, app: FrontAppInfo?, timings: Timings) async -> Decision? {
+        guard treeFileOverride == nil, screenProbeOverride == nil, let wish = Lookup.read(task) else { return nil }
+        func said(_ action: PlannedAction) -> Decision { Decision(task: task, stage: .rule, p: 1, timings: timings, note: "looked up line by line", actions: [action]) }
+        guard wish.site.isShop || !wish.wanted.isEmpty else { return said(.decline(reason: Tongue.say("Dis-moi ce que je dois relever : « complète ce tableau avec le réalisateur et la durée, sur Wikipédia ».", "Tell me what to look for: “fill in this table with the director and the running time from Wikipedia”."))) }
+        send(.statusText(Tongue.say("Je lis ton tableau…", "Reading your table…")))
+        guard let table = await Task.detached(operation: { SheetTable.inFront() }).value, let plan = Lookup.plan(table, on: wish.site) else { return said(.decline(reason: Tongue.say("Ouvre ton tableau dans Numbers, puis redis-le.", "Open your table in Numbers, then say it again."))) }
+        guard plan.lines.count <= 60 else { return said(.decline(reason: Tongue.say("Ton tableau a \(plan.lines.count) lignes : c’est trop d’un coup. J’en cherche 60 au plus.", "Your table has \(plan.lines.count) rows: too many at once. I look up 60 at most."))) }
+        guard let start = wish.site.address(of: plan.lines[0].search), let url = URL(string: start), let place = NSWorkspace.shared.urlForApplication(toOpen: url), let bundleId = Bundle(url: place)?.bundleIdentifier else { return nil }
+        // The browser is used as in any other request: with the yes it was given.
+        guard !liveSettings.isBlocked(bundleId: bundleId, name: Self.shownName(bundleId: bundleId, otherwise: "")) else { return said(.decline(reason: Self.blockedMessage(Self.shownName(bundleId: bundleId, otherwise: "")))) }
+        guard actingPolicy.actsEverywhere || liveSettings.allowedApps[bundleId] != nil else { return said(.openURL(url: start, browser: nil)) }
+        let mind = wish.site.isShop ? nil : await readyModel() as? any ChoosingModel
+        guard wish.site.isShop || mind != nil else { return nil }
+        nonisolated(unsafe) let model = mind
+        let answers = await Task.detached { [self] () -> [Lookup.Answer]? in
+            var answers: [Lookup.Answer] = [], pid: pid_t?
+            for (index, line) in plan.lines.enumerated() {
+                if Task.isCancelled { return nil }
+                send(.statusText(Tongue.say("\(index + 1) sur \(plan.lines.count) : \(line.name)", "\(index + 1) of \(plan.lines.count): \(line.name)")))
+                guard let address = wish.site.address(of: line.search) else { answers.append(Lookup.Answer()); continue }
+                guard let browser = await arrive(at: address, bundleId: bundleId, pid: pid, whole: !wish.site.isShop) else { answers.append(Lookup.Answer(address: address)); continue }
+                pid = browser
+                if wish.site.isShop {
+                    let offers = BrowserTab.offers(pid: browser)
+                    answers.append(Lookup.Answer(figures: Lookup.figures(line, in: offers), address: address, read: offers.count))
+                } else if let model {
+                    answers.append(await article(line, wish: wish, plan: plan, pid: browser, bundleId: bundleId, model: model))
+                }
+            }
+            return answers
+        }.value
+        guard let answers, answers.count == plan.lines.count else { return nil }
+        let told = Lookup.told(wish, plan, answers)
+        var decision = handOver(Lookup.table(wish, plan, answers), to: wish.app, said: said)
+        withLock { if let note = tableNote { tableNote = (note.0, told, true) } }
+        decision.note = "looked up line by line"
+        return decision
+    }
+
+    /// Nil when the page did not come. The first one opens as a link does, the
+    /// others where it was.
+    private func arrive(at address: String, bundleId: String, pid: pid_t?, whole: Bool = true) async -> pid_t? {
+        if let pid {
+            let now = BrowserTab.address(pid: pid), before = now == address ? nil : now
+            if BrowserTab.go(to: address, pid: pid) { return BrowserTab.settled(pid: pid, not: before, whole: whole) ? pid : nil }
+        }
+        guard let url = URL(string: address) else { return nil }
+        func running() -> pid_t? { NSRunningApplication.runningApplications(withBundleIdentifier: bundleId).first?.processIdentifier }
+        let before = running().flatMap { BrowserTab.address(pid: $0) }
+        guard NSWorkspace.shared.open(url) else { return nil }
+        for _ in 0..<40 {
+            try? await Task.sleep(for: .milliseconds(150))
+            if let pid = running(), NSWorkspace.shared.frontmostApplication?.processIdentifier == pid { return BrowserTab.settled(pid: pid, not: before, whole: whole) ? pid : nil }
+        }
+        return nil
+    }
+
+    /// What an article says of a line; the right one when a name is that of several things.
+    private func article(_ line: Lookup.Line, wish: Lookup.Wish, plan: Lookup.Plan, pid: pid_t, bundleId: String, model: any ChoosingModel) async -> Lookup.Answer {
+        nonisolated(unsafe) let model = model
+        func read(_ kind: String? = nil) -> [String]? {
+            // Its text comes a moment after the page does.
+            var text: String?
+            for _ in 0..<10 {
+                let now = LongPage.raw(pid: pid)
+                if let now, now.count > 300, now.count == text?.count { break }
+                text = now
+                usleep(120_000)
+            }
+            guard let page = text, page.count > 300, case let clean = LongPage.tidied(page), !Lookup.isList(clean), Lookup.saysKind(kind, address: BrowserTab.address(pid: pid)) || Lookup.isAbout(kind, Lookup.facts(clean)) else { return nil }
+            return try? modelWork.withLock { try Lookup.found(wish.wanted, for: line, page: page, model: model) }
+        }
+        if let facts = read(plan.kind), facts.contains(where: { !$0.isEmpty }) { return Lookup.Answer(facts: facts, address: BrowserTab.address(pid: pid), read: 1) }
+        if let other = Lookup.namesake(line.name, plan.kind).flatMap(wish.site.address(of:)), await arrive(at: other, bundleId: bundleId, pid: pid) != nil,
+            let facts = read(plan.kind), facts.contains(where: { !$0.isEmpty }) { return Lookup.Answer(facts: facts, address: BrowserTab.address(pid: pid), read: 1) }
+        if let search = wish.site.address(of: line.query + (plan.kind.map { " " + $0 } ?? "")), await arrive(at: search, bundleId: bundleId, pid: pid) != nil {
+            if Lookup.isNamed(line.name, address: BrowserTab.address(pid: pid)), let facts = read(plan.kind), facts.contains(where: { !$0.isEmpty }) { return Lookup.Answer(facts: facts, address: BrowserTab.address(pid: pid), read: 1) }
+            if let first = BrowserTab.firstResult(pid: pid), await arrive(at: first, bundleId: bundleId, pid: pid) != nil, Lookup.isNamed(line.name, address: BrowserTab.address(pid: pid)), let facts = read(plan.kind) { return Lookup.Answer(facts: facts, address: BrowserTab.address(pid: pid), read: 1) }
+        }
+        return Lookup.Answer(address: BrowserTab.address(pid: pid), read: 1)
+    }
+
+    /// "Fais un tableau de ces annonces", "quel est le moins cher ?", in front of
+    /// a page that lists them. See Offers.swift.
+    private func offers(_ task: String, app: FrontAppInfo?, pid: pid_t?, timings: Timings) async -> Decision? {
+        guard treeFileOverride == nil, screenProbeOverride == nil, isWebBrowser(app?.bundleId), let pid else { return nil }
+        func said(_ action: PlannedAction) -> Decision { Decision(task: task, stage: .rule, p: 1, timings: timings, note: "what the page lists", actions: [action]) }
+        // "Ouvre-le": the one that was just told.
+        if Offers.opens(task), let last = withLock({ lastOffer.flatMap { uptimeMs() - $0.at < 300_000 ? $0.address : nil } }) { return said(.openURL(url: last, browser: nil)) }
+        guard let wish = Offers.read(task) else { return nil }
+        send(.statusText(Tongue.say("Je lis la page…", "Reading the page…")))
+        let found = await Task.detached { Offers.read(pid: pid) }.value
+        guard found.count >= Offers.fewest else { return nil }
+        guard case .table(let things, let columns, let place, let order) = wish else {
+            guard let told = Offers.told(wish, of: found) else { return nil }
+            withLock { lastOffer = told.first.address.map { ($0, uptimeMs()) } }
+            return said(.answer(text: told.text))
+        }
+        let made = Offers.table(of: found, things: things, columns: columns, order: order)
+        // Nothing of what was asked: the page is read another way.
+        guard columns == nil || made.missing.count < (columns?.count ?? 0) else { return nil }
+        let count = made.table.rows.count - 1
+        let missing = made.missing.isEmpty ? "" : Tongue.say(" Je n’ai pas trouvé « \(made.missing.joined(separator: " », « ").lowercased()) ».", " I didn’t find “\(made.missing.joined(separator: "”, “").lowercased())”.")
+        var decision = handOver(made.table, to: place, said: said, note: Tongue.say("\(count) lignes, tirées de la page, dans", "\(count) rows from the page, in"))
+        withLock { if let note = tableNote { tableNote = (note.0, note.1 + missing, false) } }
+        decision.note = "what the page lists"
+        return decision
+    }
+
+    /// On the clipboard, and open in Numbers or Excel when it goes there.
+    private func handOver(_ table: PictureText.Table, to place: String?, said: (PlannedAction) -> Decision, isPart: Bool = false, note: String? = nil) -> Decision {
+        let size = Tongue.say("\(table.rows.count) lignes sur \(table.rows.map(\.count).max() ?? 0) colonnes", "\(table.rows.count) rows by \(table.rows.map(\.count).max() ?? 0) columns")
+        var doubt = table.unread == 0 ? "" : table.unread == 1 ? Tongue.say(" Je n’étais pas sûr d’une case, je l’ai laissée vide.", " I wasn’t sure of one cell and left it empty.") : Tongue.say(" Je n’étais pas sûr de \(table.unread) cases, je les ai laissées vides.", " I wasn’t sure of \(table.unread) cells and left them empty.")
+        if isPart { doubt += Tongue.say(" La page est longue : je n’en ai pris que le début.", " The page is long: I only took the beginning.") }
+        guard let place, let app = AppIndex.shared.resolve(place).singleApp ?? AppIndex.shared.resolve("Numbers").singleApp else {
+            var decision = said(.answer(text: Tongue.say("Tableau copié : \(size). Colle-le où tu veux.\(doubt)", "Table copied: \(size). Paste it wherever you like.\(doubt)")))
+            decision.copies = table.tabbed
+            return decision
+        }
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Nacre", isDirectory: true), file = folder.appendingPathComponent(Tongue.say("Tableau.csv", "Table.csv"))
+        guard (try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)) != nil, (try? Data(("\u{FEFF}" + table.commas).utf8).write(to: file)) != nil else { return said(.decline(reason: Tongue.say("Je n’ai pas réussi à préparer le tableau.", "I couldn’t make the table."))) }
+        var decision = said(.openURL(url: file.absoluteString, browser: app))
+        // Should the app not open, it is on the clipboard all the same.
+        decision.copies = table.tabbed
+        withLock { tableNote = (file.absoluteString, note.map { "\($0) \(app.name).\(doubt)" } ?? Tongue.say("Tableau dans \(app.name) : \(size).\(doubt)", "Table in \(app.name): \(size).\(doubt)"), false) }
+        return decision
+    }
+
+    /// "Fais un tableau de ces lampes avec leur prix".
+    private func pageTable(_ task: String, elements: [Element], app: FrontAppInfo?, pid: pid_t?, timings: Timings) async -> Decision? {
+        guard let place = PageTable.read(task), let model = await readyModel() as? any ChoosingModel else { return nil }
+        func said(_ action: PlannedAction) -> Decision { Decision(task: task, stage: .rule, p: 1, timings: timings, note: "a table of the page", actions: [action]) }
+        guard !keepsSecrets(name: app?.name, bundleId: app?.bundleId) else { return said(.decline(reason: "Je ne lis pas cette app.")) }
+        send(.statusText(Tongue.say("Je prépare le tableau…", "Making the table…")))
+        // The page may have that very table: then every line of it, letter for letter.
+        if isWebBrowser(app?.bundleId), let pid, let columns = PageTable.columns(task), let table = await Task.detached(operation: { WebTables.columns(columns, of: WebTables.read(pid: pid)) }).value {
+            return handOver(table, to: place, said: said)
+        }
+        let page = relayPage(elements: elements, app: app, pid: pid)
+        guard page.count >= 20, let table = (try? modelWork.withLock { try model.table(task, from: page) }) ?? nil, table.rows.count >= 2 else { return said(.decline(reason: Tongue.say("Je ne vois pas ici de quoi faire ce tableau.", "I see nothing here to make that table from."))) }
+        if let missing = table.rows[0].indices.dropFirst().first(where: { column in table.rows.dropFirst().allSatisfy { $0[column].isEmpty } }) {
+            return said(.decline(reason: Tongue.say("Je ne trouve pas « \(table.rows[0][missing].lowercased()) » sur cette page.", "I can’t find “\(table.rows[0][missing].lowercased())” on this page.")))
+        }
+        return handOver(table, to: place, said: said, isPart: table.rows.count > 60 || page.count > 9_000)
+    }
+
+    private func isQuestion(_ decision: Decision) -> Bool {
+        switch decision.actions.first {
+        case .ask?, .decline?, nil: true
+        default: false
+        }
+    }
+
+    /// The text of the window in front; empty where secrets are kept.
+    private func relayPage(elements: [Element], app: FrontAppInfo?, pid: pid_t?) -> String {
+        if let page = pageTextOverride { return page }
+        guard let pid, pid > 0, treeFileOverride == nil, screenProbeOverride == nil, !keepsSecrets(name: app?.name, bundleId: app?.bundleId) else { return "" }
+        if isWebBrowser(app?.bundleId), let whole = LongPage.text(pid: pid), whole.count > 8_000 { return String(Planted.without(whole).text.prefix(20_000)) }
+        let text = isWebBrowser(app?.bundleId) ? Planted.without(relayText(pid: pid, elements: elements)).text : relayText(pid: pid, elements: elements)
+        // A picture says nothing to accessibility: its words are read off it.
+        guard Eyes.isPicture(window: app?.title) || text.count < 40, let picture = try? PictureText.picture(ofWindowOf: pid) else { return text }
+        let seen = PictureText.lines(of: picture)
+        return seen.isEmpty ? text : seen
+    }
+
+    private func modelRelay(_ task: String, elements: [Element], app: FrontAppInfo?, pid: pid_t?, freely: Bool = false) async -> Relay? {
+        guard freely || Relay.mayTake(task), let model = await readyModel() as? any ChoosingModel else { return nil }
+        return try? modelWork.withLock { try model.relay(task, freely: freely) { relayPage(elements: elements, app: app, pid: pid) } }
+    }
+
+    /// The next step of a relay on this screen: what a part takes is found
+    /// here, and the part after it is planned with that.
+    private func relayDecision(
+        _ start: RelayRun, elements: [Element], app: FrontAppInfo?, pid: pid_t?, timings: inout Timings
+    ) async -> Decision? {
+        var run = start
+        let orders = standingOrders?.orders ?? StandingOrders()
+        func decided(_ actions: [PlannedAction], asks: Bool = false) -> Decision {
+            let actions = actions.map { orders.adapted($0, request: run.goal) }
+            var decision = Decision(task: run.goal, stage: .rule, p: 1, timings: timings, note: "part \(run.index) of \(run.relay.parts.count)", actions: actions)
+            decision.element = actions.first?.targetElement
+            decision.needsConfirmation = asks
+            decision.isFirstPart = true
+            decision.relay = run
+            return decision
+        }
+        func planned(_ text: String) async -> Decision? {
+            run.goal = text
+            guard var decision = try? await decide(text, elements: elements, frontApp: app, pid: pid, timings: &timings, isPart: true) else { return nil }
+            decision.isFirstPart = true
+            decision.relay = run
+            return decision
+        }
+        // Copied on the way: it goes on the clipboard with the next step.
+        var copied: String?
+        while !run.isOver, !Task.isCancelled {
+            let part = run.relay.parts[run.index]
+            run.index += 1
+            var decision: Decision?
+            switch part {
+            case .take(let what, let said):
+                run.goal = said
+                let value: String?
+                if what == .selection {
+                    value = selectionOverride ?? pid.flatMap { screenProbeOverride == nil && treeFileOverride == nil ? selectedText(pid: $0) : nil }
+                } else {
+                    let page = relayPage(elements: elements, app: app, pid: pid)
+                    if let single = Relay.single(what, in: page) {
+                        value = single
+                    } else {
+                        guard let model = await readyModel() as? any ChoosingModel else { return nil }
+                        if what == .summary { send(.statusText("Writing…")) }
+                        value = page.isEmpty ? nil : (try? modelWork.withLock { try model.find(what, said: said, on: page) }) ?? nil
+                    }
+                }
+                guard let value, !value.isEmpty else { return decided([.ask(question: Tongue.say("Je ne trouve pas \(what.name) à l'écran.", "I can't find \(what.name) on the screen."))]) }
+                if run.isGuess, Relay.isSaid(value, in: said) { return nil }
+                (run.what, run.value, run.title) = (what, value, app?.title)
+                if Relay.copies(said) { copied = value }
+                send(.statusText(Tongue.say("Trouvé : \(value.prefix(80))", "Found: \(value.prefix(80))")))
+                continue
+            case .step(let text):
+                // Done while the person still spoke.
+                if run.index == 1, withLock({ earlyDone.map { Relay.begins(text + " puis " + text, with: $0) } ?? false }) {
+                    withLock { earlyDone = nil }
+                    run.goal = text
+                    decision = decided([.annotate(marks: [], what: text)])
+                } else {
+                    decision = await planned(text)
+                }
+            case .redo(let step):
+                (run.goal, run.send) = (step.title, nil)
+                let elements = SiteList.named(elements)
+                if let mark = step.mark {
+                    if withLock({ underWay?.mark }) != mark { finishedUnderWay() }
+                    withLock { underWay = lastShown.map { ($0.shown.id, mark, request.map(ObjectIdentifier.init)) } }
+                }
+                if let turn = step.turn, turn != run.turn {
+                    run.turn = turn
+                    send(.stepsUpdated(Self.turned(turn)))
+                }
+                if case .holding(let paper, let fields, let values) = step.act {
+                    withLock { paperUnderWay = paper }
+                    // A page may still be writing it down.
+                    let until = Date().addingTimeInterval(2)
+                    func holds(_ element: Element) -> String? { SiteList.shows(element) ?? element.ref.flatMap { AXActions.text($0.element) } }
+                    while Shown.wrong(fields, values, screen: elements, holds: holds) != nil, Date() < until, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(60)) }
+                    let page = pid.flatMap { LongPage.text(pid: $0) }.map(Self.lines) ?? []
+                    // The site said no while this one was being filled in: it is not sent.
+                    if let late = withLock({ () -> (paper: String, mark: String, values: [String], before: Set<String>)? in defer { justTaken = nil }; return justTaken }), late.mark != step.mark,
+                        let line = Shown.refusalAnyway(in: page, before: late.before, values: late.values + values) {
+                        var decision = decided([notTaken(Self.notThrough(late.paper, line), run, mark: late.mark)])
+                        decision.note = Self.refusedNote
+                        return decision
+                    }
+                    guard case .missing(let why) = Shown.move(step, screen: elements, app: app, page: nil, holds: holds) else {
+                        // What is new after this is what the site answers.
+                        let lines = Set(page)
+                        withLock {
+                            // The first document goes through all its pages.
+                            if linesMark == nil || linesMark == step.mark { linesFirst = (linesFirst ?? []).union(lines) }
+                            (linesMark, linesBefore, lastHeld) = (linesMark ?? step.mark, lines, (fields, values))
+                        }
+                        continue
+                    }
+                    var decision = decided([notTaken(why, run)])
+                    decision.note = Self.refusedNote
+                    return decision
+                }
+                if case .taken(let paper, let fields, let values) = step.act {
+                    // The site has a moment to take it.
+                    let until = Date().addingTimeInterval(2.5)
+                    func holds(_ element: Element) -> String? { SiteList.shows(element) ?? element.ref.flatMap { AXActions.text($0.element) } }
+                    while Shown.isStillThere(fields, values, screen: elements, holds: holds), Date() < until, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(120)) }
+                    if Shown.isStillThere(fields, values, screen: elements, holds: holds) {
+                        let (first, before) = withLock { (linesFirst ?? [], linesBefore ?? []) }
+                        let said = pid.flatMap { LongPage.text(pid: $0) }.flatMap { Shown.refusal(in: Self.lines($0), before: before, first: first) }
+                        if case .missing(let why) = Shown.move(step, screen: elements, app: app, page: nil, said: said, holds: holds) {
+                            var decision = decided([notTaken(why, run)])
+                            decision.note = Self.refusedNote
+                            return decision
+                        }
+                    }
+                    // Emptied, and refused all the same. The last one has no other after
+                    // it to look again: it waits, unless the page says it is in.
+                    let (before, first) = withLock { (linesBefore ?? [], linesFirst ?? []) }, end = Date().addingTimeInterval(2)
+                    while true {
+                        let page = pid.flatMap { LongPage.text(pid: $0) }.map(Self.lines) ?? []
+                        if let line = Shown.refusalAnyway(in: page, before: before, values: values) {
+                            var decision = decided([notTaken(Self.notThrough(paper, line), run)])
+                            decision.note = Self.refusedNote
+                            return decision
+                        }
+                        guard run.isOver, !Shown.isListed(values, in: page, before: before), Date() < end, !Task.isCancelled else { break }
+                        try? await Task.sleep(for: .milliseconds(120))
+                    }
+                    if let mark = step.mark { withLock { justTaken = (paper, mark, values, before.union(first)) } }
+                    // Nothing is left to do: that is an end, not a loss for words.
+                    if run.isOver { return decided([.annotate(marks: [], what: step.title)]) }
+                    continue
+                }
+                // The site puts the last thing away before another page is opened over it.
+                if let last = withLock({ pressedOn }) {
+                    let waited = LiveClock.nowMs() - last.since
+                    if waited < 350 || waited < 2_500 && Set(elements.map(\.shownName)) == last.names { return decided([.ask(question: step.title)]) }
+                    withLock { pressedOn = nil }
+                }
+                if case .write = step.act, step.source == .cell, let each = run.relay.parts[run.index...].lazy.compactMap({ if case .redo(let next) = $0, next.mark == step.mark { next.each } else { nil } }).first {
+                    withLock { sought = (step.mark, 0, each.things(in: elements).map(\.name), nil) }
+                }
+                if let each = step.each, let wanted = step.wants, app.map({ ($0.bundleId ?? $0.name).lowercased() }) == step.app.lowercased() {
+                    let things = each.things(in: elements), names = things.map(\.name), now = LiveClock.nowMs()
+                    let (waited, before, last) = withLock { () -> (Double, [String], [String]?) in
+                        var state: (mark: String?, since: Double, before: [String], last: [String]?) = (step.mark, 0, [], nil)
+                        if let sought, sought.mark == step.mark { state = sought }
+                        if state.since == 0 { state.since = now }
+                        defer { state.last = names; sought = state }
+                        return (now - state.since, state.before, state.last)
+                    }
+                    // Still the page of the search before, or one that is coming in.
+                    if waited < 4_000, names.isEmpty || names == before || names != last { return decided([.ask(question: step.title)]) }
+                    let model = names.count > 1 ? await readyModel() as? any ChoosingModel : nil
+                    guard let index = (try? modelWork.withLock { try Shown.pick(wanted, among: names, model: model) }) ?? nil else {
+                        while run.index < run.relay.parts.count, case .redo(let next) = run.relay.parts[run.index], next.mark == step.mark { run.index += 1 }
+                        withLock {
+                            soughtNone.append(wanted)
+                            underWay = nil
+                            let count = toDo - soughtNone.count, those = soughtNone.map { Tongue.say("« \($0) »", "“\($0)”") }.joined(separator: ", ")
+                            let done = count == 0 ? "" : Tongue.say("C’est fait pour \(lastShown?.shown.counted(count) ?? "\(count)"). ", "Done for \(lastShown?.shown.counted(count) ?? "\(count)"). ")
+                            doneNote = done + Tongue.say("Pas trouvé sur ce site : \(those).", "Not found on this site: \(those).") + afterDone
+                        }
+                        if run.isOver { return decided([.annotate(marks: [], what: step.title)]) }
+                        continue
+                    }
+                    let button = things[index].element, click = PlannedAction.click(element: button, x: button.center.x, y: button.center.y)
+                    withLock { pressedOn = (Set(elements.map(\.shownName)), now) }
+                    return decided([click], asks: needsConfirmationAction(task: step.title, action: click, frontAppName: app?.name))
+                }
+                if case .attach(_, _, _, let file) = step.act { withLock { toGive = URL(fileURLWithPath: file) } }
+                let page = step.page == nil ? nil : await MainActor.run { pid.flatMap { DeskControls.placeInFront(pid: $0) }?.absoluteString }
+                switch Shown.move(step, screen: elements, app: app, page: page, holds: { $0.ref.flatMap { AXActions.text($0.element) } }) {
+                case .nothing: continue
+                case .act(let actions, let element):
+                    run.send = element.flatMap { Shown.send($0, step: step, screen: elements, parts: run.relay.parts[min(run.index, run.relay.parts.count)...]) }
+                    decision = decided(actions, asks: actions.contains { needsConfirmationAction(task: step.title, action: $0, frontAppName: app?.name) })
+                    decision?.element = element
+                case .missing where step.mayBeAbsent == true:
+                    // A window that came with the first one only.
+                    let since = withLock { () -> Double in
+                        if lostSince?.step != step { lostSince = (step, LiveClock.nowMs()) }
+                        return lostSince?.ms ?? 0
+                    }
+                    if LiveClock.nowMs() - since < 900 { return decided([.ask(question: step.title)]) }
+                    if run.isOver { return decided([.annotate(marks: [], what: step.title)]) }
+                    continue
+                case .missing(let why):
+                    guard step.mark != nil else { return decided([.ask(question: why)]) }
+                    // The next page has its time to come; then this document is the person's.
+                    let since = withLock { () -> Double in
+                        if lostSince?.step != step { lostSince = (step, LiveClock.nowMs()) }
+                        return lostSince?.ms ?? 0
+                    }
+                    guard LiveClock.nowMs() - since > 4_000 else { return decided([.ask(question: why)]) }
+                    func holds(_ element: Element) -> String? { SiteList.shows(element) ?? element.ref.flatMap { AXActions.text($0.element) } }
+                    var said = why
+                    if let (fields, values) = withLock({ lastHeld }), Shown.hasNotMoved(fields, values, screen: elements, holds: holds), let paper = withLock({ paperUnderWay }) {
+                        let (first, before) = withLock { (linesFirst ?? [], linesBefore ?? []) }
+                        let line = pid.flatMap { LongPage.text(pid: $0) }.flatMap { Shown.refusal(in: Self.lines($0), before: before, first: first) }
+                        said = Tongue.say("Le site n’a pas pris « \(paper) ».", "The site did not take “\(paper)”.") + (line.map { Tongue.say(" Il dit : « \($0) »", " It says: “\($0)”") } ?? "")
+                    }
+                    var decision = decided([notTaken(said, run)])
+                    decision.note = Self.refusedNote
+                    return decision
+                }
+            case .visit(let url, let said):
+                run.goal = said
+                decision = decided([.openURL(url: url, browser: nil)])
+            case .write(let text, let said):
+                run.goal = said
+                decision = newEntry(.notes, text, app: app, decided: { decided($0) })
+            case .event(let when, let title, let said):
+                run.goal = said
+                decision = decided(eventSteps(when, title: title) ?? [.ask(question: Tongue.say("Je ne comprends pas la date.", "I don’t understand the date."))])
+            case .use(let clause):
+                run.goal = clause
+                guard let value = run.value else { return decided([.ask(question: Tongue.say("Je n'ai rien trouvé à utiliser.", "I found nothing to use."))]) }
+                switch Relay.use(clause, run.what, value) {
+                case .url(let url): decision = decided([.openURL(url: url, browser: nil)], asks: url.hasPrefix("tel:"))
+                case .request(let text): decision = await planned(text)
+                case .ask(let question): decision = decided([.ask(question: question)])
+                case .type(let text):
+                    if isDeniedTypedText(text) { return decided([.decline(reason: "I won't type that command.")]) }
+                    decision = decided([.type(text: text, into: nil)])
+                case .copy:
+                    if !run.isOver {
+                        copied = value
+                        continue
+                    }
+                    decision = decided([.answer(text: Tongue.say("Copié : \(value)", "Copied: \(value)"))])
+                    decision?.copies = value
+                case .event(let when):
+                    decision = decided(eventSteps(when, title: run.title) ?? [.ask(question: Tongue.say("Je ne comprends pas la date « \(when) ».", "I don’t understand the date “\(when)”."))], asks: run.isGuess)
+                case .new(let tool, let text):
+                    decision = newEntry(tool, text, app: app, decided: { decided($0) })
+                }
+            }
+            // What a part answers is what the next one works with.
+            if !run.isOver, case .answer(let text)? = decision?.actions.first, decision?.copies == nil {
+                (run.what, run.value) = (.other, text)
+                continue
+            }
+            if decision?.copies == nil { decision?.copies = copied }
+            return decision
+        }
+        return nil
+    }
+
+    /// Calendar shows the event and asks where it goes.
+    private func eventSteps(_ when: String, title: String?) -> [PlannedAction]? {
+        let name = title.map { $0.components(separatedBy: " - ")[0].trimmingCharacters(in: .whitespaces) } ?? ""
+        guard let event = Relay.event(when, title: name.isEmpty ? "Rendez-vous" : name) else { return nil }
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("survole-events", isDirectory: true)
+        let file = folder.appendingPathComponent("\(UUID().uuidString).ics")
+        guard (try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)) != nil,
+            (try? event.write(to: file, atomically: true, encoding: .utf8)) != nil else { return nil }
+        return [.openURL(url: file.absoluteString, browser: nil)]
+    }
+
+    private func newEntry(_ tool: Relay.Tool, _ text: String, app: FrontAppInfo?, decided: ([PlannedAction]) -> Decision) -> Decision {
+        func wanted(_ task: AppChoice.Task) -> String? {
+            if case .app(let own)? = standingOrders?.orders.place(for: task) { own.name } else { nil }
+        }
+        let name: String = switch tool {
+        case .notes: wanted(.notes) ?? "notes"
+        case .reminders: wanted(.reminders) ?? "reminders"
+        case .app(let name): name
+        default: "notes"
+        }
+        guard let target = AppIndex.shared.resolve(name).singleApp else { return decided([.ask(question: "Je ne trouve pas \(name) sur ce Mac.")]) }
+        let isInFront = app?.bundleId?.lowercased() == target.bundleId.lowercased()
+        if case .app = tool {
+            // Where it goes in there is not known: it waits on the clipboard.
+            var decision = decided(isInFront ? [.answer(text: Tongue.say("Copié : \(text)", "Copied: \(text)"))] : [.open(app: target)])
+            decision.copies = text
+            return decision
+        }
+        let write: [PlannedAction] = [.press(KeyCombo(modifiers: ["cmd"], key: "n")), .type(text: text, into: nil)]
+        return decided(isInFront ? write : [.open(app: target)] + write)
+    }
+
+    private func applyRelay(_ decision: Decision, to active: ActiveRequest) {
+        active.withLock {
+            $0.fieldTask = decision.fieldTask
+            $0.relay = decision.relay
+            if decision.teaches { $0.teaches = true }
+        }
+        if let change = decision.orders, active.agent == nil { _ = standingOrders?.apply(change) }
+        if active.agent == nil { keep(decision) }
+        guard let text = decision.copies, active.agent == nil else { return }
+        if let copier = clipboardOverride { return copier(text) }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+    }
+
+    /// The next step of a request through several apps; nil when it is none.
+    private func planRelayStep(_ active: ActiveRequest, history: [String]) async -> LiveNextStep? {
+        guard active.agent == nil, var run = active.withLock({ $0.relay }) else { return nil }
+        // A part that fills in several fields goes on until it is through.
+        if active.withLock({ $0.fieldTask }) != nil,
+            let step = await planFieldStep(active, goal: run.goal, history: Array(history.dropFirst(run.doneBefore))) {
+            guard case .act(let decision) = step, case .answer? = decision.actions.first, !run.isOver else { return step }
+            active.withLock { $0.fieldTask = nil }
+        }
+        if run.isOver { return .complete }
+        // An address of Nacre's own, a list or a file, opens no browser.
+        if let last = active.withLock({ $0.lastAction }), case .openURL(let url, _) = last, MacControl(address: url) == nil { await followBrowser(last, active: active) }
+        run.doneBefore = history.count
+        // The app or page it needs may still be opening.
+        let deadline = LiveClock.nowMs() + min(fieldWaitMs, 5_000)
+        while !active.cancelled.isSet {
+            guard let screen = await liveScreenNow(active) else { return .blocked("I could not read the screen.") }
+            var timings = Timings()
+            let decision = await relayDecision(
+                run, elements: screen.elements, app: frontAppInfo(for: screen.target), pid: screen.target.pid, timings: &timings
+            )
+            // A site that refused has had its time.
+            if let decision, !isQuestion(decision) || decision.note == Self.refusedNote || LiveClock.nowMs() >= deadline {
+                applyRelay(decision, to: active)
+                return .act(decision)
+            }
+            if LiveClock.nowMs() >= deadline { break }
+            try? await Task.sleep(for: .milliseconds(300))
+        }
+        return .blocked("I could not plan the next step.")
+    }
+
+    /// The next step of a field task, with its text written when it is due.
+    private func fieldStep(_ task: FieldTask, done: [String], elements: [Element], app: FrontAppInfo?) async -> FieldStep? {
+        // "Utilise Apple Mail pour les mails", with another one in front.
+        if done.isEmpty, let place = standingOrders?.orders.place(for: .mail), let step = task.goingTo(place, elements: elements, app: app) { return step }
+        let usesGmail = done.isEmpty && actionLog.pastSteps?().contains { $0.target?.contains("mail.google.com") == true } == true
+        let step = task.next(done: done, elements: elements, app: app, usesGmail: usesGmail)
+        guard case .write? = step else { return step }
+        send(.statusText("Writing…"))
+        var task = task
+        if let store = standingOrders { task.orders = store.orders }
+        guard let model = await readyModel() as? any ChoosingModel, let text = try? modelWork.withLock({ try model.compose(task) })
+        else { return .ask(Tongue.say("Je n'ai pas réussi à écrire le texte. Dis-moi mot à mot ce qu'il faut mettre.", "I couldn’t write the text. Tell me word for word what to put.")) }
+        return task.next(done: done, elements: elements, app: app, written: text)
+    }
+
+    /// The first step. A page that is still loading has no button to write
+    /// with yet: it is read again rather than left to the rules, which would
+    /// open another app.
+    private func firstFieldStep(_ task: FieldTask, elements: [Element], app: FrontAppInfo?, pid: pid_t?) async -> FieldStep? {
+        var step = await fieldStep(task, done: [], elements: elements, app: app)
+        let deadline = LiveClock.nowMs() + min(fieldWaitMs, 6_000)
+        while case .wait? = step, !Task.isCancelled, LiveClock.nowMs() < deadline {
+            try? await Task.sleep(for: .milliseconds(250))
+            let now: [Element]? = if let tree = treeFileOverride { try? parseTreeFile(tree) } else { pid.flatMap { try? liveTree(frontPid: $0).elements } }
+            guard let now else { break }
+            step = await fieldStep(task, done: [], elements: now, app: app)
+        }
+        if case .wait? = step, task.kind == .mail { return .ask(Tongue.say("Je ne vois pas où écrire le message. Ouvre un nouveau message, puis redemande-moi.", "I can’t see where to write the message. Open a new message, then ask me again.")) }
+        return step
+    }
+
+    /// nil for a step that is only to wait.
+    private static func action(_ step: FieldStep) -> (PlannedAction, sends: Bool)? {
+        switch step {
+        case .click(let element): (.click(element: element, x: element.center.x, y: element.center.y), false)
+        case .type(let text, let into): (.type(text: text, into: into), false)
+        case .press(let combo): (.press(combo), false)
+        case .send(let action): (action, true)
+        case .open(let app): (.open(app: app), false)
+        case .openPage(let url): (.openURL(url: url, browser: nil), false)
+        case .done(let text): (.answer(text: text), false)
+        case .ask(let question): (.ask(question: question), false)
+        case .write, .wait: nil
+        }
+    }
+
+    /// The task's next step on the live screen. What a click opened may take
+    /// a few seconds; nil when the goal is no field task.
+    private func planFieldStep(_ active: ActiveRequest, goal: String, history: [String]) async -> LiveNextStep? {
+        guard active.agent == nil else { return nil }
+        let deadline = LiveClock.nowMs() + fieldWaitMs
+        while !active.cancelled.isSet {
+            guard let screen = await liveScreenNow(active) else { return .blocked("I could not read the screen.") }
+            let app = frontAppInfo(for: screen.target)
+            guard let task = active.withLock({ $0.fieldTask }) ?? FieldTask.read(goal, app: app, elements: screen.elements) else { return nil }
+            active.withLock { $0.fieldTask = task }
+            guard let step = await fieldStep(task, done: history, elements: screen.elements, app: app) else { return nil }
+            if let (action, sends) = Self.action(step) {
+                if case .type(let text, _) = action, isDeniedTypedText(text) { return .blocked("I won't type that command.") }
+                return .act(Decision(
+                    task: goal, stage: .rule, element: action.targetElement, p: 1, needsConfirmation: sends, actions: [action]
+                ))
+            }
+            if LiveClock.nowMs() >= deadline { break }
+            try? await Task.sleep(for: .milliseconds(200))
+        }
+        // The text is not lost with the button that opened nothing.
+        if let task = active.withLock({ $0.fieldTask }), task.kind == .reply, !active.cancelled.isSet, let model = await readyModel() as? any ChoosingModel,
+            let text = task.body ?? (try? modelWork.withLock({ try model.compose(task) })) ?? nil {
+            return .act(Decision(task: goal, stage: .rule, p: 1, actions: [.answer(text: Tongue.say("« Répondre » n’a rien ouvert ici. Voici le texte, rien n’est envoyé :\n\(text)", "“Reply” opened nothing here. This is the text, nothing is sent:\n\(text)"))]))
+        }
+        return .blocked(Tongue.say("La fenêtre pour écrire ne s'est pas ouverte.", "The window to write in did not open."))
     }
 
     /// Shows an answer while the model writes it. A token takes about 20 ms;
@@ -1798,8 +3692,14 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 return
             }
         }
+        if refusesHabit(trimmed) {
+            withLock { sealTimelineLocked(reason: "habit refused") }
+            return
+        }
         // Barge-in: "stop" ends whatever is running.
-        if RequestGate.isStop(trimmed) {
+        // With nothing to stop, "annule" is ⌘Z.
+        let undoes = ["annule", "annulez"].contains(spoken) && withLock({ request == nil && pendingAsk == nil && pendingChoice == nil })
+        if !undoes, RequestGate.isStop(trimmed) {
             cancelCurrentRequest()
             // A stop word can arrive with no request in flight (barge-in
             // before any submit): seal here or the timeline never closes.
@@ -1817,6 +3717,23 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             send(.statusText("Type passwords yourself; voice is not used for password fields."))
             withLock { sealTimelineLocked(reason: "password") }
             return
+        }
+        // A paused request does nothing any more: what is asked next takes its
+        // place, or everything said would be lost.
+        if let active = withLock({ request }), active.agent == nil, active.withLock({ $0.paused }), !RequestGate.isGoAhead(trimmed),
+            voiceSettings.holdToTalk || isCompleteRequest(trimmed) {
+            replaceRequest(trimmed)
+            return
+        }
+        // Its first part is still under way: the rest follows it.
+        if let active = withLock({ request }), active.isEarly {
+            let rest = Self.settledRequest(trimmed)
+            let waits = withLock { () -> Bool in
+                guard request?.info.id == active.info.id else { return false }
+                nextRequest = rest
+                return true
+            }
+            if waits { return }
         }
         if let active = withLock({ request }) {
             vadDebugLog("segment: request already active, dropped (active \(active.info.id.prefix(8)): \(active.info.text.prefix(30)))")
@@ -1938,6 +3855,12 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             vadDebugLog("final: filler dropped (\(stripped))")
             return
         }
+        // A yes to nothing: read as a request, "vas-y" opened the Aller menu.
+        if RequestGate.isGoAhead(joined), withLock({ request }) == nil {
+            send(.statusText(Tongue.say("Je n’ai pas de question en attente.", "I have no question waiting.")))
+            withLock { sealTimelineLocked(reason: "yes") }
+            return
+        }
         // "The Owala cup" is no whole request, but it is a whole answer.
         let answers = withLock { pendingChoice != nil } && namesChoice(stripped)
         if !answers, pointerRequest(for: stripped) == nil, RequestGate.isFragment(stripped) || SkyfallCore.endsInCorrection(stripped) {
@@ -2023,7 +3946,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
     /// starting a request; false when nothing is pending or it is not an
     /// answer. The test seam (round 10b item 1).
     func consumeAnswer(_ text: String) -> Bool {
-        guard RequestGate.isAnswer(text) else { return false }
+        guard RequestGate.isAnswer(text) || RequestGate.isGoAhead(text) && withLock({ pendingAsk.map(isProposal) == true }) else { return false }
         let confirming = withLock({ request })?.withLock { $0.pendingConfirm } ?? false
         let asked = withLock { pendingAsk != nil }
         guard confirming || asked else { return false }
@@ -2047,19 +3970,60 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
     /// clicked. Either way the user hears back.
     @discardableResult
     public func answerQuestion(yes: Bool) -> Bool {
-        let (asked, proposal, choosing) = withLock { () -> (Bool, PendingChoice?, Bool) in
-            let state = (pendingAsk != nil && request == nil, pendingProposal, pendingChoice != nil)
+        let (asked, proposal, choosing, question) = withLock { () -> (Bool, PendingChoice?, Bool, String?) in
+            let state = (pendingAsk != nil && request == nil, pendingProposal, pendingChoice != nil, pendingAsk)
             // "Yes" names none of the controls: that question stays open.
             if state.0, !(yes && state.2) { clearQuestionLocked() }
             return state
         }
         guard asked else { return false }
-        if yes, choosing {
+        let project = withLock { () -> (goal: String, project: Project)? in
+            defer { offeredProject = nil }
+            return offeredProject
+        }
+        let (routine, habit) = withLock { () -> ((routine: Routine, question: String)?, Habit?) in
+            defer { (offeredRoutine, pendingHabit) = (nil, nil) }
+            return (offeredRoutine, pendingHabit)
+        }
+        let tidy = withLock { () -> (request: String, question: String, plan: Tidy)? in
+            defer { offeredTidy = nil }
+            return offeredTidy
+        }
+        let goesOn = withLock { () -> Bool in
+            defer { offeredShown = nil }
+            return offeredShown != nil && offeredShown == question
+        }
+        let gap = withLock { () -> Shown.Gap? in askedGap?.question == question ? askedGap?.gap : nil }
+        if proposal == nil, let gap {
+            // "Oui" takes the value that was proposed; without one, it says nothing.
+            if yes, gap.guess == nil {
+                withLock { pendingAsk = question }
+                send(.statusText(Tongue.say("Dis-moi ce qu’il faut écrire.", "Tell me what to write.")))
+            } else {
+                submitRequest(yes ? gap.guess! : Tongue.say("laisse « \(gap.paper) »", "leave “\(gap.paper)”"), asWritten: true)
+            }
+        } else if yes, proposal == nil, goesOn {
+            submitRequest(Tongue.say("fais pareil pour les autres", "do the same for the others"), asWritten: true)
+        } else if yes, proposal == nil, let tidy, tidy.question == question {
+            withLock { agreedTidy = (tidy.request, tidy.plan) }
+            submitRequest(tidy.request, asWritten: true)
+        } else if yes, proposal == nil, let project, project.project.question == question {
+            withLock { agreedProject = project }
+            submitRequest(project.goal, asWritten: true)
+        } else if yes, choosing {
             send(.statusText("Say the name next to the one you mean."))
+        } else if yes, proposal == nil, let routine, routine.question == question {
+            startRoutine(routine.routine)
         } else if yes, let proposal {
+            if let habit, habit.control == proposal.label, let habits, habits.isOn, actionLog.pastSteps != nil {
+                habits.learn(habit)
+                withLock { lastHabit = (habit, uptimeMs()) }
+            }
             submit("click \(proposal.label)", previewOnly: false, asWritten: true, agent: nil, accepting: proposal)
         } else {
-            let reply = yes
+            let reply = routine != nil && routine?.question == question
+                ? Tongue.say("D’accord, pas cette fois.", "All right, not this time.")
+                : yes
                 ? "Say the whole request again, for example \u{201C}open Safari\u{201D}."
                 : "Okay, cancelled. Say the request again."
             // In place of the question, so its buttons are gone too.
@@ -2079,13 +4043,14 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
 
     /// An ask's question stays pending: the next final may be its answer,
     /// not a new request (round 10b item 1).
-    private func noteQuestion(_ question: String, element: Element?, goal: String, history: [String]) {
+    private func noteQuestion(_ question: String, element: Element?, goal: String, history: [String], habit: Habit? = nil) {
         withLock {
+            pendingHabit = habit
             questionAskedMs = uptimeMs()
             pendingAsk = question
             pendingProposal = element.flatMap { control in
-                guard question.hasPrefix("Did you mean \(control.label)?") else { return nil }
-                return PendingChoice(label: control.label, request: goal, history: history, proposed: control)
+                guard question.hasPrefix("Did you mean \(control.shownName)?") else { return nil }
+                return PendingChoice(label: control.shownName, request: goal, history: history, proposed: control)
             }
             pendingChoice = twinLabel(inQuestion: question).map {
                 PendingChoice(label: $0, request: goal, history: history)
@@ -2095,13 +4060,14 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
 
     /// Resolve the answer against the current screen before resuming the goal.
     private func decideChoice(_ choice: PendingChoice, answer: String, elements: [Element]) -> Decision {
-        let result = choice.proposed.map { confirmedControl($0, in: elements) }
+        // A command of a closed menu is not on the screen; it is looked for when it is chosen.
+        let result = choice.proposed.map { $0.menu != nil ? .chosen($0) : confirmedControl($0, in: elements) }
             ?? twinNamed(answer, label: choice.label, in: elements)
         switch result {
         case .chosen(let element):
             // "Create a note that says hello" still needs the text after
             // "yes" accepts New Note, even though it is a single phrase.
-            let goesOn = choice.proposed != nil || !choice.history.isEmpty
+            let goesOn = choice.proposed != nil && leavesTextToWrite(choice.request) || !choice.history.isEmpty
             return chosenDecision(element, request: choice.request, goesOn: goesOn)
         case .unclear(let question):
             return Decision(task: choice.request, stage: .rule, actions: [.ask(question: question)])
@@ -2167,7 +4133,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
 
     @discardableResult
     private func submit(
-        _ text: String, previewOnly: Bool, asWritten: Bool, agent: AgentTask?, accepting: PendingChoice? = nil
+        _ text: String, previewOnly: Bool, asWritten: Bool, agent: AgentTask?, isEarly: Bool = false, accepting: PendingChoice? = nil
     ) -> Bool {
         let given = agent == nil
             ? SkyfallCore.CustomWords.apply(text.trimmingCharacters(in: .whitespacesAndNewlines)) : text
@@ -2175,6 +4141,8 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         // "Open Notes, actually never mind."
         if trimmed != given, RequestGate.isStop(trimmed) { return false }
         guard !trimmed.isEmpty else { return false }
+        if !asWritten { Tongue.hear(trimmed) }
+        if !asWritten, !previewOnly, agent == nil, refusesHabit(trimmed) { return false }
         let pointer = asWritten || pointerRequest(for: trimmed) == nil ? nil : pointerNow()
         guard let (active, speculative) = withLock({ () -> (ActiveRequest, SpeculativeJob?)? in
             if request != nil { return nil }
@@ -2192,11 +4160,16 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 active.pointer = spoken ?? pointer
             }
             request = active
+            // Said of a request that did not come to its end.
+            (doneNote, doneNoteStays, doneAsks) = (nil, false, false)
             undoState = nil
             // A typed request has no mic timeline; the speech anchors stay
             // unset and the decision anchors carry the latency.
             let started = self.timeline ?? UtteranceTimeline(sampleOrigin: audioSamplesProcessed)
             self.timeline = started
+            (earlyClause, earlyOpened, earlyStep) = (nil, nil, nil)
+            active.isEarly = isEarly
+            if !isEarly, let done = earlyDone, !Relay.begins(trimmed, with: done) { earlyDone = nil }
             let candidate = speculativeJob
             let matching = active.choice != nil ? nil : candidate.flatMap {
                 $0.normalizedText == SkyfallVoice.normalizeText(trimmed) ? $0 : nil
@@ -2340,8 +4313,10 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         guard let model = await readyModel(),
             let score = try? modelWork.withLock({ try secondOpinion(context, model: model) })
         else { return "Skyfall\u{2019}s second opinion on this step is not available, so it asks you." }
-        let threshold = InstalledModel.load(from: modelsRoot)?.secondOpinionThreshold ?? SECOND_OPINION_THRESHOLD
-        return score >= threshold
+        // The note is about the downloaded Gemma: a model with a threshold of its own keeps it.
+        let usual = model.opinionThreshold
+        let noted = usual == SECOND_OPINION_THRESHOLD ? InstalledModel.load(from: modelsRoot)?.secondOpinionThreshold : nil
+        return score >= (noted ?? usual)
             ? "Skyfall is not sure this step is harmless. It may spend, send, delete or change something." : nil
     }
 
@@ -2507,6 +4482,11 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
 
         // Stage: Understand — the request was received.
         send(.stepsUpdated([Step(title: "Understand", status: .completed)]))
+        // What was opened during the sentence comes to the front first.
+        if let opening = withLock({ () -> Task<Void, Never>? in
+            defer { earlyOpening = nil }
+            return earlyOpening
+        }) { await opening.value }
 
         var target: TargetInfo
         var timings = Timings()
@@ -2595,6 +4575,10 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         // timings; carry it onto the inout copy the timeline logs.
         timings.totalMs = decision.timings.totalMs
         withLock { timeline?.noteDecisionReady(timings: timings) }
+        if SharedBuild.isTrial {
+            FileHandle.standardError.write(Data("[trial] why: \(decision.task) | \(decision.stage.rawValue) | \(decision.note ?? "no note")\n".utf8))
+            FileHandle.standardError.write(Data(String(format: "[trial] time: screen read %.0f ms, decided %.0f ms, %.0f ms since the request\n", timings.axWalkMs ?? 0, timings.totalMs, Double(DispatchTime.now().uptimeNanoseconds - requestStartedAt) / 1_000_000).utf8))
+        }
         withLock {
             timeline?.noteDecision(
                 requestText: active.info.text,
@@ -2602,6 +4586,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 plan: decision.actions.map(SkyfallCore.benchAction)
             )
         }
+        if active.choice == nil { active.withLock { $0.fullText = remember(active.info.text, decision) } }
         // Round 11: remember this decision so a short follow-up within the
         // window ("give it a star") can resolve against it.
         withLock {
@@ -2624,7 +4609,9 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         // gets to look for a first step before the person is asked.
         // "Where is Recents" that found none, or several, stays a question:
         // the planner can only act, and would click what was to be shown.
-        if canAct, !active.previewOnly, active.choice == nil, !decision.isPointed,
+        // "Je ne trouve pas de prix ici" is an answer: no button makes it better.
+        let isSettled = ["a table of the page", "words of a picture", "files by content", "a file of the Mac"].contains(decision.note)
+        if canAct, !active.previewOnly, active.choice == nil, !decision.isPointed, !isSettled,
             !asksOnlyWhere(active.info.text),
             let step = await firstPlannedStep(active, after: decision, target: target) {
             decision = step
@@ -2634,13 +4621,14 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         if canAct, !active.previewOnly, case .open? = decision.actions.first {
             decision.needsConfirmation = false
         }
+        applyRelay(decision, to: active)
         // Capture whether the cascade's first action is inherently
         // irreversible before preference confirmations are layered on: voice
         // "yes" may confirm reversible actions only.
         let cascadeIrreversible = decision.needsConfirmation
             || (decision.actions.first.map {
                 liveActionIsIrreversible(
-                    $0, task: active.goal, frontAppName: target.appName, pid: target.pid,
+                    $0, task: riskText(active, active.goal), frontAppName: target.appName, pid: target.pid,
                     forAgent: active.agent != nil
                 )
             } ?? false)
@@ -2650,17 +4638,24 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 decision.needsConfirmation = confirmAppLaunches
             case .click, .clickPoint, .press, .type, .scroll, .drag:
                 decision.needsConfirmation = confirmRoutineActions
-            case .point, .highlight, .answer, .decline, .ask:
+            case .point, .highlight, .annotate, .answer, .decline, .ask:
                 break
             }
         }
         if !confirms(active) { decision.needsConfirmation = false }
+        // Nobody is asked anything in the middle of their sentence.
+        if active.isEarly, decision.needsConfirmation || isQuestion(decision) || !canAct {
+            withLock { earlyDone = nil }
+            finish(active, .cancelled)
+            return
+        }
         // First: a question nobody gets to see must not wait for an answer.
         if checkCancelled() { return }
         if case .ask(let question)? = decision.actions.first {
             noteQuestion(
                 question, element: decision.element, goal: active.goal,
-                history: active.choice?.history ?? []
+                history: active.choice?.history ?? [],
+                habit: active.agent == nil && active.choice == nil ? decision.element.flatMap { Habit(said: active.info.text, element: $0, front: frontAppInfo(for: target)) } : nil
             )
         }
 
@@ -2680,6 +4675,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         if decision.continues {
             steps.append(Step(title: "Next step after this one runs", status: .upcoming))
         }
+        if let turn = decision.relay?.turn { steps = Self.turned(turn) }
         send(.stepsUpdated(steps))
 
         guard let first = decision.actions.first else {
@@ -2728,7 +4724,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 $0.actionCount = 0
                 $0.currentTaskText = active.goal
                 $0.continuationText = continuationRemainder(decision)
-                $0.screenFollowUp = decision.stage != .rule || decision.isFirstPart
+                $0.screenFollowUp = (decision.stage != .rule && !isWhole(decision)) || decision.isFirstPart
                 $0.performedSummaries = active.choice?.history ?? []
                 $0.lastActionSignature = nil
                 $0.lastAction = nil
@@ -2746,6 +4742,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             }
             if confirms(active), decision.needsConfirmation || cascadeIrreversible {
                 active.withLock {
+                    $0.askedInRun = nil
                     $0.pendingConfirm = true
                     $0.confirmationIrreversible = cascadeIrreversible
                     $0.hardwareProof = nil
@@ -2767,6 +4764,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             await handleLiveOutcome(outcome, active: active)
             return
         }
+        if case .answer(let text) = first { logAnswer(text, active: active, target: target) }
         // Nothing to confirm: the action is shown, never performed.
         if !isConversational(first) { send(.shownOnly) }
         send(.progress(1.0))
@@ -2881,6 +4879,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         guard canAct else { return }
         // Also between requests: the next one may come in mid-movement.
         if event.isPhysical { withLock { lastPersonInputMs = LiveClock.nowMs() } }
+        if event.isPhysical, let watch = withLock({ shownWatch }) { watch.notice(event) }
         guard let active = withLock({ request }) else { return }
         trackPhysicalCursor(event, active: active)
         if event.isPhysical, event.type == .keyDown, event.keyCode == LiveConfirmationGate.escapeKeyCode {
@@ -2889,6 +4888,12 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             if !event.isRepeat, !isFieldEscape() { globalStop() }
             return
         }
+        // They do the step they are shown: that is no takeover.
+        if active.withLock({ request in
+            guard request.lessonInput != nil else { return false }
+            if event.isPhysical, event.type != .mouseMoved { request.lessonInput?.append(event) }
+            return true
+        }) { return }
         // The tap's copy of a click its button already reported: neither a
         // takeover nor a proof for the next question.
         if event.type == .leftMouseDown, event.isHardware,
@@ -3187,10 +5192,10 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
     }
 
     private func scheduleConfirmationTimeout(_ active: ActiveRequest) {
-        let (generation, permission) = active.withLock { ($0.confirmationGeneration, $0.permissionApp != nil) }
+        let (generation, permission, isRun) = active.withLock { ($0.confirmationGeneration, $0.permissionApp != nil, $0.askedInRun != nil) }
         // Nobody expects a question from an agent: they may be elsewhere.
         let timeoutMs = active.agent != nil
-            ? agentTimeoutMs : permission ? permissionTimeoutMs : confirmationTimeoutMs
+            ? agentTimeoutMs : permission ? permissionTimeoutMs : isRun ? runTimeoutMs : confirmationTimeoutMs
         active.withLock { $0.confirmationTask?.cancel() }
         let task = Task.detached(priority: .utility) { [weak self] in
             let nanos = UInt64(max(1, timeoutMs) * 1_000_000)
@@ -3245,6 +5250,12 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         return remainder.isEmpty ? nil : remainder
     }
 
+    /// The words that can make a step risky. "Envoie …" is about the last step
+    /// of a field task, which asks for itself: filling a field sends nothing.
+    private func riskText(_ active: ActiveRequest, _ text: String) -> String {
+        active.withLock { $0.fieldTask != nil ? "" : $0.relay?.goal ?? text }
+    }
+
     private func liveActionIsIrreversible(
         _ action: PlannedAction, task: String, frontAppName: String?, pid: Int32, forAgent: Bool
     ) -> Bool {
@@ -3262,7 +5273,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             // still need a hardware confirmation.
             let first = SkyfallCore.withoutPoliteOpening(task).lowercased()
                 .split(whereSeparator: { $0.isWhitespace }).first.map(String.init)
-            return first != "close"
+            return first != "close" && SkyfallCore.needsConfirmationPress(combo: combo, frontAppName: frontAppName, task: task)
         case .press(let combo) where combo.keys == "cmd+q":
             return !SkyfallCore.requestsQuit(of: frontAppName, task: task)
         case .click, .clickPoint, .press, .type:
@@ -3281,12 +5292,17 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         for action: PlannedAction, expectedName: String, expectedPid: Int32
     ) -> AppPermissionRequest? {
         switch action {
-        case .point, .highlight, .answer, .decline, .ask:
+        case .point, .highlight, .annotate, .answer, .decline, .ask:
             return nil
         case .open(let app):
             return AppPermissionRequest(
-                bundleId: app.bundleId.isEmpty ? nil : app.bundleId, name: app.name, opens: true
+                bundleId: app.bundleId.isEmpty ? nil : app.bundleId,
+                name: Self.shownName(bundleId: app.bundleId, otherwise: app.name), opens: true
             )
+        // The person's own words about the Mac itself; what cannot be undone has its own question.
+        case .openURL(let url, _) where MacControl(address: url) != nil:
+            guard MacControl(address: url)?.isInApp == true else { return nil }
+            return permissionApp(for: .press(KeyCombo(modifiers: [], key: "escape")), expectedName: expectedName, expectedPid: expectedPid)
         case .openURL(let url, let browser):
             if let browser {
                 return AppPermissionRequest(
@@ -3295,15 +5311,30 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 )
             }
             let handler = URL(string: url).flatMap { NSWorkspace.shared.urlForApplication(toOpen: $0) }
+            var bundleId = handler.flatMap { Bundle(url: $0)?.bundleIdentifier }
+            // The helper that takes event files hands them to Calendar: that is the app the yes is for.
+            if bundleId == "com.apple.CalendarFileHandler" { bundleId = "com.apple.iCal" }
             return AppPermissionRequest(
-                bundleId: handler.flatMap { Bundle(url: $0)?.bundleIdentifier },
-                name: handler?.deletingPathExtension().lastPathComponent ?? "the browser", opens: true
+                bundleId: bundleId,
+                name: Self.shownName(
+                    bundleId: bundleId, otherwise: handler?.deletingPathExtension().lastPathComponent ?? "the browser"),
+                opens: true
             )
         case .click, .clickPoint, .press, .type, .scroll, .drag:
             return AppPermissionRequest(
                 bundleId: bundleIdentifier(pid: expectedPid), name: expectedName.isEmpty ? "the front app" : expectedName
             )
         }
+    }
+
+    /// The name the person sees in the Finder: « Plans », not « Maps ».
+    static func shownName(bundleId: String?, otherwise name: String) -> String {
+        guard let bundleId, !bundleId.isEmpty,
+            let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleId) else { return name }
+        // Spotlight knows the name in the person's language; FileManager gives it in the languages of this app.
+        let shown = MDItemCreateWithURL(nil, url as CFURL).flatMap { MDItemCopyAttribute($0, kMDItemDisplayName) as? String } ?? name
+        let trimmed = shown.hasSuffix(".app") ? String(shown.dropLast(4)) : shown
+        return trimmed.isEmpty ? name : trimmed
     }
 
     func bundleIdentifier(pid: Int32) -> String? {
@@ -3338,7 +5369,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             return confirmAppLaunches
         case .click, .clickPoint, .press, .type, .scroll, .drag:
             return confirmRoutineActions
-        case .point, .highlight, .answer, .decline, .ask:
+        case .point, .highlight, .annotate, .answer, .decline, .ask:
             return false
         }
     }
@@ -3379,6 +5410,8 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             return ConfirmationDetails(action: "Point", target: "\"\(target)\"", app: app)
         case .highlight(let text, _, _, _, _):
             return ConfirmationDetails(action: "Highlight", target: "\"\(text)\"", app: app)
+        case .annotate(_, let what):
+            return ConfirmationDetails(action: "Draw", target: what, app: app)
         case .answer, .decline, .ask:
             return ConfirmationDetails(action: "Complete", target: "the request", app: app)
         }
@@ -3397,6 +5430,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         case .openURL(let url, _): return "Opening \(url)…"
         case .point(_, _, _, let target): return "Pointing at \(target)…"
         case .highlight(let text, _, _, _, _): return "Highlighting \(text)…"
+        case .annotate: return "Drawing…"
         case .answer, .decline, .ask: return "Finishing…"
         }
     }
@@ -3441,7 +5475,9 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 }
                 return .done
             }
-            if state.count >= LIVE_MAX_ACTIONS_PER_REQUEST {
+            // The steps of a task that was shown and agreed to are counted beforehand.
+            let agreed = active.withLock { $0.relay?.relay.parts.filter { if case .redo = $0 { true } else { false } }.count ?? 0 }
+            if state.count >= LIVE_MAX_ACTIONS_PER_REQUEST + agreed {
                 return .rateLimited
             }
             let plan = active.withLock { $0.plan }
@@ -3478,11 +5514,14 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 index == 0 ? ($0.planNeedsConfirm, $0.planIrreversible) : (false, false)
             }
             let irreversible = flagged.irreversible || liveActionIsIrreversible(
-                action, task: taskText, frontAppName: expectedName, pid: expectedPid, forAgent: active.agent != nil
+                action, task: riskText(active, taskText), frontAppName: expectedName, pid: expectedPid, forAgent: active.agent != nil
             )
             let prefConfirm = flagged.needs || livePrefRequiresConfirmation(action)
             let approved = active.withLock { $0.approvedIndex == index }
-            let confirmed = approved ? active.withLock { $0.approvedBy } : nil
+            let inRun: RelayRun.Send? = if case .click = action { active.withLock { $0.relay?.send } } else { nil }
+            // The yes was given on the first document, and said so.
+            let agreedBefore = inRun.map { run in active.withLock { $0.agreedInRun.contains(run.key) } } ?? false
+            let confirmed: ActionLogEntry.Confirmation? = approved ? active.withLock { $0.approvedBy } : agreedBefore ? .click : nil
             var doubt: String?
             if !approved, !irreversible, !prefConfirm, let agent = active.agent, agent.asksSecondOpinion {
                 doubt = await self.doubt(about: action, agent: agent, appName: expectedName, pid: expectedPid)
@@ -3497,13 +5536,15 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                     return .blocked(refusal)
                 }
             }
-            if confirms(active), !approved, irreversible || prefConfirm || doubt != nil {
+            if confirms(active), !approved, !agreedBefore, irreversible || prefConfirm || doubt != nil {
                 var details = liveConfirmationDetails(
                     action, appName: expectedName,
                     showsText: showsTypedText(active, app: expectedName, pid: expectedPid)
                 )
                 details.doubt = doubt
+                details.covers = inRun.flatMap { $0.others > 0 ? $0.others : nil }
                 active.withLock {
+                    $0.askedInRun = details.covers == nil ? nil : inRun?.key
                     $0.pendingConfirm = true
                     $0.confirmationIrreversible = irreversible || doubt != nil
                     $0.hardwareProof = nil
@@ -3521,7 +5562,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             // A step confirmed on its own already has its yes.
             if !approved,
                 let app = permissionApp(for: action, expectedName: expectedName, expectedPid: expectedPid),
-                !isAllowed(app, active: active) {
+                !active.withLock({ $0.teaches }), !isAllowed(app, active: active) {
                 active.withLock {
                     $0.pendingConfirm = true
                     $0.permissionApp = app
@@ -3578,7 +5619,9 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             }
             let beforeCount = probe.notificationCount
             let postedAt = LiveClock.nowMs()
-            let result = await performLiveAction(action, active: active, generation: generation)
+            let result = active.withLock({ $0.teaches })
+                ? await teach(action, active: active, generation: generation)
+                : await performLiveAction(action, active: active, generation: generation)
             if result.interrupted {
                 let after = active.withLock {
                     (paused: $0.paused, cancelled: $0.cancelled.isSet, generation: $0.executionGeneration)
@@ -3618,10 +5661,17 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             offerUndo(after: action, active: active, appName: expectedName)
             liveEventPostedHook?(action, index, active.withLock { $0.actionCount })
 
+            // Nothing was drawn, or it was already looked at: there is nothing on
+            // the screen to wait for.
+            let isNoted = switch action {
+            case .annotate(let marks, _): marks.isEmpty
+            case .openURL(let url, _): switch MacControl(address: url) { case .pick?, .give?: true; default: false }
+            default: false
+            }
             let settle = await waitForSettle(
                 active, generation: generation, probe: probe,
                 notificationsBefore: beforeCount, postedAt: postedAt,
-                betweenKeys: isCharacterKey(action) && isCharacterKey(nextAction),
+                betweenKeys: isNoted || isCharacterKey(action) && isCharacterKey(nextAction),
                 pagePid: pagePid
             )
             switch settle {
@@ -3783,7 +5833,9 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
 
     private func liveFrontAppMatches(expectedName: String, expectedPid: Int32) -> Bool {
         guard let actual = liveFrontApp() else { return false }
-        if expectedPid > 0, actual.pid > 0, actual.pid != expectedPid { return false }
+        // The same process, whatever it is called: "Calculator" in the list of
+        // apps is "Calculatrice" once it runs.
+        if expectedPid > 0, actual.pid > 0 { return actual.pid == expectedPid }
         if !expectedName.isEmpty {
             let a = actual.name.lowercased()
             let b = expectedName.lowercased()
@@ -3826,7 +5878,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         // These do not act on the front app's screen. In particular, opening
         // an app must not pay for an AX walk before the launch can start.
         switch action {
-        case .open, .openURL, .point, .highlight, .answer, .decline, .ask:
+        case .open, .openURL, .point, .highlight, .annotate, .answer, .decline, .ask:
             return (action, nil)
         default:
             break
@@ -3935,9 +5987,67 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         ok: false, message: "that control is scrolled out of view: scroll until it shows, then look again"
     )
 
+    /// How long the person may take for a step of a lesson.
+    var lessonStepMs: Double { get { withLock { lessonStepMsValue } } set { withLock { lessonStepMsValue = newValue } } }
+
+    /// Show a step and wait until the person did it. Nothing is posted.
+    private func teach(_ action: PlannedAction, active: ActiveRequest, generation: Int) async -> LivePostResult {
+        let said = Lesson.instruction(for: action)
+        active.withLock { $0.lessonInput = [] }
+        defer { active.withLock { $0.lessonInput = nil } }
+        var frame: CGRect?
+        switch action {
+        case .click(let element, _, _) where element.menu == nil, .type(_, let element?) where element.menu == nil:
+            let (x, y) = (element.center.x, element.center.y)
+            frame = CGRect(x: element.x, y: element.y, width: element.width, height: element.height).insetBy(dx: -8, dy: -8)
+            send(.performing(ProposedAction(action: .point(element: element, x: x, y: y, target: said), p: nil, stage: .rule, needsConfirmation: false)))
+        case .clickPoint(let x, let y, _):
+            frame = CGRect(x: x - 24, y: y - 24, width: 48, height: 48)
+            send(.performing(ProposedAction(action: .point(element: nil, x: x, y: y, target: said), p: nil, stage: .rule, needsConfirmation: false)))
+        default: break
+        }
+        send(.statusText(said))
+        let deadline = LiveClock.nowMs() + lessonStepMs
+        while LiveClock.nowMs() < deadline {
+            let state = active.withLock { (stop: $0.cancelled.isSet || $0.paused || $0.executionGeneration != generation, input: $0.lessonInput ?? []) }
+            if state.stop { return .interrupted }
+            if isDone(action, by: state.input, frame: frame) {
+                // The app takes in what was done.
+                try? await Task.sleep(for: .milliseconds(150))
+                return LivePostResult(ok: true, message: "done by the person")
+            }
+            try? await Task.sleep(for: .milliseconds(60))
+        }
+        return LivePostResult(ok: false, message: Tongue.say("La leçon s'est arrêtée : l'étape « \(said) » n'a pas été faite.", "The lesson stopped: the step “\(said)” was not done."))
+    }
+
+    private func isDone(_ action: PlannedAction, by input: [TapEvent], frame: CGRect?) -> Bool {
+        let clicks = input.filter { $0.type == .leftMouseUp }, keys = input.filter { $0.type == .keyDown }
+        let quiet = input.last.map { LiveClock.nowMs() - $0.timestampMs } ?? 0
+        switch action {
+        case .click(let element, _, _) where element.menu != nil:
+            // Through the menus, or with the shortcut.
+            return clicks.count > (element.menu?.count ?? 1) || clicks.count == 1 && quiet > 2_500 || !keys.isEmpty && quiet > 700
+        case .click, .clickPoint: return clicks.contains { frame?.contains($0.location) ?? true }
+        case .press(let combo): return keys.contains { $0.keyCode == KeyCodes.keyCode(for: combo.key).map(Int64.init) }
+        case .type(let text, _): return keys.count >= min(3, text.count) && quiet > 2_000
+        case .scroll: return input.contains { $0.type == .scrollWheel } && quiet > 500
+        case .open(let app):
+            let front = liveFrontAppProvider.map { $0()?.name } ?? NSWorkspace.shared.frontmostApplication?.localizedName
+            return front.map { $0.compare(app.name, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame } ?? false
+        case .openURL: return keys.contains { $0.keyCode == 36 || $0.keyCode == 76 } && quiet > 1_000
+        case .drag: return input.contains { $0.type == .leftMouseDragged } && quiet > 1_500
+        case .point, .highlight, .annotate, .answer, .decline, .ask: return true
+        }
+    }
+
     private func performLiveAction(
         _ action: PlannedAction, active: ActiveRequest, generation: Int
     ) async -> LivePostResult {
+        let pace = gesturePace()
+        liveInput().pace = pace
+        // Time to see where the cursor goes before it acts.
+        if active.agent == nil, pace.pauseMs > 0 { try? await Task.sleep(for: .milliseconds(pace.pauseMs)) }
         let result = await performStep(action, active: active, generation: generation)
         await returnMouse(active)
         return result
@@ -4014,11 +6124,36 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             guard input.click(at: point, atOnce: active.agent != nil, while: goesOn) else { return .interrupted }
             return LivePostResult(ok: true, message: "clicked")
         case .press(let combo):
+            if liveAX, ["⌘[", "⌘]"].contains(combo.display),
+                let tree = try? SkyfallCore.liveTree(frontPid: pid_t(pid)),
+                let refusal = noPage(for: combo.display, in: tree.elements) {
+                // Nacre opened this tab: "the page before" is the tab before.
+                if combo.display == "⌘[", withLock({ openedTab.map { uptimeMs() - $0 < 600_000 } ?? false }), let before = KeyCombo(machine: "ctrl+shift+tab") {
+                    let title = withLock { tabBefore } ?? ""
+                    if title.count > 3, let tab = tree.elements.first(where: { $0.role == "AXRadioButton" && $0.label == title }),
+                        AXActions.press(at: CGPoint(x: tab.center.x, y: tab.center.y), pid: pid_t(pid), label: tab.label) {
+                        return LivePostResult(ok: true, message: "the tab before")
+                    }
+                    input.press(before)
+                    return LivePostResult(ok: true, message: "the tab before")
+                }
+                return LivePostResult(ok: false, message: refusal)
+            }
+            // Rappels proposes the hour a moment after the last letter.
+            if liveAX, combo.key == "down", NSRunningApplication(processIdentifier: pid_t(pid))?.bundleIdentifier?.lowercased() == "com.apple.reminders" {
+                try? await Task.sleep(for: .milliseconds(1500))
+                guard goesOn() else { return .interrupted }
+            }
             input.press(combo)
             return LivePostResult(ok: true, message: "pressed")
         case .type(let text, let into):
             if SkyfallCore.isDeniedTypedText(text) {
                 return LivePostResult(ok: false, message: "refused to type that command")
+            }
+            if liveAX, let into, into.role == DateField.role, let field = into.ref?.element {
+                let why = await DateField.write(text, in: field, input: input, while: goesOn)
+                guard goesOn() else { return .interrupted }
+                return LivePostResult(ok: why == nil, message: why ?? "typed")
             }
             // Asked first: inserting gives the field the focus.
             let hadSelection = liveAX && into.map { AXActions.hasSelection($0, pid: pid_t(pid)) } ?? false
@@ -4029,13 +6164,16 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             if inserted, !submits { return LivePostResult(ok: true, message: "typed") }
             // Selected text in the field stays selected without a click, and
             // typing replaces it.
+            let fillsIn = active.withLock { $0.fieldTask != nil } && liveAX
             let replaces = !inserted && liveAX && into.map {
                 AXActions.selectPassword(in: $0, pid: pid_t(pid))
                     || hadSelection && AXActions.isFocused($0, pid: pid_t(pid))
             } ?? false
-            if let into, !replaces, !(forAgent && AXActions.isFocused(into, pid: pid_t(pid))) {
+            if let into, !replaces, !((forAgent || fillsIn) && AXActions.isFocused(into, pid: pid_t(pid))) {
                 let c = Self.center(into)
-                let point = CGPoint(x: c.x, y: c.y)
+                // The first line of a message: its middle is under the signature.
+                let point = fillsIn && into.role == "AXTextArea" && into.height > 60
+                    ? CGPoint(x: into.x + 12, y: into.y + 12) : CGPoint(x: c.x, y: c.y)
                 guard await borrowMouse(active, while: goesOn) else { return .interrupted }
                 if forAgent, !AXActions.isInView(into, pid: pid_t(pid)) { return Self.outOfView }
                 if let refusal = coveredRefusal(point, pid: pid, element: into, agent: active.agent) { return refusal }
@@ -4043,8 +6181,61 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             }
             if inserted { return LivePostResult(ok: true, message: "typed") }
             guard goesOn() else { return .interrupted }
+            let followsAddressKey = active.withLock { request -> Bool in
+                guard request.planIndex > 0, request.planIndex <= request.plan.count,
+                    case .press(let combo) = request.plan[request.planIndex - 1]
+                else { return false }
+                return combo == KeyCombo(modifiers: ["command"], key: "l")
+            }
+            // The browser gives its address field the focus a moment after ⌘L:
+            // before that the text is lost, and Return reloads the same page.
+            if liveAX, into == nil, followsAddressKey {
+                guard AXActions.waitForField(pid: pid_t(pid)), goesOn() else {
+                    return goesOn() ? LivePostResult(ok: false, message: "the address field did not open") : .interrupted
+                }
+                input.postText(text)
+                if AXActions.focusedFieldHolds(text, pid: pid_t(pid)) { return LivePostResult(ok: true, message: "typed") }
+                // The old address is selected again, so this replaces it.
+                guard goesOn() else { return .interrupted }
+                input.press(KeyCombo(modifiers: ["command"], key: "l"))
+                try? await Task.sleep(for: .milliseconds(200))
+                guard goesOn() else { return .interrupted }
+                input.postText(text)
+                return AXActions.focusedFieldHolds(text, pid: pid_t(pid))
+                    ? LivePostResult(ok: true, message: "typed")
+                    : LivePostResult(ok: false, message: "the address did not reach the field")
+            }
+            // A new folder takes its name, and a search its words, a moment after
+            // the key. Letters typed too early would pick another file.
+            let opensField = active.withLock { request -> String? in
+                guard into == nil, request.planIndex > 0, request.planIndex <= request.plan.count, case .press(let combo) = request.plan[request.planIndex - 1] else { return nil }
+                return ["⌘⇧N", "⇧⌘N", "⌘F", "⌥⌘F", "⌘⌥F"].contains(combo.display) ? combo.display : nil
+            }
+            if liveAX, let opensField {
+                let isOpen = AXActions.waitForField(pid: pid_t(pid))
+                guard goesOn() else { return .interrupted }
+                if !isOpen, opensField.contains("N") { return LivePostResult(ok: false, message: "the new folder did not take a name") }
+            }
+            // The Calculator reads one character per key press, and drops the rest.
+            // Rappels looks for a day and an hour as each one comes.
+            if ["com.apple.calculator", "com.apple.reminders"].contains(NSRunningApplication(processIdentifier: pid_t(pid))?.bundleIdentifier?.lowercased() ?? "") {
+                for character in text {
+                    guard goesOn() else { return .interrupted }
+                    input.postText(String(character))
+                    try? await Task.sleep(for: .milliseconds(15))
+                }
+                return LivePostResult(ok: true, message: "typed")
+            }
             input.postText(text)
-            return LivePostResult(ok: true, message: "typed")
+            // The page Mail writes on never says what it holds.
+            guard liveAX, let into, into.role != "AXWebArea", !text.isEmpty, !AXActions.receivedTyping(pid: pid_t(pid)) else {
+                return LivePostResult(ok: true, message: "typed")
+            }
+            // Still empty, so typing once more cannot write it twice.
+            guard goesOn() else { return .interrupted }
+            input.postText(text)
+            return AXActions.receivedTyping(pid: pid_t(pid))
+                ? LivePostResult(ok: true, message: "typed") : LivePostResult(ok: false, message: "the text did not reach the field")
         case .scroll(let direction, let amount, let at):
             guard await borrowMouse(active, while: goesOn) else { return .interrupted }
             let point: CGPoint?
@@ -4149,7 +6340,47 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
                 ok: opened.ok,
                 message: opened.message.isEmpty ? "open \(app.name)" : opened.message
             )
+        case .openURL(let url, _) where MacControl(address: url) != nil:
+            guard goesOn() else { return .interrupted }
+            guard liveURLOpener == nil else { return LivePostResult(ok: liveURLOpener!(URL(string: url)!, nil), message: url) }
+            if case .play(let game, let hue)? = MacControl(address: url) {
+                guard let page = GamePage(pid: pid_t(pid)) else { return LivePostResult(ok: false, message: Tongue.say("Je ne vois pas la page du jeu.", "I can’t see the page of the game.")) }
+                let name = active.withLock { $0.expectedAppName } ?? ""
+                send(.statusText(Tongue.say("Je joue. Échap m’arrête.", "Playing. Esc stops me.")))
+                let played = await GamePlayer(page: page, input: input) { [self] in goesOn() && liveFrontAppMatches(expectedName: name, expectedPid: pid) }.play(game, awaited: hue)
+                guard goesOn() else { return .interrupted }
+                withLock { (doneNote, doneNoteStays) = (played.note, true) }
+                return LivePostResult(ok: played.problem == nil, message: played.problem ?? played.note)
+            }
+            if case .give(let name)? = MacControl(address: url) {
+                // Only the document of the task that is being done: an address alone gives nothing away.
+                guard active.agent == nil, let file = withLock({ () -> URL? in defer { toGive = nil }; return toGive }), file.lastPathComponent == name else { return LivePostResult(ok: false, message: Tongue.say("Je ne sais plus où est ce fichier.", "I no longer know where that file is.")) }
+                let problem = await FilePanel.give(file, pid: pid_t(pid), input: input, while: goesOn)
+                guard goesOn() else { return .interrupted }
+                return LivePostResult(ok: problem == nil, message: problem ?? "attached")
+            }
+            if let control = MacControl(address: url), control.isInApp {
+                let done = await DeskControls.run(control) { [self] sentence in
+                    guard let model = await readyModel() as? any ChoosingModel else { return nil }
+                    return modelWork.withLock { try? model.proofread(sentence) }
+                }
+                if let note = done.note { withLock { doneNote = note } }
+                return LivePostResult(ok: done.problem == nil, message: done.problem ?? done.note ?? "done")
+            }
+            let failed = await MacControls.runTimer(MacControl(address: url)!) { [weak self] text in
+                guard let self else { return }
+                if !text.isEmpty { return send(.statusText(text)) }
+                // Nobody asked for anything since: the words go away by themselves.
+                let (isFree, isListening) = withLock { (request == nil, micEnabled && mic != nil) }
+                if isFree { send(.state(isListening ? .listening : .micMuted)) }
+            }
+            if failed == nil, case .reveal? = MacControl(address: url), let note = await MainActor.run(body: { DeskControls.foundNote }) { withLock { doneNote = note } }
+            return LivePostResult(ok: failed == nil, message: failed ?? "done")
         case .openURL(let url, let browser):
+            if url.hasPrefix("http") {
+                let title = await TargetReader.read(excludePid: ownPid).location
+                withLock { (openedTab, tabBefore) = (uptimeMs(), title) }
+            }
             if let browser {
                 let opened = liveAppOpener != nil ? await liveAppOpener!(browser) : await openApplication(browser, reopen: false)
                 if opened.ok, let openedPid = opened.pid, openedPid > 0 {
@@ -4173,10 +6404,11 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             } else {
                 ok = await openAddress(parsed, in: browser)
             }
+            if ok { withLock { if let table = tableNote, table.url == url { (doneNote, doneNoteStays, tableNote) = (table.note, table.stays, nil) } } }
             if ok, active.agent != nil, liveURLOpener == nil { await followBrowser(action, active: active) }
             let place = browser.map { " in \($0.name)" } ?? ""
             return LivePostResult(ok: ok, message: (ok ? "opened " : "could not open ") + url + place)
-        case .point, .highlight:
+        case .point, .highlight, .annotate:
             return LivePostResult(ok: true, message: "shown")
         case .answer, .decline, .ask:
             return LivePostResult(ok: true, message: "finished")
@@ -4263,6 +6495,16 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         return LiveOpenedApp(ok: false, message: "could not find \(app.name)")
     }
 
+    /// The history holds the questions too, and what was said to them. Not
+    /// what a password manager showed.
+    private func logAnswer(_ text: String, active: ActiveRequest, target: TargetInfo) {
+        let app = frontAppInfo(for: target)
+        guard !keepsSecrets(name: app?.name, bundleId: app?.bundleId) else { return }
+        actionLog.record(ActionLogEntry(
+            request: active.loggedText, action: "answer", target: String(text.prefix(400)), app: app?.name, result: "done"
+        ))
+    }
+
     private func logLiveAction(
         _ action: PlannedAction, active: ActiveRequest, appName: String?, result: String,
         confirmed: ActionLogEntry.Confirmation?
@@ -4282,7 +6524,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         case .open(let app): target = app.name
         case .openURL(let url, _): target = url
         case .point(_, _, _, let name): target = name
-        case .highlight(let text, _, _, _, _): target = text
+        case .highlight(let text, _, _, _, _), .annotate(_, let text): target = text
         case .press(let combo): target = combo.display
         case .answer, .decline, .ask: target = nil
         }
@@ -4350,7 +6592,7 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         var isClick = false
         if case .click? = first { isClick = true }
         active.withLock {
-            if !isStep || isClick || decision.stage != .rule { $0.screenFollowUp = true }
+            if !isStep || isClick || (decision.stage != .rule && !isWhole(decision)) { $0.screenFollowUp = true }
             $0.plan = isStep ? decision.actions : []
             $0.planIndex = 0
             $0.decision = decision
@@ -4390,26 +6632,101 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         )
     }
 
+    /// The next step as d1 sees it, see `Pilot`; nil when it cannot steer.
+    private func planPilotStep(
+        _ active: ActiveRequest, goal: String, history: [String], screen: (target: TargetInfo, elements: [Element]), model: any ChoosingModel
+    ) async -> PlannedStep? {
+        var run = active.withLock { $0.pilot } ?? PilotRun(goal), screen = screen
+        // "Le premier casque" keeps its name on the pages that follow.
+        if history.isEmpty || run.place == 0 {
+            run.parts = run.parts.map { Counting.withNames($0, elements: Pilot.onPage(screen.elements, goal: $0)) ?? $0 }
+        }
+        let last = active.withLock { ($0.lastStepChanged, $0.lastAction) }
+        if last.0 == false, let option = run.lastOption { run.fruitless.insert(option) } else { run.fruitless = [] }
+        var worked = last.0 == true ? run.lastOption : nil
+        run.lastOption = nil
+        defer { active.withLock { $0.pilot = run } }
+        // What a click opened may take a moment to show.
+        // Nothing opens after a scroll: the loop has waited for it to end.
+        var hasScrolled = false
+        if case .scroll? = last.1 { hasScrolled = true }
+        let deadline = LiveClock.nowMs() + (history.isEmpty ? 0 : min(fieldWaitMs, hasScrolled ? 350 : 2_500))
+        while let part = run.part, !active.cancelled.isSet {
+            let app = frontAppInfo(for: screen.target)
+            let live = treeFileOverride == nil && screenProbeOverride == nil
+            let isPage = isWebBrowser(app?.bundleId) && screen.elements.contains { $0.place != nil }
+            let shown = screenCandidates(isPage ? Pilot.onPage(screen.elements, goal: part) : screen.elements, task: part).top
+            let focused = focusedFieldProvider.map { $0() } ?? (live ? focusedField() : nil)
+            var look = Pilot.Look(
+                goal: part, app: app?.name ?? screen.target.appName, done: history.dropFirst(run.before).map(Pilot.told), elements: shown, commands: isPage ? [] : menuCommands(pid: screen.target.pid),
+                values: Pilot.values(in: shown), focused: focused.flatMap { $0.isTextInput && !$0.secure ? $0.label : nil }, apps: Pilot.apps(for: part, front: app?.bundleId),
+                fruitless: run.fruitless, before: Array(run.parts.prefix(run.place))
+            )
+            if isPage, live { look.page = { [pid = pid_t(screen.target.pid)] in LongPage.text(pid: pid) } }
+            // A question has had the whole page read already.
+            look.mayScroll = !(isPage && live && ToolPick.onlyAsks(goal))
+            look.canGoBack = isWebBrowser(app?.bundleId) && run.before > 0 && history.prefix(run.before).contains { $0.hasPrefix("click ") }
+            guard let next = try? modelWork.withLock({ try Pilot.next(look, model: model) }) else { return nil }
+            if SharedBuild.isTrial { FileHandle.standardError.write(Data("[trial] pilot: \(part) | \(next.why)\n".utf8)) }
+            var move = next.move
+            // It did something the first time: once more would buy a second one.
+            if case .click(let element) = move, let worked, worked == next.option, !isRepeatableStep(.click(element: element, x: element.x, y: element.y)) { move = .finished }
+            switch move {
+            case .finished:
+                (run.place, run.before, run.fruitless) = (run.place + 1, history.count, [])
+                // "Deux bougies": the second one was asked for.
+                if run.part == part { worked = nil }
+                // The next thing may well take the same button on another line.
+                active.withLock { $0.lastActionSignature = nil }
+                continue
+            case .lost:
+                guard LiveClock.nowMs() < deadline else { return PlannedStep(step: .stuck) }
+                try? await Task.sleep(for: .milliseconds(300))
+                guard let now = await liveScreenNow(active) else { return PlannedStep(step: .stuck) }
+                screen = now
+                continue
+            case .click(let element), .choose(let element): run.lastOption = next.option; return PlannedStep(step: .click(element), p: next.p)
+            case .type(let text, let field): run.lastOption = next.option; return PlannedStep(step: .type(text, into: field), p: next.p)
+            case .press: return PlannedStep(step: .press(KeyCombo(modifiers: [], key: "return")), p: next.p)
+            case .back: return PlannedStep(step: .press(Pilot.back), p: next.p)
+            case .scroll(let direction, let element): run.lastOption = next.option; return PlannedStep(step: .scroll(direction, at: element), p: next.p)
+            case .open(let app): return PlannedStep(step: .open(app), p: next.p)
+            }
+        }
+        return PlannedStep(step: .complete)
+    }
+
     /// Plan the next step of the goal on the current screen.
     private func planLiveStep(
         _ active: ActiveRequest, goal: String, history: [String], threshold: Double? = nil
     ) async -> LiveNextStep {
+        if let step = await planRelayStep(active, history: history) { return step }
+        if let step = await planFieldStep(active, goal: goal, history: history) { return step }
         guard let screen = await liveScreenNow(active) else {
             return .blocked("I could not read the screen.")
         }
         guard let model = await readyModel() else {
             return .blocked("The model is not available.")
         }
-        guard let planned = try? modelWork.withLock({
+        var steered: PlannedStep?
+        if let model = model as? any ChoosingModel, active.agent == nil { steered = await planPilotStep(active, goal: goal, history: history, screen: screen, model: model) }
+        guard let planned = steered ?? (try? modelWork.withLock({
             try planNextStep(
                 goal: goal, done: history, elements: screen.elements,
                 appName: frontAppInfo(for: screen.target)?.name, model: model, threshold: threshold,
                 menus: { menuCommands(pid: screen.target.pid) }
             )
-        }) else { return .blocked("I could not plan the next step.") }
+        })) else { return .blocked("I could not plan the next step.") }
 
         func act(_ action: PlannedAction, on element: Element? = nil) -> LiveNextStep {
-            .act(Decision(
+            // A question is answered or it is not: it presses nothing on the way.
+            if ToolPick.onlyAsks(goal) {
+                switch action {
+                case .click, .type, .press: if !(element.map(ToolPick.mayPress) ?? false) { return .blocked(Tongue.say("Je n’ai pas trouvé la réponse.", "I didn’t find the answer.")) }
+                default: break
+                }
+            }
+            return .act(Decision(
                 task: goal, stage: .model, element: element, p: planned.p,
                 // A risky control the user never named waits for a click on
                 // Confirm; named ones are confirmed by the executor's rules.
@@ -4423,6 +6740,12 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         case .complete:
             return .complete
         case .stuck:
+            // One order, and its key or button did something: said to be unsure,
+            // it reads as a failure. An app that is only open is a beginning.
+            if let last = history.last, !isExploring(last), Relay.orders(in: goal) == 1, active.withLock({ request in
+                guard request.lastStepChanged == true else { return false }
+                switch request.lastAction { case .click?, .press?: return true; default: return false }
+            }) { return .complete }
             return .blocked(
                 history.last.map(isExploring) == true
                     ? "I looked further down and did not find it."
@@ -4467,7 +6790,12 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         // The planner can click a control, but it cannot point to one.
         case .ask? where Language.pointTarget(withoutPoliteOpening(active.info.text)) != nil: return nil
         // Which address was meant is only the user's to say.
-        case .ask?, .decline?: if addressQuestion(active.info.text) != nil { return nil }
+        case .ask?, .decline?:
+            if addressQuestion(active.info.text) != nil { return nil }
+            // What is not there to be circled is not looked for by clicking.
+            if decision.note?.hasPrefix("drawing") == true || decision.note == Self.routineNote { return nil }
+            // Nacre's own question about its own work: no button of the page answers it.
+            if ["shown by hand", "looked up line by line", "what the page lists"].contains(decision.note) { return nil }
         default: return nil
         }
         active.withLock {
@@ -4556,8 +6884,12 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         default:
             break
         }
-        if let last = snapshot.last, liveActionSignature(first) == last,
+        if let last = active.withLock({ $0.lastActionSignature }), last == snapshot.last, liveActionSignature(first) == last,
             !isRepeatableStep(first) || snapshot.changed == false {
+            // One order, the button it names pressed and the page changed: done.
+            if snapshot.changed == true, Relay.orders(in: snapshot.goal) == 1, case .click(let element, _, _) = first,
+                element.role == "AXButton",
+                requestNamesElement(task: snapshot.goal, element: element) { return .done }
             return .blocked(
                 "I did \u{201C}\(lastStep)\u{201D} and can't tell what comes next. Check whether it is finished."
             )
@@ -4589,7 +6921,30 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
     ) async {
         switch outcome {
         case .done:
+            // A task that was stopped, and another that ends now, finishes nothing.
+            if withLock({ underWay?.request }) == ObjectIdentifier(active) { finishedUnderWay() } else { withLock { underWay = nil } }
+            let (note, stays, asks) = withLock { () -> (String?, Bool, Bool) in
+                defer { (doneNote, doneNoteStays, doneAsks) = (nil, false, false) }
+                return (doneNote, doneNoteStays, doneAsks)
+            }
+            if asks, let question = nextGap(after: note ?? "") {
+                noteQuestion(question, element: nil, goal: active.goal, history: [])
+                return finish(active, .completed, seal: "live-done", events: [.progress(1.0), .stepsUpdated([Step(title: "Understand", status: .completed), Step(title: "Find target", status: .completed), Step(title: "Ask", status: .current)]), .statusText(question)], explanation: ProposedAction(action: .ask(question: question), p: nil, stage: .model, needsConfirmation: false))
+            }
+            if stays, let note {
+                return finish(active, .completed, seal: "live-done", events: [.progress(1.0), .statusText("Done")], explanation: ProposedAction(action: .answer(text: note), p: nil, stage: .model, needsConfirmation: false))
+            }
             finish(active, .completed, seal: "live-done", events: [.progress(1.0), .statusText("Done")])
+            // After the end, which clears the line; it goes away by itself.
+            if let note, withLock({ request == nil }) {
+                send(.statusText(note))
+                Task { [weak self] in
+                    try? await Task.sleep(for: .seconds(6))
+                    guard let self else { return }
+                    let (isFree, isListening) = withLock { (request == nil, micEnabled && mic != nil) }
+                    if isFree { send(.state(isListening ? .listening : .micMuted)) }
+                }
+            }
         case .asked:
             finish(active, .completed, seal: "live-asked", events: [.progress(1.0)])
         case .paused, .waitingConfirmation, .superseded:
@@ -4648,6 +7003,8 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             )
             guard let self else { return }
             withLock { self.warmedModel = loaded; self.warmingModel = false }
+            (loaded as? D1Model)?.prepareWriter()
+            if loaded is D1Model { DispatchQueue.global(qos: .utility).async { prepareTextReading() } }
         }
     }
 
@@ -4806,6 +7163,8 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
             audioEnded = false
             clearQuestionLocked()
             followUpRecord = nil
+            conversation = nil
+            completion = nil
         }
         await resetVoiceSession()
     }
@@ -4892,4 +7251,17 @@ public final class RealSession: SessionDriver, @unchecked Sendable {
         await resetVoiceState()
         return joined
     }
+}
+
+/// A new tab has no page to go back to: the key would do nothing, and the
+/// request would still say it is done. The browser greys its button out.
+/// nil when the button works or is not there.
+func noPage(for keys: String, in elements: [Element]) -> String? {
+    let back = keys == "⌘["
+    let names: Set<String> = back
+        ? ["revenir", "back", "go back", "retour", "précédent", "précédente", "page précédente", "reculer"]
+        : ["poursuivre", "forward", "go forward", "suivant", "suivante", "page suivante", "avancer"]
+    let buttons = elements.filter { $0.role == "AXButton" && names.contains($0.label.lowercased()) }
+    guard let first = buttons.first, !first.enabled, buttons.allSatisfy({ !$0.enabled }) else { return nil }
+    return back ? "There is no page to go back to in this tab." : "There is no next page in this tab."
 }

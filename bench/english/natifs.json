@@ -1,0 +1,1957 @@
+[
+{
+"app": "Activity Monitor",
+"dit": "can you force this app to quit, it's frozen",
+"ok": [
+"View › Quit Process"
+]
+},
+{
+"app": "Activity Monitor",
+"dit": "I only want to see what's running right now",
+"ok": [
+"View › Active Processes",
+"View › Filter Processes"
+]
+},
+{
+"app": "Activity Monitor",
+"dit": "show the GPU processes",
+"ok": [
+"View › GPU Processes"
+]
+},
+{
+"app": "Activity Monitor",
+"dit": "make the numbers refresh every second",
+"ok": [
+"View › Update Frequency › Very often (1 sec)"
+]
+},
+{
+"app": "Activity Monitor",
+"dit": "show me the apps I've used since this morning",
+"ok": [
+"View › Applications in last 12 hours"
+]
+},
+{
+"app": "Activity Monitor",
+"dit": "what's the thing eating all my battery",
+"ok": []
+},
+{
+"app": "App Store",
+"dit": "are there any apps to update",
+"ok": [
+"Store › Updates"
+]
+},
+{
+"app": "App Store",
+"dit": "I'd like to look for an app",
+"ok": [
+"Store › Search"
+]
+},
+{
+"app": "App Store",
+"dit": "take me to the games section",
+"ok": [
+"Store › Play"
+]
+},
+{
+"app": "App Store",
+"dit": "show me the categories",
+"ok": [
+"Store › Categories"
+]
+},
+{
+"app": "App Store",
+"dit": "go back to the page before",
+"ok": [
+"Store › Back"
+]
+},
+{
+"app": "App Store",
+"dit": "install WhatsApp for me",
+"ok": []
+},
+{
+"app": "App Store",
+"dit": "has this app got good reviews",
+"ok": []
+},
+{
+"app": "Books",
+"dit": "read a bit faster, like one and a half times",
+"ok": [
+"Controls › Playback speed › 1.5×"
+]
+},
+{
+"app": "Books",
+"dit": "stop reading in half an hour, I'm about to fall asleep",
+"ok": [
+"Controls › Sleep Timer › 30 minutes"
+]
+},
+{
+"app": "Books",
+"dit": "mark this page so I can find it again",
+"ok": [
+"Edit › Bookmark Page"
+]
+},
+{
+"app": "Books",
+"dit": "go to the next chapter",
+"ok": [
+"Controls › Next chapter"
+]
+},
+{
+"app": "Books",
+"dit": "highlight this passage in yellow",
+"ok": [
+"Edit › Highlight › Yellow"
+]
+},
+{
+"app": "Books",
+"dit": "can you sum up the chapter I just read",
+"ok": []
+},
+{
+"app": "Chess",
+"dit": "oops, wrong move, take back my last go",
+"ok": [
+"Moves › Take Back Move",
+"Edit › Undo"
+]
+},
+{
+"app": "Chess",
+"dit": "no idea what to play, give me a little help",
+"ok": [
+"Moves › Show Hint"
+]
+},
+{
+"app": "Chess",
+"dit": "okay I've lost, I'm giving up the game",
+"ok": [
+"Moves › Resign"
+]
+},
+{
+"app": "Chess",
+"dit": "offer a draw",
+"ok": [
+"Moves › Offer Draw"
+]
+},
+{
+"app": "Chess",
+"dit": "I'd like to see again what the computer just played",
+"ok": [
+"Moves › Show Last Move"
+]
+},
+{
+"app": "Chess",
+"dit": "move the pawn in front of my king two squares",
+"ok": []
+},
+{
+"app": "Clock",
+"dit": "I want to see my alarms",
+"ok": [
+"View › Alarms"
+]
+},
+{
+"app": "Clock",
+"dit": "go to the stopwatch",
+"ok": [
+"View › Stopwatch"
+]
+},
+{
+"app": "Clock",
+"dit": "open the timer bit, it's for my pasta",
+"ok": [
+"View › Timers"
+]
+},
+{
+"app": "Clock",
+"dit": "what time is it in the other cities, show me that",
+"ok": [
+"View › World Clock"
+]
+},
+{
+"app": "Clock",
+"dit": "I prefer the stopwatch with a hand",
+"ok": [
+"View › Show Analog Stopwatch"
+]
+},
+{
+"app": "Clock",
+"dit": "wake me up at quarter to seven tomorrow",
+"ok": []
+},
+{
+"app": "ColorSync Utility",
+"dit": "open a colour profile I've got on the disk",
+"ok": [
+"File › Open…"
+]
+},
+{
+"app": "ColorSync Utility",
+"dit": "I'd like to save this under another name",
+"ok": [
+"File › Save As…"
+]
+},
+{
+"app": "ColorSync Utility",
+"dit": "get this on paper for me",
+"ok": [
+"File › Print…"
+]
+},
+{
+"app": "ColorSync Utility",
+"dit": "open a new window",
+"ok": [
+"File › New Window"
+]
+},
+{
+"app": "ColorSync Utility",
+"dit": "I need help with this utility",
+"ok": [
+"Help › ColorSync Utility Help"
+]
+},
+{
+"app": "ColorSync Utility",
+"dit": "what is a color profile even for",
+"ok": []
+},
+{
+"app": "Console",
+"dit": "show me only the errors",
+"ok": [
+"Action › Errors and Faults"
+]
+},
+{
+"app": "Console",
+"dit": "clear all of that so I can start from scratch",
+"ok": [
+"Action › Clear"
+]
+},
+{
+"app": "Console",
+"dit": "jump to the latest messages",
+"ok": [
+"Action › Now"
+]
+},
+{
+"app": "Console",
+"dit": "show the details",
+"ok": [
+"View › Show Detail"
+]
+},
+{
+"app": "Console",
+"dit": "can you show me where this file is on my Mac",
+"ok": [
+"File › Reveal in Finder"
+]
+},
+{
+"app": "Console",
+"dit": "why did my Mac restart by itself last night",
+"ok": []
+},
+{
+"app": "Contacts",
+"dit": "I'd like to add somebody to my address book",
+"ok": [
+"File › New Contact"
+]
+},
+{
+"app": "Contacts",
+"dit": "I've got people in there twice, can you check",
+"ok": [
+"Card › Look for Duplicates…"
+]
+},
+{
+"app": "Contacts",
+"dit": "I need to change some details for this person",
+"ok": [
+"Edit › Edit Card"
+]
+},
+{
+"app": "Contacts",
+"dit": "show me my own card",
+"ok": [
+"Card › Go to My Card"
+]
+},
+{
+"app": "Contacts",
+"dit": "add a date of birth",
+"ok": [
+"Card › Add Field › Date of Birth"
+]
+},
+{
+"app": "Contacts",
+"dit": "call mum",
+"ok": []
+},
+{
+"app": "Contacts",
+"dit": "what's Julian's address",
+"ok": []
+},
+{
+"app": "Dictionary",
+"dit": "I've got another word to look up",
+"ok": [
+"Edit › Find › Search For a New Word…"
+]
+},
+{
+"app": "Dictionary",
+"dit": "back to the previous word",
+"ok": [
+"Go › Back"
+]
+},
+{
+"app": "Dictionary",
+"dit": "search in all the dictionaries",
+"ok": [
+"Find › All Dictionaries"
+]
+},
+{
+"app": "Dictionary",
+"dit": "open a new tab",
+"ok": [
+"File › New Tab"
+]
+},
+{
+"app": "Dictionary",
+"dit": "print this definition for me",
+"ok": [
+"File › Print…"
+]
+},
+{
+"app": "Dictionary",
+"dit": "is millionaire spelt with one n or two",
+"ok": []
+},
+{
+"app": "Digital Color Meter",
+"dit": "copy the code of this colour for me",
+"ok": [
+"Color › Copy Color as Text"
+]
+},
+{
+"app": "Digital Color Meter",
+"dit": "zoom in as far as it goes",
+"ok": [
+"View › Magnification › 8x"
+]
+},
+{
+"app": "Digital Color Meter",
+"dit": "I want the values in hexadecimal",
+"ok": [
+"View › Show Values › as Hexadecimal"
+]
+},
+{
+"app": "Digital Color Meter",
+"dit": "don't move any more, stay on that spot",
+"ok": [
+"View › Lock Position"
+]
+},
+{
+"app": "Digital Color Meter",
+"dit": "show the mouse location",
+"ok": [
+"View › Show Mouse Location"
+]
+},
+{
+"app": "Digital Color Meter",
+"dit": "what's this color called, isn't it turquoise",
+"ok": []
+},
+{
+"app": "Disk Utility",
+"dit": "check if there's something wrong with my disk and repair it",
+"ok": [
+"File › Run First Aid…"
+]
+},
+{
+"app": "Disk Utility",
+"dit": "I want to take my USB stick out safely",
+"ok": [
+"File › Eject",
+"File › Unmount"
+]
+},
+{
+"app": "Disk Utility",
+"dit": "I need to format this disk",
+"ok": [
+"Edit › Erase…"
+]
+},
+{
+"app": "Disk Utility",
+"dit": "partition the disk",
+"ok": [
+"Edit › Partition…"
+]
+},
+{
+"app": "Disk Utility",
+"dit": "show all the devices, not just the volumes",
+"ok": [
+"View › Show All Devices"
+]
+},
+{
+"app": "Disk Utility",
+"dit": "how much room have I got left on my hard drive",
+"ok": []
+},
+{
+"app": "Find My",
+"dit": "where are my things with the AirTags",
+"ok": [
+"View › Items"
+]
+},
+{
+"app": "Find My",
+"dit": "I'm looking for my iPhone, show me my devices",
+"ok": [
+"View › Devices"
+]
+},
+{
+"app": "Find My",
+"dit": "I'd like my family to be able to see where I am",
+"ok": [
+"View › Share My Location"
+]
+},
+{
+"app": "Find My",
+"dit": "switch to satellite view",
+"ok": [
+"View › Map Mode › Satellite"
+]
+},
+{
+"app": "Find My",
+"dit": "bring the map in a bit closer",
+"ok": [
+"View › Zoom In"
+]
+},
+{
+"app": "Find My",
+"dit": "make my AirPods ring",
+"ok": []
+},
+{
+"app": "Font Book",
+"dit": "I just downloaded a font and I want to install it",
+"ok": [
+"File › Add Fonts to Current User…"
+]
+},
+{
+"app": "Font Book",
+"dit": "can you look if I have duplicate fonts",
+"ok": [
+"File › Manage Duplicates…"
+]
+},
+{
+"app": "Font Book",
+"dit": "disable this font, I never use it",
+"ok": [
+"Edit › Deactivate"
+]
+},
+{
+"app": "Font Book",
+"dit": "show them as a grid",
+"ok": [
+"View › View as Grid"
+]
+},
+{
+"app": "Font Book",
+"dit": "make the letters a bit bigger, I can't see a thing",
+"ok": [
+"View › Increase Font Size"
+]
+},
+{
+"app": "Font Book",
+"dit": "which font would look good on a wedding invitation",
+"ok": []
+},
+{
+"app": "Freeform",
+"dit": "start a brand new board",
+"ok": [
+"File › New Board"
+]
+},
+{
+"app": "Freeform",
+"dit": "stick a post-it on there",
+"ok": [
+"Insert › Sticky Note"
+]
+},
+{
+"app": "Freeform",
+"dit": "I want to put a holiday photo on it",
+"ok": [
+"Insert › Choose Photo or Video"
+]
+},
+{
+"app": "Freeform",
+"dit": "group these things together",
+"ok": [
+"Arrange › Group"
+]
+},
+{
+"app": "Freeform",
+"dit": "export the board as PDF",
+"ok": [
+"File › Export Board as PDF…"
+]
+},
+{
+"app": "Freeform",
+"dit": "write ideas for Leah's birthday in the yellow note",
+"ok": []
+},
+{
+"app": "Games",
+"dit": "make the game fill the whole screen",
+"ok": [
+"View › Enter Full Screen"
+]
+},
+{
+"app": "Games",
+"dit": "open the settings",
+"ok": [
+"Games › Settings…"
+]
+},
+{
+"app": "Games",
+"dit": "I don't get how this works, is there any help",
+"ok": [
+"Help › Games Help"
+]
+},
+{
+"app": "Games",
+"dit": "I'm done playing, close the app completely",
+"ok": [
+"Games › Quit Games"
+]
+},
+{
+"app": "Games",
+"dit": "put the window away in the Dock",
+"ok": [
+"Window › Minimize"
+]
+},
+{
+"app": "Games",
+"dit": "which game would you recommend for tonight",
+"ok": []
+},
+{
+"app": "Games",
+"dit": "start the first game on the list",
+"ok": []
+},
+{
+"app": "Grapher",
+"dit": "I want to start a new graph",
+"ok": [
+"File › New…"
+]
+},
+{
+"app": "Grapher",
+"dit": "show the equation palette",
+"ok": [
+"Window › Show Equation Palette"
+]
+},
+{
+"app": "Grapher",
+"dit": "show me some examples in three dimensions",
+"ok": [
+"Examples › 3D Examples"
+]
+},
+{
+"app": "Grapher",
+"dit": "save my curve",
+"ok": [
+"File › Save"
+]
+},
+{
+"app": "Grapher",
+"dit": "I'd like to get my curve out in another format",
+"ok": [
+"File › Export…"
+]
+},
+{
+"app": "Grapher",
+"dit": "plot x squared plus three",
+"ok": []
+},
+{
+"app": "Home",
+"dit": "make a scene for when I go to bed",
+"ok": [
+"File › Add Scene"
+]
+},
+{
+"app": "Home",
+"dit": "I want things to happen by themselves around the house, add that",
+"ok": [
+"File › Add Automation"
+]
+},
+{
+"app": "Home",
+"dit": "add a room",
+"ok": [
+"File › Add Room"
+]
+},
+{
+"app": "Home",
+"dit": "invite my wife so she can control the house too",
+"ok": [
+"File › Add People"
+]
+},
+{
+"app": "Home",
+"dit": "show me the automations I already have",
+"ok": [
+"View › Automation"
+]
+},
+{
+"app": "Home",
+"dit": "turn off the living room light",
+"ok": []
+},
+{
+"app": "Home",
+"dit": "how warm is it in the bedroom",
+"ok": []
+},
+{
+"app": "Image Capture",
+"dit": "select all the photos",
+"ok": [
+"Edit › Select All"
+]
+},
+{
+"app": "Image Capture",
+"dit": "it's sideways, turn it to the left",
+"ok": [
+"Edit › Rotate Left"
+]
+},
+{
+"app": "Image Capture",
+"dit": "get rid of this photo",
+"ok": [
+"Edit › Delete"
+]
+},
+{
+"app": "Image Capture",
+"dit": "bring up the column on the side",
+"ok": [
+"View › Show Sidebar"
+]
+},
+{
+"app": "Image Capture",
+"dit": "go full screen",
+"ok": [
+"View › Enter Full Screen"
+]
+},
+{
+"app": "Image Capture",
+"dit": "import everything into the Holidays folder",
+"ok": []
+},
+{
+"app": "Journal",
+"dit": "I feel like writing about my day",
+"ok": [
+"File › New Entry"
+]
+},
+{
+"app": "Journal",
+"dit": "put a picture in what I just wrote",
+"ok": [
+"Entry › Choose Photo or Video"
+]
+},
+{
+"app": "Journal",
+"dit": "that was yesterday actually, change the date",
+"ok": [
+"Entry › Adjust Entry Date…"
+]
+},
+{
+"app": "Journal",
+"dit": "I don't want anybody to read it, lock my journal",
+"ok": [
+"Journal › Lock Journal"
+]
+},
+{
+"app": "Journal",
+"dit": "delete the entry",
+"ok": [
+"Entry › Delete Entry"
+]
+},
+{
+"app": "Journal",
+"dit": "write today we took the kids to the beach",
+"ok": []
+},
+{
+"app": "Keynote",
+"dit": "here we go, start my presentation",
+"ok": [
+"Play › Play Slideshow"
+]
+},
+{
+"app": "Keynote",
+"dit": "add a page to my presentation",
+"ok": [
+"Slide › New Slide"
+]
+},
+{
+"app": "Keynote",
+"dit": "I need to see my notes while I get ready",
+"ok": [
+"View › Show Presenter Notes"
+]
+},
+{
+"app": "Keynote",
+"dit": "can you turn it into a PowerPoint",
+"ok": [
+"File › Export To › PowerPoint…"
+]
+},
+{
+"app": "Keynote",
+"dit": "go to the last slide",
+"ok": [
+"Slide › Go To › Last slide"
+]
+},
+{
+"app": "Keynote",
+"dit": "make the title review of the year 2026",
+"ok": []
+},
+{
+"app": "Mail",
+"dit": "I want to write an email",
+"ok": [
+"File › New Message"
+]
+},
+{
+"app": "Mail",
+"dit": "reply to everybody",
+"ok": [
+"Message › Reply All"
+]
+},
+{
+"app": "Mail",
+"dit": "have I got any new mail, go and check",
+"ok": [
+"Mailbox › Get New Mail"
+]
+},
+{
+"app": "Mail",
+"dit": "pass this email on to somebody",
+"ok": [
+"Message › Forward"
+]
+},
+{
+"app": "Mail",
+"dit": "put this email back in front of me tomorrow",
+"ok": [
+"Message › Remind Me › Remind Me Tomorrow"
+]
+},
+{
+"app": "Mail",
+"dit": "what does he want from me in this email",
+"ok": []
+},
+{
+"app": "Mail",
+"dit": "open the email from the bank",
+"ok": []
+},
+{
+"app": "Messages",
+"dit": "I want to write to someone else",
+"ok": [
+"File › New Message"
+]
+},
+{
+"app": "Messages",
+"dit": "video call him",
+"ok": [
+"Conversation › FaceTime Video"
+]
+},
+{
+"app": "Messages",
+"dit": "I don't want to get notifications from this chat any more",
+"ok": [
+"Conversation › Hide Alerts"
+]
+},
+{
+"app": "Messages",
+"dit": "send her a document",
+"ok": [
+"Conversation › Send File…"
+]
+},
+{
+"app": "Messages",
+"dit": "I made a typo in what I just sent, I want to fix it",
+"ok": [
+"Edit › Edit Last Message…"
+]
+},
+{
+"app": "Messages",
+"dit": "tell him I'll be there in ten minutes",
+"ok": []
+},
+{
+"app": "Messages",
+"dit": "what time did she say we were meeting",
+"ok": []
+},
+{
+"app": "Music",
+"dit": "change the song",
+"ok": [
+"Controls › Next Track"
+]
+},
+{
+"app": "Music",
+"dit": "turn the sound up a bit",
+"ok": [
+"Controls › Increase Volume"
+]
+},
+{
+"app": "Music",
+"dit": "I want to see the lyrics",
+"ok": [
+"View › Show Lyrics"
+]
+},
+{
+"app": "Music",
+"dit": "put this song on repeat",
+"ok": [
+"Controls › Repeat › One"
+]
+},
+{
+"app": "Music",
+"dit": "make me a playlist",
+"ok": [
+"File › Create › Playlist"
+]
+},
+{
+"app": "Music",
+"dit": "what year did this song come out",
+"ok": []
+},
+{
+"app": "Numbers",
+"dit": "add a row underneath",
+"ok": [
+"Table › Add Row Below"
+]
+},
+{
+"app": "Numbers",
+"dit": "give me the total",
+"ok": [
+"Insert › Formula › Sum"
+]
+},
+{
+"app": "Numbers",
+"dit": "get this table out as an Excel file",
+"ok": [
+"File › Export To › Excel…"
+]
+},
+{
+"app": "Numbers",
+"dit": "I'd like a pie chart with these numbers",
+"ok": [
+"Insert › Chart › 2D Pie",
+"Insert › Chart › 3D Pie"
+]
+},
+{
+"app": "Numbers",
+"dit": "merge the cells",
+"ok": [
+"Table › Merge Cells"
+]
+},
+{
+"app": "Numbers",
+"dit": "write twelve pounds fifty in cell B4",
+"ok": []
+},
+{
+"app": "Pages",
+"dit": "save it as a PDF so I can send it",
+"ok": [
+"File › Export To › PDF…"
+]
+},
+{
+"app": "Pages",
+"dit": "how many words have I written, show me the counter",
+"ok": [
+"View › Show Word Count"
+]
+},
+{
+"app": "Pages",
+"dit": "make this word bold",
+"ok": [
+"Format › Font › Bold"
+]
+},
+{
+"app": "Pages",
+"dit": "I'd like to go to a new page here",
+"ok": [
+"Insert › Page Break"
+]
+},
+{
+"app": "Pages",
+"dit": "centre this title for me",
+"ok": [
+"Format › Text › Align Center"
+]
+},
+{
+"app": "Pages",
+"dit": "correct the mistakes and make the text more polite",
+"ok": []
+},
+{
+"app": "Phone",
+"dit": "mute my mic for two seconds",
+"ok": [
+"Audio › Mute"
+]
+},
+{
+"app": "Phone",
+"dit": "keep the call always on top",
+"ok": [
+"Audio › Always on Top"
+]
+},
+{
+"app": "Phone",
+"dit": "take me to the app's preferences",
+"ok": [
+"Phone › Settings…"
+]
+},
+{
+"app": "Phone",
+"dit": "make it fill the whole screen",
+"ok": [
+"Audio › Enter Full Screen"
+]
+},
+{
+"app": "Phone",
+"dit": "I need help making calls",
+"ok": [
+"Help › Phone Help"
+]
+},
+{
+"app": "Phone",
+"dit": "call back the last number that called me",
+"ok": []
+},
+{
+"app": "Phone",
+"dit": "dial zero seven seven double oh nine hundred one two three",
+"ok": []
+},
+{
+"app": "Photos",
+"dit": "make an album for the Christmas photos",
+"ok": [
+"File › New Album"
+]
+},
+{
+"app": "Photos",
+"dit": "it's a bit dull, improve it automatically",
+"ok": [
+"Image › Auto Enhance"
+]
+},
+{
+"app": "Photos",
+"dit": "I love that one, put it in my favourites",
+"ok": [
+"Image › Favorite"
+]
+},
+{
+"app": "Photos",
+"dit": "play my photos as a slideshow",
+"ok": [
+"File › Play Slideshow"
+]
+},
+{
+"app": "Photos",
+"dit": "rotate clockwise",
+"ok": [
+"Image › Rotate Right"
+]
+},
+{
+"app": "Photos",
+"dit": "where did I take this picture",
+"ok": []
+},
+{
+"app": "Podcasts",
+"dit": "skip the ad, go forward thirty seconds",
+"ok": [
+"Controls › Skip Forward 30 Seconds"
+]
+},
+{
+"app": "Podcasts",
+"dit": "I didn't hear that, go back a little",
+"ok": [
+"Controls › Skip Back 15 Seconds"
+]
+},
+{
+"app": "Podcasts",
+"dit": "he talks too slowly, speed it up",
+"ok": [
+"Controls › Playback Speed › Faster"
+]
+},
+{
+"app": "Podcasts",
+"dit": "see if there are any new episodes",
+"ok": [
+"File › Refresh Feeds"
+]
+},
+{
+"app": "Podcasts",
+"dit": "turn the volume down",
+"ok": [
+"Controls › Decrease Volume"
+]
+},
+{
+"app": "Podcasts",
+"dit": "what's this episode about",
+"ok": []
+},
+{
+"app": "Preview",
+"dit": "I need to sign this document",
+"ok": [
+"Tools › Markup › Signature › Manage Signatures…"
+]
+},
+{
+"app": "Preview",
+"dit": "the photo's upside down, turn it to the right",
+"ok": [
+"Tools › Rotate Right"
+]
+},
+{
+"app": "Preview",
+"dit": "this picture is too big, I want to change its dimensions",
+"ok": [
+"Tools › Adjust Size…"
+]
+},
+{
+"app": "Preview",
+"dit": "take the background out of the picture",
+"ok": [
+"Tools › Remove Background"
+]
+},
+{
+"app": "Preview",
+"dit": "go to page",
+"ok": [
+"Go › Go to Page…"
+]
+},
+{
+"app": "Preview",
+"dit": "translate this document into Spanish for me",
+"ok": []
+},
+{
+"app": "QuickTime Player",
+"dit": "I'd like to film what's happening on my screen",
+"ok": [
+"File › New Screen Recording"
+]
+},
+{
+"app": "QuickTime Player",
+"dit": "cut the beginning and the end off the video",
+"ok": [
+"Edit › Trim…"
+]
+},
+{
+"app": "QuickTime Player",
+"dit": "just record my voice",
+"ok": [
+"File › New Audio Recording"
+]
+},
+{
+"app": "QuickTime Player",
+"dit": "remove the audio",
+"ok": [
+"Edit › Remove Audio"
+]
+},
+{
+"app": "QuickTime Player",
+"dit": "I want the video to start over by itself when it ends",
+"ok": [
+"View › Loop"
+]
+},
+{
+"app": "QuickTime Player",
+"dit": "put the video on YouTube",
+"ok": []
+},
+{
+"app": "Reminders",
+"dit": "I need to write down something to do",
+"ok": [
+"File › New Reminder"
+]
+},
+{
+"app": "Reminders",
+"dit": "that's done, you can tick it off",
+"ok": [
+"Edit › Mark as Completed"
+]
+},
+{
+"app": "Reminders",
+"dit": "show me what I've got to do today",
+"ok": [
+"View › Go To › Today",
+"View › Show Smart List › Today"
+]
+},
+{
+"app": "Reminders",
+"dit": "push that back to tomorrow",
+"ok": [
+"Edit › Mark as Due › Tomorrow"
+]
+},
+{
+"app": "Reminders",
+"dit": "create a new list",
+"ok": [
+"File › New List"
+]
+},
+{
+"app": "Reminders",
+"dit": "change the color of the list to green",
+"ok": []
+},
+{
+"app": "Shortcuts",
+"dit": "run this shortcut",
+"ok": [
+"Shortcut › Run"
+]
+},
+{
+"app": "Shortcuts",
+"dit": "I'd like to build a new shortcut",
+"ok": [
+"File › New Shortcut"
+]
+},
+{
+"app": "Shortcuts",
+"dit": "show me some ready-made shortcuts",
+"ok": [
+"View › Gallery"
+]
+},
+{
+"app": "Shortcuts",
+"dit": "add it to the Dock",
+"ok": [
+"File › Add to Dock"
+]
+},
+{
+"app": "Shortcuts",
+"dit": "stop, stop what it's doing right now",
+"ok": [
+"Shortcut › Stop"
+]
+},
+{
+"app": "Shortcuts",
+"dit": "explain what the second action is for",
+"ok": []
+},
+{
+"app": "Stickies",
+"dit": "give me a new sticky note",
+"ok": [
+"File › New Note"
+]
+},
+{
+"app": "Stickies",
+"dit": "make that one pink",
+"ok": [
+"Color › Pink"
+]
+},
+{
+"app": "Stickies",
+"dit": "write bigger",
+"ok": [
+"Font › Bigger"
+]
+},
+{
+"app": "Stickies",
+"dit": "add a link",
+"ok": [
+"Edit › Add Link…"
+]
+},
+{
+"app": "Stickies",
+"dit": "I'd like to get all my sticky notes into the Notes app",
+"ok": [
+"File › Export All to Notes…"
+]
+},
+{
+"app": "Stickies",
+"dit": "write down buy bread and eggs",
+"ok": []
+},
+{
+"app": "Stocks",
+"dit": "update the prices",
+"ok": [
+"View › Refresh"
+]
+},
+{
+"app": "Stocks",
+"dit": "I want to follow this stock, add it",
+"ok": [
+"File › Add to Watchlist",
+"File › Add to Favorite Watchlists… › My Symbols"
+]
+},
+{
+"app": "Stocks",
+"dit": "I'm looking for a company",
+"ok": [
+"Edit › Search"
+]
+},
+{
+"app": "Stocks",
+"dit": "sort them by name",
+"ok": [
+"View › Sort Watchlist By › Name"
+]
+},
+{
+"app": "Stocks",
+"dit": "next story",
+"ok": [
+"View › Next Story"
+]
+},
+{
+"app": "Stocks",
+"dit": "do you think I should sell my Apple shares",
+"ok": []
+},
+{
+"app": "System Information",
+"dit": "give me the full report on my machine",
+"ok": [
+"File › Show System Report"
+]
+},
+{
+"app": "System Information",
+"dit": "read me the serial number out loud",
+"ok": [
+"File › Speak Serial Number"
+]
+},
+{
+"app": "System Information",
+"dit": "I just plugged something in, refresh the list",
+"ok": [
+"File › Refresh Information"
+]
+},
+{
+"app": "System Information",
+"dit": "can you save all of this to a file",
+"ok": [
+"File › Save…"
+]
+},
+{
+"app": "System Information",
+"dit": "print",
+"ok": [
+"File › Print…"
+]
+},
+{
+"app": "System Information",
+"dit": "is my Mac still any good or do I need a new one",
+"ok": []
+},
+{
+"app": "System Settings",
+"dit": "I can't find a setting, I'd like to search",
+"ok": [
+"View › Search"
+]
+},
+{
+"app": "System Settings",
+"dit": "go back",
+"ok": [
+"View › Back"
+]
+},
+{
+"app": "System Settings",
+"dit": "is there a manual for the Mac somewhere",
+"ok": [
+"Help › Mac User Guide",
+"Help › User Manual"
+]
+},
+{
+"app": "System Settings",
+"dit": "quit System Settings",
+"ok": [
+"System Settings › Quit System Settings"
+]
+},
+{
+"app": "System Settings",
+"dit": "I've got a problem with my Mac, where do I find support",
+"ok": [
+"Help › macOS Support",
+"Help › Hardware Support"
+]
+},
+{
+"app": "System Settings",
+"dit": "turn on dark mode",
+"ok": []
+},
+{
+"app": "System Settings",
+"dit": "connect me to the home wifi",
+"ok": []
+},
+{
+"app": "TV",
+"dit": "get the film going",
+"ok": [
+"Controls › Play"
+]
+},
+{
+"app": "TV",
+"dit": "it's not loud enough",
+"ok": [
+"Controls › Increase Volume"
+]
+},
+{
+"app": "TV",
+"dit": "download it so I can watch it on the train",
+"ok": [
+"Actions › Download"
+]
+},
+{
+"app": "TV",
+"dit": "I've already seen that one",
+"ok": [
+"Actions › Mark as Watched"
+]
+},
+{
+"app": "TV",
+"dit": "search",
+"ok": [
+"View › Search"
+]
+},
+{
+"app": "TV",
+"dit": "who's in this movie",
+"ok": []
+},
+{
+"app": "Tips",
+"dit": "what's changed in the latest version of macOS",
+"ok": [
+"Help › What’s New in macOS"
+]
+},
+{
+"app": "Tips",
+"dit": "open the Mac user guide",
+"ok": [
+"Help › Mac User Guide"
+]
+},
+{
+"app": "Tips",
+"dit": "I'd like to keep this tip on paper",
+"ok": [
+"File › Print…"
+]
+},
+{
+"app": "Tips",
+"dit": "I'm looking for a word on the page",
+"ok": [
+"Edit › Find › Find…"
+]
+},
+{
+"app": "Tips",
+"dit": "open the panel on the left",
+"ok": [
+"View › Show Sidebar"
+]
+},
+{
+"app": "Tips",
+"dit": "click the third tip",
+"ok": []
+},
+{
+"app": "Voice Memos",
+"dit": "go on, start recording",
+"ok": [
+"File › Start New Recording"
+]
+},
+{
+"app": "Voice Memos",
+"dit": "give it another name",
+"ok": [
+"File › Rename…"
+]
+},
+{
+"app": "Voice Memos",
+"dit": "play that back to me",
+"ok": [
+"Controls › Play/Pause Recording"
+]
+},
+{
+"app": "Voice Memos",
+"dit": "there's loads of noise in the background, can you clean up the sound",
+"ok": [
+"Edit › Enhance Recording",
+"Edit › Studio Sound"
+]
+},
+{
+"app": "Voice Memos",
+"dit": "skip silence",
+"ok": [
+"Edit › Skip Silence"
+]
+},
+{
+"app": "Voice Memos",
+"dit": "email this recording to Sophie",
+"ok": []
+},
+{
+"app": "Weather",
+"dit": "is it going to rain round here, show me the map",
+"ok": [
+"View › Precipitation Map"
+]
+},
+{
+"app": "Weather",
+"dit": "put the temperatures in Celsius",
+"ok": [
+"View › Celsius"
+]
+},
+{
+"app": "Weather",
+"dit": "back to the weather where I am",
+"ok": [
+"View › Go to Current Location"
+]
+},
+{
+"app": "Weather",
+"dit": "keep this city in my list",
+"ok": [
+"File › Add Location to List"
+]
+},
+{
+"app": "Weather",
+"dit": "I'd like to see where the wind is coming from on the map",
+"ok": [
+"View › Wind Map"
+]
+},
+{
+"app": "Weather",
+"dit": "should I take an umbrella tomorrow",
+"ok": []
+},
+{
+"app": "Maps",
+"dit": "there's a jam, let me see the traffic",
+"ok": [
+"View › Show Traffic",
+"View › Driving"
+]
+},
+{
+"app": "Maps",
+"dit": "show me where I am",
+"ok": [
+"View › Go to Current Location"
+]
+},
+{
+"app": "Maps",
+"dit": "I'd like to see the subway and the buses",
+"ok": [
+"View › Transit"
+]
+},
+{
+"app": "Maps",
+"dit": "send this to my phone",
+"ok": [
+"File › Send to Device"
+]
+},
+{
+"app": "Maps",
+"dit": "default zoom",
+"ok": [
+"View › Default Zoom"
+]
+},
+{
+"app": "Maps",
+"dit": "how long does it take to get to Leeds by train",
+"ok": []
+},
+{
+"app": "Maps",
+"dit": "find me a pharmacy that's open",
+"ok": []
+},
+{
+"app": "Notes",
+"dit": "open a blank note",
+"ok": [
+"File › New Note"
+]
+},
+{
+"app": "Notes",
+"dit": "keep this note right at the top",
+"ok": [
+"File › Pin Note"
+]
+},
+{
+"app": "Notes",
+"dit": "protect this note with a password",
+"ok": [
+"File › Lock Note"
+]
+},
+{
+"app": "Notes",
+"dit": "turn this into a list with tick boxes",
+"ok": [
+"Format › Checklist"
+]
+},
+{
+"app": "Notes",
+"dit": "insert a table",
+"ok": [
+"Format › Table"
+]
+},
+{
+"app": "Notes",
+"dit": "add milk, butter and flour to my shopping list",
+"ok": []
+},
+{
+"app": "Notes",
+"dit": "open the note about the move",
+"ok": []
+},
+{
+"app": "Safari",
+"dit": "reload the page",
+"ok": [
+"View › Reload Page",
+"View › Reload Page From Origin"
+]
+},
+{
+"app": "Safari",
+"dit": "it's all in German, I don't understand a word, put it in English",
+"ok": [
+"View › Translation › Translate to English"
+]
+},
+{
+"app": "Safari",
+"dit": "the writing's too small",
+"ok": [
+"View › Zoom In",
+"View › Make Text Bigger"
+]
+},
+{
+"app": "Safari",
+"dit": "where did the file I just downloaded go",
+"ok": [
+"View › Show Downloads"
+]
+},
+{
+"app": "Safari",
+"dit": "I don't want anyone to see the sites I've been on, delete all that",
+"ok": [
+"Safari › Clear History…",
+"Safari › Clear History and Keep Website Data…"
+]
+},
+{
+"app": "Safari",
+"dit": "look up an apple pie recipe online",
+"ok": []
+},
+{
+"app": "Safari",
+"dit": "click the accept cookies button",
+"ok": []
+},
+{
+"app": "TextEdit",
+"dit": "I'd like an empty document",
+"ok": [
+"File › New"
+]
+},
+{
+"app": "TextEdit",
+"dit": "replace one word with another all through the text",
+"ok": [
+"Edit › Find › Find and Replace…"
+]
+},
+{
+"app": "TextEdit",
+"dit": "save",
+"ok": [
+"File › Save"
+]
+},
+{
+"app": "TextEdit",
+"dit": "export as PDF",
+"ok": [
+"File › Export as PDF…"
+]
+},
+{
+"app": "TextEdit",
+"dit": "put that in italics please",
+"ok": [
+"Format › Font › Italic"
+]
+},
+{
+"app": "TextEdit",
+"dit": "write dear sir or madam, I'm contacting you about my bill",
+"ok": []
+},
+{
+"app": "Calculator",
+"dit": "I need sines and cosines",
+"ok": [
+"View › Scientific"
+]
+},
+{
+"app": "Calculator",
+"dit": "show me my previous sums",
+"ok": [
+"View › Show History"
+]
+},
+{
+"app": "Calculator",
+"dit": "I'd like to convert pounds to dollars",
+"ok": [
+"View › Convert"
+]
+},
+{
+"app": "Calculator",
+"dit": "keep two decimal places",
+"ok": [
+"View › Decimal Places › 2"
+]
+},
+{
+"app": "Calculator",
+"dit": "go back to the plain simple calculator",
+"ok": [
+"View › Basic"
+]
+},
+{
+"app": "Calculator",
+"dit": "what's forty-seven times twelve",
+"ok": []
+},
+{
+"app": "Finder",
+"dit": "go to downloads",
+"ok": [
+"Go › Downloads"
+]
+},
+{
+"app": "Finder",
+"dit": "make me a new folder",
+"ok": [
+"File › New Folder"
+]
+},
+{
+"app": "Finder",
+"dit": "empty the trash",
+"ok": [
+"Finder › Empty Trash…",
+"Finder › Empty Trash"
+]
+},
+{
+"app": "Finder",
+"dit": "this folder is too big, can you zip it",
+"ok": [
+"File › Compress"
+]
+},
+{
+"app": "Finder",
+"dit": "put the most recently modified ones first",
+"ok": [
+"View › Sort By › Date Modified",
+"View › Clean Up By › Date Modified"
+]
+},
+{
+"app": "Finder",
+"dit": "open Spotify",
+"ok": []
+},
+{
+"app": "Finder",
+"dit": "what's this file, can I safely delete it",
+"ok": []
+},
+{
+"app": "Calendar",
+"dit": "I've got an appointment to put in",
+"ok": [
+"File › New Event or Reminder"
+]
+},
+{
+"app": "Calendar",
+"dit": "show me the whole week",
+"ok": [
+"View › By Week"
+]
+},
+{
+"app": "Calendar",
+"dit": "back to today",
+"ok": [
+"View › Go to Today"
+]
+},
+{
+"app": "Calendar",
+"dit": "I want my wife to see my calendar",
+"ok": [
+"Edit › Share Calendar…"
+]
+},
+{
+"app": "Calendar",
+"dit": "show travel time",
+"ok": [
+"View › Show Travel Time"
+]
+},
+{
+"app": "Calendar",
+"dit": "am I free on Thursday afternoon",
+"ok": []
+}
+]

@@ -1,0 +1,93 @@
+# Safari, page d’une piscine municipale fictive, 1440x900 points.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Safari|30|0|60|24
+AXMenuBarItem|Fichier|96|0|68|24
+AXMenuBarItem|Édition|170|0|68|24
+AXMenuBarItem|Présentation|244|0|108|24
+AXMenuBarItem|Historique|358|0|92|24
+AXMenuBarItem|Signets|456|0|68|24
+AXMenuBarItem|Fenêtre|530|0|68|24
+AXMenuBarItem|Aide|604|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils de Safari
+AXButton|Afficher la barre latérale|120|54|28|28
+AXButton|Précédent|160|54|28|28
+AXButton|Suivant|192|54|28|28
+AXTextField|Adresse et recherche|420|54|600|28
+AXButton|Actualiser cette page|1024|54|28|28
+AXButton|Nouvel onglet|1390|54|28|28
+# Onglets
+AXButton|Horaires et tarifs – Piscine des Nénuphars|20|86|690|24
+AXButton|Recette de pain aux olives|714|86|690|24
+# Navigation du site
+AXLink|Accueil|40|118|68|22
+AXLink|Horaires et tarifs|122|118|156|22
+AXLink|Activités|292|118|84|22
+AXLink|Règlement|390|118|84|22
+AXLink|Contact|488|118|68|22
+# Texte
+AXHeading|Piscine des Nénuphars : horaires et tarifs|40|150|700|22
+AXStaticText|Valables du 5 janvier au 21 juin 2026, à Saint-Aubrac-le-Vieux.|40|176|700|19
+# Tableau, une cellule par élément
+AXStaticText|Jour|40|206|132|20
+AXStaticText|Période scolaire|180|206|292|20
+AXStaticText|Vacances scolaires|480|206|232|20
+AXStaticText|Lundi|40|228|132|20
+AXStaticText|12 h – 14 h et 17 h – 20 h|180|228|292|20
+AXStaticText|10 h – 19 h|480|228|232|20
+AXStaticText|Mardi|40|250|132|20
+AXStaticText|12 h – 14 h et 17 h – 21 h 30|180|250|292|20
+AXStaticText|10 h – 21 h|480|250|232|20
+AXStaticText|Mercredi|40|272|132|20
+AXStaticText|9 h – 12 h et 14 h – 19 h|180|272|292|20
+AXStaticText|10 h – 19 h|480|272|232|20
+AXStaticText|Jeudi|40|294|132|20
+AXStaticText|Fermé au public|180|294|292|20
+AXStaticText|14 h – 19 h|480|294|232|20
+AXStaticText|Vendredi|40|316|132|20
+AXStaticText|12 h – 14 h et 17 h – 20 h 30|180|316|292|20
+AXStaticText|10 h – 19 h|480|316|232|20
+AXStaticText|Samedi|40|338|132|20
+AXStaticText|10 h – 18 h|180|338|292|20
+AXStaticText|10 h – 18 h|480|338|232|20
+AXStaticText|Dimanche|40|360|132|20
+AXStaticText|9 h – 13 h|180|360|292|20
+AXStaticText|Fermé|480|360|232|20
+# Texte
+AXStaticText|La caisse ferme 45 minutes avant la fermeture de l’établissement. Les bassins sont évacués 20 minutes avant.|40|410|700|36
+AXStaticText|Le jeudi en période scolaire, les bassins sont réservés aux écoles et aux clubs.|40|450|700|19
+AXStaticText|La piscine sera fermée les jours fériés, ainsi que du 22 juin au 5 juillet pour la vidange annuelle.|40|473|700|19
+AXHeading|Bon à savoir|40|496|700|22
+AXStaticText|Le bonnet de bain est obligatoire pour tous. Les shorts et les bermudas sont interdits. Les casiers fonctionnent avec une pièce de 1 € ou un jeton.|40|522|700|36
+AXStaticText|Les enfants de moins de 10 ans doivent être accompagnés d’un adulte en tenue de bain. Le toboggan est accessible à partir de 1,20 mètre, le mercredi et le week-end seulement.|40|562|700|36
+AXStaticText|Le petit bassin est réservé aux bébés nageurs le samedi de 10 h à 11 h.|40|602|700|19
+# Tarifs
+AXHeading|Tarifs|800|150|560|24
+# Tableau, une cellule par élément
+AXStaticText|Entrée adulte|800|184|392|20
+AXStaticText|5,20 €|1200|184|142|20
+AXStaticText|Entrée réduite (4 à 17 ans, étudiants)|800|206|392|20
+AXStaticText|3,60 €|1200|206|142|20
+AXStaticText|Enfant de moins de 4 ans|800|228|392|20
+AXStaticText|Gratuit|1200|228|142|20
+AXStaticText|Carte de 10 entrées adulte|800|250|392|20
+AXStaticText|44 €|1200|250|142|20
+AXStaticText|Carte de 10 entrées réduites|800|272|392|20
+AXStaticText|30 €|1200|272|142|20
+AXStaticText|Forfait famille, 2 adultes et 2 enfants|800|294|392|20
+AXStaticText|14 €|1200|294|142|20
+AXStaticText|Séance d’aquagym, entrée comprise|800|316|392|20
+AXStaticText|9,50 €|1200|316|142|20
+AXStaticText|Abonnement annuel adulte|800|338|392|20
+AXStaticText|210 €|1200|338|142|20
+# Texte
+AXStaticText|Les cartes de 10 entrées sont valables 1 an à partir de la date d’achat. Elles peuvent être partagées entre plusieurs personnes.|800|380|580|36
+AXStaticText|Le tarif réduit est accordé sur présentation d’un justificatif de moins de 3 mois. Le paiement se fait par carte bancaire, en espèces ou par chèque.|800|420|580|36
+AXHeading|Aquagym|800|460|580|22
+AXStaticText|Les séances durent 45 minutes et ont lieu le mardi à 19 h 15 et le vendredi à 12 h 30. L’inscription se fait à l’accueil, au plus tard la veille. Les séances sont limitées à 18 participants.|800|486|580|53
+AXButton|Télécharger les horaires|800|620|220|32
+AXButton|S’inscrire à la lettre d’information|1040|620|300|32

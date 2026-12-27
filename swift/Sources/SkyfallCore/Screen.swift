@@ -13,6 +13,21 @@ import UniformTypeIdentifiers
 
 let screencapturePath = "/usr/sbin/screencapture"
 
+/// Ask macOS for the right to capture the screen.
+///
+/// `CGRequestScreenCaptureAccess()` alone no longer registers an app on
+/// recent macOS (observed: no prompt and no entry in "Screen & System
+/// Audio Recording" for this menu-bar app). Asking ScreenCaptureKit for
+/// shareable content is what makes TCC show its prompt and add the app to
+/// the list, so do both. The grant only applies after a relaunch
+/// (`CGPreflightScreenCaptureAccess` is cached per process).
+public func requestScreenCapture() {
+    _ = CGRequestScreenCaptureAccess()
+    Task.detached(priority: .userInitiated) {
+        _ = try? await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+    }
+}
+
 /// Convert a model grounding point (0-1000 grid, y first) to screen points
 /// local to the captured display. Add the display origin for global points.
 public func gridToPoints(y: Int64, x: Int64, width: Double, height: Double) -> (x: Double, y: Double) {
@@ -123,6 +138,10 @@ private func screenImageFromTool(_ display: DisplayGeometry, maxWidth: UInt32, d
 public func captureJPEG(
     maxWidth: UInt32, tempDir: URL? = nil, display: DisplayGeometry? = nil
 ) throws -> (path: URL, dir: URL) {
+    // Without the permission macOS would ask for it at every capture.
+    guard CGPreflightScreenCaptureAccess() else {
+        throw SkyfallError("Skyfall may not look at the screen: allow it in System Settings > Privacy & Security > Screen Recording")
+    }
     let directory = try tempDir ?? temporaryDirectory()
     let path = directory.appendingPathComponent("screen.jpg")
     let target = display ?? targetDisplay(
@@ -140,6 +159,11 @@ public func captureJPEG(
 /// The front window of `pid` as a JPEG up to `maxWidth` pixels wide, whatever
 /// lies over it. nil without the Screen Recording permission or a window.
 public func windowPicture(pid: pid_t, maxWidth: Double = 1400) async -> Data? {
+    await windowSeen(pid: pid, maxWidth: maxWidth)?.picture
+}
+
+/// The same with the window's place on the screen.
+func windowSeen(pid: pid_t, maxWidth: Double) async -> (picture: Data, frame: CGRect)? {
     let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
         as? [[String: Any]] ?? []
     // Front to back.
@@ -160,5 +184,5 @@ public func windowPicture(pid: pid_t, maxWidth: Double = 1400) async -> Data? {
     configuration.showsCursor = false
     guard let image = try? await SCScreenshotManager.captureImage(contentFilter: filter, configuration: configuration)
     else { return nil }
-    return NSBitmapImageRep(cgImage: image).representation(using: .jpeg, properties: [.compressionFactor: 0.8])
+    return NSBitmapImageRep(cgImage: image).representation(using: .jpeg, properties: [.compressionFactor: 0.8]).map { ($0, window.frame) }
 }

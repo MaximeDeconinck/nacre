@@ -88,7 +88,7 @@ public final class OnboardingController {
         state: OnboardingState = OnboardingState(),
         lock: ModelsLock? = nil,
         manager: DownloadManager? = nil,
-        l10n: L10n = .english
+        l10n: L10n = .app
     ) throws {
         self.state = state
         self.l10n = l10n
@@ -125,6 +125,11 @@ public final class OnboardingController {
 
     public var modelsRoot: URL { SkyfallCore.modelRoot() }
 
+    /// The person put d1 where the model goes: nothing to download for it.
+    public var hasOwnModel: Bool {
+        D1Model.files(besides: modelsRoot.appendingPathComponent(SkyfallCore.LITERT_MODEL_FILENAME)) != nil
+    }
+
     /// The language model on disk is another one now.
     func readInstalledModel() {
         state.objectWillChange.send() // Settings shows the version and watches the state
@@ -136,7 +141,7 @@ public final class OnboardingController {
     /// Apple SpeechAnalyzer needs no downloads; Parakeet and Qwen3-ASR need
     /// their sherpa-onnx voice stacks.
     public func artifacts(includeVoice: Bool, engine: VoiceEngineKind = .parakeet) -> [ModelArtifact] {
-        var result = lock.model
+        var result = hasOwnModel ? [] : lock.model
         if includeVoice {
             switch engine {
             case .parakeet:
@@ -157,7 +162,7 @@ public final class OnboardingController {
         guard state.isComplete else {
             return OnboardingStep.allCases.first { !state.completed.contains($0.rawValue) }
         }
-        let missing = lock.model.contains { !manager.isPresent($0, modelsRoot: modelsRoot) }
+        let missing = !hasOwnModel && lock.model.contains { !manager.isPresent($0, modelsRoot: modelsRoot) }
         return missing ? .download : nil
     }
 
@@ -179,8 +184,8 @@ public final class OnboardingController {
                 styleMask: [.titled, .closable, .resizable],
                 backing: .buffered, defer: false
             )
-            window.title = l10n.string("window.title", table: .onboarding)
-            window.titlebarAppearsTransparent = false
+            window.title = "Configurer Nacre"
+            window.titlebarAppearsTransparent = true
             window.isReleasedWhenClosed = false
             window.minSize = NSSize(width: 640, height: 500)
             window.maxSize = NSSize(width: 820, height: 760)
@@ -212,9 +217,11 @@ public final class OnboardingController {
 
     // MARK: Try it
 
+    static var practiceRequest: String { L10n.app.say("ouvre Safari", "open Safari") }
+
     public func beginPractice() {
         practiceInFlight = true
-        practiceSubmit?("show me the Apple menu")
+        practiceSubmit?(Self.practiceRequest)
     }
 
     /// Called by the app's event loop on every responseDone: only the
@@ -297,13 +304,13 @@ public final class OnboardingController {
                 }
             }
         }
-        let verified = !artifacts.isEmpty
+        let verified = (!artifacts.isEmpty || hasOwnModel)
             && artifacts.allSatisfy { state.downloadStatuses[$0.id] == .verified }
         return DownloadRunResult(verified: verified, error: lastError)
     }
 
     /// The artifact card, footer and preparation step share the same messages.
-    nonisolated static func describe(_ error: any Error, l10n: L10n = .english) -> String {
+    nonisolated static func describe(_ error: any Error, l10n: L10n = .app) -> String {
         if let error = error as? DownloadStartError {
             switch error {
             case .termsNotAccepted:

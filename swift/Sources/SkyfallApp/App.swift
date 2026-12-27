@@ -84,7 +84,7 @@ struct PanelRoot<Content: View>: View {
 final class ShadowPanel<Content: View>: OverlayPanel {
     let host: NSHostingView<PanelRoot<Content>>
 
-    init(behind panel: NSPanel, allowCapture: Bool, content: Content, l10n: L10n = .english) {
+    init(behind panel: NSPanel, allowCapture: Bool, content: Content, l10n: L10n = .app) {
         host = NSHostingView(rootView: PanelRoot(content: content, l10n: l10n))
         host.sizingOptions = []
         super.init(content: host, allowCapture: allowCapture)
@@ -152,6 +152,15 @@ final class PanelController {
     let pointerPanel: OverlayPanel
     let ripplePanel: OverlayPanel
     let fieldPanel: RequestFieldPanel
+    /// The bar and the card on a screen with a notch.
+    let islandPanel: IslandPanel
+    private let island: IslandModel
+    /// Never shown: measures the status line.
+    private let islandSizer: NSHostingView<AnyView>
+    private var place: BarPlace
+    /// The size of the notch the bar comes out of now; nil at the bottom.
+    private var notch: CGSize?
+    private var barWanted = false
 
     private let barHost: EventForwardingHostingView<PanelRoot<FoldingBarView>>
     /// Never shown: measures the unfolded bar, whatever the live one is doing.
@@ -201,7 +210,8 @@ final class PanelController {
     private static let offsetXKey = "skyfall.hudOffsetX"
     private static let offsetYKey = "skyfall.hudOffsetY"
 
-    init(allowCapture: Bool = false, l10n: L10n = .english) {
+    init(allowCapture: Bool = false, place: BarPlace = .bottom, l10n: L10n = .app) {
+        self.place = place
         func root<Content: View>(_ content: Content) -> PanelRoot<Content> {
             PanelRoot(content: content, l10n: l10n)
         }
@@ -256,6 +266,13 @@ final class PanelController {
         ripplePanel = OverlayPanel(content: rippleHost, allowCapture: allowCapture)
         ripplePanel.ignoresMouseEvents = true
         fieldPanel = RequestFieldPanel(content: NSView(frame: .zero), allowCapture: allowCapture)
+        island = IslandModel(bar: barView, card: cardView)
+        islandSizer = NSHostingView(rootView: AnyView(barView.islandRow.fixedSize()))
+        let islandHost = EventForwardingHostingView(rootView: IslandView(model: island))
+        islandHost.sizingOptions = []
+        // It draws in the notch, which a safe area keeps free.
+        islandHost.safeAreaRegions = []
+        islandPanel = IslandPanel(content: islandHost, allowCapture: allowCapture)
         hudOffset = Self.loadOffset()
 
         dragMonitor = NSEvent.addLocalMonitorForEvents(
@@ -285,6 +302,7 @@ final class PanelController {
     static var undoRequested: (() -> Void)?
     static var resetPositionRequested: (() -> Void)?
     static var toggleMicRequested: (() -> Void)?
+    static var stepsToggled: (() -> Void)?
 
     func update(
         bar: SkyfallBarView, card: SkyfallCardView, pointer: PointerPreviewView?,
@@ -335,15 +353,35 @@ final class PanelController {
     /// Screens can be empty between displays or in a headless test runner.
     /// Keep measuring the panels until there is a screen to position them on.
     var targetScreen: ScreenBounds {
-        let target = targetPid == 0 ? nil : screenForWindow(of: targetPid)
-        guard let screen = target ?? NSScreen.main ?? NSScreen.screens.first else { return (.zero, .zero) }
+        guard let screen = targetDisplay else { return (.zero, .zero) }
         return (screen.frame, screen.visibleFrame)
     }
 
+    private var targetDisplay: NSScreen? {
+        let target = targetPid == 0 ? nil : screenForWindow(of: targetPid)
+        return target ?? NSScreen.main ?? NSScreen.screens.first
+    }
+
     func relayout(hasPointer: Bool? = nil) {
-        let screen = targetScreen
-        let frame = screen.frame
-        let visible = screen.visibleFrame
+        let display = targetDisplay
+        let frame = display?.frame ?? .zero
+        let visible = display?.visibleFrame ?? .zero
+
+        notch = self.place == .notch ? display.flatMap { BarPlace.notch(of: $0) } : nil
+        if let notch, let display {
+            layOutIsland(notch, on: display)
+            if hasPointer ?? pointerPanel.isVisible {
+                pointerPanel.setFrame(overlayScreen(for: pointerTarget).frame, display: true)
+            }
+            ripplePanel.setFrame(frame, display: true)
+            onLayout?()
+            return
+        }
+        if islandPanel.isVisible {
+            islandPanel.orderOut(nil)
+            if barWanted { barPanel.orderFrontRegardless() }
+            if cardShown { cardPanel.orderFrontRegardless() }
+        }
 
         let orbSize = NSSize(width: BarMorph.orbSide, height: BarMorph.orbSide)
         let barSize = barExpanded || foldTask != nil ? barSizer.fittingSize : orbSize
@@ -393,6 +431,75 @@ final class PanelController {
         onLayout?()
     }
 
+    private func layOutIsland(_ notch: CGSize, on screen: NSScreen) {
+        var card = card
+        card.underNotch = true
+        cardSizer.rootView.content = card
+        var cardSize = cardSizer.fittingSize
+        let room = CGSize(width: IslandPanel.room.width, height: min(IslandPanel.room.height, screen.frame.height - 80))
+        cardSize.height = min(cardSize.height, room.height - notch.height - IslandStage.rowHeight - 20)
+        let isUnfolded = barExpanded || foldTask != nil
+        let phase: IslandStage.Phase = cardShown && card.hasContent ? .card : !isUnfolded || !barExpanded ? .rest : bar.isOnlyListening ? .strip : .row
+        var stage = IslandStage(notch: notch, phase: phase, cardSize: cardSize, hovered: island.stage.hovered)
+        stage.isTyping = bar.typing
+        if stage.showsRow {
+            islandSizer.rootView = AnyView(bar.islandRow.fixedSize())
+            stage.rowWidth = min(room.width - 60, ceil(islandSizer.fittingSize.width))
+        }
+        island.bar = bar
+        island.card = card
+        let frame = NSRect(x: screen.frame.midX - room.width / 2, y: screen.frame.maxY - room.height, width: room.width, height: room.height)
+        if islandPanel.frame != frame { islandPanel.setFrame(frame, display: true) }
+        for panel in [barPanel, cardPanel] where panel.isVisible { panel.orderOut(nil) }
+        if barWanted, !islandPanel.isVisible {
+            islandPanel.orderFrontRegardless()
+            islandPanel.contentView?.layoutSubtreeIfNeeded()
+        }
+        island.change(to: stage, reduceMotion: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
+        cardFrame = NSRect(
+            x: screen.frame.midX - cardSize.width / 2, y: screen.frame.maxY - stage.size.height, width: cardSize.width, height: cardSize.height
+        )
+    }
+
+    /// Set by Settings.
+    static var placeChanged: ((BarPlace) -> Void)?
+
+    func move(to place: BarPlace) {
+        self.place = place
+        relayout()
+        if notch == nil, barWanted { barPanel.orderFrontRegardless() }
+    }
+
+    var isBarVisible: Bool { notch == nil ? barPanel.isVisible : islandPanel.isVisible }
+    var isCardVisible: Bool { notch == nil ? cardPanel.isVisible : islandPanel.isVisible && island.stage.phase == .card }
+    /// The island says itself what it opens or presses.
+    var saysItself: Bool { notch != nil }
+
+    /// The bar, or the island without its card, on the screen.
+    var barFrame: NSRect {
+        guard let notch else { return barPanel.frame }
+        var stage = island.stage
+        stage.notch = notch
+        if stage.phase == .card { stage.phase = .row }
+        return NSRect(
+            x: islandPanel.frame.midX - stage.size.width / 2, y: islandPanel.frame.maxY - stage.size.height,
+            width: stage.size.width, height: stage.size.height
+        )
+    }
+
+    /// Where a typed request goes, and the level of the panel it goes on.
+    var fieldPlace: (status: NSRect, level: NSWindow.Level) {
+        guard notch != nil else {
+            let bar = barPanel.frame
+            return (NSRect(x: bar.minX + BarMorph.statusX, y: bar.minY, width: BarMorph.statusWidth, height: bar.height), .floating + 1)
+        }
+        let status = island.stage.status, panel = islandPanel.frame
+        return (
+            NSRect(x: panel.midX + status.minX, y: panel.maxY - status.maxY, width: status.width, height: status.height),
+            NSWindow.Level(rawValue: islandPanel.level.rawValue + 1)
+        )
+    }
+
     private func placeCard(_ size: NSSize) {
         cardFrame = NSRect(
             x: barPanel.frame.midX - size.width / 2, y: barPanel.frame.maxY + CardShape.gap,
@@ -428,9 +535,9 @@ final class PanelController {
         rippleStore.addRipple(at: CGPoint(x: point.x - screen.origin.x, y: point.y - screen.origin.y))
     }
 
-    var isBarUnfolded: Bool { barExpanded && barPanel.isVisible }
+    var isBarUnfolded: Bool { barExpanded && isBarVisible }
 
-    var hasCustomHUDPosition: Bool { hudOffset != nil }
+    var hasCustomHUDPosition: Bool { hudOffset != nil && notch == nil }
 
     func resetHUDPosition() {
         hudOffset = nil
@@ -555,14 +662,18 @@ final class PanelController {
 
     /// `toFront`: also when it is on screen already.
     func showBar(toFront: Bool = true) {
+        barWanted = true
         hidesFolded = false
-        if toFront || !barPanel.isVisible { barPanel.orderFrontRegardless() }
+        if place == .notch { relayout() }
+        if notch == nil, toFront || !barPanel.isVisible { barPanel.orderFrontRegardless() }
     }
 
     /// Now, or as soon as it has folded.
     func hideBar() {
+        barWanted = false
         hidesFolded = true
         if foldTask == nil { barPanel.orderOut(nil) }
+        islandPanel.orderOut(nil)
     }
 
     /// The card comes out of the bar.
@@ -571,7 +682,7 @@ final class PanelController {
         cardCloseTask?.cancel()
         cardCloseTask = nil
         card = newestCard
-        if !cardPanel.isVisible {
+        if notch == nil, !cardPanel.isVisible {
             // Laid out closed first, or there is nothing to animate from.
             cardRoom = 0
             relayout()
@@ -708,22 +819,26 @@ final class RequestFieldController: NSObject, NSTextFieldDelegate {
         guard message != shownError else { return }
         shownError = message
         field.placeholderAttributedString = NSAttributedString(
-            string: message ?? placeholder,
+            string: message.map { Display.line($0, limit: 44) } ?? placeholder,
             attributes: [
-                .foregroundColor: message == nil ? NSColor.placeholderTextColor : .systemRed,
-                .font: NSFont.preferredFont(forTextStyle: .callout),
+                .foregroundColor: message == nil ? Theme.NS.inkSoft : Theme.NS.error,
+                .font: Self.font,
             ]
         )
     }
 
     private let placeholder: String
+    private static let font = NSFont.systemFont(ofSize: 13, weight: .medium)
     private var shownError: String?
 
-    init(l10n: L10n = .english) {
+    init(l10n: L10n = .app) {
         placeholder = l10n.string("typeRequest", table: .common)
         field = NSTextField(string: "")
-        field.placeholderString = placeholder
-        field.font = .preferredFont(forTextStyle: .callout)
+        field.placeholderAttributedString = NSAttributedString(
+            string: placeholder, attributes: [.foregroundColor: Theme.NS.inkSoft, .font: Self.font]
+        )
+        field.font = Self.font
+        field.textColor = Theme.NS.ink
         field.isBordered = false
         field.drawsBackground = false
         field.focusRingType = .none
@@ -808,12 +923,15 @@ final class RequestFieldController: NSObject, NSTextFieldDelegate {
     }
 
     private func place(over panels: PanelController) {
-        let bar = panels.barPanel.frame
+        let (status, level) = panels.fieldPlace
         let height = ceil(field.intrinsicContentSize.height)
+        if panel.level != level {
+            panel.level = level
+            panel.appearance = level.rawValue > NSWindow.Level.mainMenu.rawValue ? NSAppearance(named: .darkAqua) : nil
+        }
         // A text field draws its text two points in.
         panel.setFrame(NSRect(
-            x: bar.minX + BarMorph.statusX - 2, y: (bar.midY - height / 2).rounded(),
-            width: BarMorph.statusWidth + 2, height: height
+            x: status.minX - 2, y: (status.midY - height / 2).rounded(), width: status.width + 2, height: height
         ), display: true)
     }
 
@@ -973,14 +1091,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// sharingType at its default so `screencapture` sees them, and forces
     /// Dark Mode with `--dark`.
     private let allowCapture: Bool
-    private let darkAppearance: Bool
-    private let lightAppearance: Bool
     /// Prints the panel frames once, for the capture region.
     private var captureFrameLogged = false
     /// `--request "text"`: submit once after launch and exit on responseDone
     /// (the headless real-session run, under memguard).
     private let requestText: String?
     private var requestSent = false
+    /// `--trial <file>`: see `TrialRun`.
+    var trialFile: String?
     /// `--onboarding-autopilot`: the scripted fresh-user onboarding run
     /// (debug-only; the gate ran in main.swift).
     private let autopilot: Bool
@@ -995,7 +1113,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
     private var typeHotKey: GlobalHotKey?
+    private var holdHotKey: GlobalHotKey?
     private var closedCard = ClosedCard()
+    /// Drawings go with the page they were made on.
+    private let drawnOver = DrawnOver()
     private let settings: SettingsController
     private let history: HistoryController
     private var liveSettings = LiveSettings()
@@ -1019,16 +1140,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     init(
         demo: Bool, focusTest: Bool, logEvents: Bool = false, requestText: String? = nil,
-        allowCapture: Bool = false, darkAppearance: Bool = false, lightAppearance: Bool = false,
-        autopilot: Bool = false, l10n: L10n = .english
+        allowCapture: Bool = false,
+        autopilot: Bool = false, l10n: L10n = .app
     ) {
         self.demo = demo
         self.focusTest = focusTest
         self.logEvents = logEvents
         self.requestText = requestText
         self.allowCapture = allowCapture
-        self.darkAppearance = darkAppearance
-        self.lightAppearance = lightAppearance
         self.autopilot = autopilot
         self.l10n = l10n
         singleCopy = SingleCopy(l10n: l10n)
@@ -1037,7 +1156,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings = SettingsController(l10n: l10n)
         history = HistoryController(l10n: l10n)
         updates = UpdateController(model: .gitHub(), l10n: l10n)
-        panels = PanelController(allowCapture: allowCapture, l10n: l10n)
+        panels = PanelController(allowCapture: allowCapture, place: BarPlace.saved(), l10n: l10n)
         super.init()
     }
 
@@ -1066,7 +1185,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         PanelController.resumeRequested = { [weak self] in self?.resumeAction() }
         PanelController.undoRequested = { [weak self] in self?.undoAction() }
         PanelController.resetPositionRequested = { [weak self] in self?.panels.resetHUDPosition() }
+        PanelController.stepsToggled = { [weak self] in
+            guard let self else { return }
+            self.renderPanels(snapshot: self.store.snapshot)
+        }
         PanelController.toggleMicRequested = { [weak self] in self?.toggleMute() }
+        PanelController.placeChanged = { [weak self] in self?.panels.move(to: $0) }
         panels.onLayout = { [weak self] in
             guard let self else { return }
             self.field.follow(self.panels)
@@ -1112,6 +1236,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings.onCheckForUpdates = { [weak self] in self?.checkForUpdates() }
         settings.onActivationChange = { [weak self] activation in
             (self?.driver as? RealSession)?.setVoiceActivation(activation)
+            self?.installHoldToTalk()
             // Hands-free would hear the room while a request is typed.
             if activation != .holdToTalk, self?.typing.isOn == true { self?.muteForTyping() }
         }
@@ -1187,12 +1312,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
 
-        if darkAppearance {
-            NSApp.appearance = NSAppearance(named: .darkAqua)
+        if let trialFile {
+            do {
+                let trial = try TrialRun(file: trialFile, app: self)
+                Task { await trial.run() }
+            } catch {
+                FileHandle.standardError.write(Data("[trial] \(error)\n".utf8))
+            }
         }
-        if lightAppearance {
-            NSApp.appearance = NSAppearance(named: .aqua)
-        }
+
+        NSApp.appearance = Look.saved().appearance
 
         // startSession owns the event task (fold into the store, log, exit
         // on responseDone); the sink below re-renders the panels on change.
@@ -1251,6 +1380,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    private var routineClock: RoutineClock?
+
     private func startSession(demo: Bool) {
         (driver as? RealSession)?.stopAgentTask()
         eventTask?.cancel()
@@ -1272,6 +1403,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // Decide while the user is still finishing the sentence.
             real.speculativeDecide = true
             real.pointing = settings.pointing
+            real.standingOrders = StandingOrderStore()
+            real.habits = HabitStore()
+            // A trial leaves the person's own alone.
+            real.shownStore = ShownStore(SharedBuild.isTrial ? UserDefaults(suiteName: "local.survol.trial") ?? .standard : .standard)
+            real.routines = RoutineStore()
+            if routineClock == nil {
+                routineClock = RoutineClock(session: { [weak self] in self?.driver as? RealSession }, isFree: { [weak self] in self.map { !$0.typing.isOn && $0.liveSettings.policy != .showOnly } ?? false })
+            }
+            real.gesturePace = { GesturePace.saved() }
             real.confirmAppLaunches = settings.confirmAppLaunches
             real.confirmRoutineActions = settings.confirmRoutineActions
             real.setVoiceActivation(settings.activation)
@@ -1299,6 +1439,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let newSession = SkyfallSession(driver: newDriver)
         session = newSession
         driver = newDriver
+        installHoldToTalk()
         var initialSnapshot = SessionSnapshot()
         // The scripted demo simulates a live microphone so the waveform moves;
         // the real session starts muted until the voice engine reports in.
@@ -1375,22 +1516,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case .proposedAction(let proposed):
             switch proposed.kind {
             case .answer:
-                if let text = proposed.text { replySpeaker.speak(text, isAnswer: true) }
+                if let text = proposed.text { replySpeaker.speak(Display.reply(text), isAnswer: true) }
             case .ask:
-                if let question = proposed.question { replySpeaker.speak(display.question(question)) }
+                if let question = proposed.question { replySpeaker.speak(Display.text(question)) }
             case .decline:
-                if let reason = proposed.text { replySpeaker.speak(display.reason(reason)) }
+                if let reason = proposed.text { replySpeaker.speak(Display.text(reason)) }
             default:
                 break
             }
         case .permissionRequest(let app):
-            replySpeaker.speak(display.permission(app), language: "en")
+            replySpeaker.speak(Display.permission(app), language: Self.spokenLanguage)
         case .responseDone(let status):
             guard status == .completed, !snapshot.shownOnly,
                   let action = snapshot.proposedAction,
                   !Self.isConversational(action.kind)
             else { return }
-            replySpeaker.speak(display.spokenConfirmation(action), language: "en")
+            replySpeaker.speak(display.spokenConfirmation(action), language: Self.spokenLanguage)
         default:
             break
         }
@@ -1398,7 +1539,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Keep generated confirmations independent of the interface language.
     /// Answers retain their original text.
-    static let spokenDisplay = SessionDisplay(.english)
+    static var spokenDisplay: SessionDisplay { SessionDisplay(Display.l10n) }
+    private static var spokenLanguage: String { Display.isFrench ? "fr" : "en" }
 
     /// Say a sentence in the chosen voice. Skyfall must not take it for a
     /// request, so it does not listen meanwhile.
@@ -1523,6 +1665,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             onToggleMic: { [weak self] in self?.toggleMute() }
         )
         bar.typing = typing.takesStatusLine(snapshot)
+        bar.hasCard = snapshot.isActive() && !closedCard.hides(snapshot)
         bar.onType = { [weak self] in self?.typeFromBar() }
         bar.idle = settings.idleBar
         bar.wakes = settings.activation == .wakePhrase
@@ -1542,12 +1685,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let pointer = PointerPreviewView.content(of: snapshot).flatMap { content -> PointerPreviewView? in
             // Left in the middle of a line, it would float over another app.
             guard !(snapshot.paused && content.action.kind == .drag) else { return nil }
-            return PointerPreviewView(
+            if content.action.kind == .annotate, let id = snapshot.request?.id, drawnOver.gone == AnyHashable(id) { return nil }
+            var view = PointerPreviewView(
                 action: content.action, phase: content.phase, look: settings.cursor, requestID: snapshot.request?.id,
                 track: panels.pointerTrack
             )
+            view.showsBanner = !panels.saysItself
+            return view
         }
         let hasPointer = pointer != nil
+        drawnOver.shows(pointer?.action.kind == .annotate && snapshot.isActive() ? snapshot.request.map { AnyHashable($0.id) } : nil) { [weak self] in self?.panels.hidePointer() }
         panels.update(
             bar: bar, card: card, pointer: pointer,
             targetPid: snapshot.target?.pid ?? 0, hasPointer: hasPointer
@@ -1590,7 +1737,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if allowCapture, !captureFrameLogged, snapshot.isActive(), !snapshot.steps.isEmpty {
             captureFrameLogged = true
             FileHandle.standardError.write(
-                Data("[capture] bar=\(panels.barPanel.frame) card=\(panels.cardFrame)\n".utf8)
+                Data("[capture] bar=\(panels.barFrame) card=\(panels.cardFrame)\n".utf8)
             )
         }
     }
@@ -1630,6 +1777,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         [
             ("bar", panels.barPanel.sharingType),
             ("card", panels.cardPanel.sharingType),
+            ("island", panels.islandPanel.sharingType),
             ("pointer", panels.pointerPanel.sharingType),
             ("requestField", panels.fieldPanel.sharingType),
         ]
@@ -1637,49 +1785,72 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func panelGeometry() -> (screen: PanelController.ScreenBounds, bar: CGRect, card: CGRect, barVisible: Bool, cardVisible: Bool) {
         (
-            panels.targetScreen, panels.barPanel.frame, panels.cardFrame,
-            panels.barPanel.isVisible, panels.cardPanel.isVisible
+            panels.targetScreen, panels.barFrame, panels.cardFrame,
+            panels.isBarVisible, panels.isCardVisible
         )
     }
 
     // MARK: Global Esc double-tap
 
     private func installGlobalMonitor() {
-        globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.keyDown, .keyUp, .flagsChanged]) { [weak self] event in
-            MainActor.assumeIsolated {
-                self?.handleHoldToTalk(event)
-                // Esc. Held down it is still one press: the first may have
-                // closed the text field, and the rest must not stop the request.
-                guard event.type == .keyDown, event.keyCode == 53, !event.isARepeat else { return }
-                self?.handleEscapeKey(modifiers: event.modifierFlags)
+        installEscapeMonitor()
+        // macOS sends other apps' keys only to a monitor added after the
+        // permission: without this Esc would not stop Skyfall until a restart.
+        if !AXIsProcessTrusted() {
+            Task { [weak self] in
+                while !AXIsProcessTrusted() { try? await Task.sleep(for: .seconds(1)) }
+                self?.installEscapeMonitor()
             }
         }
         // Local monitor for when one of Skyfall's own windows is key (settings,
         // typed-request field, history).
-        localMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp, .flagsChanged]) { [weak self] event in
+        localMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             let consumed = MainActor.assumeIsolated { () -> Bool in
-                self?.handleHoldToTalk(event)
-                guard event.type == .keyDown, event.keyCode == 53, !event.isARepeat else { return false }
+                guard Self.isPersonsEscape(event) else { return false }
                 return self?.handleEscapeKey(modifiers: event.modifierFlags) ?? false
             }
             return consumed ? nil : event
         }
     }
 
-    private func handleHoldToTalk(_ event: NSEvent) {
-        guard settings.holdToTalk, let real = driver as? RealSession else { return }
-        let option = event.modifierFlags.contains(.option)
-        if event.type == .flagsChanged, !option {
-            real.setHoldToTalkPressed(false)
-            return
-        }
-        guard event.keyCode == 49 else { return } // Space
-        if event.type == .keyDown, option {
-            real.setHoldToTalkPressed(true)
-        } else if event.type == .keyUp {
-            real.setHoldToTalkPressed(false)
+    /// Skyfall presses Esc too, to clear the Calculator for one: that must not
+    /// stop the request it belongs to.
+    nonisolated static func isPersonsEscape(_ event: NSEvent) -> Bool {
+        guard event.type == .keyDown, event.keyCode == 53, !event.isARepeat else { return false }
+        return !(event.cgEvent.map { TapEvent($0, type: .keyDown).isSkyfallEvent } ?? false)
+    }
+
+    private func installEscapeMonitor() {
+        if let globalMonitor { NSEvent.removeMonitor(globalMonitor) }
+        globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            MainActor.assumeIsolated {
+                // Esc. Held down it is still one press: the first may have
+                // closed the text field, and the rest must not stop the request.
+                guard Self.isPersonsEscape(event) else { return }
+                self?.handleEscapeKey(modifiers: event.modifierFlags)
+            }
         }
     }
+
+    /// ⌥Space belongs to Skyfall only while it is what starts listening.
+    private func installHoldToTalk() {
+        // The old one first: the system refuses the same keys twice.
+        holdHotKey = nil
+        guard settings.holdToTalk, driver is RealSession else { return }
+        holdHotKey = GlobalHotKey.holdToTalk { [weak self] held in self?.holdToTalk(held) }
+    }
+
+    func holdToTalk(_ held: Bool) {
+        // Who speaks no longer types: a text field left open would hold back
+        // every request.
+        if held, typing.isOn {
+            field.hide()
+            endTyping()
+        }
+        trialSession?.setHoldToTalkPressed(held)
+    }
+
+    var trialSession: RealSession? { driver as? RealSession }
 
     /// Global stop hotkey (⇧⌘Esc), Esc during a request that may act,
     /// and double-Esc when Skyfall only shows.
@@ -1720,9 +1891,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func installMenuBar() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.image = NSImage(
-            systemSymbolName: "sparkle", accessibilityDescription: l10n.string("appName", table: .common)
-        )
+        item.button?.image = Self.menuBarIcon()
         let menu = NSMenu()
         menu.autoenablesItems = false
         @discardableResult
@@ -1812,7 +1981,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func toggleBar() {
         // Kept: the next update, 30 times a second while Skyfall listens,
         // would bring it back.
-        showsIdleBar = !panels.barPanel.isVisible
+        showsIdleBar = !panels.isBarVisible
         if showsIdleBar == false {
             endTyping()
             // Last: that may turn the microphone on again.
@@ -1898,6 +2067,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     // MARK: Acting policy
+
+    /// The mark in one colour: the pointer over a cloud. A template, so the
+    /// menu bar tints it.
+    static func menuBarIcon() -> NSImage {
+        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { _ in
+            NSColor.black.set()
+            let pointer = NSBezierPath()
+            pointer.move(to: NSPoint(x: 4, y: 1.9))
+            pointer.line(to: NSPoint(x: 13.6, y: 5.5))
+            pointer.line(to: NSPoint(x: 9.5, y: 7.4))
+            pointer.line(to: NSPoint(x: 7.6, y: 11.5))
+            pointer.close()
+            pointer.lineJoinStyle = .round
+            pointer.lineWidth = 1.7
+            pointer.fill()
+            pointer.stroke()
+            let cloud = NSBezierPath()
+            cloud.move(to: NSPoint(x: 1.6, y: 16.2))
+            cloud.curve(to: NSPoint(x: 6.2, y: 15.2), controlPoint1: NSPoint(x: 2.6, y: 13.6), controlPoint2: NSPoint(x: 5.2, y: 13.6))
+            cloud.curve(to: NSPoint(x: 11.6, y: 14.6), controlPoint1: NSPoint(x: 7.4, y: 13.4), controlPoint2: NSPoint(x: 10.4, y: 13.2))
+            cloud.curve(to: NSPoint(x: 16.4, y: 16.2), controlPoint1: NSPoint(x: 12.8, y: 11.9), controlPoint2: NSPoint(x: 16.2, y: 12.8))
+            cloud.lineWidth = 1.5
+            cloud.lineCapStyle = .round
+            cloud.lineJoinStyle = .round
+            cloud.stroke()
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = "Nacre"
+        return image
+    }
 
     private func requestPolicyChange(_ policy: ActingPolicy) {
         let current = store.snapshot.policy
@@ -2009,7 +2209,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// ⌃Space and the menu: type now, whatever Skyfall is doing.
-    private func typeOverAnything() {
+    func typeOverAnything() {
         typing.overRequest = true
         typing.sent = false
         beginTyping()

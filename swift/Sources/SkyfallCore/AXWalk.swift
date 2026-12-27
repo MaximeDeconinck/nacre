@@ -142,18 +142,28 @@ private func firstLabel(_ attrs: [String: CFTypeRef], _ attributes: [String]) ->
 /// Read one element's attributes; nil when it has no role, no label, or no
 /// frame (matching `ax::read_element`).
 func readElement(_ element: AXUIElement) -> RawElement? {
-    readElement(attrs: axCopyAttributes(element, walkAttributes))
+    readElement(attrs: axCopyAttributes(element, walkAttributes), of: element)
 }
 
 /// Read one element from an already-fetched attribute dictionary; nil when it
 /// has no role, no label, or no frame (matching `ax::read_element`).
-func readElement(attrs: [String: CFTypeRef]) -> RawElement? {
+func readElement(attrs: [String: CFTypeRef], of element: AXUIElement? = nil) -> RawElement? {
     guard let role = cfToString(attrs["AXRole"]) else { return nil }
     let subrole = cfToString(attrs["AXSubrole"])
     let secure = isSecureField(role: role, subrole: subrole)
 
     let isText = textRoles.contains(role) || subrole == "AXSearchField"
     var label = firstLabel(attrs, ["AXTitle", "AXDescription", "AXPlaceholderValue"])
+    // Mail's "Objet :" is a text of its own, tied to the field it names.
+    if label == nil, isText, let element, let title = axCopyAttribute(element, kAXTitleUIElementAttribute as String).0.flatMap(axElement(of:)) {
+        label = firstLabel(axCopyAttributes(title, ["AXValue", "AXTitle"]), ["AXValue", "AXTitle"])?.trimmingCharacters(in: CharacterSet(charactersIn: " :\u{A0}*"))
+        if label?.isEmpty == true { label = nil }
+    }
+    // A page that does not tie its labels to its fields: the words above or
+    // before them are what anyone goes by, and they stay when the field is filled.
+    if label == nil, let element, isText && !secure || nameableRoles.contains(role), let position = axPoint(attrs["AXPosition"]), let size = axSize(attrs["AXSize"]) {
+        label = textBeside(element, frame: CGRect(x: position.0, y: position.1, width: size.0, height: size.1))
+    }
     // Password fields never contribute their value, even when the role is
     // AXTextField with a secure subrole.
     if label == nil, isText, !secure { label = firstLabel(attrs, ["AXValue"]) }
@@ -176,6 +186,46 @@ func readElement(attrs: [String: CFTypeRef]) -> RawElement? {
         enabled: enabled, position: position, size: size,
         on: switchState(role: role, subrole: subrole, value: attrs["AXValue"])
     )
+}
+
+private let nameableRoles: Set<String> = ["AXComboBox", "AXPopUpButton", "AXDateTimeArea"]
+
+/// The last words before a field, in its own block of the page: right above it
+/// or on its line. What another control comes after belongs to that one.
+private func textBeside(_ field: AXUIElement, frame: CGRect) -> String? {
+    func words(_ element: AXUIElement, reads: Int = 3) -> (text: String, frame: CGRect)? {
+        let attrs = axCopyAttributes(element, ["AXRole", "AXValue", "AXTitle", "AXPosition", "AXSize", "AXChildren"]), role = cfToString(attrs["AXRole"]) ?? ""
+        guard let position = axPoint(attrs["AXPosition"]), let size = axSize(attrs["AXSize"]) else { return nil }
+        let inside = attrs["AXChildren"].map(cfArrayElements)?.compactMap(axElement(of:)) ?? []
+        if role == "AXStaticText" {
+            guard let text = firstLabel(attrs, ["AXValue", "AXTitle"]) ?? inside.first.flatMap({ firstLabel(axCopyAttributes($0, ["AXValue"]), ["AXValue"]) }) else { return nil }
+            return (text, CGRect(x: position.0, y: position.1, width: size.0, height: size.1))
+        }
+        guard ["AXGroup", "AXHeading"].contains(role), reads > 0, (1...2).contains(inside.count) else { return nil }
+        return words(inside[0], reads: reads - 1)
+    }
+    var element = field
+    for _ in 0..<3 {
+        guard let parent = axCopyAttribute(element, "AXParent").0.flatMap(axElement(of:)), let children = axCopyAttribute(parent, "AXChildren").0.map(cfArrayElements)?.compactMap(axElement(of:)),
+            let at = children.firstIndex(where: { CFEqual($0, element) }) else { return nil }
+        for sibling in children[..<at].suffix(3).reversed() {
+            let role = cfToString(axCopyAttribute(sibling, "AXRole").0) ?? ""
+            if textRoles.contains(role) || nameableRoles.contains(role) || ["AXButton", "AXCheckBox", "AXRadioButton"].contains(role) { return nil }
+            guard let found = words(sibling) else { continue }
+            let text = found.text.trimmingCharacters(in: CharacterSet(charactersIn: " :\u{A0}*\n\t"))
+            return isBeside(found.frame, frame) && (2...60).contains(text.count) && text.contains(where: \.isLetter) ? text : nil
+        }
+        // Only this field in the block: its label stands before the block.
+        if at > 0 || cfToString(axCopyAttribute(parent, "AXRole").0) == "AXWebArea" { return nil }
+        element = parent
+    }
+    return nil
+}
+
+func isBeside(_ text: CGRect, _ field: CGRect) -> Bool {
+    let above = text.maxY <= field.minY + 6 && field.minY - text.maxY <= 30 && text.minX < field.maxX && text.maxX > field.minX - 12
+    let before = abs(text.midY - field.midY) <= max(8, field.height / 2) && text.maxX <= field.minX + 6 && field.minX - text.maxX <= 220
+    return above || before
 }
 
 /// Whether a switch, check box or radio button is on. Tabs report the same
@@ -244,7 +294,17 @@ private func scrollArea(_ element: AXUIElement) -> ScrollArea? {
 /// the static texts inside do, and those are not actionable by themselves:
 /// without this a standard list has no clickable rows. The first two texts
 /// name the row; the few reads allowed keep a long list inside the budget.
-func rowElement(_ row: AXUIElement) -> RawElement? {
+func rowElement(_ row: AXUIElement) -> RawElement? { elementNamedInside(row, role: "AXRow", texts: 2, reads: 8) }
+
+/// A link or button of a web page without a name of its own: X makes each of
+/// its trends one link around three texts ("Musique · Tendances", the name,
+/// the number of posts).
+func namedInside(_ element: AXUIElement, role: String?) -> RawElement? {
+    guard let role, ["AXLink", "AXButton"].contains(role) else { return nil }
+    return elementNamedInside(element, role: role, texts: 3, reads: 14)
+}
+
+private func elementNamedInside(_ row: AXUIElement, role: String, texts maxTexts: Int, reads maxReads: Int) -> RawElement? {
     let frame = axCopyAttributes(row, ["AXPosition", "AXSize"])
     guard let position = axPoint(frame["AXPosition"]), let size = axSize(frame["AXSize"]),
         size.0 > 0, size.1 > 0
@@ -252,7 +312,7 @@ func rowElement(_ row: AXUIElement) -> RawElement? {
     var texts: [String] = []
     var pending = [row]
     var reads = 0
-    while !pending.isEmpty, texts.count < 2, reads < 8 {
+    while !pending.isEmpty, texts.count < maxTexts, reads < maxReads {
         let element = pending.removeFirst()
         reads += 1
         let attrs = axCopyAttributes(element, ["AXRole", "AXValue", "AXChildren"])
@@ -264,7 +324,7 @@ func rowElement(_ row: AXUIElement) -> RawElement? {
     }
     guard !texts.isEmpty else { return nil }
     return RawElement(
-        role: "AXRow", subrole: nil, label: String(cleanLabel(texts.joined(separator: ", ")).prefix(80)),
+        role: role, subrole: nil, label: String(cleanLabel(texts.joined(separator: ", ")).prefix(80)),
         enabled: true, position: position, size: size
     )
 }
@@ -378,17 +438,20 @@ private final class Walk {
     var seen: Set<ElementKey> = []
     var budgetExpired = false
     var webArea: AXRef?
+    private var limit = maxElements
     var walkStartedMs: UInt64 = 0
     /// The scroll area being walked, when part of it is out of view.
     private var area: ScrollArea?
     /// The text of the dialog being walked.
     private var dialog: String?
+    /// The part of the page being walked.
+    private var place: PagePlace?
 
     func walk(
         _ element: AXUIElement, _ depth: Int, before siblings: ArraySlice<AXUIElement> = [],
         prefetchedAttrs: [String: CFTypeRef]? = nil
     ) {
-        if budgetExpired || elements.count >= maxElements || depth > maxDepth { return }
+        if budgetExpired || elements.count >= limit || depth > maxDepth { return }
 
         // Batch all walk attributes in a single AX IPC round trip per node
         // (reusing prefetched attributes for reordered AXWindow children).
@@ -397,32 +460,61 @@ private final class Walk {
         let subrole = cfToString(attrs["AXSubrole"])
         let size = axSize(attrs["AXSize"])
         let outerArea = area
-        let outerDialog = dialog
-        defer { (area, dialog) = (outerArea, outerDialog) }
+        let outerDialog = dialog, outerPlace = place
+        defer { (area, dialog, place) = (outerArea, outerDialog, outerPlace) }
         if let role, dialogRoles.contains(role),
             let text = dialogText(element, role: role, subrole: subrole, subroleKnown: true) {
             dialog = text
         }
         if role == "AXScrollArea" { area = scrollArea(element) ?? outerArea }
-        if role == "AXWebArea", webArea == nil { webArea = AXRef(element) }
+        if role == "AXWebArea" {
+            if webArea == nil { webArea = AXRef(element) }
+            place = place ?? .page
+        }
+        if role == "AXGroup", place != nil, let part = PagePlace(subrole: subrole) { place = part }
         if let role, nonActionableRoles.contains(role) {
             // Skip AXUIElementCopyActionNames on pure containers and on
             // pressable-check nodes that lack a label or positive frame.
-            if pressableCheckRoles.contains(role), let raw = readElement(attrs: attrs), supportsPress(element) {
+            if pressableCheckRoles.contains(role), let raw = readElement(attrs: attrs, of: element), supportsPress(element) {
                 if append(raw, element: element) { return }
             }
             walkChildren(element, depth: depth, role: role, size: size)
             return
         }
 
-        let raw = readElement(attrs: attrs) ?? (role == "AXRow" ? rowElement(element) : nil)
+        let raw = readElement(attrs: attrs, of: element) ?? (role == "AXRow" ? rowElement(element) : namedInside(element, role: role))
             ?? (role == "AXCheckBox" || role == "AXSwitch" ? formSwitch(element, attrs: attrs, before: siblings) : nil)
         if let raw, append(raw, element: element) { return }
 
         walkChildren(element, depth: depth, role: role, size: size)
     }
 
-    /// Record a raw element if unseen; returns `true` when `maxElements` is reached.
+    /// A long page ends the walk before its last part, which is where Gmail
+    /// keeps the message being written. What the keyboard is in is read then
+    /// too: the dialog around it, or else the part of the page it is in.
+    func walkAroundFocus(app: AXUIElement) {
+        guard budgetExpired || elements.count >= limit,
+            let focused = axCopyAttribute(app, "AXFocusedUIElement").0.flatMap(axElement(of:))
+        else { return }
+        var part = focused, next: AXUIElement? = focused
+        for _ in 0..<maxDepth {
+            guard let element = next else { break }
+            let role = cfToString(axCopyAttribute(element, "AXRole").0) ?? ""
+            if ["AXWebArea", "AXWindow", "AXApplication", "AXScrollArea"].contains(role) { break }
+            let size = axSize(axCopyAttribute(element, "AXSize").0)
+            // Not the whole page: that was read already, up to the limit.
+            if let size, size.0 > 1_000 { break }
+            part = element
+            if dialogRoles.contains(role), let subrole = cfToString(axCopyAttribute(element, "AXSubrole").0), dialogSubroles.contains(subrole) { break }
+            next = axCopyAttribute(element, "AXParent").0.flatMap(axElement(of:))
+        }
+        (limit, budgetExpired) = (elements.count + 120, false)
+        // 250 ms of the budget are left for it.
+        walkStartedMs = DispatchTime.now().uptimeNanoseconds / 1_000_000 - UInt64(walkBudgetMs - 250)
+        walk(part, 0)
+    }
+
+    /// Record a raw element if unseen; returns `true` when `limit` is reached.
     private func append(_ raw: RawElement, element: AXUIElement) -> Bool {
         let key = ElementKey(from: raw)
         guard !seen.contains(key) else { return false }
@@ -445,8 +537,9 @@ private final class Walk {
         found.on = raw.on
         found.area = area
         found.dialog = dialog
+        found.place = place
         elements.append(found)
-        return elements.count >= maxElements
+        return elements.count >= limit
     }
 
     private struct WalkChild {
@@ -598,6 +691,8 @@ public func liveTree(excludePid: Int32? = nil, frontPid: pid_t? = nil) throws ->
         let deadline = WebAccessibility.shared.wake(pid: pid) {
         walk = WebAccessibility.waitForPage(until: deadline, walk: walkWindow) { ($0.elements.count, $0.webArea != nil) }
     }
+
+    walk.walkAroundFocus(app: appRef)
 
     let (menuValue, menuCode) = axCopyAttribute(appRef, "AXMenuBar")
     if menuCode == 0, let menuValue, let menuBar = axElement(of: menuValue) {

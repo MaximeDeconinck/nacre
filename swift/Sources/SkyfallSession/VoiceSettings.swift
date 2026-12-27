@@ -53,6 +53,7 @@ public struct VoiceSettings {
     public static let replyEngineKey = "skyfall.replyEngine"
     public static let kokoroSpeakerIdKey = "skyfall.kokoroSpeakerId"
     public static let replyVoiceKey = "skyfall.replyVoice"
+    static let olderReplyVoiceKey = "skyfall.englishReplyVoice"
     public static let replySpeedKey = "skyfall.replySpeed"
 
     public static let defaultSpeechLanguage = "en-US"
@@ -168,8 +169,15 @@ public struct VoiceSettings {
     /// The system voice for replies in its own language; nil picks one for
     /// each language, as it does for all the others.
     public var replyVoice: String? {
-        get { defaults.string(forKey: Self.replyVoiceKey) }
-        nonmutating set { defaults.set(newValue, forKey: Self.replyVoiceKey) }
+        get {
+            // Chosen when there was one voice for each language; empty was automatic.
+            if let older = defaults.string(forKey: Self.olderReplyVoiceKey) { return older.isEmpty ? nil : older }
+            return defaults.string(forKey: Self.replyVoiceKey)
+        }
+        nonmutating set {
+            defaults.removeObject(forKey: Self.olderReplyVoiceKey)
+            defaults.set(newValue, forKey: Self.replyVoiceKey)
+        }
     }
 
     public var replySpeed: Double {

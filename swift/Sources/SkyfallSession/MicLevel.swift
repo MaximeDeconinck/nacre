@@ -21,4 +21,11 @@ public enum MicLevel {
         let t = (db - floorDb) / (ceilingDb - floorDb)
         return min(1, max(0, t))
     }
+
+    /// Whether a level is worth telling, `since` milliseconds after the last
+    /// one, `last`. Each redraws the interface: thirty a second for a voice,
+    /// one a second for silence, which a dead microphone is noticed by.
+    static func isNews(_ rms: Double, last: Double, since: Double) -> Bool {
+        since >= (display(rms: rms) == 0 && display(rms: last) == 0 ? 1000 : 33)
+    }
 }

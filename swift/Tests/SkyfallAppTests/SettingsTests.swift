@@ -19,15 +19,15 @@ import SkyfallSession
             await model.handle(AgentCall(tool: .connect, client: "Codex", session: "b"), answer: untilCancelled)
         }
         while model.connected.count < 2 { await Task.yield() }
-        #expect(model.presence == "2 agents are connected")
+        #expect(model.presence == "2 agents sont connectés")
         // Being there is no request.
         #expect(model.activity.isEmpty)
         _ = await model.handle(AgentCall(tool: .look, client: "Codex", session: "b")) { _ in AgentReply("") }
         #expect(model.connected.first { $0.session == "b" }?.requests == 1)
-        #expect(model.connected.first { $0.session == "a" }?.use == "Not used yet")
+        #expect(model.connected.first { $0.session == "a" }?.use == "Pas encore utilisé")
         two.cancel()
         _ = await two.value
-        #expect(model.presence == "Claude Code is connected")
+        #expect(model.presence == "Claude Code est connecté")
         one.cancel()
         _ = await one.value
         #expect(model.connected.isEmpty)
@@ -36,12 +36,12 @@ import SkyfallSession
     @Test("Limits are said in a few words, and an agent keeps its row while it is away")
     func limitsInWords() {
         let now = Date()
-        #expect(AgentLimits().summary(at: now) == "No limits of its own")
+        #expect(AgentLimits().summary(at: now) == "Aucune limite propre")
         #expect(AgentLimits(readsOnly: true, apps: ["b": "Safari", "a": "Notes"]).summary(at: now)
-            == "Reads only \u{00B7} Notes, Safari")
-        #expect(AgentLimits(apps: [:]).summary(at: now) == "No apps")
-        #expect(AgentLimits(until: now.addingTimeInterval(-1)).summary(at: now).hasPrefix("Ended"))
-        #expect(AgentLimits(until: now.addingTimeInterval(60)).summary(at: now).hasPrefix("Until"))
+            == "Lecture seule \u{00B7} Notes, Safari")
+        #expect(AgentLimits(apps: [:]).summary(at: now) == "Aucune app")
+        #expect(AgentLimits(until: now.addingTimeInterval(-1)).summary(at: now).hasPrefix("Terminé"))
+        #expect(AgentLimits(until: now.addingTimeInterval(60)).summary(at: now).hasPrefix("Jusqu’à"))
         #expect(AgentPresence.names(connected: ["Codex", "Codex"], limited: ["Claude Code"]) == ["Claude Code", "Codex"])
     }
 

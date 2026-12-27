@@ -1,0 +1,46 @@
+# Musique en français, 1440x900 points. Playlist personnelle « Dîner entre amis »
+# affichée, lecture en pause. Titres et artistes inventés.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Musique|30|0|68|24
+AXMenuBarItem|Fichier|104|0|68|24
+AXMenuBarItem|Édition|178|0|68|24
+AXMenuBarItem|Morceau|252|0|68|24
+AXMenuBarItem|Présentation|326|0|108|24
+AXMenuBarItem|Commandes|440|0|84|24
+AXMenuBarItem|Fenêtre|530|0|68|24
+AXMenuBarItem|Aide|604|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre latérale
+AXSearchField|Rechercher|24|90|210|28
+AXStaticText|Accueil|24|130|210|26
+AXStaticText|Nouveautés|24|162|210|26
+AXStaticText|Radio|24|194|210|26
+AXStaticText|Ajouts récents|24|226|210|26
+AXStaticText|Artistes|24|258|210|26
+AXStaticText|Albums|24|290|210|26
+AXStaticText|Morceaux|24|322|210|26
+AXStaticText|Footing du dimanche|24|354|210|26
+AXStaticText|Dîner entre amis|24|386|210|26
+# Lecteur
+AXButton|Aléatoire|420|54|88|30
+AXButton|Morceau précédent|516|54|152|30
+AXButton|Lecture|676|54|72|30
+AXButton|Morceau suivant|756|54|136|30
+AXButton|Répéter|900|54|72|30
+AXButton|AirPlay|1260|54|36|30
+AXButton|Paroles|1304|54|36|30
+AXButton|File d’attente|1348|54|36|30
+# Playlist
+AXStaticText|Playlist de 3 morceaux, 11 minutes|560|140|400|28
+AXButton|Télécharger|560|190|120|30
+AXButton|Ajouter aux favoris|700|190|170|30
+AXCheckBox|Afficher sur mon profil public|560|240|280|26
+AXButton|Supprimer la playlist|900|240|190|30
+# Morceaux de la playlist
+AXStaticText|La Marée haute|280|380|1100|36
+AXStaticText|Nuit sur le canal|280|424|1100|36
+AXStaticText|Vélo rouge|280|468|1100|36

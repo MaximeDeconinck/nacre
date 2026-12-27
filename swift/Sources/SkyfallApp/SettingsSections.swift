@@ -31,6 +31,27 @@ private struct Footnote: View {
 
 // MARK: - General
 
+struct LookSection: View {
+    @State private var look = Look.saved()
+
+    var body: some View {
+        Section(L10n.app.say("Apparence", "Appearance")) {
+            Picker(L10n.app.say("Thème", "Theme"), selection: Binding(get: { look }, set: change)) {
+                Text(L10n.app.say("Automatique", "Automatic")).tag(Look.automatic)
+                Text(L10n.app.say("Clair", "Light")).tag(Look.light)
+                Text(L10n.app.say("Sombre", "Dark")).tag(Look.dark)
+            }
+            .pickerStyle(.segmented)
+        }
+    }
+
+    private func change(_ new: Look) {
+        look = new
+        new.save()
+        NSApp.appearance = new.appearance
+    }
+}
+
 struct StartAtLoginSection: View {
     @Environment(\.l10n) private var l10n
     /// Setup shows the same choice.
@@ -52,7 +73,7 @@ struct StartAtLoginSection: View {
             if let problem {
                 Label(problem, systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(Theme.error)
             }
         }
         .onAppear { status = LoginItem.status }
@@ -146,8 +167,7 @@ struct PermissionsSection: View {
     ) -> some View {
         LabeledContent {
             if isGranted {
-                Label(l10n.string("permissions.allowed", table: .settings), systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(.green)
+                Label(L10n.app.say("Autorisé", "Allowed"), systemImage: "checkmark.circle.fill").foregroundStyle(Theme.electric)
             } else {
                 Button(l10n.string("permissions.allow", table: .settings), action: allow)
                     .accessibilityLabel(l10n.format("permissions.allow.label", table: .settings, title))
@@ -331,7 +351,7 @@ struct SpeechLanguageRow: View {
         }
     }
 
-    static func name(_ language: String, l10n: L10n = .english) -> String {
+    static func name(_ language: String, l10n: L10n = .app) -> String {
         l10n.locale.localizedString(forIdentifier: language) ?? language
     }
 
@@ -428,7 +448,7 @@ struct SpeechCorrectionsSection: View {
 
     private func removeButton(_ action: @escaping () -> Void) -> some View {
         Button(action: action) { Image(systemName: "minus.circle.fill").foregroundStyle(.secondary) }
-            .buttonStyle(.plain)
+            .buttonStyle(QuietButtonStyle())
     }
 }
 
@@ -459,40 +479,36 @@ enum ReplyVoices {
             letters += 1
         }
         if han + kana > 0, (han + kana) * 5 >= letters { return kana > 0 ? "ja" : "zh" }
-        // A word or two fits many languages; then Skyfall's own go first. Hints
-        // for a clear text would only hide the languages without one.
-        let hints = Dictionary(uniqueKeysWithValues: languages.map {
-            (NLLanguage($0 == "zh" ? "zh-Hans" : $0), $0 == "en" ? 0.4 : 0.1)
-        })
-        let best = guess(text, hints: [:], least: 0.8) ?? guess(text, hints: hints, least: 0.5)
-        return best.flatMap { Locale(identifier: $0.rawValue).language.languageCode?.identifier } ?? "en"
-    }
-
-    private static func guess(_ text: String, hints: [NLLanguage: Double], least: Double) -> NLLanguage? {
+        // Nacre answers in French or English. Another language is read as such
+        // when it is clear, and there is more than a word or a name of it.
+        let own = Tongue.of(text) == .french ? "fr" : "en"
+        guard text.split(separator: " ").count > 2 else { return own }
         let recognizer = NLLanguageRecognizer()
-        recognizer.languageHints = hints
         recognizer.processString(text)
-        return recognizer.languageHypotheses(withMaximum: 1).first { $0.value >= least }?.key
+        guard let best = recognizer.languageHypotheses(withMaximum: 1).first, best.value >= 0.95,
+            let code = Locale(identifier: best.key.rawValue).language.languageCode?.identifier else { return own }
+        return UILanguage.spoken.map(\.rawValue).contains(code) ? own : code
     }
 
     /// The code with the region it is spoken in most: "pl-PL", "en-US".
     static func locale(for language: String) -> String {
+        if language == "en" { return SpokenEnglish.region }
         let region = Locale.Language(identifier: Locale.Language(identifier: language).maximalIdentifier).region
         return region.map { "\(language)-\($0.identifier)" } ?? language
     }
 
     /// What the play button says, in the languages it has a sentence for.
     static let samples = [
-        "en": "Hi, I'm Skyfall. This is how I sound.",
-        "de": "Hallo, ich bin Skyfall. So klinge ich.",
-        "es": "Hola, soy Skyfall. Así suena mi voz.",
-        "fr": "Bonjour, je suis Skyfall. Voici ma voix.",
-        "it": "Ciao, sono Skyfall. Questa è la mia voce.",
-        "ja": "こんにちは、Skyfallです。これが私の声です。",
-        "ko": "안녕하세요, Skyfall입니다. 제 목소리는 이렇습니다.",
-        "pl": "Cześć, jestem Skyfall. Tak brzmi mój głos.",
-        "pt": "Olá, eu sou o Skyfall. Esta é a minha voz.",
-        "zh": "你好，我是 Skyfall。这是我的声音。",
+        "en": "Hi, I'm Nacre. This is how I sound.",
+        "de": "Hallo, ich bin Nacre. So klinge ich.",
+        "es": "Hola, soy Nacre. Así suena mi voz.",
+        "fr": "Bonjour, je suis Nacre. Voici ma voix.",
+        "it": "Ciao, sono Nacre. Questa è la mia voce.",
+        "ja": "こんにちは、Nacreです。これが私の声です。",
+        "ko": "안녕하세요, Nacre입니다. 제 목소리는 이렇습니다.",
+        "pl": "Cześć, jestem Nacre. Tak brzmi mój głos.",
+        "pt": "Olá, eu sou o Nacre. Esta é a minha voz.",
+        "zh": "你好，我是 Nacre。这是我的声音。",
     ]
 
     /// A sample of what is chosen, in the language of the voice. Automatic has
@@ -543,7 +559,8 @@ enum ReplyVoices {
         voices: [Choice], saved: String?, preferred: [String] = Locale.preferredLanguages,
         lookup: (String) -> Choice?
     ) -> [Group] {
-        let wanted = Set((languages + preferred).compactMap {
+        // The languages Nacre speaks, and those of this Mac.
+        let wanted = Set((UILanguage.spoken.map(\.rawValue) + preferred).compactMap {
             Locale(identifier: $0).language.languageCode?.identifier
         })
         var menu = voices.filter { !$0.novelty && wanted.contains($0.code) && $0.id != saved }
@@ -593,7 +610,7 @@ enum ReplyVoices {
         return l10n.format(key, table: .settings, VoiceSettings.kokoroSpeakers[index])
     }
 
-    static func title(_ voice: AVSpeechSynthesisVoice, l10n: L10n = .english) -> String {
+    static func title(_ voice: AVSpeechSynthesisVoice, l10n: L10n = .app) -> String {
         let language = l10n.locale.localizedString(forIdentifier: voice.language) ?? voice.language
         // Some names carry their quality already.
         let quality = switch voice.quality {
@@ -628,14 +645,17 @@ struct ReplyVoiceRows: View {
     var body: some View {
         Group {
             let available = engine == .system || kokoroDirectory(modelsRoot: SkyfallCore.modelRoot()) != nil
-            Picker(l10n.string("reply.engine", table: .settings), selection: $engine) {
-                Text(l10n.string("reply.system", table: .settings)).tag(ReplyVoiceEngine.system)
-                Text(l10n.string("reply.kokoro", table: .settings)).tag(ReplyVoiceEngine.kokoro)
-            }
-            .pickerStyle(.menu)
-            .onChange(of: engine) {
-                VoiceSettings().replyEngine = engine
-                engineChanged()
+            // Kokoro speaks Chinese and English only.
+            if !l10n.isFrench || engine == .kokoro {
+                Picker(l10n.string("reply.engine", table: .settings), selection: $engine) {
+                    Text(l10n.string("reply.system", table: .settings)).tag(ReplyVoiceEngine.system)
+                    Text(l10n.string("reply.kokoro", table: .settings)).tag(ReplyVoiceEngine.kokoro)
+                }
+                .pickerStyle(.menu)
+                .onChange(of: engine) {
+                    VoiceSettings().replyEngine = engine
+                    engineChanged()
+                }
             }
             if engine == .system {
                 LabeledContent {
@@ -836,4 +856,41 @@ struct HistorySections: View {
         log.expire()
         reload()
     }
+}
+
+/// One yes for the apps that come with the Mac, instead of one for each.
+struct NativeAppsSection: View {
+    let allowed: Set<String>
+    let allow: ([AppRef]) -> Void
+    @State private var asks = false
+
+    private var left: [AppRef] { NativeApps.offered().filter { !allowed.contains($0.bundleId) } }
+
+    var body: some View {
+        let left = left
+        if !left.isEmpty {
+            Section {
+                LabeledContent(L10n.app.say("Apps fournies avec le Mac", "Apps that come with the Mac")) {
+                    Button(L10n.app.say("Tout autoriser…", "Allow all…")) { asks = true }
+                        .controlSize(.small)
+                }
+                .confirmationDialog(L10n.app.say("Autoriser Nacre dans \(left.count) apps ?", "Allow Nacre in \(left.count) apps?"), isPresented: $asks) {
+                    Button(L10n.app.say("Autoriser", "Allow")) { allow(left) }
+                    Button(L10n.app.say("Annuler", "Cancel"), role: .cancel) {}
+                } message: {
+                    Text(left.map(appDisplayName).sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }.joined(separator: ", "))
+                }
+            } footer: {
+                Text(L10n.app.say("Envoyer, supprimer ou acheter demande toujours confirmation. Mots de passe, Terminal, Utilitaire de disque, Raccourcis et Réglages Système continuent de demander à part.", "Sending, deleting or buying always asks first. Passwords, Terminal, Disk Utility, Shortcuts and System Settings keep asking on their own."))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+/// The name the Finder shows.
+func appDisplayName(_ app: AppRef) -> String {
+    guard let path = app.url, let shown = MDItemCreate(nil, path as CFString).flatMap({ MDItemCopyAttribute($0, kMDItemDisplayName) as? String }) else { return app.name }
+    return shown.hasSuffix(".app") ? String(shown.dropLast(4)) : shown
 }

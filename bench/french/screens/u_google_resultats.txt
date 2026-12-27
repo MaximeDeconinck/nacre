@@ -1,0 +1,43 @@
+# Résultats Google pour « recette crêpes » dans Safari, deux onglets, le premier est actif, 1190x773 points.
+AXMenuBarItem|Safari|42|0|64|24
+AXMenuBarItem|Fichier|110|0|72|24
+AXMenuBarItem|Édition|186|0|72|24
+AXMenuBarItem|Présentation|262|0|112|24
+AXMenuBarItem|Historique|378|0|96|24
+AXMenuBarItem|Signets|478|0|72|24
+AXMenuBarItem|Fenêtre|554|0|72|24
+AXMenuBarItem|Aide|630|0|48|24
+AXButton|bouton Fermer|18|44|14|14
+AXButton|bouton Réduire|38|44|14|14
+AXButton|bouton Plein écran|58|44|14|14
+AXButton|Afficher la barre latérale|92|36|28|28
+AXButton|Précédent|150|36|24|28
+AXButton|Suivant|178|36|24|28
+AXTextField|Adresse et recherche|352|36|488|28
+AXButton|Actualiser cette page|816|40|20|20
+AXButton|Nouvel onglet|1108|36|28|28
+AXRadioButton|recette crêpes - Recherche Google|8|72|586|26
+AXRadioButton|Boîte de réception – Gmail|596|72|586|26
+AXLink|Accueil Google|24|112|92|30
+AXComboBox|Rech.|150|108|520|40
+AXButton|Effacer|676|114|28|28
+AXButton|Recherche vocale|708|114|28|28
+AXButton|Recherche Google|742|114|28|28
+AXButton|Applications Google|1090|112|32|32
+AXLink|Tous|150|160|40|28
+AXLink|Images|202|160|54|28
+AXLink|Vidéos|268|160|54|28
+AXLink|Actualités|334|160|74|28
+AXLink|Maps|420|160|44|28
+AXButton|Outils|690|160|54|28
+AXLink|Pâte à crêpes : la meilleure recette - Marmiton|150|214|460|26
+AXStaticText|Farine, œufs, lait, beurre : 10 min de préparation. Note : 4,8 sur 5.|150|246|560|40
+AXLink|Recette crêpes faciles et rapides - Cuisine AZ|150|310|440|26
+AXStaticText|Une pâte sans repos, prête en cinq minutes.|150|342|560|24
+AXLink|Crêpes bretonnes traditionnelles - Ricardo|150|392|420|26
+AXStaticText|La recette de crêpes fines au beurre salé.|150|424|560|24
+AXHeading|Autres questions|150|470|180|26
+AXButton|Comment éviter les grumeaux ?|150|504|560|36
+AXLink|Crêpes sans œufs : la recette - 750g|150|566|400|26
+AXLink|Page 2|330|730|30|24
+AXLink|Page suivante|420|730|100|24

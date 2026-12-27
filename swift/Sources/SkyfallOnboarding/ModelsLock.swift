@@ -54,7 +54,7 @@ public struct ModelArtifact: Equatable, Identifiable, Sendable {
     /// Human-readable size ("8.4 GB").
     public var sizeLabel: String { sizeLabel() }
 
-    public func sizeLabel(l10n: L10n = .english) -> String {
+    public func sizeLabel(l10n: L10n = .app) -> String {
         DownloadFooter.sizeLabel(bytes, l10n: l10n)
     }
 }
@@ -168,7 +168,7 @@ public enum HFTokenStore {
     public static let service = "io.github.pyckamil.skyfall.huggingface-token"
     private static let account = "skyfall"
 
-    public static func save(_ token: String, l10n: L10n = .english) throws {
+    public static func save(_ token: String, l10n: L10n = .app) throws {
         try run(["add-generic-password", "-a", account, "-s", service, "-w", token, "-U"], l10n: l10n)
     }
 
@@ -191,7 +191,7 @@ public enum HFTokenStore {
         _ = try? run(["remove-generic-password", "-a", account, "-s", service])
     }
 
-    private static func run(_ arguments: [String], l10n: L10n = .english) throws {
+    private static func run(_ arguments: [String], l10n: L10n = .app) throws {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/security")
         process.arguments = arguments

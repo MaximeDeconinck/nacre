@@ -413,7 +413,7 @@ final class OnboardingControllerTests: XCTestCase {
             "the extracted directory is gone"
         )
         XCTAssertFalse(fm.fileExists(atPath: voiceStaging.path))
-        XCTAssertTrue(label.contains("freed"), "got \(label)")
+        XCTAssertTrue(label.contains("libérés"), "got \(label)")
     }
 
     // MARK: Packages (Settings › Models)

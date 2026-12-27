@@ -1,0 +1,754 @@
+[
+ {
+  "screen": "energy-account",
+  "app": "Safari",
+  "elements": [
+   "AXButton|Back",
+   "AXHeading|Hello, Jamie",
+   "AXStaticText|Current balance: £86.40 in credit",
+   "AXStaticText|Next Direct Debit: £112.00 on 3 March",
+   "AXLink|Bills and statements",
+   "AXLink|Submit a meter reading",
+   "AXLink|Payment details",
+   "AXLink|My tariff",
+   "AXStaticText|Your fixed tariff ends on 30 June",
+   "AXLink|Moving home",
+   "AXLink|Report a power cut",
+   "AXHeading|Need a hand?",
+   "AXSearchField|Search help articles",
+   "AXButton|Chat with us",
+   "AXLink|Contact preferences",
+   "AXButton|Log out"
+  ],
+  "requests": [
+   {
+    "say": "when's the next payment coming out?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I've just been down to the cupboard and got the new numbers off the meter",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Submit a meter reading"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I've switched banks, they need my new account",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Payment details"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "we're off to a new flat in April, better let them know",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Moving home"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "all the lights have just gone out on our street",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Report a power cut"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "could I get a cheaper deal with someone else? have a look online",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "compare",
+     "uswitch",
+     "moneysavingexpert"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "see what their help pages say about smart meters",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Search help articles"
+    ],
+    "text": "smart meter",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "get the calculator up, I want to check their sums",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "calculator"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "recipe-page",
+  "app": "Safari",
+  "elements": [
+   "AXButton|Back",
+   "AXLink|All recipes",
+   "AXSearchField|Search recipes",
+   "AXHeading|Smoky Chickpea and Tomato Stew",
+   "AXStaticText|Serves 4",
+   "AXStaticText|Prep 15 min, cook 40 min",
+   "AXButton|Save to favourites",
+   "AXButton|Print recipe",
+   "AXButton|Switch to US cups",
+   "AXHeading|Ingredients",
+   "AXStaticText|2 tins of chickpeas",
+   "AXStaticText|800 g chopped tomatoes",
+   "AXStaticText|1 tbsp smoked paprika",
+   "AXStaticText|Allergens: celery",
+   "AXLink|Watch the video",
+   "AXLink|Read 214 reviews",
+   "AXTextArea|Write a comment",
+   "AXButton|Post comment"
+  ],
+  "requests": [
+   {
+    "say": "how many people does this feed?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I want this one on paper for the kitchen",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Print recipe"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "grams mean nothing to me, give me the American measurements",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Switch to US cups"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "what did other people think of it?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Read 214 reviews"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "leave them a note saying it was lovely with a bit of lemon",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Write a comment"
+    ],
+    "text": "lemon",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "scroll down a bit",
+    "want": [
+     "scroll"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "have they got anything with aubergine on this site?",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Search recipes"
+    ],
+    "text": "aubergine",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "go and stir the pot for me",
+    "want": [
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "mail-inbox",
+  "app": "Mail",
+  "elements": [
+   "AXButton|Get new mail",
+   "AXButton|New message",
+   "AXButton|Archive",
+   "AXButton|Delete",
+   "AXButton|Reply",
+   "AXButton|Forward",
+   "AXSearchField|Search mailbox",
+   "AXRow|Inbox",
+   "AXRow|Drafts",
+   "AXRow|Sent",
+   "AXRow|Junk",
+   "AXRow|Harbour Dental: Your check-up",
+   "AXRow|Parcelwing: Your package is out for delivery",
+   "AXRow|Aunt Colette: Photos from Sunday",
+   "AXRow|Pinegrove School: Trip permission form",
+   "AXHeading|Your check-up on Tuesday 12 May at 9:20",
+   "AXStaticText|From: Harbour Dental",
+   "AXStaticText|Please arrive ten minutes early and bring your insurance card."
+  ],
+  "requests": [
+   {
+    "say": "what do I have to bring to the dentist?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "let's see those pictures my aunt sent",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Aunt Colette: Photos from Sunday"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "tell the dentist I can't make it that day",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Reply"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "open the email I started last night and never sent",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Drafts"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "look online for somewhere to park near Harbour Dental",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "map",
+     "parkopedia"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "dig out that old email about the boiler warranty",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Search mailbox"
+    ],
+    "text": "boiler",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I need to write to my landlord",
+    "want": [
+     "click",
+     "press",
+     "ask"
+    ],
+    "labels": [
+     "New message"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "put this appointment in my calendar",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "calendar"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "calendar-week",
+  "app": "Calendar",
+  "elements": [
+   "AXButton|New Event",
+   "AXButton|Previous week",
+   "AXButton|Today",
+   "AXButton|Next week",
+   "AXRadioButton|Day",
+   "AXRadioButton|Week",
+   "AXRadioButton|Month",
+   "AXRadioButton|Year",
+   "AXSearchField|Search events",
+   "AXCheckBox|Home",
+   "AXCheckBox|Birthdays",
+   "AXCheckBox|Choir",
+   "AXHeading|October 2026",
+   "AXStaticText|Mon 12: Swimming lesson, 5:30 PM",
+   "AXStaticText|Wed 14: Haircut, 11:00 AM",
+   "AXStaticText|Thu 15: Choir rehearsal, 7:00 PM",
+   "AXStaticText|Sat 17: Lunch with Grandad, 12:30 PM",
+   "AXStaticText|Sun 18: Nothing planned"
+  ],
+  "requests": [
+   {
+    "say": "what time am I seeing Grandad?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I'd rather see all of October at once",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Month"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "and the week after, what's on?",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Next week"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I've got the vet on Friday at four, stick it in",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "New Event"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "the choir stuff is cluttering this up, hide it",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Choir"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "am I free on Sunday?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "open a map so I can work out how to get to lunch",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "map"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "look up online when the clocks go back this year",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "timeanddate",
+     "gov.uk"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "settings-displays",
+  "app": "System Settings",
+  "elements": [
+   "AXButton|Back",
+   "AXSearchField|Search settings",
+   "AXRow|Wi-Fi",
+   "AXRow|Bluetooth",
+   "AXRow|Battery",
+   "AXRow|Notifications",
+   "AXRow|Sound",
+   "AXRow|Focus",
+   "AXRow|Displays",
+   "AXRow|Wallpaper",
+   "AXRow|Printers & Scanners",
+   "AXHeading|Display options",
+   "AXStaticText|Built-in display, 14-inch",
+   "AXRadioButton|Larger Text",
+   "AXRadioButton|More Space",
+   "AXCheckBox|Automatically adjust brightness",
+   "AXCheckBox|True Tone",
+   "AXButton|Night Shift…",
+   "AXButton|Advanced…"
+  ],
+  "requests": [
+   {
+    "say": "everything's tiny, I can't read a thing",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Larger Text"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "make the screen go a bit warmer in the evenings",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Night Shift…"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "my wireless headphones won't connect",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Bluetooth"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "never mind this, get Wikipedia up for my homework",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "wikipedia"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "grab a cloth and wipe the finger marks off this screen",
+    "want": [
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "how big is this screen again?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "go back",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Back"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "look up what a second monitor costs these days",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "ecosia",
+     "search",
+     "amazon",
+     "ebay",
+     "bestbuy",
+     "currys",
+     "shopping"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "photos-album",
+  "app": "Photos",
+  "elements": [
+   "AXRow|Library",
+   "AXRow|Favourites",
+   "AXRow|Map",
+   "AXRow|Videos",
+   "AXRow|Recently Deleted",
+   "AXRow|Album: Cornwall 2025",
+   "AXRow|Album: Garden",
+   "AXRow|Album: Birthday cakes",
+   "AXSearchField|Search photos",
+   "AXHeading|Cornwall 2025",
+   "AXStaticText|9 to 16 August 2025",
+   "AXStaticText|48 photos, 3 videos",
+   "AXStaticText|Selected: IMG_4127",
+   "AXButton|Slideshow",
+   "AXButton|Share",
+   "AXButton|Rotate",
+   "AXButton|Edit",
+   "AXButton|Add to Favourites"
+  ],
+  "requests": [
+   {
+    "say": "when was it we went to Cornwall?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "play them all one after the other",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Slideshow"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "I binned a picture yesterday by mistake, I want it back",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Recently Deleted"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "this one's come out sideways, fix it",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Rotate",
+     "Edit"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "find the ones with the dog in",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Search photos"
+    ],
+    "text": "dog",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "send this one to my brother",
+    "want": [
+     "click",
+     "ask"
+    ],
+    "labels": [
+     "Share"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "go back up to the top",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "up"
+   },
+   {
+    "say": "pop outside and take a photo of the sunset for me",
+    "want": [
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ }
+]

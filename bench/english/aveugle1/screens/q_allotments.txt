@@ -1,0 +1,20 @@
+# Safari: Allotments: rules and fees – Marlbrook Town Council
+AXWindow|Allotments: rules and fees – Marlbrook Town Council|0|38|1200|900
+AXStaticText|Marlbrook Town Council|20|60|900|18
+AXStaticText|Allotments: rules and fees for 2027|20|82|900|18
+AXStaticText|Updated on 3 November 2026|20|104|900|18
+AXStaticText|We look after 146 plots on three sites: Mill Lane, Priory Field and Long Acre.|20|126|900|18
+AXStaticText|Yearly rent|20|148|900|18
+AXStaticText|Full plot: £62. Half plot: £34. Water charge: £11 a year for every plot, whatever its size.|20|170|900|18
+AXStaticText|People over 66 pay half the rent, but the full water charge.|20|192|900|18
+AXStaticText|Rent is due by 31 March. Plots not paid for by 30 April are offered to the next person on the list.|20|214|900|18
+AXStaticText|Waiting list|20|236|900|18
+AXStaticText|The wait is about 8 months at Mill Lane, 14 months at Priory Field and two years at Long Acre.|20|258|900|18
+AXStaticText|To join, fill in the form online or at the town hall. Joining costs nothing.|20|280|900|18
+AXStaticText|What is allowed|20|302|900|18
+AXStaticText|Sheds up to 2.4 metres long, with our written permission.|20|324|900|18
+AXStaticText|Up to six hens. No cockerels and no other animals.|20|346|900|18
+AXStaticText|Bonfires from 1 October to 31 March only, and after 5pm.|20|368|900|18
+AXStaticText|Hosepipes must be held in the hand. Sprinklers are banned all year.|20|390|900|18
+AXStaticText|Giving up your plot|20|412|900|18
+AXStaticText|Write to us one month before you leave. The £20 key deposit is paid back when you return the key.|20|434|900|18

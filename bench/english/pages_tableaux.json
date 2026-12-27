@@ -1,0 +1,308 @@
+[
+ {
+  "id": "lamps",
+  "split": "dev",
+  "ask": "make a table of these lamps with their price",
+  "page": "Lighting\nSort by: relevance\nOpal lamp\n4.6 out of 5 (212 reviews)\n£39.90\nFree delivery\nAdd to basket\nTwig lamp\n4.1 out of 5 (58 reviews)\n£64.00\nDelivery £4.90\nAdd to basket\nBlack studio lamp\n4.8 out of 5 (1,034 reviews)\n£89.00\nFree delivery\nAdd to basket\nPaper lamp\n3.9 out of 5 (17 reviews)\n£24.50\nDelivery £4.90\nAdd to basket\nSee more results",
+  "rows": [
+   [
+    "Opal lamp",
+    "£39.90"
+   ],
+   [
+    "Twig lamp",
+    "£64.00"
+   ],
+   [
+    "Black studio lamp",
+    "£89.00"
+   ],
+   [
+    "Paper lamp",
+    "£24.50"
+   ]
+  ]
+ },
+ {
+  "id": "trains",
+  "split": "dev",
+  "ask": "put these trains in a table with the departure time, the arrival time and the price",
+  "page": "Leeds to London\nSaturday 16 January\n07:06 – 09:18\nLNER 6811\nDirect, 2h 12m\nfrom £45.00\n09:36 – 11:51\nLumo 7841\nDirect, 2h 15m\nfrom £19.00\n12:06 – 14:18\nLNER 6819\nDirect, 2h 12m\nfrom £58.00\nLater trains",
+  "rows": [
+   [
+    "07:06",
+    "09:18",
+    "£45.00"
+   ],
+   [
+    "09:36",
+    "11:51",
+    "£19.00"
+   ],
+   [
+    "12:06",
+    "14:18",
+    "£58.00"
+   ]
+  ]
+ },
+ {
+  "id": "expenses",
+  "split": "dev",
+  "ask": "make me a Numbers table of the expenses",
+  "page": "From: Karim\nSubject: weekend money\nHey, here's what I paid for: tolls $23.40, Saturday's groceries $61.85, and the bike rental $48. Ines paid for the restaurant, $112.\nShall we settle up on Sunday?\nKarim",
+  "rows": [
+   [
+    "tolls",
+    "$23.40"
+   ],
+   [
+    "groceries",
+    "$61.85"
+   ],
+   [
+    "bike rental",
+    "$48"
+   ],
+   [
+    "restaurant",
+    "$112"
+   ]
+  ]
+ },
+ {
+  "id": "flats",
+  "split": "dev",
+  "ask": "compare these apartments in a table with the neighborhood, the size and the rent",
+  "page": "3 listings in Columbus\nBright one-bedroom with balcony\nGerman Village\n640 sq ft · 1 bed · 3rd floor\n$1,190 per month, utilities included\nContact\nRenovated one-bedroom near the bus\nClintonville\n580 sq ft · 1 bed · ground floor\n$980 per month, utilities included\nContact\nLarge two-bedroom with storage\nShort North\n910 sq ft · 2 beds · 5th floor\n$1,640 per month, utilities included\nContact",
+  "rows": [
+   [
+    "German Village",
+    "640 sq ft",
+    "$1,190"
+   ],
+   [
+    "Clintonville",
+    "580 sq ft",
+    "$980"
+   ],
+   [
+    "Short North",
+    "910 sq ft",
+    "$1,640"
+   ]
+  ]
+ },
+ {
+  "id": "screenings",
+  "split": "final",
+  "ask": "make a table of the films with their length and showing time",
+  "page": "Rex Cinema, tonight\nHeadwinds\nDrama, 1h 48m\nScreen 2 · 18:15 · 12A\nBook\nPanic at the Zoo\nAnimation, 1h 32m\nScreen 1 · 17:40 · U\nBook\nNorthern Line\nThriller, 2h 11m\nScreen 3 · 20:45 · 15\nBook\nVisitor information",
+  "rows": [
+   [
+    "Headwinds",
+    "1h 48m",
+    "18:15"
+   ],
+   [
+    "Panic at the Zoo",
+    "1h 32m",
+    "17:40"
+   ],
+   [
+    "Northern Line",
+    "2h 11m",
+    "20:45"
+   ]
+  ]
+ },
+ {
+  "id": "plans",
+  "split": "final",
+  "ask": "list these plans in a table with the data and the price per month",
+  "page": "Our phone plans\nNo contract\nMini\n10 GB in the US, 5 GB abroad\n$16.99/mo\nChoose\nComfort\n80 GB in the US, 18 GB abroad\n$32.99/mo\nChoose\nMaxi 5G\n200 GB in the US, 30 GB abroad\n$49.99/mo\nChoose\nNeed help? (800) 555-0112",
+  "rows": [
+   [
+    "Mini",
+    "10 GB",
+    "$16.99"
+   ],
+   [
+    "Comfort",
+    "80 GB",
+    "$32.99"
+   ],
+   [
+    "Maxi 5G",
+    "200 GB",
+    "$49.99"
+   ]
+  ]
+ },
+ {
+  "id": "birthdays",
+  "split": "final",
+  "ask": "put the birthdays in a table",
+  "page": "Notes\nBirthdays not to forget: Mum on 3 March, Hugo on 19 April (he'll be 10), Aunt Odile on 7 June and the twins on 28 September.\nThink about cards.",
+  "rows": [
+   [
+    "Mum",
+    "3 March"
+   ],
+   [
+    "Hugo",
+    "19 April"
+   ],
+   [
+    "Aunt Odile",
+    "7 June"
+   ],
+   [
+    "twins",
+    "28 September"
+   ]
+  ]
+ },
+ {
+  "id": "bikes",
+  "split": "final",
+  "ask": "make a table of these bikes with the size, the year and the price",
+  "page": "Listings near you\nMercier road bike\nSize 54, 2019\n£280\nOtley, today 09:12\nRockrider 540 mountain bike\nSize M, 2021\n£190\nLeeds, yesterday 18:40\nBlue Dutch bike\nOne size, 2008\n£85\nIlkley, yesterday 11:05\nTriban RC520 gravel bike\nSize L, 2022\n£520\nBradford, Monday 20:31\nSee the map",
+  "rows": [
+   [
+    "Mercier road bike",
+    "54",
+    "2019",
+    "£280"
+   ],
+   [
+    "Rockrider 540 mountain bike",
+    "M",
+    "2021",
+    "£190"
+   ],
+   [
+    "Blue Dutch bike",
+    "One size",
+    "2008",
+    "£85"
+   ],
+   [
+    "Triban RC520 gravel bike",
+    "L",
+    "2022",
+    "£520"
+   ]
+  ]
+ },
+ {
+  "id": "restaurants",
+  "split": "fresh",
+  "ask": "make a table of these restaurants with the rating and the price of the set menu",
+  "page": "Restaurants in Asheville\nThe Lakeside Counter and 12 others\nSort by rating\nArmand's Table\nFrench\n4.7\nSet menu $42\nOpen until 10 PM\nSora\nJapanese\n4.5\nSet menu $31\nOpen until 11 PM\nPizzeria Volta\nItalian\n4.2\nSet menu $22.50\nClosed today\nThe Little Zinc\nBistro\n3.9\nSet menu $34\nOpen until 9:30 PM",
+  "rows": [
+   [
+    "Armand's Table",
+    "4.7",
+    "$42"
+   ],
+   [
+    "Sora",
+    "4.5",
+    "$31"
+   ],
+   [
+    "Pizzeria Volta",
+    "4.2",
+    "$22.50"
+   ],
+   [
+    "The Little Zinc",
+    "3.9",
+    "$34"
+   ]
+  ]
+ },
+ {
+  "id": "classes",
+  "split": "fresh",
+  "ask": "put these classes in a table with the time and the room",
+  "page": "Yoga centre, Thursday timetable\n9:00\nGentle yoga with Lina\nBamboo room\n3 places left\n12:15\nPilates with Marc\nPebble room\nfull\n18:30\nVinyasa with Lina\nBamboo room\n7 places left\n20:00\nMeditation with Sofia\nMoss room\n11 places left",
+  "rows": [
+   [
+    "Gentle yoga",
+    "9:00",
+    "Bamboo"
+   ],
+   [
+    "Pilates",
+    "12:15",
+    "Pebble"
+   ],
+   [
+    "Vinyasa",
+    "18:30",
+    "Bamboo"
+   ],
+   [
+    "Meditation",
+    "20:00",
+    "Moss"
+   ]
+  ]
+ },
+ {
+  "id": "subscriptions",
+  "split": "fresh",
+  "ask": "make a table of my subscriptions",
+  "page": "Notes\nWhat I pay every month\nmusic: £11.99\nfilms: £13.49\ngym: £29.90\nphoto storage: £2.99\nnewspaper: £9.90\nRemember to cancel the gym before March",
+  "rows": [
+   [
+    "music",
+    "£11.99"
+   ],
+   [
+    "films",
+    "£13.49"
+   ],
+   [
+    "gym",
+    "£29.90"
+   ],
+   [
+    "photo storage",
+    "£2.99"
+   ],
+   [
+    "newspaper",
+    "£9.90"
+   ]
+  ]
+ },
+ {
+  "id": "hotels",
+  "split": "fresh",
+  "ask": "compare these hotels in a table with the area, the rating and the price per night",
+  "page": "Hotels in Savannah, 2 nights, 1 adult\nRecommended\nThe Foundry Hotel\nRiver Street\n8.9 Excellent · 1,204 reviews\n$194 per night\nFree cancellation\nSee deal\nThe Blue Oak\nHistoric District\n8.2 Very good · 640 reviews\n$212 per night\nSee deal\nCanal Inn\nStarland\n7.6 Good · 311 reviews\n$98 per night\nFree cancellation\nSee deal",
+  "rows": [
+   [
+    "The Foundry Hotel",
+    "River Street",
+    "8.9",
+    "$194"
+   ],
+   [
+    "The Blue Oak",
+    "Historic District",
+    "8.2",
+    "$212"
+   ],
+   [
+    "Canal Inn",
+    "Starland",
+    "7.6",
+    "$98"
+   ]
+  ]
+ }
+]

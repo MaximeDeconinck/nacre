@@ -1,0 +1,202 @@
+{
+ "note": "Written by the author of the rules, to set them: what is said in front of a text.",
+ "requests": [
+  {
+   "place": "text",
+   "text": "correct the mistakes",
+   "tool": "proofread"
+  },
+  {
+   "place": "text",
+   "text": "can you check my spelling",
+   "tool": "proofread"
+  },
+  {
+   "place": "text",
+   "text": "are there any typos in this",
+   "tool": "proofread"
+  },
+  {
+   "place": "text",
+   "text": "my English isn't great, fix whatever is wrong",
+   "tool": "proofread"
+  },
+  {
+   "place": "text",
+   "text": "how long is this, in words",
+   "tool": "words"
+  },
+  {
+   "place": "text",
+   "text": "am I over five hundred words",
+   "tool": "words"
+  },
+  {
+   "place": "text",
+   "text": "word count please",
+   "tool": "words"
+  },
+  {
+   "place": "text",
+   "text": "it's Saturday the 16th, change the date",
+   "tool": "change"
+  },
+  {
+   "place": "text",
+   "text": "her name is Leila not Layla",
+   "tool": "change"
+  },
+  {
+   "place": "text",
+   "text": "put 6 pm instead of 7",
+   "tool": "change"
+  },
+  {
+   "place": "text",
+   "text": "swap colleague for friend",
+   "tool": "change"
+  },
+  {
+   "place": "text",
+   "text": "the total should say 260",
+   "tool": "change"
+  },
+  {
+   "place": "text",
+   "text": "make the title bold",
+   "tool": "none"
+  },
+  {
+   "place": "text",
+   "text": "write a paragraph about the garden",
+   "tool": "none"
+  },
+  {
+   "place": "text",
+   "text": "print it",
+   "tool": "none"
+  },
+  {
+   "place": "text",
+   "text": "what's this text about",
+   "tool": "none"
+  },
+  {
+   "place": "text",
+   "text": "make the font bigger",
+   "tool": "none"
+  },
+  {
+   "place": "text",
+   "text": "open Safari",
+   "tool": "none"
+  },
+  {
+   "place": "text",
+   "text": "what's the weather like tomorrow",
+   "tool": "none"
+  },
+  {
+   "place": "text",
+   "text": "thanks, that's great",
+   "tool": "none"
+  },
+  {
+   "place": "text",
+   "text": "save it as a PDF",
+   "tool": "none"
+  }
+ ],
+ "changes": [
+  {
+   "text": "Dear Paul,\n\nThank you for having us on Saturday. The children loved the garden and they still talk about it.\nWould you be free on Sunday 17 January to come to lunch at our place?\n\nSee you soon,\nCamilla",
+   "ask": "actually it's Saturday the 16th, change the date",
+   "old": "Sunday 17 January",
+   "new": "Saturday 16 January"
+  },
+  {
+   "text": "Dear Paul,\n\nThank you for having us on Saturday. The children loved the garden and they still talk about it.\nWould you be free on Sunday 17 January to come to lunch at our place?\n\nSee you soon,\nCamilla",
+   "ask": "his name is Karim, not Paul",
+   "old": "Paul",
+   "new": "Karim"
+  },
+  {
+   "text": "Dear Paul,\n\nThank you for having us on Saturday. The children loved the garden and they still talk about it.\nWould you be free on Sunday 17 January to come to lunch at our place?\n\nSee you soon,\nCamilla",
+   "ask": "it's not lunch, it's dinner",
+   "old": "lunch",
+   "new": "dinner"
+  },
+  {
+   "text": "Dear Paul,\n\nThank you for having us on Saturday. The children loved the garden and they still talk about it.\nWould you be free on Sunday 17 January to come to lunch at our place?\n\nSee you soon,\nCamilla",
+   "ask": "make it Sunday the 24th instead",
+   "old": "Sunday 17",
+   "new": "Sunday 24"
+  },
+  {
+   "text": "Dear Paul,\n\nThank you for having us on Saturday. The children loved the garden and they still talk about it.\nWould you be free on Sunday 17 January to come to lunch at our place?\n\nSee you soon,\nCamilla",
+   "ask": "sign it Camilla and Hugo",
+   "old": "Camilla",
+   "new": "Camilla and Hugo"
+  },
+  {
+   "text": "Dear Paul,\n\nThank you for having us on Saturday. The children loved the garden and they still talk about it.\nWould you be free on Sunday 17 January to come to lunch at our place?\n\nSee you soon,\nCamilla",
+   "ask": "replace the garden with the pool",
+   "old": "the garden",
+   "new": "the pool"
+  },
+  {
+   "text": "Hi all,\n\nDrinks are at 7 pm on Friday, November 20 at our place. We're on the 3rd floor, the code is 41B.\nWe'll be in the courtyard if the weather is nice.\n\nMegan",
+   "ask": "drinks are at 6:30 now",
+   "old": "7 pm",
+   "new": "6:30 pm"
+  },
+  {
+   "text": "Hi all,\n\nDrinks are at 7 pm on Friday, November 20 at our place. We're on the 3rd floor, the code is 41B.\nWe'll be in the courtyard if the weather is nice.\n\nMegan",
+   "ask": "we're on the 4th floor, not the 3rd",
+   "old": "3rd",
+   "new": "4th"
+  },
+  {
+   "text": "Hi all,\n\nDrinks are at 7 pm on Friday, November 20 at our place. We're on the 3rd floor, the code is 41B.\nWe'll be in the courtyard if the weather is nice.\n\nMegan",
+   "ask": "no it's Saturday the 21st",
+   "old": "Friday, November 20",
+   "new": "Saturday, November 21"
+  },
+  {
+   "text": "Hi all,\n\nDrinks are at 7 pm on Friday, November 20 at our place. We're on the 3rd floor, the code is 41B.\nWe'll be in the courtyard if the weather is nice.\n\nMegan",
+   "ask": "say in the garden rather than in the courtyard",
+   "old": "in the courtyard",
+   "new": "in the garden"
+  },
+  {
+   "text": "Dear Ms Alvarez,\n\nI'm writing about the invoice of March 3 for $240.00. The boiler broke down again on Tuesday, and your engineer has not called back.\nCould you send somebody before 5pm on Thursday?\n\nKind regards,\nOwen Hartley",
+   "ask": "the invoice was for $260, not $240",
+   "old": "240.00",
+   "new": "260"
+  },
+  {
+   "text": "Dear Ms Alvarez,\n\nI'm writing about the invoice of March 3 for $240.00. The boiler broke down again on Tuesday, and your engineer has not called back.\nCould you send somebody before 5pm on Thursday?\n\nKind regards,\nOwen Hartley",
+   "ask": "it broke down on Wednesday, not Tuesday",
+   "old": "Tuesday",
+   "new": "Wednesday"
+  },
+  {
+   "text": "Dear Ms Alvarez,\n\nI'm writing about the invoice of March 3 for $240.00. The boiler broke down again on Tuesday, and your engineer has not called back.\nCould you send somebody before 5pm on Thursday?\n\nKind regards,\nOwen Hartley",
+   "ask": "change engineer to plumber",
+   "old": "engineer",
+   "new": "plumber"
+  },
+  {
+   "text": "Dear Ms Alvarez,\n\nI'm writing about the invoice of March 3 for $240.00. The boiler broke down again on Tuesday, and your engineer has not called back.\nCould you send somebody before 5pm on Thursday?\n\nKind regards,\nOwen Hartley",
+   "ask": "push it back to Friday",
+   "old": "Thursday",
+   "new": "Friday"
+  },
+  {
+   "text": "Dear Ms Alvarez,\n\nI'm writing about the invoice of March 3 for $240.00. The boiler broke down again on Tuesday, and your engineer has not called back.\nCould you send somebody before 5pm on Thursday?\n\nKind regards,\nOwen Hartley",
+   "ask": "before noon would be better than before 5",
+   "old": "5pm",
+   "new": "noon"
+  }
+ ]
+}

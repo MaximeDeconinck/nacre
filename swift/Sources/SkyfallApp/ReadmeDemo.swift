@@ -34,7 +34,7 @@ enum ReadmeDemo {
         var list = "ffconcat version 1.0\n"
         for (index, frame) in frames.enumerated() {
             let name = String(format: "demo-%03d", index)
-            try Snapshots.renderInWindow(stage(frame), size: size, dark: false, to: dir, name: name)
+            try Snapshots.renderInWindow(stage(frame), size: size, to: dir, name: name)
             list += "file '\(name).png'\nduration \(String(format: "%.2f", frame.seconds))\n"
         }
         // The concat demuxer only keeps the last duration when a file follows.

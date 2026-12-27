@@ -1,0 +1,59 @@
+# Safari, page d’aide d’un robot aspirateur fictif, 1440x900 points.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Safari|30|0|60|24
+AXMenuBarItem|Fichier|96|0|68|24
+AXMenuBarItem|Édition|170|0|68|24
+AXMenuBarItem|Présentation|244|0|108|24
+AXMenuBarItem|Historique|358|0|92|24
+AXMenuBarItem|Signets|456|0|68|24
+AXMenuBarItem|Fenêtre|530|0|68|24
+AXMenuBarItem|Aide|604|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils de Safari
+AXButton|Afficher la barre latérale|120|54|28|28
+AXButton|Précédent|160|54|28|28
+AXButton|Suivant|192|54|28|28
+AXTextField|Adresse et recherche|420|54|600|28
+AXButton|Actualiser cette page|1024|54|28|28
+AXButton|Nouvel onglet|1390|54|28|28
+# Onglets
+AXButton|Aide du robot Filou R3 – Orvane|20|86|690|24
+AXButton|Plan de l’appartement|714|86|690|24
+# Navigation du site
+AXLink|Produits|40|118|76|22
+AXLink|Aide|130|118|44|22
+AXLink|Pièces détachées|188|118|140|22
+AXLink|Mon compte|342|118|92|22
+AXLink|Contact|448|118|68|22
+# Texte
+AXHeading|Robot aspirateur laveur Filou R3 : guide d’utilisation|40|150|670|22
+AXStaticText|Cette page reprend l’essentiel de la notice. Lisez-la avant la première utilisation et gardez l’appareil hors de portée des enfants de moins de 8 ans.|40|176|670|36
+AXHeading|Première mise en service|40|216|670|22
+AXStaticText|Posez la station contre un mur, avec 50 centimètres libres de chaque côté et 1 mètre devant. Retirez les deux cales en mousse, puis placez le robot sur ses contacts. La première charge dure 6 heures ; les suivantes prennent 4 heures.|40|242|670|53
+AXStaticText|Pour allumer le robot, appuyez 3 secondes sur le bouton central. Un voyant blanc fixe indique qu’il est prêt. Un voyant orange clignotant signale une batterie faible, un voyant rouge une erreur.|40|299|670|36
+AXHeading|Connexion à l’application|40|339|670|22
+AXStaticText|Le robot fonctionne uniquement avec un réseau Wi-Fi de 2,4 GHz. Il ne détecte pas les réseaux de 5 GHz. Ouvrez l’application Orvane Maison, touchez Ajouter un appareil, puis scannez le code collé sous le capot.|40|365|670|53
+AXStaticText|L’application garde en mémoire jusqu’à 5 plans de logement. Vous pouvez y dessiner des zones interdites, par exemple autour d’une gamelle ou d’un tapis à longues franges.|40|422|670|36
+AXHeading|Modes de nettoyage|40|462|670|22
+AXStaticText|En mode Silence, l’autonomie atteint 110 minutes. En mode Standard, elle est de 90 minutes. En mode Turbo, conseillé pour les tapis, elle descend à 70 minutes. Quand la batterie passe sous 15 %, le robot rejoint seul sa station, puis reprend le travail là où il l’avait laissé.|40|488|670|53
+AXStaticText|Pour laver le sol, remplissez le réservoir de 0,25 litre avec de l’eau froide. N’ajoutez jamais de javel ni de vinaigre : ils abîment la pompe. Seul le nettoyant vendu par Orvane est autorisé.|40|545|670|36
+# Texte
+AXHeading|Entretien|750|150|650|22
+AXStaticText|Videz le bac à poussière de 0,4 litre après chaque passage. Rincez le filtre à l’eau tiède toutes les 2 semaines et laissez-le sécher 24 heures avant de le remettre. Remplacez-le tous les 6 mois.|750|176|650|36
+AXStaticText|Retirez les cheveux enroulés autour de la brosse principale une fois par semaine, avec le petit peigne rangé sous le couvercle. La brosse principale se change une fois par an, la brosse latérale tous les 4 mois.|750|216|650|53
+AXStaticText|Lavez la serpillière en machine à 40 °C, sans adoucissant. Ne la passez pas au sèche-linge.|750|273|650|19
+AXHeading|Codes d’erreur|750|296|650|22
+AXStaticText|E1 : le robot est coincé. Déplacez-le de 1 mètre et relancez le nettoyage.|750|322|650|19
+AXStaticText|E2 : une roue est bloquée. Retournez l’appareil et retirez les fils ou les cheveux.|750|345|650|19
+AXStaticText|E3 : les capteurs de vide sont sales. Essuyez-les avec un chiffon sec.|750|368|650|19
+AXStaticText|E5 : le bac à poussière est absent ou mal enclenché. Remettez-le jusqu’au déclic.|750|391|650|19
+AXStaticText|E8 : la batterie est trop chaude. Laissez le robot refroidir 30 minutes.|750|414|650|19
+AXHeading|Réinitialiser l’appareil|750|437|650|22
+AXStaticText|Si le robot ne répond plus, maintenez le bouton central pendant 10 secondes, jusqu’au double bip. Les plans enregistrés sont conservés. Pour revenir aux réglages d’usine et tout effacer, passez par l’application, rubrique Paramètres avancés.|750|463|650|53
+AXHeading|Garantie et réparation|750|520|650|22
+AXStaticText|Le robot est garanti 2 ans, et la batterie 1 an. Conservez votre preuve d’achat. Les pièces détachées restent disponibles pendant 8 ans après l’arrêt du modèle. Avant tout envoi à l’atelier, videz le réservoir et retirez la serpillière.|750|546|650|53
+AXButton|Télécharger la notice complète|1140|118|260|24

@@ -1,0 +1,791 @@
+{
+ "pages": {
+  "mail_garage": {
+   "app": "Mail",
+   "title": "Votre Clio est prise en charge – Garage Tisserand",
+   "text": "De : Garage Tisserand <atelier@garage-tisserand.exemple.fr>\nObjet : Votre Clio est prise en charge\nBonjour Madame Vasseur,\nNous vous attendons le mercredi 13 janvier 2027 à 8h30 pour la révision et les plaquettes de frein.\nRestitution du véhicule : jeudi 14 janvier 2027 à partir de 17h\nDevis révision : 219,00 €\nDevis plaquettes avant : 164,50 €\nDépôt des clés : 38 route de Vannes, 44800 Saint-Herblain\nVéhicule de prêt à retirer chez Locaouest, 6 rue des Frères Lumière, 44000 Nantes\nAtelier : 01 99 00 12 47 – Dépannage la nuit : 01 99 00 12 99\nVotre numéro d'ordre de réparation : OR-55218\nComptabilité : factures@garage-tisserand.exemple.fr"
+  },
+  "web_recette": {
+   "app": "Safari",
+   "title": "Tajine de poulet aux abricots – La Table de Zohra",
+   "text": "La Table de Zohra > Plats mijotés\nTajine de poulet aux abricots\nPour 6 personnes – Préparation : 25 min – Cuisson : 1 h 15\nIngrédients\n6 hauts de cuisse de poulet, 200 g d'abricots secs, 3 oignons\n1 cuillère à soupe de ras el-hanout, 1 bâton de cannelle, 80 g d'amandes\nÉtape 1 : faire dorer le poulet à feu vif dans l'huile d'olive.\nÉtape 2 : ajouter les oignons et les épices, couvrir d'eau à mi-hauteur.\nÉtape 3 : laisser mijoter, puis ajouter les abricots 20 minutes avant la fin.\nÀ servir avec : Semoule aux herbes fraîches\nEn dessert : Oranges à la fleur d'oranger\nUne question ? zohra@latabledezohra.exemple.fr"
+  },
+  "pdf_facture": {
+   "app": "Aperçu",
+   "title": "facture-F2026-1187.pdf",
+   "text": "PLOMBERIE GAUTHEROT\n27 rue du Moulin à Vent, 69008 Lyon\nFacture n° F2026-1187 du 11 décembre 2026\nClient : M. Idris Lemoine, 5 place Ambroise Courtois, 69008 Lyon\nRemplacement du chauffe-eau 200 L : 890,00 €\nMain-d'œuvre (4 h) : 240,00 €\nTotal TTC : 1 243,00 €\nAcompte reçu : 400,00 €\nReste à payer : 843,00 €\nDate limite de paiement : 10 janvier 2027\nProchain entretien conseillé : 6 décembre 2027\nPaiement en ligne : https://payer.gautherot.exemple.fr/F2026-1187\nService clients : 01 99 00 45 20 – compta@gautherot.exemple.fr"
+  },
+  "mail_hotel": {
+   "app": "Mail",
+   "title": "Confirmation de réservation – Hôtel des Remparts",
+   "text": "De : Hôtel des Remparts <reception@hotel-remparts.exemple.fr>\nObjet : Confirmation de réservation\nBonjour Monsieur Aubertin, votre chambre double est réservée.\nArrivée : vendredi 19 mars 2027 à partir de 15h\nDépart : dimanche 21 mars 2027 avant 11h\nNuméro de réservation : HR7Q2M\nCode du portail après 22h : 4081B\nAdresse : 12 rue Porte Narbonnaise, 11000 Carcassonne\nParking conseillé : 3 avenue du Général Leclerc, 11000 Carcassonne\nMontant du séjour : 236,00 € – Taxe de séjour : 5,28 €\nAnnulation gratuite jusqu'au 12 mars 2027\nRéception : 01 99 00 63 08 – Restaurant : 01 99 00 63 11"
+  },
+  "web_concert": {
+   "app": "Chrome",
+   "title": "Nina Falaise en concert – Le Hangar 9",
+   "text": "Le Hangar 9 > Programmation\nNina Falaise – Tournée « Marée basse »\nPremière partie : Les Oiseaux de Verre\nSamedi 24 avril 2027, ouverture des portes à 19h, concert à 20h30\nDate supplémentaire : dimanche 25 avril 2027 à 18h\nLe Hangar 9, 9 quai de Brazza, 33100 Bordeaux\nFosse : 34 € – Gradins : 42 €\nBilletterie : https://billets.hangar9.exemple.fr/nina-falaise\nAccès handicapés : accueil@hangar9.exemple.fr ou 01 99 00 88 31\nMise en vente : lundi 11 janvier 2027 à 10h\nBoire un verre avant : Bar La Dérive, 21 rue Achard, 33300 Bordeaux"
+  },
+  "msg_cousins": {
+   "app": "Messages",
+   "title": "Cousinade 2027",
+   "text": "Cousinade 2027 – 14 personnes\nSolène : coucou tout le monde, la salle est réservée !!\nBastien : trop bien, c'est quel jour finalement ?\nSolène : samedi 10 juillet 2027, le 3 juillet était pris\nSolène : Domaine de la Garenne, 140 chemin des Vignes, 37210 Vouvray\nBastien : et pour dormir ?\nYasmine : le camping Les Tilleuls, 01 99 00 27 73, demander Mme Roche\nSolène : il faut 35 € par adulte et 15 € par enfant\nYasmine : le traiteur c'est Aux Petits Oignons, 01 99 00 27 50\nBastien : pour les photos : https://photos.exemple.fr/cousinade\nSolène : envoyez-moi vos allergies à solene.garnier@exemple.fr avant le 1er juin 2027"
+  },
+  "notes_mamie": {
+   "app": "Notes",
+   "title": "80 ans de Mamie",
+   "text": "80 ans de Mamie\nFête le dimanche 16 mai 2027 à 12h30 (son vrai anniversaire c'est le 14)\nRestaurant : Auberge du Pont Vieux, 2 impasse du Gué, 24000 Périgueux\nResto : 01 99 00 51 36, menu à 38 €\nGâteau : Pâtisserie Delmas, 01 99 00 51 80, 72 € pour 20 parts\nFleuriste : 18 cours Montaigne, 24000 Périgueux\nCadeau commun : liseuse Pagina 7, environ 149 €\nCagnotte : https://cagnotte.exemple.fr/mamie-80\nChanson à passer : Les Lilas de Ménilmuche\nDemander les vieilles photos à tonton Firmin (firmin.delage@exemple.fr)"
+  },
+  "web_colis": {
+   "app": "Safari",
+   "title": "Suivi de votre colis – Colivite",
+   "text": "Colivite – Suivre un envoi\nColis n° CV 7730 4418 92\nExpéditeur : Maison Lanterne\nStatut : disponible en point relais\nDéposé le 22 décembre 2026\nÀ retirer avant le 4 janvier 2027\nPoint relais : Tabac Le Longchamp, 88 boulevard Longchamp, 13001 Marseille\nCode de retrait : 639 274\nHoraires : 7h – 19h30, fermé le dimanche\nFrais de retour : 4,90 € – Valeur déclarée : 57,00 €\nUn souci ? 01 99 00 74 15 ou aide@colivite.exemple.fr"
+  },
+  "web_emploi": {
+   "app": "Chrome",
+   "title": "Libraire jeunesse (H/F) – Emplois du Coin",
+   "text": "Emplois du Coin > Commerce > Rennes\nLibraire jeunesse (H/F)\nLibrairie Le Chat Botté – CDI 35 h\nSalaire : 1 950 € brut par mois, prime annuelle de 600 €\nLieu de travail : 7 rue Saint-Melaine, 35000 Rennes\nPrise de poste : lundi 1er mars 2027\nCandidatures jusqu'au 29 janvier 2027\nMissions : conseil aux familles, commandes, animation des heures du conte\nProfil : deux ans d'expérience, bonne connaissance des albums\nCV et lettre à recrutement@lechatbotte.exemple.fr\nContact : Maud Kerbrat, 01 99 00 36 64\nRéférence de l'offre : LIB-3509"
+  },
+  "web_article": {
+   "app": "Safari",
+   "title": "Pourquoi nos chats ronronnent – Le Petit Curieux",
+   "text": "Le Petit Curieux > Animaux\nPourquoi nos chats ronronnent\nPar Capucine Marchal, publié le 3 novembre 2026\nLe ronronnement n'exprime pas toujours le plaisir : un chat malade ou stressé ronronne aussi.\nSelon le vétérinaire Anselme Rivoire, ces vibrations aideraient l'animal à s'apaiser.\nLes chatons commencent à ronronner quelques jours après la naissance, pendant la tétée.\n« The purr is a conversation, not a smile », résume la chercheuse Edith Harlow.\nÀ lire : « Le Chat sans mode d'emploi », d'Anselme Rivoire, 18,90 €\nConférence gratuite le jeudi 18 février 2027 à 19h, médiathèque Jean-Moulin, 4 rue du Parc, 59000 Lille\nLire aussi : Comment vieillissent les chiens\nÉcrire à la rédaction : redaction@petitcurieux.exemple.fr"
+  }
+ },
+ "requests": [
+  {
+   "text": "Je dépose la voiture quand au garage ? Bloque-moi le créneau dans Calendrier s'il te plaît",
+   "page": "mail_garage",
+   "parts": [
+    "prendre la date du dépôt de la voiture",
+    "créer un événement dans Calendrier"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "mercredi 13 janvier 2027 à 8h30"
+   },
+   "then": "le dépôt de la voiture est dans le calendrier",
+   "app": "Calendrier"
+  },
+  {
+   "text": "itinéraire vers l'endroit où je dois laisser les clés de la clio",
+   "page": "mail_garage",
+   "parts": [
+    "prendre l'adresse du dépôt des clés",
+    "lancer l'itinéraire dans Plans"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "38 route de Vannes, 44800 Saint-Herblain"
+   },
+   "then": "l'itinéraire vers le garage est affiché",
+   "app": "Plans"
+  },
+  {
+   "text": "Pourriez-vous transmettre à Hugo, par message, ce que vont coûter les plaquettes ?",
+   "page": "mail_garage",
+   "parts": [
+    "prendre le montant du devis plaquettes",
+    "l'envoyer à Hugo par message"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "164,50 €"
+   },
+   "then": "un message pour Hugo contient le prix des plaquettes",
+   "app": "Messages"
+  },
+  {
+   "text": "euh appelle l'atelier là, pas le dépannage hein",
+   "page": "mail_garage",
+   "parts": [
+    "prendre le téléphone de l'atelier",
+    "appeler ce numéro"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "01 99 00 12 47"
+   },
+   "then": "l'appel vers l'atelier est lancé",
+   "app": "Téléphone"
+  },
+  {
+   "text": "ajoute les ingrédients sur les abricots et le poulet à ma note Courses",
+   "page": "web_recette",
+   "parts": [
+    "prendre la ligne d'ingrédients avec le poulet et les abricots",
+    "l'ajouter à la note Courses"
+   ],
+   "take": {
+    "kind": "other",
+    "value": "6 hauts de cuisse de poulet, 200 g d'abricots secs, 3 oignons"
+   },
+   "then": "la note Courses contient ces ingrédients",
+   "app": "Notes"
+  },
+  {
+   "text": "Trouve-moi une vidéo sur YouTube pour faire ce plat",
+   "page": "web_recette",
+   "parts": [
+    "prendre le nom du plat",
+    "le chercher sur YouTube"
+   ],
+   "take": {
+    "kind": "title",
+    "value": "Tajine de poulet aux abricots"
+   },
+   "then": "YouTube affiche des vidéos du plat",
+   "app": "YouTube"
+  },
+  {
+   "text": "le dessert qu'elle propose avec, cherche voir sur Google s'il y a des variantes",
+   "page": "web_recette",
+   "parts": [
+    "prendre le nom du dessert conseillé",
+    "le chercher sur Google"
+   ],
+   "take": {
+    "kind": "title",
+    "value": "Oranges à la fleur d'oranger"
+   },
+   "then": "Google affiche les résultats pour ce dessert",
+   "app": "Google"
+  },
+  {
+   "text": "Faut pas que j'oublie de régler le plombier, mets-moi un rappel à la date limite",
+   "page": "pdf_facture",
+   "parts": [
+    "prendre la date limite de paiement",
+    "créer un rappel à cette date"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "10 janvier 2027"
+   },
+   "then": "un rappel est créé pour la date limite de paiement",
+   "app": "Rappels"
+  },
+  {
+   "text": "note quelque part combien il me reste à payer sur cette facture",
+   "page": "pdf_facture",
+   "parts": [
+    "prendre le reste à payer",
+    "l'écrire dans une note"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "843,00 €"
+   },
+   "then": "une note contient le reste à payer",
+   "app": "Notes"
+  },
+  {
+   "text": "ouvre dans safari la page pour payer",
+   "page": "pdf_facture",
+   "parts": [
+    "prendre le lien de paiement",
+    "l'ouvrir dans Safari"
+   ],
+   "take": {
+    "kind": "link",
+    "value": "https://payer.gautherot.exemple.fr/F2026-1187"
+   },
+   "then": "la page de paiement est ouverte",
+   "app": "Safari"
+  },
+  {
+   "text": "J'aimerais écrire à la compta de Gautherot, tu peux préparer un mail avec comme objet Question sur ma facture ?",
+   "page": "pdf_facture",
+   "parts": [
+    "prendre l'e-mail de la comptabilité",
+    "préparer un mail avec cet objet"
+   ],
+   "take": {
+    "kind": "email",
+    "value": "compta@gautherot.exemple.fr"
+   },
+   "then": "un brouillon est adressé à la comptabilité avec l'objet demandé",
+   "app": "Mail"
+  },
+  {
+   "text": "On se gare où ? Montre le parking conseillé sur la carte",
+   "page": "mail_hotel",
+   "parts": [
+    "prendre l'adresse du parking",
+    "l'afficher dans Plans"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "3 avenue du Général Leclerc, 11000 Carcassonne"
+   },
+   "then": "le parking est affiché dans Plans",
+   "app": "Plans"
+  },
+  {
+   "text": "envoie à Claire le code du portail, on arrivera tard",
+   "page": "mail_hotel",
+   "parts": [
+    "prendre le code du portail",
+    "l'envoyer à Claire par message"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "4081B"
+   },
+   "then": "un message pour Claire contient le code du portail",
+   "app": "Messages"
+  },
+  {
+   "text": "avant le dernier jour pour annuler gratuitement l'hôtel j'veux un rappel",
+   "page": "mail_hotel",
+   "parts": [
+    "prendre la date limite d'annulation",
+    "créer un rappel"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "12 mars 2027"
+   },
+   "then": "un rappel est créé pour la limite d'annulation",
+   "app": "Rappels"
+  },
+  {
+   "text": "Va sur Spotify et cherche la première partie, je connais pas du tout",
+   "page": "web_concert",
+   "parts": [
+    "prendre le nom de la première partie",
+    "le chercher dans Spotify"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "Les Oiseaux de Verre"
+   },
+   "then": "Spotify affiche les résultats pour ce groupe",
+   "app": "Spotify"
+  },
+  {
+   "text": "les places partent en vente quel jour ? colle ça dans mon calendrier avec l'heure",
+   "page": "web_concert",
+   "parts": [
+    "prendre la date de mise en vente",
+    "créer un événement dans Calendrier"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "lundi 11 janvier 2027 à 10h"
+   },
+   "then": "la mise en vente est dans le calendrier",
+   "app": "Calendrier"
+  },
+  {
+   "text": "Partage le lien de la billetterie avec Romain sur WhatsApp",
+   "page": "web_concert",
+   "parts": [
+    "prendre le lien de la billetterie",
+    "l'envoyer à Romain sur WhatsApp"
+   ],
+   "take": {
+    "kind": "link",
+    "value": "https://billets.hangar9.exemple.fr/nina-falaise"
+   },
+   "then": "un message WhatsApp pour Romain contient le lien",
+   "app": "WhatsApp"
+  },
+  {
+   "text": "c'est loin d'ici le domaine dont parle Solène ? regarde dans Plans",
+   "page": "msg_cousins",
+   "parts": [
+    "prendre l'adresse du domaine",
+    "la chercher dans Plans"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "140 chemin des Vignes, 37210 Vouvray"
+   },
+   "then": "le domaine est affiché dans Plans",
+   "app": "Plans"
+  },
+  {
+   "text": "passe un coup de fil au camping",
+   "page": "msg_cousins",
+   "parts": [
+    "prendre le téléphone du camping",
+    "appeler ce numéro"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "01 99 00 27 73"
+   },
+   "then": "l'appel vers le camping est lancé",
+   "app": "Téléphone"
+  },
+  {
+   "text": "Résume la discussion et envoie le résumé par mail à papa",
+   "page": "msg_cousins",
+   "parts": [
+    "résumer la discussion",
+    "envoyer le résumé à papa par mail"
+   ],
+   "take": {
+    "kind": "summary",
+    "value": null
+   },
+   "then": "un mail pour papa contient le résumé de la discussion",
+   "app": "Mail"
+  },
+  {
+   "text": "la liseuse pour mamie, compare un peu les prix sur internet tu veux bien",
+   "page": "notes_mamie",
+   "parts": [
+    "prendre le modèle de la liseuse",
+    "chercher son prix sur le web"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "liseuse Pagina 7"
+   },
+   "then": "une recherche de prix pour la liseuse est affichée",
+   "app": "Google"
+  },
+  {
+   "text": "Écris à tonton Firmin pour lui réclamer les vieilles photos, son adresse est dans la note",
+   "page": "notes_mamie",
+   "parts": [
+    "prendre l'e-mail de Firmin",
+    "écrire un mail pour demander les photos"
+   ],
+   "take": {
+    "kind": "email",
+    "value": "firmin.delage@exemple.fr"
+   },
+   "then": "un brouillon adressé à Firmin demande les photos",
+   "app": "Mail"
+  },
+  {
+   "text": "Il me faudrait le code de retrait du colis en SMS à mon frère, c'est lui qui y va",
+   "page": "web_colis",
+   "parts": [
+    "prendre le code de retrait",
+    "l'envoyer au frère par message"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "639 274"
+   },
+   "then": "un message pour le frère contient le code de retrait",
+   "app": "Messages"
+  },
+  {
+   "text": "jusqu'à quand je peux aller chercher le paquet... rappelle-le-moi la veille",
+   "page": "web_colis",
+   "parts": [
+    "prendre la date limite de retrait",
+    "créer un rappel la veille"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "4 janvier 2027"
+   },
+   "then": "un rappel est créé la veille de la date limite",
+   "app": "Rappels"
+  },
+  {
+   "text": "prépare un mail de candidature à la librairie avec la référence en objet",
+   "page": "web_emploi",
+   "parts": [
+    "prendre la référence de l'offre et l'adresse de recrutement",
+    "préparer un mail avec la référence en objet"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "LIB-3509"
+   },
+   "then": "un brouillon de candidature porte la référence en objet",
+   "app": "Mail"
+  },
+  {
+   "text": "Dites, cette Maud quelque chose qui recrute, vous pouvez la chercher sur LinkedIn ?",
+   "page": "web_emploi",
+   "parts": [
+    "prendre le nom de la personne à contacter",
+    "la chercher sur LinkedIn"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "Maud Kerbrat"
+   },
+   "then": "LinkedIn affiche les résultats pour cette personne",
+   "app": "LinkedIn"
+  },
+  {
+   "text": "ce que j'ai surligné, passe-le dans Google Traduction",
+   "page": "web_article",
+   "parts": [
+    "prendre le texte sélectionné",
+    "le traduire dans Google Traduction"
+   ],
+   "take": {
+    "kind": "selection",
+    "value": null
+   },
+   "then": "la traduction du texte sélectionné est affichée",
+   "app": "Google Traduction"
+  },
+  {
+   "text": "Fais trois lignes sur cet article et range-les dans une nouvelle note",
+   "page": "web_article",
+   "parts": [
+    "résumer l'article",
+    "écrire le résumé dans une note"
+   ],
+   "take": {
+    "kind": "summary",
+    "value": null
+   },
+   "then": "une nouvelle note contient le résumé",
+   "app": "Notes"
+  },
+  {
+   "text": "coupe la musique et lance Zoom",
+   "page": "mail_garage",
+   "parts": [
+    "couper la musique",
+    "ouvrir Zoom"
+   ],
+   "take": null,
+   "then": "la musique est arrêtée et Zoom est ouvert",
+   "app": "Zoom"
+  },
+  {
+   "text": "Mets un minuteur de douze minutes, puis ouvre ma note Menus de la semaine",
+   "page": "web_recette",
+   "parts": [
+    "lancer un minuteur de douze minutes",
+    "ouvrir la note Menus de la semaine"
+   ],
+   "take": null,
+   "then": "le minuteur tourne et la note est ouverte",
+   "app": "Notes"
+  },
+  {
+   "text": "Tu peux baisser la luminosité, activer Ne pas déranger et ouvrir Netflix ?",
+   "page": "web_article",
+   "parts": [
+    "baisser la luminosité",
+    "activer Ne pas déranger",
+    "ouvrir Netflix"
+   ],
+   "take": null,
+   "then": "l'écran est moins lumineux, Ne pas déranger est actif et Netflix est ouvert",
+   "app": "Netflix"
+  },
+  {
+   "text": "écris à Fatou que je pars dans cinq minutes et après montre-moi le trafic vers l'aéroport de Nantes",
+   "page": "mail_garage",
+   "parts": [
+    "envoyer un message à Fatou",
+    "afficher l'itinéraire vers l'aéroport de Nantes"
+   ],
+   "take": null,
+   "then": "le message est prêt et l'itinéraire est affiché",
+   "app": "Plans"
+  },
+  {
+   "text": "Ferme cette fenêtre. Ensuite ouvre le dossier Téléchargements.",
+   "page": "pdf_facture",
+   "parts": [
+    "fermer la fenêtre",
+    "ouvrir le dossier Téléchargements"
+   ],
+   "take": null,
+   "then": "la fenêtre est fermée et Téléchargements est ouvert",
+   "app": "Finder"
+  },
+  {
+   "text": "ajoute du liquide vaisselle à la liste de courses, et rappelle-moi de sortir les poubelles ce soir à 21h",
+   "page": "notes_mamie",
+   "parts": [
+    "ajouter du liquide vaisselle à la liste de courses",
+    "créer un rappel ce soir à 21h"
+   ],
+   "take": null,
+   "then": "la liste est complétée et le rappel est créé",
+   "app": "Rappels"
+  },
+  {
+   "text": "bon alors d'abord tu me mets France Inter, et pendant ce temps ouvre mes mails",
+   "page": "web_colis",
+   "parts": [
+    "lancer France Inter",
+    "ouvrir Mail"
+   ],
+   "take": null,
+   "then": "la radio joue et Mail est ouvert",
+   "app": "Mail"
+  },
+  {
+   "text": "Regarde la météo de demain à Annecy puis crée un événement rando samedi à 9 heures",
+   "page": "msg_cousins",
+   "parts": [
+    "afficher la météo de demain à Annecy",
+    "créer un événement rando samedi à 9h"
+   ],
+   "take": null,
+   "then": "la météo est affichée et la rando est dans le calendrier",
+   "app": "Calendrier"
+  },
+  {
+   "text": "capture l'écran, ouvre Slack",
+   "page": "web_concert",
+   "parts": [
+    "faire une capture d'écran",
+    "ouvrir Slack"
+   ],
+   "take": null,
+   "then": "la capture est faite et Slack est ouvert",
+   "app": "Slack"
+  },
+  {
+   "text": "Veuillez monter le son à 60 % et relancer la lecture",
+   "page": "web_concert",
+   "parts": [
+    "régler le son à 60 %",
+    "reprendre la lecture"
+   ],
+   "take": null,
+   "then": "le son est à 60 % et la lecture a repris",
+   "app": "Musique"
+  },
+  {
+   "text": "cherche des baskets de running sur Decathlon, ah et envoie à Lucas « t'as fini mes écouteurs ? »",
+   "page": "web_colis",
+   "parts": [
+    "chercher des baskets de running sur Decathlon",
+    "envoyer un message à Lucas"
+   ],
+   "take": null,
+   "then": "la recherche est affichée et le message à Lucas est prêt",
+   "app": "Messages"
+  },
+  {
+   "text": "Mon réveil à 6h45 demain et tu passes le Mac en mode sombre, merci",
+   "page": "mail_hotel",
+   "parts": [
+    "régler un réveil demain à 6h45",
+    "activer le mode sombre"
+   ],
+   "take": null,
+   "then": "le réveil est réglé et le mode sombre est actif",
+   "app": "Réglages Système"
+  },
+  {
+   "text": "ouvre Photos, ouvre aussi Pages, et mets les deux côte à côte",
+   "page": "notes_mamie",
+   "parts": [
+    "ouvrir Photos",
+    "ouvrir Pages",
+    "placer les deux fenêtres côte à côte"
+   ],
+   "take": null,
+   "then": "Photos et Pages sont côte à côte",
+   "app": "Pages"
+  },
+  {
+   "text": "vide la corbeille et une fois que c'est fait éteins l'ordi",
+   "page": "pdf_facture",
+   "parts": [
+    "vider la corbeille",
+    "éteindre le Mac"
+   ],
+   "take": null,
+   "then": "la corbeille est vide et le Mac s'éteint",
+   "app": "Finder"
+  },
+  {
+   "text": "Traduis « où est la gare » en portugais et dis-moi aussi combien font 85 dollars en euros",
+   "page": "mail_hotel",
+   "parts": [
+    "traduire une phrase en portugais",
+    "convertir 85 dollars en euros"
+   ],
+   "take": null,
+   "then": "la traduction et la conversion sont données",
+   "app": "Google"
+  },
+  {
+   "text": "Nouvelle note, titre Idées cadeaux ; et mets-moi du Satie en fond",
+   "page": "notes_mamie",
+   "parts": [
+    "créer une note Idées cadeaux",
+    "lancer du Satie"
+   ],
+   "take": null,
+   "then": "la note existe et la musique joue",
+   "app": "Musique"
+  },
+  {
+   "text": "réponds à Samira que c'est ok pour jeudi, après quoi tu supprimes mon rappel dentifrice",
+   "page": "msg_cousins",
+   "parts": [
+    "répondre à Samira",
+    "supprimer le rappel dentifrice"
+   ],
+   "take": null,
+   "then": "la réponse est prête et le rappel est supprimé",
+   "app": "Rappels"
+  },
+  {
+   "text": "J'ai visio dans deux minutes : coupe les notifications, ouvre Teams et branche les AirPods",
+   "page": "web_emploi",
+   "parts": [
+    "couper les notifications",
+    "ouvrir Teams",
+    "connecter les AirPods"
+   ],
+   "take": null,
+   "then": "les notifications sont coupées, Teams est ouvert et les AirPods sont connectés",
+   "app": "Teams"
+  },
+  {
+   "text": "va sur leboncoin chercher un vélo enfant 20 pouces et dans un autre onglet ouvre vinted",
+   "page": "web_article",
+   "parts": [
+    "chercher un vélo enfant 20 pouces sur leboncoin",
+    "ouvrir Vinted dans un autre onglet"
+   ],
+   "take": null,
+   "then": "la recherche leboncoin et Vinted sont ouvertes",
+   "app": "Safari"
+  },
+  {
+   "text": "Appelle maman en FaceTime, et avant ça coupe la chanson",
+   "page": "web_recette",
+   "parts": [
+    "couper la chanson",
+    "appeler maman en FaceTime"
+   ],
+   "take": null,
+   "then": "la chanson est arrêtée et l'appel est lancé",
+   "app": "FaceTime"
+  },
+  {
+   "text": "écris à Jeanne : je passe à la boulangerie et puis j'arrive",
+   "page": "web_recette",
+   "parts": [
+    "envoyer un message à Jeanne"
+   ],
+   "take": null,
+   "then": "un message pour Jeanne contient toute la phrase",
+   "app": "Messages"
+  },
+  {
+   "text": "Cherche une recette avec des poireaux et du saumon",
+   "page": "web_recette",
+   "parts": [
+    "chercher une recette poireaux et saumon"
+   ],
+   "take": null,
+   "then": "une seule recherche est affichée",
+   "app": "Google"
+  },
+  {
+   "text": "dicte ça ici : on démonte l'étagère, ensuite on ponce, puis on repeint tout en blanc",
+   "page": "notes_mamie",
+   "parts": [
+    "écrire le texte dicté"
+   ],
+   "take": null,
+   "then": "le texte dicté est écrit en entier",
+   "app": "Notes"
+  },
+  {
+   "text": "Mets la chanson Je t'aime et puis voilà",
+   "page": "web_concert",
+   "parts": [
+    "lancer la chanson demandée"
+   ],
+   "take": null,
+   "then": "la chanson est lancée",
+   "app": "Musique"
+  },
+  {
+   "text": "rappelle-moi demain midi d'appeler la banque et de demander un nouveau chéquier",
+   "page": "pdf_facture",
+   "parts": [
+    "créer un rappel demain midi"
+   ],
+   "take": null,
+   "then": "un seul rappel est créé demain midi",
+   "app": "Rappels"
+  },
+  {
+   "text": "Pouvez-vous m'afficher le 25 rue de la République à Avignon sur Plans ?",
+   "page": "mail_hotel",
+   "parts": [
+    "afficher l'adresse dans Plans"
+   ],
+   "take": null,
+   "then": "l'adresse dite est affichée dans Plans",
+   "app": "Plans"
+  },
+  {
+   "text": "réunion avec Paul et Inès mardi de 14h à 15h, ajoute-la au calendrier",
+   "page": "web_emploi",
+   "parts": [
+    "créer un événement dans Calendrier"
+   ],
+   "take": null,
+   "then": "un seul événement est créé avec Paul et Inès",
+   "app": "Calendrier"
+  },
+  {
+   "text": "c'est quoi la différence entre un notaire et un avocat, cherche sur le net",
+   "page": "web_emploi",
+   "parts": [
+    "chercher la différence entre notaire et avocat"
+   ],
+   "take": null,
+   "then": "une seule recherche est affichée",
+   "app": "Google"
+  },
+  {
+   "text": "ouvre le document Budget et vacances 2027",
+   "page": "msg_cousins",
+   "parts": [
+    "ouvrir le document"
+   ],
+   "take": null,
+   "then": "le document est ouvert",
+   "app": "Finder"
+  },
+  {
+   "text": "Traduis-moi en anglais « prenez la première à gauche, puis montez l'escalier »",
+   "page": "web_article",
+   "parts": [
+    "traduire la phrase en anglais"
+   ],
+   "take": null,
+   "then": "la phrase entière est traduite",
+   "app": "Google Traduction"
+  },
+  {
+   "text": "euh envoie un mail à lea.montel@exemple.fr pour dire que le colis est arrivé et que tout va bien",
+   "page": "web_colis",
+   "parts": [
+    "écrire un mail à Léa"
+   ],
+   "take": null,
+   "then": "un seul mail adressé à Léa contient les deux informations",
+   "app": "Mail"
+  },
+  {
+   "text": "Appelle le 01 99 00 82 16",
+   "page": "mail_garage",
+   "parts": [
+    "appeler le numéro dit"
+   ],
+   "take": null,
+   "then": "l'appel vers le numéro dit est lancé",
+   "app": "Téléphone"
+  }
+ ]
+}

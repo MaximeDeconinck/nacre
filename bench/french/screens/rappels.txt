@@ -1,0 +1,42 @@
+# Rappels en français, 1440x900 points. Liste partagée « Maison » affichée, curseur
+# dans un nouveau rappel vide ; détails de « Renouveler le passeport » ouverts à droite.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Rappels|30|0|68|24
+AXMenuBarItem|Fichier|104|0|68|24
+AXMenuBarItem|Édition|178|0|68|24
+AXMenuBarItem|Présentation|252|0|108|24
+AXMenuBarItem|Fenêtre|366|0|68|24
+AXMenuBarItem|Aide|440|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre latérale
+AXSearchField|Rechercher|24|90|250|28
+AXButton|Aujourd’hui|24|130|120|54
+AXButton|Programmés|152|130|120|54
+AXButton|Tous|24|192|120|54
+AXButton|Avec drapeau|152|192|120|54
+AXButton|Terminés|24|254|120|54
+# Mes listes
+AXStaticText|Maison|24|340|250|26
+AXStaticText|Courses de Noël|24|374|250|26
+AXStaticText|Jardin|24|408|250|26
+AXButton|Ajouter une liste|24|760|150|26
+# Liste ouverte
+AXButton|Arrêter le partage|760|54|150|28
+AXButton|Nouveau rappel|960|54|30|28
+AXCheckBox|Appeler le chauffagiste|310|150|560|32
+AXCheckBox|Rendre les livres à la médiathèque|310|198|560|32
+AXCheckBox|Acheter des ampoules|310|246|560|32
+AXCheckBox|Renouveler le passeport|310|294|560|32
+AXTextField|Nouveau rappel sans titre|310|342|560|32
+# Détails du rappel
+AXTextField|Notes|1020|150|380|60
+AXCheckBox|Date|1020|230|180|24
+AXCheckBox|Heure|1020|264|180|24
+AXCheckBox|Lieu|1020|298|180|24
+AXPopUpButton|Priorité|1020|340|200|28
+AXPopUpButton|Répétition|1020|380|200|28
+AXButton|Supprimer le rappel|1020|440|200|30

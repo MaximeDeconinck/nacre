@@ -124,6 +124,19 @@ public struct Decision: Sendable {
     public var isFirstPart: Bool = false
     /// About the control under the mouse: there is nothing left to look for.
     public var isPointed: Bool = false
+    /// The first step of this work of several fields.
+    public var fieldTask: FieldTask?
+    /// The first step of a request through several apps.
+    public var relay: RelayRun?
+    /// To put on the clipboard once this is what was asked.
+    public var copies: String?
+    /// The person does the steps; they are only shown.
+    public var teaches = false
+    /// What to keep to from now on, once this is what was asked.
+    public var orders: StandingOrders.Change?
+    /// The yes this follows, or the routine or habits it is about.
+    public var habit: Habit?
+    public var keeps: Keeping?
     /// Only the person can resolve this choice. A generic router miss can
     /// still go to the planner for the first step of a longer request.
     public private(set) var requiresAnswer = false
@@ -185,6 +198,8 @@ public struct Decision: Sendable {
 
 public struct ActArgs {
     public var task: String
+    /// The task is the program's own wording of what was said.
+    var isReading = false
     public var treeFile: URL?
     public var image: URL?
     public var threshold: Double
@@ -196,6 +211,8 @@ public struct ActArgs {
     public var dispatchDir: URL?
     /// The frontmost app for the keymap and the router prompt (name or bundle).
     public var front: String?
+    /// The title of its window, with `front`.
+    public var frontTitle: String?
     /// Skip the shuffled-tree consistency check and the grounding check.
     public var noSafetyCheck: Bool
     /// Minimum router score (P) to accept a route.
@@ -212,6 +229,22 @@ public struct ActArgs {
     public var overflow: [Element] = []
     /// Gets an answer while it is written: the whole text so far each time.
     public var answerProgress: ReplyProgress?
+    /// The question the request goes on from.
+    public var earlier: Exchange?
+    /// Reads the whole text of the window, when a question needs it. The
+    /// elements hold only what has a name, cut short.
+    public var readPage: (() -> [WindowItem])?
+    /// All of a web page at once, see LongPage; nil outside of a browser.
+    public var readWhole: (() -> String?)?
+    /// A picture of the front window, for a question its text does not answer.
+    public var seeWindow: (() throws -> Eyes.Seen)?
+    var maySee: () -> Bool = { CGPreflightScreenCaptureAccess() }
+    /// The history of this Mac, for questions about it; nil when none is kept.
+    public var readHistory: (() -> [PastStep])?
+    /// A menu command that may be meant, to ask about when nothing else is.
+    public var maybeMenu: (command: Element, p: Double)?
+    /// The menus, ranked only once the page has nothing for the request.
+    public var menusLater: (() -> (decision: Decision?, maybe: (command: Element, p: Double)?))?
     /// Last live scroll, so "more" / "again" can repeat it.
     public var lastScroll: (direction: Direction, amount: Int)?
 
@@ -247,10 +280,13 @@ public struct ActArgs {
 public struct FrontAppInfo {
     public var name: String
     public var bundleId: String?
+    /// The title of its window: which site a browser shows.
+    public var title: String?
 
-    public init(name: String, bundleId: String?) {
+    public init(name: String, bundleId: String?, title: String? = nil) {
         self.name = name
         self.bundleId = bundleId
+        self.title = title
     }
 }
 
@@ -260,9 +296,9 @@ public func frontAppInfo(args: ActArgs, live: (name: String, pid: Int32)?) -> Fr
         let trimmed = front.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return nil }
         if let app = AppIndex.shared.resolve(trimmed).singleApp {
-            return FrontAppInfo(name: app.name, bundleId: app.bundleId)
+            return FrontAppInfo(name: app.name, bundleId: app.bundleId, title: args.frontTitle)
         }
-        return FrontAppInfo(name: trimmed, bundleId: nil)
+        return FrontAppInfo(name: trimmed, bundleId: nil, title: args.frontTitle)
     }
     if let live {
         return FrontAppInfo(
@@ -339,6 +375,13 @@ func instantStep(_ command: Command, elements: [Element], keymap: Keymap?, front
         guard let (name, verb) = keymapCommand(command) else { return [] }
         if let keymap, let combo = keymap.combo(bundleId: frontApp?.bundleId, command: name) {
             return [.press(combo)]
+        }
+        // No shortcut for it in this app, but a button: Réglages Système has "Retour".
+        if [.back, .forward].contains(command) {
+            let names = command == .back ? ["back", "go back", "retour", "precedent", "page precedente", "previous"] : ["forward", "go forward", "suivant", "page suivante", "next"]
+            if let button = elements.first(where: { $0.enabled && $0.menu == nil && ["AXButton", "AXLink"].contains($0.role) && names.contains(French.plain($0.label).joined(separator: " ")) }) {
+                return [.click(element: button, x: button.center.x, y: button.center.y)]
+            }
         }
         let appName = frontApp?.name ?? "this app"
         return [.decline(reason: "\(appName) has nothing to \(verb).")]
@@ -440,18 +483,44 @@ private func belowHundred(_ words: ArraySlice<String>) -> Int? {
 
 /// The instant layer for one request; `nil` falls through to rule matching.
 func instantPlan(_ args: ActArgs, elements: [Element], keymap: Keymap?, frontApp: FrontAppInfo?) -> InstantPlan? {
+    if let question = Recall.question(args.task) {
+        let reply = Recall.reply(to: question, from: args.readHistory?() ?? [], saves: args.readHistory != nil)
+        return InstantPlan(steps: [.answer(text: reply.text)], continues: false, note: "history")
+    }
     if let arithmetic = arithmeticInstantPlan(args.task, elements: elements) {
         return arithmetic
     }
+    if let sum = Arithmetic(args.task) {
+        guard frontApp?.bundleId == "com.apple.calculator" else {
+            return InstantPlan(steps: [.answer(text: sum.answer)], continues: false, note: "arithmetic")
+        }
+        // Escape clears what the last calculation left.
+        return InstantPlan(steps: [
+            .press(KeyCombo(modifiers: [], key: "escape")), .type(text: sum.keys, into: nil),
+            .press(KeyCombo(modifiers: [], key: "return")),
+        ], continues: false, note: "arithmetic")
+    }
+    if let tab = French.siteInTab(args.task) {
+        guard tab.isThisOne, isWebBrowser(frontApp?.bundleId) else {
+            return InstantPlan(steps: [.openURL(url: tab.url, browser: nil)], continues: false, note: "site in a new tab")
+        }
+        return InstantPlan(steps: Everyday.inThisTab(tab.url), continues: false, note: "site in this tab")
+    }
+    if let plan = Everyday.instant(args.task, elements: elements, front: frontApp) { return plan }
     if let question = addressQuestion(args.task) {
         return InstantPlan(steps: [.ask(question: question)], continues: false, note: "unclear address")
     }
+    // "Annule" with an "Annuler" button in front is that button.
+    if French.namesButton(args.task, in: elements) { return nil }
     // "Turn off Calendar" with a switch called that on screen means the switch.
     if let request = Language.appRequest(in: args.task), request.verb == .turnOn || request.verb == .turnOff,
         elements.contains(where: { $0.on != nil && AppIndex.joined($0.label) == AppIndex.joined(request.name) }) {
         return nil
     }
     guard let parse = parseRequest(args.task) else { return nil }
+    // "Va dans Bluetooth" with Bluetooth in front is not "Bluetooth File Exchange".
+    if case .openList(let names) = parse, names.count == 1, French.matches(elements, task: args.task).count == 1,
+        AppIndex.shared.resolve(names[0]).singleApp?.name.lowercased() != names[0].lowercased() { return nil }
     switch parse {
     case .single(let command):
         if case .repeatLast = command {
@@ -462,7 +531,11 @@ func instantPlan(_ args: ActArgs, elements: [Element], keymap: Keymap?, frontApp
             )
         }
         if case .point(let target) = command {
-            return guidancePlan(target: target, elements: elements, highlight: false)
+            let plan = guidancePlan(target: target, elements: elements, highlight: false)
+            // "How do I get the back door open?" asks what the page says when
+            // nothing on it carries these words.
+            if target.hasPrefix("how do "), case .point? = plan?.steps.first {} else if target.hasPrefix("how do ") { return nil }
+            return plan
         }
         if case .highlight(let text) = command {
             return guidancePlan(target: text, elements: elements, highlight: true)
@@ -480,6 +553,18 @@ func instantPlan(_ args: ActArgs, elements: [Element], keymap: Keymap?, frontApp
                 steps: steps, continues: false, note: nil,
                 confirmation: instantConfirmation(steps, task: args.task, frontAppName: frontApp?.name)
             )
+        }
+        // The session stops what is running before it comes to this. With
+        // nothing to stop, "annule" is the button of that name, or undo.
+        if French.undoes(args.task) {
+            if let button = elements.first(where: { $0.enabled && $0.role == "AXButton" && French.plain($0.label) == ["annuler"] }) {
+                return InstantPlan(
+                    steps: [.click(element: button, x: button.center.x, y: button.center.y)], continues: false, note: "cancel button"
+                )
+            }
+            if let undo = instantStep(.undo, elements: elements, keymap: keymap, frontApp: frontApp) {
+                return InstantPlan(steps: undo, continues: false, note: "undo")
+            }
         }
         return InstantPlan(steps: [], continues: false, note: "session control (\(command))")
     case .compound(let commands):
@@ -606,6 +691,7 @@ private func goesOnToAnAction(_ target: String) -> Bool {
 /// Point or underline a target without clicking. A unique AX match wins;
 /// otherwise the cascade asks.
 func guidancePlan(target: String, elements: [Element], highlight: Bool) -> InstantPlan? {
+    let target = Tongue.current == .english ? withoutPoliteEnding(target) : target
     if highlight {
         let hits = PageWords.hits(of: target, in: elements)
         guard let hit = hits.first else {
@@ -621,6 +707,13 @@ func guidancePlan(target: String, elements: [Element], highlight: Bool) -> Insta
                 width: element.width, height: element.height
             )],
             continues: false, note: "highlight"
+        )
+    }
+    // Sites label it "Rechercher", nobody calls it that.
+    if French.searchBoxNames.contains(French.plain(target).joined(separator: " ")), let box = searchBox(elements) {
+        return InstantPlan(
+            steps: [.point(element: box, x: box.center.x, y: box.center.y, target: box.label)],
+            continues: false, note: "point"
         )
     }
     func named(_ target: String) -> [Int] {
@@ -677,7 +770,7 @@ func instantConfirmation(
     }
     if quits { return false }
     if steps.count == 1, case .press(let combo)? = steps.first, combo.keys == "cmd+w" {
-        return words(withoutPoliteOpening(task)).first == "close" ? false : nil
+        return words(withoutPoliteOpening(task)).first == "close" || French.isClosing(task) ? false : nil
     }
     return nil
 }
@@ -692,12 +785,26 @@ let LEADING_VERBS = [
 ]
 let STOP_WORDS: Set<String> = ["the", "a", "an", "my", "button", "link", "field", "tab"]
 
-/// First quoted string in the task (`"..."`, `'...'`, or curly quotes).
+/// First quoted string in the task (`"..."`, `'...'`, curly quotes or
+/// guillemets). An apostrophe inside a word quotes nothing: "l'onglet
+/// d'accueil" has no quoted text.
 public func quotedString(_ task: String) -> String? {
-    for (open, close) in [("\"", "\""), ("'", "'"), ("\u{201C}", "\u{201D}")] {
-        guard let start = task.firstRange(of: String(open)) else { continue }
+    func joinsWords(_ range: Range<String.Index>) -> Bool {
+        guard range.lowerBound > task.startIndex, range.upperBound < task.endIndex else { return false }
+        return task[task.index(before: range.lowerBound)].isLetter && task[range.upperBound].isLetter
+    }
+    func quote(_ mark: String, from: String.Index) -> Range<String.Index>? {
+        var from = from
+        while let range = task[from...].range(of: mark) {
+            guard mark == "'", joinsWords(range) else { return range }
+            from = range.upperBound
+        }
+        return nil
+    }
+    for (open, close) in [("\"", "\""), ("'", "'"), ("\u{201C}", "\u{201D}"), ("\u{00AB}", "\u{00BB}")] {
+        guard let start = quote(open, from: task.startIndex) else { continue }
         let rest = task[start.upperBound...]
-        guard let end = rest.firstRange(of: String(close)) else { continue }
+        guard let end = quote(close, from: start.upperBound) else { continue }
         let inner = String(rest[..<end.lowerBound]).trimmingCharacters(in: .whitespaces)
         if !inner.isEmpty { return inner }
     }
@@ -857,7 +964,9 @@ public func displayElementMatch(_ elements: [Element], task: String) -> Int? {
 
 /// True when the task or the picked label names an irreversible action.
 public func needsConfirmation(task: String, label: String) -> Bool {
-    Language.namesRiskyAct(task) || (!isHarmlessLabel(label) && Language.namesRiskyAct(label))
+    let asksForRisk = Language.namesRiskyAct(French.withoutFalseRisks(task)) || French.isRisky(request: task)
+    if asksForRisk || isHarmlessLabel(label) { return asksForRisk }
+    return Language.namesRiskyAct(French.withoutFalseRisks(label)) || French.isRisky(label: label)
 }
 
 // ---------------------------------------------------------------------------
@@ -995,7 +1104,7 @@ let OPEN_VERB_PREFIXES = [
     "bring up ", "pull up ", "take me to ", "get me to ",
 ]
 /// The close/quit verbs: "quit calculator" quits instead of opening.
-let QUIT_VERB_PREFIXES = ["quit ", "exit ", "close "]
+let QUIT_VERB_PREFIXES = ["quit ", "exit ", "close ", "quitte ", "quitter ", "quittez ", "ferme ", "fermer ", "fermez "]
 
 /// Split an open-style request into (verb, remainder) when the request
 /// carries an open-type verb; `nil` when the verb is missing or is a
@@ -1024,7 +1133,7 @@ func displayTarget(_ task: String) -> String? {
         if rest.isEmpty || AppIndex.shared.resolve(rest).singleApp != nil { return nil }
         return rest
     }
-    return nil
+    return French.displayTarget(task)
 }
 
 public func openVerbPrefix(_ task: String) -> (verb: String, rest: String)? {
@@ -1052,7 +1161,7 @@ func quitSteps(for name: String, frontApp: FrontAppInfo? = nil) -> [PlannedActio
     if let frontApp, frontApp.name.lowercased() == trimmed.lowercased() {
         return [.press(KeyCombo(machine: "cmd+q")!)]
     }
-    if let app = AppIndex.shared.resolveSaid(trimmed).singleApp {
+    if let app = AppIndex.shared.resolveSaid(trimmed).singleApp ?? AppIndex.shared.resolve(French.appName(trimmed)).singleApp {
         if let frontApp, frontApp.bundleId == app.bundleId { return [.press(KeyCombo(machine: "cmd+q")!)] }
         return [.open(app: app), .press(KeyCombo(machine: "cmd+q")!)]
     }
@@ -1250,21 +1359,21 @@ func elementFallback(
 
 /// Verbs that ask for navigation or selection: the strict element fallback
 /// accepts a related element for these ("show me a map" -> Maps).
-public let SELECTION_VERBS: Set<String> = [
+public let SELECTION_VERBS: Set<String> = French.selectionVerbs.union([
     "show", "go", "open", "select", "pick", "choose", "click", "tap",
     "focus", "switch", "view", "bring", "reveal",
-]
+])
 
 /// Operation verbs: the request acts on an object. The fallback clicks a
 /// related element only when the element's label states the operation itself
 /// ("share the page" -> a "Share" button that states it).
-public let OPERATION_VERBS: Set<String> = [
+public let OPERATION_VERBS: Set<String> = French.operationVerbs.union([
     "send", "empty", "delete", "remove", "quit", "close", "exit", "buy",
     "pay", "purchase", "submit", "share", "move", "rename", "archive",
     "unarchive", "forward", "reply", "compose", "clear", "reset", "erase",
     "mark", "duplicate", "export", "import", "attach", "print", "order",
     "checkout", "transfer", "publish", "post", "turn", "play", "accept",
-]
+])
 
 /// True when the request's first word asks for navigation or selection
 /// ("show me a map", "open the third search result", a bare noun phrase)
@@ -1287,10 +1396,10 @@ public func labelStatesOperation(_ label: String) -> Bool {
 /// Verbs whose requests express a keyboard-style intent: when both unsure-
 /// router fallbacks pass, the keystroke wins for these ("go to the previous
 /// page", "clear the calculator"); the click wins otherwise.
-public let KEYBOARD_VERBS: Set<String> = [
+public let KEYBOARD_VERBS: Set<String> = French.keyboardVerbs.union([
     "go", "back", "forward", "switch", "reload", "undo", "redo",
     "zoom", "scroll", "press", "find", "clear", "reset",
-]
+])
 
 /// True when the request's first word asks for a keyboard-style intent.
 public func isKeyboardIntent(_ task: String) -> Bool {
@@ -1302,7 +1411,7 @@ public func isKeyboardIntent(_ task: String) -> Bool {
 // ---------------------------------------------------------------------------
 
 /// Nouns that name a field: a mention, never text to type.
-public let FIELD_NOUNS: Set<String> = ["field", "box", "bar", "url", "address", "search"]
+public let FIELD_NOUNS: Set<String> = ["field", "box", "bar", "url", "address", "search", "champ", "barre"]
 
 /// Typing verbs whose object is the payload to type.
 public let TYPING_VERB_PREFIXES = ["type ", "write ", "enter ", "fill in ", "fill out ", "input ", "search for ", "look up "]
@@ -1311,7 +1420,7 @@ public let TYPING_VERB_PREFIXES = ["type ", "write ", "enter ", "fill in ", "fil
 /// the page's own search box when there is one, then submitted.
 public func isSearchRequest(_ task: String) -> Bool {
     let lowered = Language.inEnglish(task.trimmingCharacters(in: .whitespacesAndNewlines)).lowercased()
-    return lowered.hasPrefix("search for ") || lowered.hasPrefix("look up ")
+    return lowered.hasPrefix("search for ") || lowered.hasPrefix("look up ") || French.searched(task) != nil
 }
 
 /// The query a search request types: dictation's trailing punctuation and a
@@ -1319,7 +1428,7 @@ public func isSearchRequest(_ task: String) -> Bool {
 public func searchQuery(_ payload: String) -> String {
     var query = payload.trimmingCharacters(in: .whitespacesAndNewlines)
     while let last = query.last, ".,!?;:".contains(last) { query.removeLast() }
-    for article in ["a ", "an ", "the "] where query.lowercased().hasPrefix(article) {
+    for article in ["a ", "an ", "the ", "un ", "une ", "des "] where query.lowercased().hasPrefix(article) {
         let rest = String(query.dropFirst(article.count)).trimmingCharacters(in: .whitespaces)
         if !rest.isEmpty { query = rest }
         break
@@ -1336,6 +1445,14 @@ let ADDRESS_BAR_LABELS: Set<String> = [
     "search or type url", "search or enter website name",
 ]
 
+func isAddressBar(_ label: String) -> Bool {
+    let plain = plainText(label), french = French.plain(label).joined(separator: " ")
+    if ADDRESS_BAR_LABELS.contains(plain) || French.addressBars.contains(french) { return true }
+    // Firefox names the search engine that was chosen.
+    return plain.hasPrefix("search ") && plain.hasSuffix(" or enter address")
+        || french.hasPrefix("rechercher avec ") && french.hasSuffix(" ou saisir une adresse")
+}
+
 /// Words that mark a site's search box, across the languages sites use.
 let SEARCH_FIELD_WORDS: Set<String> = [
     "search", "szukaj", "wyszukaj", "suche", "suchen", "buscar", "busca",
@@ -1343,20 +1460,17 @@ let SEARCH_FIELD_WORDS: Set<String> = [
     "zoeken", "sök", "søg", "hledat", "поиск", "найти", "検索", "搜索", "검색",
 ]
 
-/// True when the label names a browser address bar, including Firefox's
-/// "Search with <Engine> or enter address" phrasing for any default engine.
-func isAddressBarLabel(_ label: String) -> Bool {
-    let plain = plainText(label)
-    if ADDRESS_BAR_LABELS.contains(plain) { return true }
-    return plain.hasPrefix("search ") && plain.hasSuffix(" or enter address")
-}
-
 /// The page's own search box: the first enabled text field that is not the
 /// browser's address bar and whose label reads as a search box.
 public func searchFieldTarget(_ elements: [Element]) -> Element? {
+    searchBox(elements.filter { isTextField($0.role) })
+}
+
+/// The same to look at: a box that also offers suggestions counts too.
+func searchBox(_ elements: [Element]) -> Element? {
     elements.first { element in
         guard element.enabled, isTextField(element.role),
-            !isAddressBarLabel(element.label)
+            !isAddressBar(element.label)
         else { return false }
         let labelWords = Set(plainText(element.label).split(separator: " ").map(String.init))
         return !labelWords.isDisjoint(with: SEARCH_FIELD_WORDS)
@@ -1395,7 +1509,7 @@ public func typingPayload(_ task: String) -> String? {
         if isFieldMention(head) { return nil }
         return head
     }
-    return nil
+    return French.searched(task) ?? French.typed(task)
 }
 
 /// Roles a typing or focus request can land in.
@@ -1414,7 +1528,7 @@ public func fieldTarget(_ elements: [Element], task: String) -> Element? {
     for (index, element) in elements.enumerated() where element.enabled && isTextField(element.role) {
         let shared = words(element.label).filter { taskWords.contains($0) }
         let telling = shared.filter { !["field", "box", "bar"].contains($0) }.count
-        let isAddressBar = isAddressBarLabel(element.label)
+        let isAddressBar = isAddressBar(element.label)
         let penalty = telling == 0 ? (isAddressBar ? 2 : (element.role == "AXComboBox" ? 1 : 0)) : 0
         let score = telling * 2 - penalty
         if let best, score <= best.score { continue }
@@ -1512,7 +1626,8 @@ func treeTextAnswer(
 /// first task that reaches the model stage.
 public func cascadeRun(_ args: ActArgs, model: inout (any Model)?) throws -> Decision {
     var args = args
-    args.task = CustomWords.apply(args.task)
+    Tongue.hear(args.task)
+    args.task = French.lastRequest(CustomWords.apply(args.task))
     let totalStarted = DispatchTime.now()
     var timings = Timings()
 
@@ -1530,6 +1645,10 @@ public func cascadeRun(_ args: ActArgs, model: inout (any Model)?) throws -> Dec
         timings.axWalkMs = tree.walkMs
     }
     let walked = elements
+    if args.readPage == nil {
+        let pid = liveFront.flatMap { keepsSecrets(name: $0.name, bundleId: nil) ? nil : $0.pid }
+        args.readPage = { pid.map { readWindow(pid: $0, elements: walked).items } ?? walked.map { .control($0) } }
+    }
     // The decide prompt addresses at most 51 single-token ids.
     if elements.count > maxModelIds {
         let screen = screenCandidates(elements, task: args.task)
@@ -1561,7 +1680,7 @@ public func cascadeRules(
     timings: inout Timings, totalStarted: DispatchTime
 ) -> Decision? {
     var args = args
-    args.task = CustomWords.apply(args.task)
+    args.task = French.lastRequest(CustomWords.apply(args.task))
     var note: String?
     return ruleStages(
         args, phrase: requestPhrase(args.task), elements: elements, frontApp: frontApp,
@@ -1571,7 +1690,7 @@ public func cascadeRules(
 
 /// The request's match phrase; the request itself when normalizing leaves
 /// nothing.
-private func requestPhrase(_ task: String) -> String {
+func requestPhrase(_ task: String) -> String {
     let phrase = normalizePhrase(task)
     return phrase.isEmpty ? task.trimmingCharacters(in: .whitespacesAndNewlines) : phrase
 }
@@ -1580,9 +1699,47 @@ private func ruleStages(
     _ args: ActArgs, phrase: String, elements: [Element], frontApp: FrontAppInfo?,
     keymap: Keymap?, note: inout String?, timings: inout Timings, totalStarted: DispatchTime
 ) -> Decision? {
+    // "Leave them a note saying it was lovely".
+    if !args.isReading, let (text, field) = OnOffer.code(args.task, elements: elements + args.overflow)
+        ?? (Tongue.current == .english ? English.written(args.task, elements: elements + args.overflow) : nil) {
+        timings.ruleMs = 0
+        var decision = baseDecision(
+            task: args.task, stage: .rule, element: field, click: Click(x: field.center.x, y: field.center.y), p: 1.0, timings: timings, note: "rule: write in \(debugQuote(field.label))"
+        )
+        decision.actions = [.type(text: text, into: field)]
+        return finish(decision, totalStarted: totalStarted, frontApp: frontApp)
+    }
+    if !args.isReading, let element = OnOffer.cheapest(args.task, elements: elements + args.overflow) ?? (Tongue.current == .english ? English.done(args.task, elements: elements + args.overflow) : nil) {
+        var decision = baseDecision(
+            task: args.task, stage: .rule, element: element, click: Click(x: element.center.x, y: element.center.y), p: 1.0, timings: timings, note: "rule: \(debugQuote(element.label)) is the one meant"
+        )
+        decision.actions = [.click(element: element, x: element.center.x, y: element.center.y)]
+        return finish(decision, totalStarted: totalStarted, frontApp: frontApp)
+    }
+    // "Look up online when the clocks go back" in the words the rules know.
+    if Tongue.current == .english, !args.isReading, let command = English.command(args.task, elements: elements + args.overflow, front: frontApp) {
+        var again = args
+        (again.task, again.isReading) = (command, true)
+        if var decision = ruleStages(again, phrase: requestPhrase(command), elements: elements, frontApp: frontApp, keymap: keymap, note: &note, timings: &timings, totalStarted: totalStarted) {
+            switch decision.actions.first {
+            case .ask?, .decline?, nil: break
+            default:
+                decision.note = [decision.note, "read as: \(command)"].compactMap { $0 }.joined(separator: "; ")
+                return decision
+            }
+        }
+    }
     // Stage 0: the instant layer - grammar, keymap and app index, no model.
     let instantStarted = DispatchTime.now()
+    // A long history is LFM3's to sum up.
+    if recallFacts(args) != nil, D1Model.files(besides: args.model)?.writer != nil { return nil }
     if !args.skipInstant, let plan = instantPlan(args, elements: elements, keymap: keymap, frontApp: frontApp) {
+        // Nothing, or too much, carries the name of what is looked for: a
+        // model that picks from a list may know it by another one.
+        if case .ask? = plan.steps.first, French.placeWanted(args.task) != nil, D1Model.files(besides: args.model) != nil {
+            note = plan.note
+            return nil
+        }
         timings.ruleMs = elapsedMsPublic(instantStarted)
         var decision = baseDecision(
             task: args.task, stage: .rule, element: nil, click: nil, p: nil,
@@ -1602,7 +1759,9 @@ private func ruleStages(
     }
 
     // Stage 1: rule match, no model.
-    let matches = ruleMatches(elements, phrase: phrase)
+    var matches = ruleMatches(elements, phrase: phrase)
+    if matches.isEmpty { matches = French.matches(elements, task: args.task) }
+    if matches.isEmpty, let index = French.partlyNamed(elements, task: args.task) { matches = [index] }
     timings.ruleMs = elapsedMsPublic(instantStarted)
     if matches.count == 1 {
         let element = elements[matches[0]]
@@ -1643,9 +1802,22 @@ private func ruleStages(
         return finish(decision, totalStarted: totalStarted, frontApp: frontApp)
     }
 
+    if matches.isEmpty, displayIndex == nil, let plan = Everyday.onScreen(args.task, elements: elements + args.overflow, front: frontApp) {
+        var decision = baseDecision(
+            task: args.task, stage: .rule, element: nil, click: nil, p: 1.0, timings: timings, note: "rule: \(plan.note ?? "")"
+        )
+        decision.actions = plan.steps
+        if case .click(let element, let x, let y)? = plan.steps.first {
+            decision.element = element
+            decision.click = Click(x: x, y: y)
+        }
+        return finish(decision, totalStarted: totalStarted, frontApp: frontApp)
+    }
+
     // Stage 1a': a creation request ("compose a new message") clicks the
     // one "New X" control on screen (Mail's New Message).
-    if matches.isEmpty, displayIndex == nil, let index = creationMatch(elements, task: args.task) {
+    if matches.isEmpty, displayIndex == nil, 
+        let index = creationMatch(elements, task: args.task) ?? French.creationMatch(elements, task: args.task) {
         let element = elements[index]
         let (x, y) = element.center
         var decision = baseDecision(
@@ -1660,8 +1832,9 @@ private func ruleStages(
     // Stage 1a'': a search request on a page with its own search box types
     // the query there and submits it, whatever the router would pick
     // ("look up X" otherwise drifts to Find).
-    if matches.isEmpty, displayIndex == nil, isSearchRequest(args.task),
-        let field = searchFieldTarget(elements), let payload = typingPayload(args.task) {
+    // A tab or link that is named like the query does not change that.
+    if displayIndex == nil, isSearchRequest(args.task), French.webSearch(args.task)?.namesWeb != true,
+        let field = searchFieldTarget(elements) ?? searchBox(elements), let payload = typingPayload(args.task) {
         var decision = baseDecision(
             task: args.task, stage: .rule, element: field,
             click: Click(x: field.center.x, y: field.center.y), p: 1.0, timings: timings,
@@ -1671,6 +1844,17 @@ private func ruleStages(
             .type(text: searchQuery(payload), into: field),
             .press(KeyCombo(modifiers: [], key: "return")),
         ]
+        return finish(decision, totalStarted: totalStarted, frontApp: frontApp)
+    }
+
+    // No search box on the page, or the web is named: a web search, in the
+    // default browser.
+    if displayIndex == nil, let search = French.webSearch(args.task), search.namesWeb || isWebBrowser(frontApp?.bundleId),
+        let url = webSearchAddress(searchQuery(search.query)) {
+        var decision = baseDecision(
+            task: args.task, stage: .rule, element: nil, click: nil, p: 1.0, timings: timings, note: "rule: web search"
+        )
+        decision.actions = [.openURL(url: url, browser: nil)]
         return finish(decision, totalStarted: totalStarted, frontApp: frontApp)
     }
 
@@ -1781,7 +1965,7 @@ private func decideStages(
     model: inout (any Model)?, timings: inout Timings, totalStarted: DispatchTime
 ) throws -> Decision {
     var args = args
-    args.task = CustomWords.apply(args.task)
+    args.task = French.lastRequest(CustomWords.apply(args.task))
     var note: String?
     let phrase = requestPhrase(args.task)
     let keymap = try? Keymap.load()
@@ -1804,6 +1988,12 @@ private func decideStages(
     }
     let activeModel = model!
     timings.loadMs = try activeModel.ensureReady()
+    if let chooser = activeModel as? any ChoosingModel {
+        return try choiceStage(
+            args, elements: elements, frontApp: frontApp, keymap: keymap, model: chooser, note: note, timings: &timings,
+            totalStarted: totalStarted
+        )
+    }
     // Base tree prefill is deferred until `.click` or `elementFallback` so
     // non-click routes never pay a wasted prefill.
 

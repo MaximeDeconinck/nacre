@@ -114,7 +114,11 @@ public struct KeyCombo: Sendable, Equatable {
     /// The keys with a name; every other key is one character.
     private static let namedKeys: Set<String> = [
         "return", "escape", "delete", "space", "up", "down", "left", "right", "tab",
+        "playpause", "nexttrack", "previoustrack", "mute", "volumeup", "volumedown", "brightnessup", "brightnessdown",
     ]
+
+    /// False for a key that plays music or changes the volume.
+    var isWritten: Bool { !["playpause", "nexttrack", "previoustrack", "mute", "volumeup", "volumedown", "brightnessup", "brightnessdown"].contains(key) }
 
     /// False for words that are no key ("return please"): nothing would be
     /// pressed.
@@ -165,6 +169,14 @@ public func keyGlyph(_ key: String) -> String {
     case "left": return "←"
     case "right": return "→"
     case "tab": return "⇥"
+    case "playpause": return "⏯"
+    case "nexttrack": return "⏭"
+    case "previoustrack": return "⏮"
+    case "mute": return "🔇"
+    case "volumeup": return "🔊"
+    case "volumedown": return "🔉"
+    case "brightnessup": return "🔆"
+    case "brightnessdown": return "🔅"
     default:
         guard let first = key.first else { return key }
         return first.isLetter ? String(first).uppercased() : key
@@ -207,6 +219,8 @@ public enum PlannedAction: Sendable {
     case point(element: Element?, x: Double, y: Double, target: String)
     /// Guidance only: underline a passage, do not click.
     case highlight(text: String, x: Double, y: Double, width: Double, height: Double)
+    /// Guidance only: shapes over the screen, nothing in the app changes.
+    case annotate(marks: [ScreenMark], what: String)
     case answer(text: String)
     case decline(reason: String)
     case ask(question: String)
@@ -282,6 +296,8 @@ public enum PlannedAction: Sendable {
                 ("width", .number(width)),
                 ("height", .number(height)),
             ])
+        case .annotate(let marks, let what):
+            return .object([("type", .string("annotate")), ("what", .string(what)), ("marks", .number(Double(marks.count)))])
         case .answer(let text):
             return .object([("type", .string("answer")), ("text", .string(text))])
         case .decline(let reason):
@@ -315,6 +331,8 @@ public enum PlannedAction: Sendable {
             return "point at \(debugQuote(target)) (\(Int(x)), \(Int(y)))"
         case .highlight(let text, _, _, _, _):
             return "highlight \(debugQuote(text))"
+        case .annotate(let marks, let what):
+            return "annotate \(marks.count) on \(debugQuote(what))"
         case .answer(let text):
             return "answer \(debugQuote(text))"
         case .decline(let reason):

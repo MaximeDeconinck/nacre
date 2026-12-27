@@ -1,0 +1,47 @@
+# Finder en français au premier plan, 1440x900 points. Dossier Documents,
+# présentation par icônes, fichier bail-appartement.pdf sélectionné.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Finder|30|0|60|24
+AXMenuBarItem|Fichier|96|0|68|24
+AXMenuBarItem|Édition|170|0|68|24
+AXMenuBarItem|Présentation|244|0|108|24
+AXMenuBarItem|Aller|358|0|52|24
+AXMenuBarItem|Fenêtre|416|0|68|24
+AXMenuBarItem|Aide|490|0|44|24
+AXMenuBarItem|Wi-Fi|1270|0|22|24
+AXMenuBarItem|Batterie|1298|0|26|24
+AXMenuBarItem|Centre de contrôle|1330|0|22|24
+AXMenuBarItem|Horloge|1358|0|72|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre latérale
+AXStaticText|AirDrop|24|120|140|22
+AXStaticText|Récents|24|148|140|22
+AXStaticText|Applications|24|176|140|22
+AXStaticText|Bureau|24|204|140|22
+AXStaticText|Documents|24|232|140|22
+AXStaticText|Téléchargements|24|260|140|22
+AXStaticText|iCloud Drive|24|288|140|22
+AXStaticText|SAUVEGARDE|24|316|140|22
+AXButton|Éjecter SAUVEGARDE|170|316|20|22
+# Barre d’outils
+AXButton|Précédent|220|56|28|28
+AXButton|Suivant|252|56|28|28
+AXButton|par icônes|700|56|30|28
+AXButton|par liste|734|56|30|28
+AXButton|par colonnes|768|56|30|28
+AXButton|par galerie|802|56|30|28
+AXButton|Nouveau dossier|870|56|30|28
+AXButton|Partager|910|56|30|28
+AXButton|Supprimer|950|56|30|28
+AXSearchField|Rechercher|1200|56|220|28
+# Fichiers
+AXStaticText|Impôts 2025|240|140|220|140
+AXStaticText|Photos de Bretagne|540|140|220|140
+AXStaticText|bail-appartement.pdf|840|140|220|140
+AXStaticText|budget-vacances.xlsx|240|320|220|140
+AXStaticText|lettre-motivation.docx|540|320|220|140
+AXStaticText|recette-kouign-amann.pages|840|320|220|140

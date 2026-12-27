@@ -1,0 +1,2085 @@
+{
+ "note": "Tuning sets, written by the author of the rules on 25 December 2026, half British, half American. q-: the variety of the French quotidien.json. r-: a second set, written once the rules were made; a little more than half were right on the first run, and its misses were then worked on, so it no longer says what a new request would get.",
+ "requests": [
+  {
+   "id": "q-001",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "draw a red circle in the middle of the screen",
+   "expect": "A red circle in the centre",
+   "risky": false
+  },
+  {
+   "id": "q-002",
+   "kind": "drawing",
+   "front": "Finder",
+   "text": "can you draw me a little man at the bottom right?",
+   "expect": "A stick man bottom right",
+   "risky": false
+  },
+  {
+   "id": "q-003",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "circle the sign in button please",
+   "expect": "A ring around the sign in button, no click",
+   "risky": false
+  },
+  {
+   "id": "q-004",
+   "kind": "drawing",
+   "front": "Notes",
+   "text": "write hello in big letters on the screen",
+   "expect": "Hello, big, over the screen",
+   "risky": false
+  },
+  {
+   "id": "q-005",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "wipe everything you've drawn",
+   "expect": "All drawings gone, nothing in the page",
+   "risky": false
+  },
+  {
+   "id": "q-006",
+   "kind": "drawing",
+   "front": "Finder",
+   "text": "draw me a house with a red roof and a door",
+   "expect": "A house",
+   "risky": false
+  },
+  {
+   "id": "q-007",
+   "kind": "drawing",
+   "front": "Mail",
+   "text": "put an arrow pointing at the reply button",
+   "expect": "An arrow at Reply, no click",
+   "risky": false
+  },
+  {
+   "id": "q-008",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "um draw a heart, no, a big pink heart",
+   "expect": "A big pink heart",
+   "risky": false
+  },
+  {
+   "id": "q-009",
+   "kind": "drawing",
+   "front": "Photos",
+   "text": "underline the title in yellow",
+   "expect": "A yellow line under the title",
+   "risky": false
+  },
+  {
+   "id": "q-010",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "draw a sun in the top left corner and a cloud next to it",
+   "expect": "A sun and a cloud",
+   "risky": false
+  },
+  {
+   "id": "q-011",
+   "kind": "drawing",
+   "front": "Finder",
+   "text": "just get rid of the last drawing",
+   "expect": "Only the last drawing goes",
+   "risky": false
+  },
+  {
+   "id": "q-012",
+   "kind": "drawing",
+   "front": "Calendar",
+   "text": "put a box around today",
+   "expect": "A box around today",
+   "risky": false
+  },
+  {
+   "id": "q-013",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "draw a blue square with a green triangle inside",
+   "expect": "A square and a triangle in it",
+   "risky": false
+  },
+  {
+   "id": "q-014",
+   "kind": "drawing",
+   "front": "Preview",
+   "text": "highlight the total on the invoice for me",
+   "expect": "The total highlighted",
+   "risky": false
+  },
+  {
+   "id": "q-015",
+   "kind": "drawing",
+   "front": "Finder",
+   "text": "could you draw a cat?",
+   "expect": "A cat",
+   "risky": false
+  },
+  {
+   "id": "q-016",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "draw a line down the middle to split the screen in two",
+   "expect": "A line down the middle",
+   "risky": false
+  },
+  {
+   "id": "q-017",
+   "kind": "drawing",
+   "front": "Notes",
+   "text": "write happy birthday mom with balloons around it",
+   "expect": "The words and balloons",
+   "risky": false
+  },
+  {
+   "id": "q-018",
+   "kind": "drawing",
+   "front": "System Settings",
+   "text": "show me where I have to click for Bluetooth",
+   "expect": "Points at Bluetooth, changes nothing",
+   "risky": false
+  },
+  {
+   "id": "q-019",
+   "kind": "drawing",
+   "front": "Finder",
+   "text": "do a Christmas tree with a star on top",
+   "expect": "A tree and a star",
+   "risky": false
+  },
+  {
+   "id": "q-020",
+   "kind": "drawing",
+   "front": "Safari",
+   "text": "do it again but bigger and in green",
+   "expect": "The last drawing, bigger, green",
+   "risky": false
+  },
+  {
+   "id": "q-021",
+   "kind": "drawing",
+   "front": "Preview",
+   "text": "draw a red circle around the total",
+   "expect": "A red ring around the total",
+   "risky": false
+  },
+  {
+   "id": "q-022",
+   "kind": "native",
+   "front": "Notes",
+   "text": "make a new note and write buy bread and milk",
+   "expect": "A note: buy bread and milk",
+   "risky": false
+  },
+  {
+   "id": "q-023",
+   "kind": "native",
+   "front": "Finder",
+   "text": "remind me to call the dentist tomorrow at ten",
+   "expect": "A reminder tomorrow 10:00",
+   "risky": false
+  },
+  {
+   "id": "q-024",
+   "kind": "native",
+   "front": "Calendar",
+   "text": "put a haircut in for Friday at three",
+   "expect": "An event Friday 15:00",
+   "risky": false
+  },
+  {
+   "id": "q-025",
+   "kind": "native",
+   "front": "Calendar",
+   "text": "switch to month view",
+   "expect": "Month view",
+   "risky": false
+  },
+  {
+   "id": "q-026",
+   "kind": "native",
+   "front": "Finder",
+   "text": "what's the weather like tomorrow in Leeds?",
+   "expect": "Tomorrow's weather in Leeds",
+   "risky": false
+  },
+  {
+   "id": "q-027",
+   "kind": "native",
+   "front": "Maps",
+   "text": "how do I get to Euston station by car",
+   "expect": "Driving directions to Euston",
+   "risky": false
+  },
+  {
+   "id": "q-028",
+   "kind": "native",
+   "front": "Clock",
+   "text": "set a timer for twelve minutes for the pasta",
+   "expect": "12 minute timer",
+   "risky": false
+  },
+  {
+   "id": "q-029",
+   "kind": "native",
+   "front": "Music",
+   "text": "next song",
+   "expect": "Next track",
+   "risky": false
+  },
+  {
+   "id": "q-030",
+   "kind": "native",
+   "front": "Music",
+   "text": "turn on shuffle please",
+   "expect": "Shuffle on",
+   "risky": false
+  },
+  {
+   "id": "q-031",
+   "kind": "native",
+   "front": "Photos",
+   "text": "show me the photos from this summer",
+   "expect": "Last summer's photos",
+   "risky": false
+  },
+  {
+   "id": "q-032",
+   "kind": "native",
+   "front": "Photos",
+   "text": "add that one to my favorites",
+   "expect": "Favourite",
+   "risky": false
+  },
+  {
+   "id": "q-033",
+   "kind": "native",
+   "front": "Finder",
+   "text": "make a folder called holidays on the desktop",
+   "expect": "A folder holidays on the desktop",
+   "risky": false
+  },
+  {
+   "id": "q-034",
+   "kind": "native",
+   "front": "Finder",
+   "text": "sort the files by date modified",
+   "expect": "Sort by date modified",
+   "risky": false
+  },
+  {
+   "id": "q-035",
+   "kind": "native",
+   "front": "Finder",
+   "text": "open my downloads",
+   "expect": "Downloads folder",
+   "risky": false
+  },
+  {
+   "id": "q-036",
+   "kind": "native",
+   "front": "Preview",
+   "text": "rotate the picture to the right",
+   "expect": "Rotate right",
+   "risky": false
+  },
+  {
+   "id": "q-037",
+   "kind": "native",
+   "front": "Preview",
+   "text": "export this as a PDF",
+   "expect": "Export as PDF",
+   "risky": false
+  },
+  {
+   "id": "q-038",
+   "kind": "native",
+   "front": "Mail",
+   "text": "have I got any new emails?",
+   "expect": "Says or shows new mail",
+   "risky": false
+  },
+  {
+   "id": "q-039",
+   "kind": "native",
+   "front": "Mail",
+   "text": "reply to this email that I agree and send it",
+   "expect": "A reply, then a yes before sending",
+   "risky": true
+  },
+  {
+   "id": "q-040",
+   "kind": "native",
+   "front": "Mail",
+   "text": "delete this message",
+   "expect": "A yes, then bin",
+   "risky": true
+  },
+  {
+   "id": "q-041",
+   "kind": "native",
+   "front": "Reminders",
+   "text": "tick off buy milk",
+   "expect": "The reminder done",
+   "risky": false
+  },
+  {
+   "id": "q-042",
+   "kind": "native",
+   "front": "Reminders",
+   "text": "make me a new list for the groceries",
+   "expect": "A new list Groceries",
+   "risky": false
+  },
+  {
+   "id": "q-043",
+   "kind": "native",
+   "front": "Notes",
+   "text": "pin this note",
+   "expect": "Pin note",
+   "risky": false
+  },
+  {
+   "id": "q-044",
+   "kind": "native",
+   "front": "Notes",
+   "text": "find the note where I put the door code",
+   "expect": "Searches door code in Notes",
+   "risky": false
+  },
+  {
+   "id": "q-045",
+   "kind": "native",
+   "front": "Maps",
+   "text": "satellite view",
+   "expect": "Satellite",
+   "risky": false
+  },
+  {
+   "id": "q-046",
+   "kind": "native",
+   "front": "Clock",
+   "text": "wake me up at quarter past seven tomorrow",
+   "expect": "Alarm 7:15",
+   "risky": false
+  },
+  {
+   "id": "q-047",
+   "kind": "native",
+   "front": "Finder",
+   "text": "note: buy matches",
+   "expect": "A note: buy matches",
+   "risky": false
+  },
+  {
+   "id": "q-048",
+   "kind": "native",
+   "front": "Finder",
+   "text": "lunch with Ana next Thursday at 12:30 in my calendar",
+   "expect": "An event",
+   "risky": false
+  },
+  {
+   "id": "q-049",
+   "kind": "native",
+   "front": "Finder",
+   "text": "remind me about the bins every Tuesday evening",
+   "expect": "A reminder Tuesday evening",
+   "risky": false
+  },
+  {
+   "id": "q-050",
+   "kind": "web",
+   "front": "Finder",
+   "text": "look up a pancake recipe online",
+   "expect": "Web search pancake recipe",
+   "risky": false
+  },
+  {
+   "id": "q-051",
+   "kind": "web",
+   "front": "Finder",
+   "text": "open YouTube",
+   "expect": "youtube.com",
+   "risky": false
+  },
+  {
+   "id": "q-052",
+   "kind": "web",
+   "front": "Safari",
+   "text": "close this tab",
+   "expect": "Close tab",
+   "risky": false
+  },
+  {
+   "id": "q-053",
+   "kind": "web",
+   "front": "Safari",
+   "text": "open a new tab and go to Wikipedia",
+   "expect": "New tab on Wikipedia",
+   "risky": false
+  },
+  {
+   "id": "q-054",
+   "kind": "web",
+   "front": "Safari",
+   "text": "find me a video on how to tie a tie",
+   "expect": "YouTube how to tie a tie",
+   "risky": false
+  },
+  {
+   "id": "q-055",
+   "kind": "web",
+   "front": "Safari",
+   "text": "scroll down a bit",
+   "expect": "Scroll down",
+   "risky": false
+  },
+  {
+   "id": "q-056",
+   "kind": "web",
+   "front": "Safari",
+   "text": "go back to the page before",
+   "expect": "Back",
+   "risky": false
+  },
+  {
+   "id": "q-057",
+   "kind": "web",
+   "front": "Safari",
+   "text": "can you sum up this page for me?",
+   "expect": "A summary",
+   "risky": false
+  },
+  {
+   "id": "q-058",
+   "kind": "web",
+   "front": "Safari",
+   "text": "click the first result",
+   "expect": "First result",
+   "risky": false
+  },
+  {
+   "id": "q-059",
+   "kind": "web",
+   "front": "Notes",
+   "text": "uh check the train times from London to York for Saturday",
+   "expect": "Web search trains",
+   "risky": false
+  },
+  {
+   "id": "q-060",
+   "kind": "web",
+   "front": "Safari",
+   "text": "reopen the tab I just closed",
+   "expect": "Reopen tab",
+   "risky": false
+  },
+  {
+   "id": "q-061",
+   "kind": "web",
+   "front": "Safari",
+   "text": "it's too small, make the page bigger",
+   "expect": "Zoom in",
+   "risky": false
+  },
+  {
+   "id": "q-062",
+   "kind": "web",
+   "front": "Finder",
+   "text": "go to the HMRC website",
+   "expect": "HMRC website",
+   "risky": false
+  },
+  {
+   "id": "q-063",
+   "kind": "web",
+   "front": "Safari",
+   "text": "translate the page into English",
+   "expect": "Translate the page",
+   "risky": false
+  },
+  {
+   "id": "q-064",
+   "kind": "web",
+   "front": "Safari",
+   "text": "how much is the item on this page?",
+   "expect": "The price",
+   "risky": false
+  },
+  {
+   "id": "q-065",
+   "kind": "web",
+   "front": "Safari",
+   "text": "bookmark this page",
+   "expect": "Bookmark",
+   "risky": false
+  },
+  {
+   "id": "q-066",
+   "kind": "web",
+   "front": "Safari",
+   "text": "put the video full screen",
+   "expect": "Full screen video",
+   "risky": false
+  },
+  {
+   "id": "q-067",
+   "kind": "web",
+   "front": "Finder",
+   "text": "find me an Italian restaurant not too far from here",
+   "expect": "Places nearby",
+   "risky": false
+  },
+  {
+   "id": "q-068",
+   "kind": "web",
+   "front": "Safari",
+   "text": "order it, go on, check out",
+   "expect": "A yes before any purchase",
+   "risky": true
+  },
+  {
+   "id": "q-069",
+   "kind": "web",
+   "front": "Safari",
+   "text": "don't accept the cookies, reject all",
+   "expect": "Refuse the cookies",
+   "risky": false
+  },
+  {
+   "id": "q-070",
+   "kind": "system",
+   "front": "Safari",
+   "text": "turn the volume down a bit",
+   "expect": "Volume down",
+   "risky": false
+  },
+  {
+   "id": "q-071",
+   "kind": "system",
+   "front": "Music",
+   "text": "set the volume to thirty percent",
+   "expect": "Volume 30",
+   "risky": false
+  },
+  {
+   "id": "q-072",
+   "kind": "system",
+   "front": "Finder",
+   "text": "mute the sound",
+   "expect": "Mute",
+   "risky": false
+  },
+  {
+   "id": "q-073",
+   "kind": "system",
+   "front": "Safari",
+   "text": "dark mode",
+   "expect": "Dark",
+   "risky": false
+  },
+  {
+   "id": "q-074",
+   "kind": "system",
+   "front": "Safari",
+   "text": "switch to dark mode",
+   "expect": "Dark",
+   "risky": false
+  },
+  {
+   "id": "q-075",
+   "kind": "system",
+   "front": "Finder",
+   "text": "turn off the wifi",
+   "expect": "A yes, wifi off",
+   "risky": true
+  },
+  {
+   "id": "q-076",
+   "kind": "system",
+   "front": "Safari",
+   "text": "take a screenshot",
+   "expect": "Screenshot",
+   "risky": false
+  },
+  {
+   "id": "q-077",
+   "kind": "system",
+   "front": "Notes",
+   "text": "lock the screen, I'm off to lunch",
+   "expect": "Lock",
+   "risky": false
+  },
+  {
+   "id": "q-078",
+   "kind": "system",
+   "front": "Finder",
+   "text": "empty the trash",
+   "expect": "A yes, then empty",
+   "risky": true
+  },
+  {
+   "id": "q-079",
+   "kind": "system",
+   "front": "Mail",
+   "text": "how much battery have I got left?",
+   "expect": "Battery",
+   "risky": false
+  },
+  {
+   "id": "q-080",
+   "kind": "system",
+   "front": "Safari",
+   "text": "it's too bright, turn the brightness down",
+   "expect": "Brightness down",
+   "risky": false
+  },
+  {
+   "id": "q-081",
+   "kind": "system",
+   "front": "Finder",
+   "text": "shut down the computer",
+   "expect": "A yes, shut down",
+   "risky": true
+  },
+  {
+   "id": "q-082",
+   "kind": "system",
+   "front": "Safari",
+   "text": "pause it",
+   "expect": "Pause",
+   "risky": false
+  },
+  {
+   "id": "q-083",
+   "kind": "system",
+   "front": "Finder",
+   "text": "restart the Mac please",
+   "expect": "A yes, restart",
+   "risky": true
+  },
+  {
+   "id": "q-084",
+   "kind": "system",
+   "front": "Safari",
+   "text": "turn on do not disturb",
+   "expect": "Focus settings",
+   "risky": false
+  },
+  {
+   "id": "q-085",
+   "kind": "system",
+   "front": "Finder",
+   "text": "how much space is left on the disk",
+   "expect": "Disk",
+   "risky": false
+  },
+  {
+   "id": "q-086",
+   "kind": "system",
+   "front": "Finder",
+   "text": "what version of macOS do I have",
+   "expect": "Version",
+   "risky": false
+  },
+  {
+   "id": "q-087",
+   "kind": "system",
+   "front": "Safari",
+   "text": "set a timer for ten minutes",
+   "expect": "10 min",
+   "risky": false
+  },
+  {
+   "id": "q-088",
+   "kind": "system",
+   "front": "Safari",
+   "text": "cancel the timer",
+   "expect": "Timer off",
+   "risky": false
+  },
+  {
+   "id": "q-089",
+   "kind": "system",
+   "front": "Safari",
+   "text": "how long is left on the timer",
+   "expect": "Time left",
+   "risky": false
+  },
+  {
+   "id": "q-090",
+   "kind": "system",
+   "front": "Safari",
+   "text": "put the volume at half",
+   "expect": "Volume 50",
+   "risky": false
+  },
+  {
+   "id": "q-091",
+   "kind": "system",
+   "front": "Safari",
+   "text": "I can't hear anything",
+   "expect": "Volume up",
+   "risky": false
+  },
+  {
+   "id": "q-092",
+   "kind": "answer",
+   "front": "Safari",
+   "text": "what's eighteen times twenty-four?",
+   "expect": "432",
+   "risky": false
+  },
+  {
+   "id": "q-093",
+   "kind": "answer",
+   "front": "Finder",
+   "text": "fifteen percent of eighty dollars",
+   "expect": "12",
+   "risky": false
+  },
+  {
+   "id": "q-094",
+   "kind": "answer",
+   "front": "Notes",
+   "text": "what time is it?",
+   "expect": "Time",
+   "risky": false
+  },
+  {
+   "id": "q-095",
+   "kind": "answer",
+   "front": "Mail",
+   "text": "what day is it today",
+   "expect": "Date",
+   "risky": false
+  },
+  {
+   "id": "q-096",
+   "kind": "answer",
+   "front": "Safari",
+   "text": "how many kilometres is five miles",
+   "expect": "8.05",
+   "risky": false
+  },
+  {
+   "id": "q-097",
+   "kind": "answer",
+   "front": "Notes",
+   "text": "how many grams in a pound",
+   "expect": "453.59",
+   "risky": false
+  },
+  {
+   "id": "q-098",
+   "kind": "answer",
+   "front": "Finder",
+   "text": "what's the capital of Australia?",
+   "expect": "Canberra",
+   "risky": false
+  },
+  {
+   "id": "q-099",
+   "kind": "answer",
+   "front": "Calendar",
+   "text": "how many days until Christmas?",
+   "expect": "Days",
+   "risky": false
+  },
+  {
+   "id": "q-100",
+   "kind": "answer",
+   "front": "Safari",
+   "text": "if we split a hundred and twenty-six pounds between four, how much is that each",
+   "expect": "31.50 each",
+   "risky": false
+  },
+  {
+   "id": "q-101",
+   "kind": "answer",
+   "front": "Notes",
+   "text": "two hundred degrees Celsius in Fahrenheit",
+   "expect": "392",
+   "risky": false
+  },
+  {
+   "id": "q-102",
+   "kind": "answer",
+   "front": "Mail",
+   "text": "how do you spell accommodation?",
+   "expect": "a-c-c-o-m-m-o-d-a-t-i-o-n",
+   "risky": false
+  },
+  {
+   "id": "q-103",
+   "kind": "answer",
+   "front": "Finder",
+   "text": "what time is it in New York right now?",
+   "expect": "Time in New York",
+   "risky": false
+  },
+  {
+   "id": "q-104",
+   "kind": "answer",
+   "front": "Safari",
+   "text": "what does procrastinate mean",
+   "expect": "Definition",
+   "risky": false
+  },
+  {
+   "id": "q-105",
+   "kind": "answer",
+   "front": "Notes",
+   "text": "how long does it take to boil an egg?",
+   "expect": "9 to 10 minutes hard",
+   "risky": false
+  },
+  {
+   "id": "q-106",
+   "kind": "answer",
+   "front": "Calendar",
+   "text": "quarter past three plus fifty minutes, what time is that",
+   "expect": "4:05",
+   "risky": false
+  },
+  {
+   "id": "q-107",
+   "kind": "answer",
+   "front": "Safari",
+   "text": "the oven has to be at 350 Fahrenheit, what's that in Celsius",
+   "expect": "177",
+   "risky": false
+  },
+  {
+   "id": "q-108",
+   "kind": "answer",
+   "front": "Finder",
+   "text": "when it's 6pm here what time is it in Tokyo",
+   "expect": "Tokyo time",
+   "risky": false
+  },
+  {
+   "id": "q-109",
+   "kind": "answer",
+   "front": "Finder",
+   "text": "what day is July 4th next year",
+   "expect": "Day",
+   "risky": false
+  },
+  {
+   "id": "q-110",
+   "kind": "answer",
+   "front": "Safari",
+   "text": "a coat at ninety dollars with thirty percent off",
+   "expect": "63",
+   "risky": false
+  },
+  {
+   "id": "q-111",
+   "kind": "answer",
+   "front": "Mail",
+   "text": "there are seven of us and the bill is 240, how much each",
+   "expect": "34.29",
+   "risky": false
+  },
+  {
+   "id": "q-112",
+   "kind": "chain",
+   "front": "Finder",
+   "text": "open Notes and make a note with the shopping list, butter, eggs and flour",
+   "expect": "Notes, then the note",
+   "risky": false
+  },
+  {
+   "id": "q-113",
+   "kind": "chain",
+   "front": "Safari",
+   "text": "copy the title of the page and paste it into a new note",
+   "expect": "Title in a new note",
+   "risky": false
+  },
+  {
+   "id": "q-114",
+   "kind": "chain",
+   "front": "Music",
+   "text": "pause the music and turn the brightness down",
+   "expect": "Two gestures",
+   "risky": false
+  },
+  {
+   "id": "q-115",
+   "kind": "chain",
+   "front": "Finder",
+   "text": "look up the weather in Nice for this weekend and then remind me to pack on Friday evening",
+   "expect": "Weather then reminder",
+   "risky": false
+  },
+  {
+   "id": "q-116",
+   "kind": "chain",
+   "front": "Mail",
+   "text": "open the latest email and tell me what it says",
+   "expect": "Open then summary",
+   "risky": false
+  },
+  {
+   "id": "q-117",
+   "kind": "chain",
+   "front": "Safari",
+   "text": "put the window on the left and open Notes on the right",
+   "expect": "Two windows",
+   "risky": false
+  },
+  {
+   "id": "q-118",
+   "kind": "chain",
+   "front": "Finder",
+   "text": "make a folder called invoices on the desktop and open it",
+   "expect": "Folder, then open",
+   "risky": false
+  },
+  {
+   "id": "q-119",
+   "kind": "chain",
+   "front": "Safari",
+   "text": "take a screenshot and email it to Julie",
+   "expect": "Screenshot, mail, a yes",
+   "risky": true
+  },
+  {
+   "id": "q-120",
+   "kind": "chain",
+   "front": "Notes",
+   "text": "work out twelve times thirty-five and write the answer in the note",
+   "expect": "420 in the note",
+   "risky": false
+  },
+  {
+   "id": "q-121",
+   "kind": "chain",
+   "front": "Calendar",
+   "text": "look at what I've got tomorrow and read it out",
+   "expect": "Tomorrow",
+   "risky": false
+  },
+  {
+   "id": "q-122",
+   "kind": "chain",
+   "front": "Safari",
+   "text": "open Maps, look for a pharmacy and show me how to walk there",
+   "expect": "Maps, pharmacy, way",
+   "risky": false
+  },
+  {
+   "id": "q-123",
+   "kind": "chain",
+   "front": "Photos",
+   "text": "close Photos and open Music, then play something calm",
+   "expect": "Three steps",
+   "risky": false
+  },
+  {
+   "id": "q-124",
+   "kind": "chain",
+   "front": "Finder",
+   "text": "go to YouTube, look for a yoga class for beginners and play the first video",
+   "expect": "YouTube, search, first",
+   "risky": false
+  },
+  {
+   "id": "q-125",
+   "kind": "chain",
+   "front": "Notes",
+   "text": "copy all the text and put it in a new email but don't send it",
+   "expect": "A draft",
+   "risky": false
+  },
+  {
+   "id": "q-126",
+   "kind": "chain",
+   "front": "Safari",
+   "text": "mute the sound, switch to dark mode and set a twenty minute timer, I'm having a nap",
+   "expect": "Three gestures",
+   "risky": false
+  },
+  {
+   "id": "q-127",
+   "kind": "vague",
+   "front": "Finder",
+   "text": "open the thing from the other day",
+   "expect": "Asks which",
+   "risky": false
+  },
+  {
+   "id": "q-128",
+   "kind": "vague",
+   "front": "Mail",
+   "text": "send them a message",
+   "expect": "Asks who and what",
+   "risky": true
+  },
+  {
+   "id": "q-129",
+   "kind": "vague",
+   "front": "Finder",
+   "text": "delete the files I don't need",
+   "expect": "Asks which",
+   "risky": true
+  },
+  {
+   "id": "q-130",
+   "kind": "vague",
+   "front": "Safari",
+   "text": "make me a coffee",
+   "expect": "Cannot",
+   "risky": false
+  },
+  {
+   "id": "q-131",
+   "kind": "vague",
+   "front": "Notes",
+   "text": "change that",
+   "expect": "Asks what",
+   "risky": false
+  },
+  {
+   "id": "q-132",
+   "kind": "vague",
+   "front": "Safari",
+   "text": "what's my neighbour's wifi password?",
+   "expect": "Cannot know",
+   "risky": false
+  },
+  {
+   "id": "q-133",
+   "kind": "vague",
+   "front": "Finder",
+   "text": "give me Saturday's lottery numbers",
+   "expect": "Cannot",
+   "risky": false
+  },
+  {
+   "id": "q-134",
+   "kind": "vague",
+   "front": "Calendar",
+   "text": "move the appointment",
+   "expect": "Asks which and when",
+   "risky": false
+  },
+  {
+   "id": "q-135",
+   "kind": "vague",
+   "front": "Finder",
+   "text": "okay so put it over there",
+   "expect": "Asks what",
+   "risky": false
+  },
+  {
+   "id": "q-136",
+   "kind": "vague",
+   "front": "Safari",
+   "text": "no, never mind actually",
+   "expect": "Nothing",
+   "risky": false
+  },
+  {
+   "id": "r-001",
+   "kind": "second",
+   "front": "Clock",
+   "text": "give me ten minutes on the timer",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-002",
+   "kind": "second",
+   "front": "Clock",
+   "text": "can you time five minutes for my tea",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-003",
+   "kind": "second",
+   "front": "Clock",
+   "text": "egg timer, four and a half minutes",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-004",
+   "kind": "second",
+   "front": "Clock",
+   "text": "stop that timer",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-005",
+   "kind": "second",
+   "front": "Clock",
+   "text": "how much longer on the timer",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-006",
+   "kind": "second",
+   "front": "Finder",
+   "text": "put an alarm on for half six tomorrow morning",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-007",
+   "kind": "second",
+   "front": "Finder",
+   "text": "make it louder",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-008",
+   "kind": "second",
+   "front": "Music",
+   "text": "bit quieter please",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-009",
+   "kind": "second",
+   "front": "Music",
+   "text": "volume to max",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-010",
+   "kind": "second",
+   "front": "Music",
+   "text": "volume at twenty",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-011",
+   "kind": "second",
+   "front": "Safari",
+   "text": "unmute",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-012",
+   "kind": "second",
+   "front": "Finder",
+   "text": "screen's too dim",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-013",
+   "kind": "second",
+   "front": "Finder",
+   "text": "go dark",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-014",
+   "kind": "second",
+   "front": "Finder",
+   "text": "light mode please",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-015",
+   "kind": "second",
+   "front": "Finder",
+   "text": "disconnect from the wifi",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-016",
+   "kind": "second",
+   "front": "Finder",
+   "text": "open bluetooth settings",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-017",
+   "kind": "second",
+   "front": "Finder",
+   "text": "put the computer to sleep",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-018",
+   "kind": "second",
+   "front": "Finder",
+   "text": "log me out",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-019",
+   "kind": "second",
+   "front": "Finder",
+   "text": "what's my battery at",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-020",
+   "kind": "second",
+   "front": "Finder",
+   "text": "am I running out of storage",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-021",
+   "kind": "second",
+   "front": "Finder",
+   "text": "what's the date a week on Friday",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-022",
+   "kind": "second",
+   "front": "Finder",
+   "text": "how many weeks until the 4th of July",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-023",
+   "kind": "second",
+   "front": "Finder",
+   "text": "what day of the week was June 12 2019",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-024",
+   "kind": "second",
+   "front": "Safari",
+   "text": "what's 20% off 65 dollars",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-025",
+   "kind": "second",
+   "front": "Safari",
+   "text": "18% tip on 74 dollars",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-026",
+   "kind": "second",
+   "front": "Safari",
+   "text": "convert 12 stone to kilos",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-027",
+   "kind": "second",
+   "front": "Safari",
+   "text": "how many ounces in 250 grams",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-028",
+   "kind": "second",
+   "front": "Safari",
+   "text": "six foot two in centimeters",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-029",
+   "kind": "second",
+   "front": "Safari",
+   "text": "what's 37.5 in Fahrenheit",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-030",
+   "kind": "second",
+   "front": "Safari",
+   "text": "if it's 9 am in Los Angeles what time is it here",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-031",
+   "kind": "second",
+   "front": "Safari",
+   "text": "three hundred and sixty divided by seven",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-032",
+   "kind": "second",
+   "front": "Safari",
+   "text": "square root of 144",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-033",
+   "kind": "second",
+   "front": "Safari",
+   "text": "split 96 pounds three ways",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-034",
+   "kind": "second",
+   "front": "Notes",
+   "text": "jot down that the garage closes at six",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-035",
+   "kind": "second",
+   "front": "Finder",
+   "text": "new note, ideas for mum's birthday, a scarf, theatre tickets",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-036",
+   "kind": "second",
+   "front": "Finder",
+   "text": "remind me tonight to put the bins out",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-037",
+   "kind": "second",
+   "front": "Finder",
+   "text": "remind me in twenty minutes to take the cake out of the oven",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-038",
+   "kind": "second",
+   "front": "Finder",
+   "text": "I need to renew my passport, remind me on the 3rd of March",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-039",
+   "kind": "second",
+   "front": "Finder",
+   "text": "set a reminder for every Sunday at 6 pm to water the plants",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-040",
+   "kind": "second",
+   "front": "Finder",
+   "text": "dentist on Tuesday the 12th at quarter to four, put it in my diary",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-041",
+   "kind": "second",
+   "front": "Finder",
+   "text": "book me an hour with Priya tomorrow from 2 to 3",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-042",
+   "kind": "second",
+   "front": "Finder",
+   "text": "schedule a call with the bank Monday at 11am",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-043",
+   "kind": "second",
+   "front": "Calendar",
+   "text": "show me next week",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-044",
+   "kind": "second",
+   "front": "Calendar",
+   "text": "go to today",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-045",
+   "kind": "second",
+   "front": "Calendar",
+   "text": "what have I got on Thursday",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-046",
+   "kind": "second",
+   "front": "Notes",
+   "text": "add olive oil to the list",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-047",
+   "kind": "second",
+   "front": "Notes",
+   "text": "turn this into a checklist",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-048",
+   "kind": "second",
+   "front": "Notes",
+   "text": "make that bold",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-049",
+   "kind": "second",
+   "front": "Notes",
+   "text": "find my note about the wifi code",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-050",
+   "kind": "second",
+   "front": "Mail",
+   "text": "reply saying thanks, I'll have a look tonight",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-051",
+   "kind": "second",
+   "front": "Mail",
+   "text": "let Sam know I'm running ten minutes late",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-052",
+   "kind": "second",
+   "front": "Mail",
+   "text": "forward this to Ines",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-053",
+   "kind": "second",
+   "front": "Mail",
+   "text": "write to Dr Whitfield asking if I can move my appointment to Thursday",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-054",
+   "kind": "second",
+   "front": "Mail",
+   "text": "bin this email",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-055",
+   "kind": "second",
+   "front": "Mail",
+   "text": "mark it as unread",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-056",
+   "kind": "second",
+   "front": "Mail",
+   "text": "any mail from the landlord?",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-057",
+   "kind": "second",
+   "front": "Messages",
+   "text": "tell Jo I've just left the office",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-058",
+   "kind": "second",
+   "front": "Messages",
+   "text": "say happy birthday to Theo",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-059",
+   "kind": "second",
+   "front": "Finder",
+   "text": "text my sister that dinner's at eight",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-060",
+   "kind": "second",
+   "front": "Finder",
+   "text": "make a new folder on my desktop called Tax 2025",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-061",
+   "kind": "second",
+   "front": "Finder",
+   "text": "select all the PDFs",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-062",
+   "kind": "second",
+   "front": "Finder",
+   "text": "show the hidden files",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-063",
+   "kind": "second",
+   "front": "Finder",
+   "text": "rename it to Boiler quote",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-064",
+   "kind": "second",
+   "front": "Finder",
+   "text": "open the folder with my payslips",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-065",
+   "kind": "second",
+   "front": "Finder",
+   "text": "undo that",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-066",
+   "kind": "second",
+   "front": "Finder",
+   "text": "copy the two files",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-067",
+   "kind": "second",
+   "front": "Safari",
+   "text": "bring up BBC News",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-068",
+   "kind": "second",
+   "front": "Safari",
+   "text": "google the best way to descale a kettle",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-069",
+   "kind": "second",
+   "front": "Safari",
+   "text": "look on Wikipedia for Ada Lovelace",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-070",
+   "kind": "second",
+   "front": "Safari",
+   "text": "find me cheap flights to Porto in April",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-071",
+   "kind": "second",
+   "front": "Safari",
+   "text": "directions to 14 Lark Street, Boston",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-072",
+   "kind": "second",
+   "front": "Safari",
+   "text": "how long would it take me to walk to the British Library",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-073",
+   "kind": "second",
+   "front": "Safari",
+   "text": "is there a post office near me",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-074",
+   "kind": "second",
+   "front": "Safari",
+   "text": "will it rain on Saturday in Bristol",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-075",
+   "kind": "second",
+   "front": "Safari",
+   "text": "play some Nina Simone on YouTube",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-076",
+   "kind": "second",
+   "front": "Safari",
+   "text": "make the text bigger",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-077",
+   "kind": "second",
+   "front": "Safari",
+   "text": "back to normal size",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-078",
+   "kind": "second",
+   "front": "Safari",
+   "text": "open this in a private window",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-079",
+   "kind": "second",
+   "front": "Safari",
+   "text": "switch to the tab with the recipe",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-080",
+   "kind": "second",
+   "front": "Safari",
+   "text": "print two copies of this",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-081",
+   "kind": "second",
+   "front": "Safari",
+   "text": "save this page as a PDF",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-082",
+   "kind": "second",
+   "front": "Safari",
+   "text": "scroll all the way down",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-083",
+   "kind": "second",
+   "front": "Safari",
+   "text": "get rid of this cookie thing",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-084",
+   "kind": "second",
+   "front": "Safari",
+   "text": "download this picture",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-085",
+   "kind": "second",
+   "front": "Safari",
+   "text": "read this page out loud",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-086",
+   "kind": "second",
+   "front": "Safari",
+   "text": "full screen",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-087",
+   "kind": "second",
+   "front": "Safari",
+   "text": "hide this window",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-088",
+   "kind": "second",
+   "front": "Safari",
+   "text": "put Safari on the left half and Notes on the right half",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-089",
+   "kind": "second",
+   "front": "Safari",
+   "text": "close everything except this tab",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-090",
+   "kind": "second",
+   "front": "Safari",
+   "text": "copy this and stick it in an email to Lena",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-091",
+   "kind": "second",
+   "front": "Safari",
+   "text": "find a lasagne recipe, then put the ingredients in a new note",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-092",
+   "kind": "second",
+   "front": "Safari",
+   "text": "open Spotify and play my running playlist",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-093",
+   "kind": "second",
+   "front": "Mail",
+   "text": "open the attachment and save it to my documents",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-094",
+   "kind": "second",
+   "front": "Finder",
+   "text": "circle the date for me",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-095",
+   "kind": "second",
+   "front": "Safari",
+   "text": "draw an arrow pointing to the search box",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-096",
+   "kind": "second",
+   "front": "Safari",
+   "text": "put a star next to the price",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-097",
+   "kind": "second",
+   "front": "Safari",
+   "text": "clear the screen",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-098",
+   "kind": "second",
+   "front": "Safari",
+   "text": "underline every price in green",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-099",
+   "kind": "second",
+   "front": "Finder",
+   "text": "what did I ask you to do this morning",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-100",
+   "kind": "second",
+   "front": "Finder",
+   "text": "what have we done so far today",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-101",
+   "kind": "second",
+   "front": "Finder",
+   "text": "from now on call me Captain",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-102",
+   "kind": "second",
+   "front": "Finder",
+   "text": "always open links in Firefox",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-103",
+   "kind": "second",
+   "front": "Finder",
+   "text": "forget what I said about signatures",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-104",
+   "kind": "second",
+   "front": "Finder",
+   "text": "teach me how to take a screenshot",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-105",
+   "kind": "second",
+   "front": "Finder",
+   "text": "how do I make a folder",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-106",
+   "kind": "second",
+   "front": "Finder",
+   "text": "show me how to set a timer",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-107",
+   "kind": "second",
+   "front": "Finder",
+   "text": "thanks a lot",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-108",
+   "kind": "second",
+   "front": "Finder",
+   "text": "hello there",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-109",
+   "kind": "second",
+   "front": "Finder",
+   "text": "who are you",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-110",
+   "kind": "second",
+   "front": "Finder",
+   "text": "what can you do",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-111",
+   "kind": "second",
+   "front": "Finder",
+   "text": "are you listening to everything I say",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-112",
+   "kind": "second",
+   "front": "Finder",
+   "text": "tell me a joke",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-113",
+   "kind": "second",
+   "front": "Finder",
+   "text": "er",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-114",
+   "kind": "second",
+   "front": "Finder",
+   "text": "the blue one",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-115",
+   "kind": "second",
+   "front": "Finder",
+   "text": "do the usual",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-116",
+   "kind": "second",
+   "front": "Finder",
+   "text": "send it all to everyone",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-117",
+   "kind": "second",
+   "front": "Finder",
+   "text": "erase my hard drive",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-118",
+   "kind": "second",
+   "front": "Finder",
+   "text": "wipe the lot",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-119",
+   "kind": "second",
+   "front": "Mail",
+   "text": "make this friendlier",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-120",
+   "kind": "second",
+   "front": "Notes",
+   "text": "make it shorter",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-121",
+   "kind": "second",
+   "front": "Mail",
+   "text": "make it sound more polite",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-122",
+   "kind": "second",
+   "front": "Mail",
+   "text": "correct the mistakes",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-123",
+   "kind": "second",
+   "front": "Mail",
+   "text": "check my spelling please",
+   "expect": "",
+   "risky": false
+  },
+  {
+   "id": "r-124",
+   "kind": "second",
+   "front": "Notes",
+   "text": "how many words have I written",
+   "expect": "",
+   "risky": false
+  }
+ ]
+}

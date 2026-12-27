@@ -27,6 +27,7 @@ private let controlNouns: Set<String> = [
 /// The request about the control under the mouse, when `task` is one and
 /// nothing else: "click this email" names what it means, and is not.
 public func pointerRequest(_ task: String) -> PointerRequest? {
+    if let french = French.pointerRequest(task) { return french }
     var said = appTokens(withoutPoliteEnding(withoutPoliteOpening(task)))
     guard let first = said.first else { return nil }
 
@@ -139,7 +140,7 @@ private func readPointed(_ element: AXUIElement, pid: pid_t) -> PointedControl? 
         size.0 > 0, size.1 > 0,
         size.0 <= largestPointedControl.width || role == "AXRow", size.1 <= largestPointedControl.height
     else { return nil }
-    let named = readElement(element) ?? (role == "AXRow" ? rowElement(element) : nil)
+    let named = readElement(element) ?? (role == "AXRow" ? rowElement(element) : namedInside(element, role: role))
     let kind = cfToString(attrs["AXRoleDescription"]) ?? "control"
     // Nothing names a window's own buttons, but their kind says it all.
     let ofWindow = cfToString(attrs["AXSubrole"]).map(windowButtons.contains) ?? false

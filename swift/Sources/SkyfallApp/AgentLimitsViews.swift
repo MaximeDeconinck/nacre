@@ -1,3 +1,4 @@
+import SkyfallOnboarding
 import SkyfallL10n
 import SkyfallSession
 import SwiftUI
@@ -8,7 +9,7 @@ import SwiftUI
 
 extension AgentLimits {
     /// In a few words, for the list.
-    func summary(at now: Date = Date(), l10n: L10n = .english) -> String {
+    func summary(at now: Date = Date(), l10n: L10n = .app) -> String {
         guard !isEmpty else { return l10n.string("limits.none", table: .settings) }
         var parts: [String] = []
         if let until {
@@ -103,11 +104,13 @@ struct AgentLimitsSheet: View {
                     )
                 }
             }
-            .formStyle(.grouped)
+            .settingsLook()
             HStack {
-                Button(l10n.string("limits.remove", table: .settings)) { limits = AgentLimits() }.disabled(limits.isEmpty)
+                Button(L10n.app.say("Retirer les limites", "Remove the limits")) { limits = AgentLimits() }.disabled(limits.isEmpty)
+                    .buttonStyle(SecondaryPillStyle(.small))
                 Spacer()
-                Button(l10n.string("limits.done", table: .settings)) { dismiss() }.keyboardShortcut(.defaultAction)
+                Button("OK") { dismiss() }.keyboardShortcut(.defaultAction)
+                    .buttonStyle(PrimaryPillStyle(.small))
             }
             .padding()
         }

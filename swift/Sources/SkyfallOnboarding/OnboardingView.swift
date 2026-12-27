@@ -8,11 +8,11 @@ import SkyfallSession
 // ---------------------------------------------------------------------------
 // The onboarding window: a six-step rail on the left, the step's content on
 // the right, and a fixed footer that holds the step's one action (Download,
-// Prepare, Continue…), never inside the scrolling content. Same visual language as the
-// overlay (panel surface, semantic colors, caption callouts); the progress
+// Prepare, Continue…), never inside the scrolling content. Same look as the
+// overlay (Theme); the progress
 // bar never animates past the system default (Reduce Motion friendly).
 //
-// SkyfallApp --snapshots renders every step light and dark from here.
+// SkyfallApp --onboarding-snapshots renders every step from here.
 // ---------------------------------------------------------------------------
 
 @MainActor
@@ -41,7 +41,7 @@ public struct OnboardingRootView: View {
         startingStep: OnboardingStep = .welcome,
         initialPermissions: PermissionSnapshot? = nil,
         seedProgress: [String: DownloadProgress] = [:],
-        l10n: L10n = .english
+        l10n: L10n = .app
     ) {
         self.state = state
         self.controller = controller
@@ -71,7 +71,7 @@ public struct OnboardingRootView: View {
     }
 
     private var downloadsVerified: Bool {
-        !selectedArtifacts.isEmpty
+        (!selectedArtifacts.isEmpty || controller.hasOwnModel)
             && selectedArtifacts.allSatisfy { state.downloadStatuses[$0.id] == .verified }
     }
 
@@ -152,21 +152,23 @@ public struct OnboardingRootView: View {
     public var body: some View {
         HStack(spacing: 0) {
             rail
-            Divider()
             VStack(spacing: 0) {
                 // Every step scrolls when the window is small; its action
                 // never does: that one lives in the footer.
                 ScrollView {
                     content
                         .frame(maxWidth: .infinity, alignment: .topLeading)
-                        .padding(24)
+                        .padding(28)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .id(current)
-                Divider()
+                Rectangle().fill(Theme.hairline.opacity(0.7)).frame(height: 1)
                 footer
             }
+            .background(Theme.surface)
         }
+        .foregroundStyle(Theme.ink)
+        .tint(Theme.electric)
         .frame(minWidth: 640, minHeight: 500)
         .task { await pollPermissions() }
         .onChange(of: current) { _, step in
@@ -199,10 +201,9 @@ public struct OnboardingRootView: View {
                 appIconMark
                     .resizable()
                     .interpolation(.high)
-                    .frame(width: 22, height: 22)
+                    .frame(width: 26, height: 26)
                     .accessibilityHidden(true)
-                Text(string("app.name"))
-                    .font(.system(size: 15, weight: .semibold))
+                Wordmark(height: 14)
             }
             .padding(.horizontal, 10)
             .padding(.top, 18)
@@ -215,7 +216,7 @@ public struct OnboardingRootView: View {
         .padding(.horizontal, 10)
         .frame(width: 190)
         .frame(maxHeight: .infinity)
-        .background(Color.primary.opacity(0.03))
+        .background(Theme.railGradient)
     }
 
     private func railRow(_ step: OnboardingStep) -> some View {
@@ -229,14 +230,14 @@ public struct OnboardingRootView: View {
         } label: {
             HStack(spacing: 10) {
                 Image(systemName: isDone ? "checkmark.circle.fill" : "\(step.rawValue + 1).circle\(isCurrent ? ".fill" : "")")
-                    .font(.system(size: 16))
-                    .foregroundStyle(isDone || isCurrent ? Color.accentColor : Color.secondary)
+                    .font(.system(size: 17))
+                    .foregroundStyle(isDone || isCurrent ? Theme.electric : Theme.inkSoft)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title)
                         .font(.system(size: 13, weight: isCurrent ? .semibold : .regular))
                     Text(caption)
                         .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.inkSoft)
                         .monospacedDigit()
                 }
                 Spacer(minLength: 0)
@@ -245,11 +246,12 @@ public struct OnboardingRootView: View {
             .padding(.vertical, 7)
             .contentShape(Rectangle())
             .background(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(isCurrent ? Color.primary.opacity(0.08) : .clear)
+                RoundedRectangle(cornerRadius: Theme.Radius.block, style: .continuous)
+                    .fill(isCurrent ? Theme.surface : .clear)
+                    .shadow(color: Theme.shadow.opacity(isCurrent ? 0.12 : 0), radius: 6, y: 3)
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(QuietButtonStyle())
         .accessibilityLabel(l10n.format(labelKey, table: .onboarding, title, caption))
     }
 
@@ -276,54 +278,58 @@ public struct OnboardingRootView: View {
         }
     }
 
-    /// The app icon mark (orb, ribbons, star) without the tile background,
+    /// The app icon mark (sky, clouds, pointer) without the tile background,
     /// rasterized from assets/app_icon_mark.svg into the module resources.
-    /// Falls back to the sparkles symbol if the resource is missing.
+    /// Falls back to a symbol if the resource is missing.
     private var appIconMark: Image {
         if let url = Bundle.module.url(forResource: "app_icon_mark", withExtension: "png"),
            let image = NSImage(contentsOf: url) {
             return Image(nsImage: image)
         }
-        return Image(systemName: "sparkles")
+        return Image(systemName: "cursorarrow.rays")
     }
 
     /// The title and one-paragraph purpose every step opens with.
     private func stepHeader(_ title: String, _ detail: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
-                .font(.system(size: 22, weight: .semibold))
+                .font(Theme.heading(26))
+                .tracking(-0.6)
                 .accessibilityAddTraits(.isHeader)
             Text(detail)
                 .font(.system(size: 13))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private func card(@ViewBuilder _ content: () -> some View) -> some View {
         content()
-            .padding(12)
+            .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(Color.primary.opacity(0.04))
+                RoundedRectangle(cornerRadius: Theme.Radius.block, style: .continuous).fill(Theme.backdrop)
             )
+            .overlay {
+                RoundedRectangle(cornerRadius: Theme.Radius.block, style: .continuous).strokeBorder(Theme.tray)
+            }
     }
 
     /// An icon, a title and a line of detail.
     private func infoRow(_ symbol: String, _ title: String, _ detail: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: symbol)
-                .font(.system(size: 17))
-                .foregroundStyle(Color.accentColor)
-                .frame(width: 26)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Theme.electric)
+                .frame(width: 34, height: 34)
+                .background(RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous).fill(Theme.tray))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.system(size: 13, weight: .medium))
                 Text(detail)
                     .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -334,7 +340,7 @@ public struct OnboardingRootView: View {
         Label {
             Text(text).font(.system(size: 13, weight: .medium))
         } icon: {
-            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+            Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.electric)
         }
     }
 
@@ -344,15 +350,16 @@ public struct OnboardingRootView: View {
                 appIconMark
                     .resizable()
                     .interpolation(.high)
-                    .frame(width: 64, height: 64)
+                    .frame(width: 76, height: 76)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(string("welcome.title"))
-                        .font(.system(size: 24, weight: .bold))
+                        .font(Theme.heading(28))
+                        .tracking(-0.8)
                         .accessibilityAddTraits(.isHeader)
                     Text(string("welcome.subtitle"))
                         .font(.system(size: 14))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.inkSoft)
                 }
             }
             Text(string("welcome.detail"))
@@ -373,8 +380,12 @@ public struct OnboardingRootView: View {
                 string("download.detail")
             )
 
-            ForEach(controller.lock.model) { artifact in
-                artifactCard(artifact)
+            if controller.hasOwnModel {
+                card { successLabel(l10n.say("d1 et LFM3 sont déjà installés", "d1 and LFM3 are already installed")) }
+            } else {
+                ForEach(controller.lock.model) { artifact in
+                    artifactCard(artifact)
+                }
             }
 
             VStack(alignment: .leading, spacing: 7) {
@@ -389,7 +400,8 @@ public struct OnboardingRootView: View {
                     state.setIncludeVoice(true)
                     state.setVoiceEngine(.parakeet)
                 }
-                if !controller.lock.qwen3ASRStack.isEmpty {
+                // Qwen3-ASR does not know French.
+                if !l10n.isOwn, !controller.lock.qwen3ASRStack.isEmpty {
                     voiceChoice(
                         title: string("voice.qwen3ASR.title"),
                         detail: l10n.format("voice.qwen3ASR.detail", table: .onboarding, qwen3ASRDownloadSize),
@@ -418,7 +430,7 @@ public struct OnboardingRootView: View {
                 VStack(alignment: .leading, spacing: 7) {
                     Text(string("voice.included"))
                         .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.inkSoft)
                     ForEach(controller.lock.voice) { artifact in
                         artifactCard(artifact)
                     }
@@ -438,7 +450,7 @@ public struct OnboardingRootView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(string("download.token.detail"))
                         .font(.system(size: 12))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.inkSoft)
                     SecureField(string("download.token.placeholder"), text: $tokenDraft)
                         .textFieldStyle(.roundedBorder)
                         .frame(maxWidth: 380)
@@ -462,14 +474,14 @@ public struct OnboardingRootView: View {
             HStack(spacing: 10) {
                 Image(systemName: selected ? "largecircle.fill.circle" : "circle")
                     .font(.system(size: 16))
-                    .foregroundStyle(selected ? Color.accentColor : Color.secondary)
+                    .foregroundStyle(selected ? Theme.electric : Theme.inkSoft)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
                         .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(Theme.ink)
                     Text(detail)
                         .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
@@ -479,15 +491,15 @@ public struct OnboardingRootView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
             .background(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(selected ? Color.accentColor.opacity(0.08) : Color.primary.opacity(0.04))
+                RoundedRectangle(cornerRadius: Theme.Radius.block, style: .continuous)
+                    .fill(selected ? Theme.tray : Theme.surface)
             )
             .overlay {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .strokeBorder(selected ? Color.accentColor.opacity(0.55) : Color.clear, lineWidth: 1)
+                RoundedRectangle(cornerRadius: Theme.Radius.block, style: .continuous)
+                    .strokeBorder(selected ? Theme.electric : Theme.hairline, lineWidth: selected ? 1.5 : 1)
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(QuietButtonStyle())
         .disabled(busy)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(selected ? .isSelected : [])
@@ -506,13 +518,13 @@ public struct OnboardingRootView: View {
                             "download.fileInfo", table: .onboarding, artifact.sizeLabel(l10n: l10n), artifact.license
                         ))
                             .font(.system(size: 11))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.inkSoft)
                     }
                     Spacer()
                     if status == .verified {
                         Label(string("download.installed"), systemImage: "checkmark.circle.fill")
                             .font(.system(size: 11))
-                            .foregroundStyle(.green)
+                            .foregroundStyle(Theme.electric)
                     }
                     if let url = URL(string: artifact.licenseURL) {
                         Link(string("download.license"), destination: url)
@@ -534,7 +546,7 @@ public struct OnboardingRootView: View {
                             .frame(maxWidth: 180)
                         Text(l10n.format("download.checkingProgress", table: .onboarding, fraction * 100))
                             .font(.system(size: 11))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.inkSoft)
                             .monospacedDigit()
                     }
                 }
@@ -550,7 +562,7 @@ public struct OnboardingRootView: View {
                 case .failed(let message):
                     Label(message, systemImage: "exclamationmark.triangle.fill")
                         .font(.system(size: 12))
-                        .foregroundStyle(.red)
+                        .foregroundStyle(Theme.error)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -598,7 +610,7 @@ public struct OnboardingRootView: View {
                                 "prepare.timing", table: .onboarding, prepareResult.loadMs / 1000, prepareResult.decideMs
                             ))
                                 .font(.system(size: 11))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.inkSoft)
                                 .monospacedDigit()
                         }
                     }
@@ -609,7 +621,7 @@ public struct OnboardingRootView: View {
                         if preparing { ProgressView().controlSize(.small) }
                         Text(prepareStatus)
                             .font(.system(size: 12))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.inkSoft)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -674,20 +686,20 @@ public struct OnboardingRootView: View {
             HStack(spacing: 10) {
                 Image(systemName: granted ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 16))
-                    .foregroundStyle(granted ? Color.green : Color.secondary)
+                    .foregroundStyle(granted ? Theme.electric : Theme.inkSoft)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(required ? title : l10n.format("permissions.optional", table: .onboarding, title))
                         .font(.system(size: 13, weight: .medium))
                     if let footnote, !granted {
                         Text(footnote)
                             .font(.system(size: 11))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.inkSoft)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 Spacer()
                 Button(string(granted ? "permissions.settings" : "permissions.grant"), action: granted ? open : request)
-                    .controlSize(.small)
+                    .buttonStyle(SecondaryPillStyle(.small, tint: granted ? Theme.ink : Theme.electric))
                     .fixedSize()
             }
         }
@@ -708,9 +720,9 @@ public struct OnboardingRootView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(string("tryIt.request"))
                         .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
-                    Text(string("tryIt.example"))
-                        .font(.system(size: 16, weight: .medium))
+                        .foregroundStyle(Theme.inkSoft)
+                    Text(l10n.say("« \(OnboardingController.practiceRequest) »", "“\(OnboardingController.practiceRequest)”"))
+                        .font(Theme.heading(17))
                 }
             }
             if tryItReady {
@@ -718,6 +730,7 @@ public struct OnboardingRootView: View {
                     successLabel(string("tryIt.success"))
                     Spacer()
                     Button(string("action.repeat")) { controller.beginPractice() }
+                        .buttonStyle(SecondaryPillStyle(.small))
                 }
             }
         }
@@ -743,6 +756,7 @@ public struct OnboardingRootView: View {
                     .toggleStyle(.checkbox)
                     Spacer()
                     Button(string("done.settings")) { controller.openSettings?() }
+                        .buttonStyle(SecondaryPillStyle(.small))
                 }
             }
         }
@@ -756,6 +770,7 @@ public struct OnboardingRootView: View {
         HStack(spacing: 12) {
             if let previous = OnboardingStep(rawValue: current.rawValue - 1) {
                 Button(string("action.back")) { current = previous }
+                    .buttonStyle(SecondaryPillStyle())
             }
             // A container, so a step without a status still pushes its
             // action to the trailing edge.
@@ -768,7 +783,7 @@ public struct OnboardingRootView: View {
         }
         .controlSize(.large)
         .padding(.horizontal, 20)
-        .frame(height: 60)
+        .frame(height: 64)
     }
 
     @ViewBuilder
@@ -803,7 +818,7 @@ public struct OnboardingRootView: View {
     private func footerHint(_ text: String, isError: Bool = false) -> some View {
         Text(text)
             .font(.system(size: 11))
-            .foregroundStyle(isError ? Color.red : Color.secondary)
+            .foregroundStyle(isError ? Theme.error : Theme.inkSoft)
             .monospacedDigit()
             .lineLimit(2)
             .help(text)
@@ -819,6 +834,7 @@ public struct OnboardingRootView: View {
             if footer.action == .pause {
                 // Not the default button: Return must not pause a download.
                 Button(footer.action.title(l10n: l10n)) { controller.manager.pause() }
+                    .buttonStyle(SecondaryPillStyle())
             } else {
                 primaryButton(footer.action.title(l10n: l10n), enabled: footer.enabled) {
                     if footer.action == .next { advance() } else { runDownloads() }
@@ -830,6 +846,7 @@ public struct OnboardingRootView: View {
             } else {
                 HStack(spacing: 8) {
                     Button(string("action.skip"), action: advance)
+                        .buttonStyle(SecondaryPillStyle())
                         .disabled(preparing)
                     primaryButton(
                         string(preparing ? "action.preparing" : "action.prepare"), enabled: !preparing, action: runPrepare
@@ -857,7 +874,7 @@ public struct OnboardingRootView: View {
         _ title: String, enabled: Bool = true, action: @escaping () -> Void
     ) -> some View {
         Button(title, action: action)
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(PrimaryPillStyle())
             .keyboardShortcut(.defaultAction)
             .disabled(!enabled)
     }

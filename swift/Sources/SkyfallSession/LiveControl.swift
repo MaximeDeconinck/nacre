@@ -51,6 +51,10 @@ public struct ActionLogEntry: Codable, Sendable, Equatable {
     }
 }
 
+extension ActionLogEntry {
+    public var step: PastStep { PastStep(time: timestamp, request: request, action: action, target: target, app: app, result: result) }
+}
+
 /// Whether the history is kept, and for how long.
 public struct HistorySettings: @unchecked Sendable {
     public static let savesKey = "skyfall.saveHistory"
@@ -79,7 +83,13 @@ public struct HistorySettings: @unchecked Sendable {
 
 /// The local action log (append-only JSONL; clearable).
 public final class ActionLog: @unchecked Sendable {
-    public static let shared = ActionLog(settings: HistorySettings())
+    /// Requests played by `--trial` are not the person's: they have a history
+    /// of their own.
+    public static let shared = ActionLog(
+        directory: SharedBuild.isTrial
+            ? FileManager.default.temporaryDirectory.appendingPathComponent("survole-trial") : nil,
+        settings: HistorySettings()
+    )
 
     /// nil keeps everything (tests and benchmarks).
     private let settings: HistorySettings?
@@ -138,6 +148,12 @@ public final class ActionLog: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         return entriesLocked()
+    }
+
+    /// Reads the history for a question about it; nil when none is kept.
+    var pastSteps: (@Sendable () -> [PastStep])? {
+        if let settings, !settings.saves { return nil }
+        return { [self] in entries().map(\.step) }
     }
 
     private func entriesLocked() -> [ActionLogEntry] {
@@ -384,6 +400,8 @@ public struct ConfirmationDetails: Sendable, Equatable, Codable {
     public var app: String
     /// Why this is asked, when no rule did but the second opinion.
     public var doubt: String?
+    /// How many documents after this one the same yes sends off.
+    public var covers: Int?
     /// One-line rendering of all three, for accessibility and tests.
     public var summary: String
 

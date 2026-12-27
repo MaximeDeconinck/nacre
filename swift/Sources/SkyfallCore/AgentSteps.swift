@@ -21,7 +21,9 @@ func givesPermission(_ element: Element) -> Bool {
     // Longer names are titles of rows and cards.
     guard let first = label.first, label.count <= 6, !refusals.contains(first) else { return false }
     // "Allow" as a link does the same; "How to grant access" is an article.
-    return element.role == "AXLink" ? grants.contains(first) : !grants.isDisjoint(with: label)
+    let isLink = element.role == "AXLink"
+    return (isLink ? grants.contains(first) : !grants.isDisjoint(with: label))
+        || French.givesPermission(element.label, isLink: isLink)
 }
 
 /// True when an agent's step needs the person's click.

@@ -13,10 +13,10 @@ private let politeOpenings = ([
     "please", "just", "can you", "could you", "would you", "will you", "can we", "could we",
     "i want to", "i want you to", "i wanna", "i need to", "i need you to", "i would like to",
     "i would like you to", "i'd like to", "i'd like you to", "i\u{2019}d like to", "i\u{2019}d like you to",
-    "let's", "let\u{2019}s", "lets", "go ahead and",
-] + Language.politeOpenings).sorted { $0.count > $1.count }
+    "let's", "let\u{2019}s", "lets", "go ahead and", "i'd love to", "i\u{2019}d love to", "can i", "could i", "may i", "right", "alright", "oh", "well", "actually", "hey nacre", "hey survole", "ok nacre", "ok survole", "okay nacre", "okay survole", "nacre", "survole",
+] + Language.politeOpenings + French.politeOpenings).sorted { $0.count > $1.count }
 
-private let politeEndings = ["please", "for me", "thanks", "thank you", "right now"] + Language.politeEndings
+private let politeEndings = ["please", "for me", "thanks", "thank you", "right now"] + Language.politeEndings + French.politeEndings
 
 /// The request as the rules read it: without the polite words before it, and
 /// with a command of another language in English ("abre Safari" is "open
@@ -37,7 +37,7 @@ private func withoutOpening(_ text: String) -> String {
                 guard let next = lowered.dropFirst(opening.count).first else { return false }
                 return next == " " || next == ","
             })
-        else { return rest }
+        else { return rest.count < text.count ? French.withoutMe(rest) : rest }
         let after = rest.dropFirst(opening.count).drop { $0 == " " || $0 == "," }
         // "Hey" alone is not a request with something taken off.
         guard !after.isEmpty else { return rest }

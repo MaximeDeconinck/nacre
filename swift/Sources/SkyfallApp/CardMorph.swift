@@ -1,23 +1,26 @@
+import SkyfallOnboarding
 import SwiftUI
 
 /// The shape of the card on its way out of the bar: a circle rises from behind
-/// the middle of the bar, then spreads into the card with a slight spring.
-/// Everything is a function of one linear `progress`, so the card and its
-/// shadow, in two panels, stay together, and closing plays it backwards.
+/// the middle of the bar, then spreads into the card. Everything is a function
+/// of one `progress`, so the card and its shadow, in two panels, stay together.
+/// That progress is a critically damped spring: turned round half way, the card
+/// goes back from where it is, with the speed it had.
 enum CardShape {
     /// Between the bar and the card.
-    static let gap: CGFloat = 16
-    /// Room around the card in its panel for the spring to overshoot.
+    static let gap: CGFloat = 8
+    /// Room around the card in its panel.
     static let slack: CGFloat = 24
-    static let cornerRadius: CGFloat = 20
+    static let cornerRadius: CGFloat = Theme.Radius.panel
     private static let hiddenDiameter: CGFloat = 36
     private static let diameter: CGFloat = 60
 
-    static let openTime = 0.75
-    static let closeTime = 0.38
+    /// When it has settled.
+    static let openTime = 0.6
+    static let closeTime = 0.42
 
     static func animation(open: Bool, reduceMotion: Bool) -> Animation? {
-        reduceMotion ? nil : .linear(duration: open ? openTime : closeTime)
+        reduceMotion ? nil : .spring(response: open ? 0.42 : 0.3, dampingFraction: 1)
     }
 
     /// How far a step that runs from `start` to `end` has come, 0 to 1.
@@ -25,11 +28,8 @@ enum CardShape {
         min(1, max(0, (progress - start) / (end - start)))
     }
 
-    /// Past 1 by under two percent, and back.
-    static func spring(_ time: Double) -> Double {
-        func value(_ t: Double) -> Double { 1 - exp(-6.5 * t) * (cos(5 * t) + 1.3 * sin(5 * t)) }
-        return time >= 1 ? 1 : value(max(0, time)) / value(1)
-    }
+    /// Slow at both ends; it never goes past: nothing was thrown.
+    private static func eased(_ time: Double) -> Double { time * time * (3 - 2 * time) }
 
     /// From the middle of the card's bottom edge, y down.
     static func surface(_ progress: Double, card: CGSize, barHeight: CGFloat) -> CGRect {
@@ -37,8 +37,8 @@ enum CardShape {
         let rise = 1 - pow(1 - step(progress, 0, 0.42), 3)
         let side = between(hiddenDiameter, diameter, rise)
         // The width leads, so it is a capsule for a moment.
-        let width = between(side, card.width, spring(step(progress, 0.24, 0.94)))
-        let height = between(side, card.height, spring(step(progress, 0.30, 1)))
+        let width = between(side, card.width, eased(step(progress, 0.24, 0.94)))
+        let height = between(side, card.height, eased(step(progress, 0.30, 1)))
         let bottom = between(gap + barHeight / 2 + hiddenDiameter / 2, 0, rise)
         return CGRect(x: -width / 2, y: bottom - height, width: width, height: height)
     }

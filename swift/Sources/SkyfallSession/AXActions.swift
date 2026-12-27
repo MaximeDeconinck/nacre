@@ -71,6 +71,8 @@ public enum AXActions {
         let role = string(hit, kAXRoleAttribute as String) ?? ""
         let subrole = string(hit, kAXSubroleAttribute as String)
         let secure = isSecureField(role: role, subrole: subrole)
+        trace("before", hit, pid)
+        defer { trace("after", hit, pid) }
         let wasFocused = isTrue(hit, kAXFocusedAttribute as String)
         _ = AXUIElementSetAttributeValue(hit, kAXFocusedAttribute as CFString, kCFBooleanTrue)
         // Safari selects all of a page's field when it gets the focus. Nobody
@@ -188,6 +190,81 @@ public enum AXActions {
         return false
     }
 
+    /// False when the field that has the focus is still empty a moment after
+    /// typing, or is no field at all. True also when it cannot tell.
+    static func receivedTyping(pid: pid_t) -> Bool {
+        let app = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(app, messagingTimeout)
+        for attempt in 0..<12 {
+            if attempt > 0 { usleep(50_000) }
+            var focused: CFTypeRef?, value: CFTypeRef?
+            guard AXUIElementCopyAttributeValue(app, kAXFocusedUIElementAttribute as CFString, &focused) == .success,
+                let focused, CFGetTypeID(focused) == AXUIElementGetTypeID()
+            else { continue }
+            let field = unsafeDowncast(focused, to: AXUIElement.self)
+            let role = string(field, kAXRoleAttribute as String) ?? ""
+            guard SkyfallCore.fieldRoles.contains(role) || role == "AXSearchField" else {
+                // A page may take text in anything it draws itself.
+                if role == "AXWebArea" || role == "AXWindow" { continue }
+                return true
+            }
+            let read = AXUIElementCopyAttributeValue(field, kAXValueAttribute as CFString, &value)
+            if read == .invalidUIElement { continue }
+            guard read == .success, let current = value as? String else { return true }
+            if !current.isEmpty { return true }
+        }
+        return false
+    }
+
+    /// The text field with the keyboard focus, or nil.
+    private static func focusedField(pid: pid_t) -> AXUIElement? {
+        let app = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(app, messagingTimeout)
+        var focused: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(app, kAXFocusedUIElementAttribute as CFString, &focused) == .success,
+            let focused, CFGetTypeID(focused) == AXUIElementGetTypeID()
+        else { return nil }
+        let field = unsafeDowncast(focused, to: AXUIElement.self)
+        let role = string(field, kAXRoleAttribute as String) ?? ""
+        return SkyfallCore.fieldRoles.contains(role) || role == "AXSearchField" ? field : nil
+    }
+
+    /// Wait up to a second for a text field to have the focus.
+    static func waitForField(pid: pid_t) -> Bool {
+        for attempt in 0..<20 {
+            if attempt > 0 { usleep(50_000) }
+            if let field = focusedField(pid: pid) {
+                trace("field after \(attempt)", field, pid)
+                return true
+            }
+        }
+        return false
+    }
+
+    /// Whether the field with the focus holds `text`. A browser may leave out
+    /// "https://" and complete the rest.
+    static func focusedFieldHolds(_ text: String, pid: pid_t) -> Bool {
+        let bare = text.replacingOccurrences(of: "https://", with: "")
+        for attempt in 0..<12 {
+            if attempt > 0 { usleep(50_000) }
+            guard let field = focusedField(pid: pid) else { continue }
+            trace("address", field, pid)
+            if string(field, kAXValueAttribute as String)?.contains(bare) == true { return true }
+        }
+        return false
+    }
+
+    /// For `--trial` only: what the field and the app say about the typing.
+    private static func trace(_ moment: String, _ field: AXUIElement, _ pid: pid_t) {
+        guard ProcessInfo.processInfo.environment["SURVOL_TRACE"] != nil else { return }
+        var value: CFTypeRef?, focused: CFTypeRef?
+        let read = AXUIElementCopyAttributeValue(field, kAXValueAttribute as CFString, &value)
+        _ = AXUIElementCopyAttributeValue(AXUIElementCreateApplication(pid), kAXFocusedUIElementAttribute as CFString, &focused)
+        let line = "[trace] \(moment): \(string(field, kAXRoleAttribute as String) ?? "?") value \(read.rawValue) "
+            + "\(value.map { "\($0)" } ?? "nil"), has the focus: \(focused.map { CFEqual($0, field) } ?? false)\n"
+        FileHandle.standardError.write(Data(line.utf8))
+    }
+
     /// True when typing goes to `field`.
     static func isFocused(_ field: Element, pid: pid_t) -> Bool {
         guard let ref = field.ref else { return false }
@@ -218,7 +295,11 @@ public enum AXActions {
         if text.isEmpty { return true }
         for attempt in 0..<4 {
             if attempt > 0 { usleep(40_000) }
-            let current = string(field, kAXValueAttribute as String)
+            var value: CFTypeRef?
+            // Wikipedia puts another search box in place of the one that gets
+            // the focus: the text went away with the first.
+            if AXUIElementCopyAttributeValue(field, kAXValueAttribute as CFString, &value) == .invalidUIElement { return false }
+            let current = value as? String
             let afterSelected = (!secure && beforeSelected == text && current == before)
                 ? string(field, kAXSelectedTextAttribute as String)
                 : nil

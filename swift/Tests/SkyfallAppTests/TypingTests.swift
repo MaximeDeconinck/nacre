@@ -16,7 +16,7 @@ import Testing
 
     private func field() -> (RequestFieldController, PanelController) {
         _ = NSApplication.shared
-        let panels = PanelController()
+        let panels = PanelController.unseen()
         var bar = SkyfallBarView(snapshot: SessionSnapshot())
         bar.typing = true
         panels.update(
@@ -71,10 +71,12 @@ import Testing
     @Test func theFieldLiesOnTheStatusLine() throws {
         let (field, panels) = field()
         field.show(over: panels, unfolding: false)
+        field.panel.alphaValue = 0.01
         defer { field.hide() }
         let bar = panels.barPanel.frame
         #expect(bar.contains(field.panel.frame))
-        #expect(field.panel.frame.minX == bar.minX + 73)
+        // A text field draws its text two points in.
+        #expect(field.panel.frame.minX == bar.minX + BarMorph.statusX - 2)
         #expect(abs(field.panel.frame.midY - bar.midY) <= 1)
     }
 
@@ -88,12 +90,14 @@ import Testing
             #expect(field.control(field.field, textView: editor, doCommandBy: selector))
         }
         field.show(over: panels, unfolding: false)
+        field.panel.alphaValue = 0.01
         editor.string = "  "
         press(#selector(NSResponder.insertNewline(_:)))
         #expect(field.isShown)
         editor.string = " 메일 열어줘 "
         press(#selector(NSResponder.insertNewline(_:)))
         field.show(over: panels, unfolding: false)
+        field.panel.alphaValue = 0.01
         press(#selector(NSResponder.cancelOperation(_:)))
         #expect(!field.isShown)
         // The keyboard is given back before the request runs.
@@ -101,7 +105,11 @@ import Testing
     }
 
     @Test func theFieldDoesNotBringBackAnAppThatIsNoLongerInFront() throws {
-        let finder = try #require(NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first)
+        // The list of open apps is brought up to date by the main run loop.
+        func running() -> NSRunningApplication? { NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first }
+        let deadline = Date().addingTimeInterval(1)
+        while running() == nil, Date() < deadline { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+        let finder = try #require(running())
         #expect(RequestFieldController.takesKeyboardBack(finder, front: finder))
         #expect(!RequestFieldController.takesKeyboardBack(finder, front: .current))
         #expect(!RequestFieldController.takesKeyboardBack(nil, front: finder))
@@ -162,6 +170,7 @@ import Testing
         let (field, panels) = field()
         panels.showBar()
         field.show(over: panels, unfolding: false)
+        field.panel.alphaValue = 0.01
         defer { field.hide(); panels.hideBar() }
         try await Task.sleep(for: .milliseconds(500))
         let frame = field.panel.frame
@@ -175,6 +184,7 @@ import Testing
     @Test func focusingAKeyPanelPutsTheCaretBack() {
         let (field, panels) = field()
         field.show(over: panels, unfolding: false)
+        field.panel.alphaValue = 0.01
         defer { field.hide() }
         field.panel.makeKey()
         field.panel.makeFirstResponder(nil)
@@ -252,6 +262,26 @@ import Testing
         #expect(count == 1)
     }
 
+    @Test func holdToTalkTellsWhenTheKeyGoesDownAndUp() throws {
+        _ = NSApplication.shared
+        var held: [Bool] = []
+        let key = try #require(GlobalHotKey.holdToTalk { held.append($0) })
+        for kind in [kEventHotKeyPressed, kEventHotKeyReleased] {
+            var event: EventRef?
+            var id = key.id
+            CreateEvent(
+                nil, OSType(kEventClassKeyboard), UInt32(kind), 0, EventAttributes(kEventAttributeNone), &event
+            )
+            SetEventParameter(
+                event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID),
+                MemoryLayout<EventHotKeyID>.size, &id
+            )
+            SendEventToEventTarget(event, GetApplicationEventTarget())
+            ReleaseEvent(event)
+        }
+        #expect(held == [true, false])
+    }
+
     @Test func theShortcutCanBeChangedOrTurnedOff() {
         let suite = NSTemporaryDirectory() + "skyfall.shortcut.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!
@@ -272,7 +302,7 @@ import Testing
         field.showError("No permission")
         #expect(field.field.placeholderAttributedString?.string == "No permission")
         field.showError(nil)
-        #expect(field.field.placeholderAttributedString?.string == "Type a request…")
+        #expect(field.field.placeholderAttributedString?.string == "Écris une demande…")
 
         var card = SkyfallCardView(snapshot: snapshot([
             .requestStarted(id: "1", text: "Open Mail"), .error("No permission"), .responseDone(.failed),
@@ -289,9 +319,11 @@ import Testing
         var count = 0
         field.keyboardReturns = { count += 1 }
         field.show(over: panels, unfolding: false)
+        field.panel.alphaValue = 0.01
         field.hide()
         #expect(count == 0)
         field.show(over: panels, unfolding: false)
+        field.panel.alphaValue = 0.01
         field.focus()
         #expect(field.isKey)
         field.hide()

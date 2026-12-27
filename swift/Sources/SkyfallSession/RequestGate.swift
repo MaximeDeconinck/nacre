@@ -20,8 +20,7 @@ enum RequestGate {
     static let fillers: [[String]] = [
         ["and", "then"], ["that", "s"], ["let", "s"], ["all", "right"],
         ["okay"], ["ok"], ["yeah"], ["yes"], ["no"], ["um"], ["uh"], ["hmm"],
-        ["mm"], ["so"], ["well"], ["alright"], ["mhm"], ["ah"], ["oh"], ["er"], ["erm"],
-        ["thank", "you"], ["thanks"], ["谢谢"], ["謝謝"],
+        ["mm"], ["so"], ["well"], ["alright"], ["mhm"], ["ah"], ["oh"], ["er"], ["erm"], ["euh"], ["heu"], ["hum"],
         // Not "right" here: it opens real commands ("right click the file",
         // "right arrow"). It is a filler only as its own sentence ("Right.",
         // "Right, delete it") - see `acknowledgedRight`.
@@ -30,7 +29,7 @@ enum RequestGate {
     /// A yes/no answer to a pending confirmation or ask.
     /// Single-word affirmations and negations only — multi-word phrases like
     /// "go ahead" are handled separately in the confirmation path.
-    static let answerWords = Language.all.reduce(into: Set<String>()) {
+    static let answerWords = Language.all.reduce(into: Set(["accord"])) {
         $0.formUnion($1.answers.yes.union($1.answers.no))
     }
 
@@ -151,15 +150,34 @@ enum RequestGate {
         return !toks.isEmpty && toks.allSatisfy { answerWords.contains($0) }
     }
 
-    /// A yes of more than one word.
+    private static let goAheads = ["do it", "go ahead", "go for it", "sounds good", "looks good", "vas-y", "allez-y", "d'accord", "c'est bon", "c'est parti", "bien sûr",
+        "of course", "sure thing", "that's fine", "be my guest", "go on", "let's do it", "let's go", "by all means", "please do", "that's right", "that works", "fine by me"].map(tokens)
+    /// What may stand next to a yes and change nothing.
+    private static let aroundYes = ["please", "thanks", "s'il te plaît", "s'il vous plaît", "merci", "parfait", "super", "thank you", "great", "perfect", "then", "lovely", "cool"].map(tokens)
+
+    /// A yes of more than one word: "vas-y", "oui, vas-y", "oui s'il te
+    /// plaît". Every word belongs to a yes, so "vas-y sur Safari" is none.
     static func isGoAhead(_ text: String) -> Bool {
-        ["do it", "go ahead", "go for it", "sounds good", "looks good"]
-            .contains(text.lowercased().trimmingCharacters(in: .punctuationCharacters))
+        guard !isNegative(text) else { return false }
+        let toks = tokens(text.replacingOccurrences(of: "\u{2019}", with: "'"))
+        var index = 0, agrees = false
+        while index < toks.count {
+            if let phrase = goAheads.first(where: { toks[index...].starts(with: $0) }) {
+                (index, agrees) = (index + phrase.count, true)
+            } else if let phrase = aroundYes.first(where: { toks[index...].starts(with: $0) }) {
+                index += phrase.count
+            } else if answerWords.contains(toks[index]) {
+                (index, agrees) = (index + 1, true)
+            } else {
+                return false
+            }
+        }
+        return agrees
     }
 
-    private static let negativeWords = Language.all.reduce(into: Set(["cancel", "dont"])) { $0.formUnion($1.answers.no) }
+    private static let negativeWords = Language.all.reduce(into: Set(["cancel", "dont", "pas", "annule", "arrête", "jamais"])) { $0.formUnion($1.answers.no) }
     /// Tokens of "don't", "do not", "never mind" and "not now".
-    private static let negativePairs = [["don", "t"], ["do", "not"], ["never", "mind"], ["not", "now"]]
+    private static let negativePairs = [["don", "t"], ["do", "not"], ["never", "mind"], ["not", "now"], ["not", "yet"], ["rather", "not"], ["better", "not"], ["scrap", "that"], ["scratch", "that"], ["leave", "it"], ["forget", "it"], ["drop", "it"]]
 
     /// A no, wherever it is in the reply: "yeah no" and "don't do it" are not
     /// a yes. Check this before looking for one.
@@ -170,10 +188,12 @@ enum RequestGate {
     }
 
     private static let stopPhrases = SkyfallVoice.STOP_WORDS.map { [$0] }
-        + [["abort"], ["hold", "on"], ["never", "mind"], ["nevermind"], ["forget", "it"]]
+        + [["abort"], ["hold", "on"], ["never", "mind"], ["nevermind"], ["forget", "it"], ["forget", "that"], ["scrap", "that"], ["scratch", "that"], ["leave", "it"], ["drop", "it"], ["that", "s", "enough"], ["enough"], ["knock", "it", "off"],
+            ["arrête"], ["arrêtez"], ["arrete"], ["annule"], ["annulez"], ["attends"], ["attendez"], ["laisse", "tomber"]]
     /// What may stand around them and change nothing: "No, stop it please."
     private static let aroundStop: Set<String> = [
-        "it", "that", "this", "please", "now", "right", "there", "no", "oh", "okay", "ok", "hey", "just", "skyfall",
+        "it", "that", "this", "please", "now", "right", "there", "no", "oh", "okay", "ok", "hey", "just", "skyfall", "nacre", "survole", "actually", "sorry", "well", "then", "thanks", "everything", "all",
+        "non", "ça", "tout", "maintenant", "toi",
     ]
 
     /// A call to stop: a stop phrase and nothing that asks for anything else,

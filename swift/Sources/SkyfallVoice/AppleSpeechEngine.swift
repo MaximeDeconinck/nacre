@@ -1,6 +1,7 @@
 import AVFoundation
 import CoreMedia
 import Foundation
+import SkyfallCore
 import Speech
 
 // ---------------------------------------------------------------------------
@@ -289,7 +290,7 @@ public final class AppleSpeechEngine: @unchecked Sendable {
     }
 
     private func heard(_ text: String, isFinal: Bool, until end: Double, by source: Run) {
-        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = OwnName.putRight(text.trimmingCharacters(in: .whitespacesAndNewlines))
         withLock {
             guard run === source, !text.isEmpty else { return }
             source.heardWords = true
@@ -297,6 +298,22 @@ public final class AppleSpeechEngine: @unchecked Sendable {
             guard isFinal else { return }
             let from = end.isFinite ? min(max(Int(end * 16000), 0), source.audio.count) : source.audio.count
             replaceLocked(source, replaying: Array(source.audio[from...]))
+        }
+    }
+
+    /// Nothing more comes for this phrase: have its final words now rather than
+    /// when the silence has lasted. Returns once they are in `results`.
+    public func settle() async {
+        guard let analyzer = withLock({ run?.analyzer }) else { return }
+        // No time given: the converter keeps the last samples, and the call
+        // would wait for them for ever.
+        try? await analyzer.finalize(through: nil)
+    }
+
+    /// Drop what was heard so far and listen anew.
+    public func forget() {
+        withLock {
+            if let run { replaceLocked(run, replaying: []) }
         }
     }
 

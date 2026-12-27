@@ -1,0 +1,33 @@
+# Calculatrice de macOS en français, mode simple, affichage à zéro ; fenêtre au milieu d’un écran de 1190x773 points.
+AXMenuBarItem|Calculatrice|42|0|112|24
+AXMenuBarItem|Fichier|158|0|72|24
+AXMenuBarItem|Édition|234|0|72|24
+AXMenuBarItem|Présentation|310|0|112|24
+AXMenuBarItem|Conversion|426|0|96|24
+AXMenuBarItem|Parole|526|0|64|24
+AXMenuBarItem|Fenêtre|594|0|72|24
+AXMenuBarItem|Aide|670|0|48|24
+AXButton|bouton Fermer|478|200|14|14
+AXButton|bouton Réduire|498|200|14|14
+AXButton|bouton Plein écran|518|200|14|14
+AXButton|Mode|480|580|46|46
+AXStaticText|0|480|240|220|50
+AXButton|Tout effacer|480|310|46|46
+AXButton|Changer le signe|536|310|46|46
+AXButton|Pourcentage|592|310|46|46
+AXButton|Diviser|648|310|46|46
+AXButton|7|480|364|46|46
+AXButton|8|536|364|46|46
+AXButton|9|592|364|46|46
+AXButton|Multiplier|648|364|46|46
+AXButton|4|480|418|46|46
+AXButton|5|536|418|46|46
+AXButton|6|592|418|46|46
+AXButton|Soustraire|648|418|46|46
+AXButton|1|480|472|46|46
+AXButton|2|536|472|46|46
+AXButton|3|592|472|46|46
+AXButton|Ajouter|648|472|46|46
+AXButton|0|536|526|46|46
+AXButton|Virgule|592|526|46|46
+AXButton|Égal|648|526|46|46

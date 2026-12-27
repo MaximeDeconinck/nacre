@@ -75,12 +75,12 @@ import Testing
     @Test func theLiveCardIsLaidOutLikeTheOneThatIsMeasured() {
         let card = SkyfallCardView(snapshot: snapshot())
         let height = NSHostingView(rootView: card).fittingSize.height
-        #expect(NSHostingView(rootView: card.content(height: height)).fittingSize == CGSize(width: 600, height: height))
+        #expect(NSHostingView(rootView: card.content(height: height)).fittingSize == CGSize(width: SkyfallCardView.width, height: height))
     }
 
     @Test func thePanelGoesOnlyAfterTheCardHasClosed() async throws {
         _ = NSApplication.shared
-        let panels = PanelController()
+        let panels = PanelController.unseen()
         update(panels, snapshot())
         panels.showBar()
         panels.showCard()
@@ -95,7 +95,7 @@ import Testing
 
     @Test func openingAgainWhileClosingKeepsThePanel() async throws {
         _ = NSApplication.shared
-        let panels = PanelController()
+        let panels = PanelController.unseen()
         update(panels, snapshot())
         panels.showBar()
         panels.showCard()
@@ -108,7 +108,7 @@ import Testing
 
     @Test func aShorterCardKeepsItsRoomUntilItHasShrunk() async throws {
         _ = NSApplication.shared
-        let panels = PanelController()
+        let panels = PanelController.unseen()
         update(panels, snapshot([.answerProgress(requestId: "1", text: String(repeating: "Long answer. ", count: 60))]))
         panels.showBar()
         panels.showCard()
@@ -123,7 +123,7 @@ import Testing
     /// The panel is larger than the card: beside it clicks belong to the app.
     @Test func onlyTheCardTakesClicks() async throws {
         _ = NSApplication.shared
-        let panels = PanelController()
+        let panels = PanelController.unseen(alpha: 0.08)
         update(panels, snapshot())
         panels.showBar()
         panels.showCard()
@@ -263,5 +263,30 @@ import Testing
         let image = try #require(renderer.cgImage)
         try NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])!
             .write(to: folder.appendingPathComponent("card.png"))
+    }
+
+    // MARK: Under the notch
+
+    @Test func onlyWhatIsToBeReadNeedsACard() {
+        func needs(_ events: [SessionEvent], steps: Bool = false) -> Bool {
+            var card = SkyfallCardView(snapshot: snapshot(events))
+            card.underNotch = true
+            card.showsSteps = steps
+            return card.hasContent
+        }
+        #expect(!needs([]))
+        #expect(!needs([.responseDone(.completed)]))
+        #expect(needs([], steps: true))
+        #expect(needs([.answerProgress(requestId: "1", text: "Le 9 janvier.")]))
+        #expect(needs([.confirmRequest]))
+        #expect(needs([.permissionRequest(AppPermissionRequest(bundleId: "com.apple.finder", name: "Finder"))]))
+    }
+
+    @Test func theStepsMakeTheCardHigherOnlyWhenAskedFor() {
+        var card = SkyfallCardView(snapshot: snapshot([.confirmRequest]))
+        card.showsSteps = false
+        let without = NSHostingView(rootView: card).fittingSize.height
+        card.showsSteps = true
+        #expect(NSHostingView(rootView: card).fittingSize.height > without + 30)
     }
 }

@@ -1,0 +1,71 @@
+# Safari, conditions d’une assurance habitation fictive, 1440x900 points.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Safari|30|0|60|24
+AXMenuBarItem|Fichier|96|0|68|24
+AXMenuBarItem|Édition|170|0|68|24
+AXMenuBarItem|Présentation|244|0|108|24
+AXMenuBarItem|Historique|358|0|92|24
+AXMenuBarItem|Signets|456|0|68|24
+AXMenuBarItem|Fenêtre|530|0|68|24
+AXMenuBarItem|Aide|604|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils de Safari
+AXButton|Afficher la barre latérale|120|54|28|28
+AXButton|Précédent|160|54|28|28
+AXButton|Suivant|192|54|28|28
+AXTextField|Adresse et recherche|420|54|600|28
+AXButton|Actualiser cette page|1024|54|28|28
+AXButton|Nouvel onglet|1390|54|28|28
+# Onglets
+AXButton|Conditions de la formule Sérénité – Méridoc Assurances|20|86|690|24
+AXButton|Comparer des cartons de déménagement|714|86|690|24
+# Navigation du site
+AXLink|Habitation|40|118|92|22
+AXLink|Auto|146|118|44|22
+AXLink|Santé|204|118|52|22
+AXLink|Espace client|270|118|116|22
+AXLink|Nous contacter|400|118|124|22
+# Texte
+AXHeading|Assurance habitation, formule Sérénité : ce qu’il faut savoir|40|150|670|19
+AXStaticText|Ce résumé présente les règles principales de votre contrat, dans leur version du 1er septembre 2025. Seules les conditions générales complètes ont valeur contractuelle.|40|171|670|30
+AXHeading|1. Ce qui est couvert|40|203|670|19
+AXStaticText|La formule Sérénité couvre l’incendie, les dégâts des eaux, le bris de glace, le vol avec effraction, la tempête et les catastrophes naturelles. Votre responsabilité civile est comprise, pour vous et pour les personnes qui vivent sous votre toit.|40|224|670|44
+AXStaticText|Les biens volés sont remboursés dans la limite de 12 000 € par sinistre. Pour les bijoux et les objets de valeur, la limite est de 3 500 €, sur présentation d’une facture ou d’une photo datée.|40|270|670|30
+AXStaticText|Les dégâts des eaux comprennent les fuites, les débordements et les infiltrations par la toiture. La recherche de la fuite est prise en charge jusqu’à 2 000 €, y compris la remise en état du mur ou du carrelage ouvert pour la trouver. La réparation du tuyau lui-même reste à vos frais.|40|302|670|44
+AXStaticText|Le contenu du congélateur est remboursé jusqu’à 300 € si une coupure de courant de plus de 6 heures l’a rendu impropre à la consommation. Conservez la liste des produits perdus et, si possible, une photo.|40|348|670|30
+AXStaticText|Les appareils électroménagers de moins de 5 ans sont remboursés à leur valeur d’achat. Au-delà, une réduction de 10 % par année supplémentaire est appliquée.|40|380|670|30
+AXHeading|2. Ce qui n’est pas couvert|40|412|670|19
+AXStaticText|Sont exclus les dommages causés volontairement, le défaut d’entretien connu du logement, le vol sans trace d’effraction et le vol commis pendant une absence de plus de 60 jours de suite.|40|433|670|30
+AXStaticText|Ne sont pas remboursés non plus les espèces, les titres de paiement, les données informatiques perdues et les objets confiés par votre employeur. Les dégâts causés par des travaux réalisés sans autorisation sont également exclus.|40|465|670|30
+AXStaticText|Si vous louez une partie du logement à des voyageurs, vous devez nous en informer. Sans cette information, les dommages causés par ces occupants ne sont pas pris en charge.|40|497|670|30
+AXStaticText|Les piscines, les vérandas et les abris de jardin ne sont couverts qu’avec l’option Extérieur, facturée 4,30 € par mois.|40|529|670|30
+AXHeading|3. Ce qui reste à votre charge|40|561|670|19
+AXStaticText|Une franchise de 150 € est déduite de chaque remboursement. Elle passe à 380 € pour une catastrophe naturelle, montant fixé par la loi. Aucune franchise ne s’applique au bris de glace.|40|582|670|30
+AXHeading|4. Votre cotisation|40|614|670|19
+AXStaticText|La cotisation est de 21,90 € par mois, prélevée le 5. Si vous choisissez de payer en une seule fois, elle est de 248 € par an.|40|635|670|30
+AXStaticText|La cotisation dépend de la surface du logement, du nombre de pièces et des options choisies. Signalez-nous tout changement dans les 15 jours : pièce ajoutée, installation d’un poêle, passage de locataire à propriétaire. Une déclaration inexacte peut réduire le remboursement.|40|667|670|44
+AXStaticText|En cas d’impayé, nous vous adressons une lettre de relance. Les garanties sont suspendues 30 jours après cette lettre, puis le contrat peut être arrêté 10 jours plus tard.|40|713|670|30
+AXStaticText|Le montant est revu chaque année au 1er janvier. Vous êtes prévenu au moins 45 jours avant tout changement.|40|745|670|16
+# Texte
+AXHeading|5. Déclarer un sinistre|750|150|650|19
+AXStaticText|Vous disposez de 5 jours ouvrés pour déclarer un sinistre à partir du moment où vous en avez connaissance. Ce délai est réduit à 2 jours ouvrés en cas de vol, et porté à 30 jours après la publication de l’arrêté pour une catastrophe naturelle.|750|171|650|44
+AXStaticText|La déclaration se fait dans votre espace client. En cas de vol, joignez le récépissé de votre dépôt de plainte. Gardez les objets abîmés jusqu’au passage de l’expert.|750|217|650|30
+AXStaticText|Prenez les mesures utiles pour éviter que les dommages s’aggravent : couper l’eau, bâcher une toiture, fermer une fenêtre brisée. Les frais engagés dans l’urgence sont remboursés sur facture. N’engagez pas de réparation définitive avant notre accord.|750|249|650|44
+AXStaticText|Un expert est désigné lorsque les dommages dépassent 1 600 €. Après votre accord sur le montant proposé, le remboursement est versé sous 15 jours.|750|295|650|30
+AXHeading|6. Être relogé|750|327|650|19
+AXStaticText|Si votre logement devient inhabitable, nous prenons en charge une chambre d’hôtel pendant 7 nuits au maximum, dans la limite de 90 € par nuit. Au-delà, un relogement temporaire peut être étudié.|750|348|650|30
+AXStaticText|Le transport et la garde de vos meubles sont compris pendant 3 mois, si leur déplacement est nécessaire aux travaux. Vos animaux de compagnie peuvent être hébergés dans une pension partenaire pendant la même période.|750|380|650|30
+AXHeading|7. Durée et résiliation|750|412|650|19
+AXStaticText|Le contrat est conclu pour un an et se renouvelle automatiquement. Après la première année, vous pouvez le résilier à tout moment, sans frais ni justificatif. La résiliation prend effet un mois après la réception de votre demande.|750|433|650|30
+AXStaticText|Pendant la première année, la résiliation est possible en cas de déménagement, de mariage, de divorce ou de départ à la retraite. Vous avez alors 3 mois après l’événement pour en faire la demande.|750|465|650|30
+AXStaticText|De notre côté, nous pouvons mettre fin au contrat à son échéance annuelle, avec un préavis de 2 mois. Nous devons alors vous en donner la raison par lettre recommandée. La part de cotisation déjà payée pour la période non couverte vous est rendue.|750|497|650|44
+AXStaticText|Vous avez souscrit en ligne ? Vous pouvez changer d’avis pendant 14 jours, sans donner de raison.|750|543|650|16
+AXHeading|8. En cas de désaccord|750|561|650|19
+AXStaticText|Adressez d’abord une réclamation depuis votre espace client. Nous en accusons réception sous 10 jours et y répondons sous 2 mois. Vous pouvez ensuite saisir gratuitement le médiateur de l’assurance.|750|582|650|30
+AXHeading|9. Vos données personnelles|750|614|650|19
+AXStaticText|Les informations recueillies servent à gérer votre contrat et vos sinistres. Elles sont conservées 5 ans après la fin du contrat. Vous pouvez demander à les consulter, à les corriger ou à les effacer depuis votre espace client.|750|635|650|30
+AXButton|Télécharger les conditions générales|1100|118|300|24

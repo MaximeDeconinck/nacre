@@ -1,4 +1,5 @@
 import SkyfallCore
+import SkyfallOnboarding
 import SkyfallL10n
 import SkyfallSession
 import SwiftUI
@@ -22,14 +23,14 @@ struct PointingSections: View {
         Section(l10n.string("pointing.title", table: .settings)) {
             Toggle(isOn: $pointing.clicks) {
                 SettingsRowLabel(
-                    symbol: "cursorarrow.click", tint: .blue, title: l10n.string("pointing.click.title", table: .settings),
-                    detail: l10n.string("pointing.click.detail", table: .settings)
+                    symbol: "cursorarrow.click", tint: Theme.electricFill, title: L10n.app.say("« Clique là »", "“Click there”"),
+                    detail: L10n.app.say("Clique sur ce qui est sous la souris. Aussi « clique ici » ou « clique là-dessus ».", "Clicks what is under the mouse. Also “click here” or “click this”.")
                 )
             }
             Toggle(isOn: $pointing.answers) {
                 SettingsRowLabel(
-                    symbol: "questionmark", tint: .purple, title: l10n.string("pointing.ask.title", table: .settings),
-                    detail: l10n.string("pointing.ask.detail", table: .settings)
+                    symbol: "questionmark", tint: Theme.pinkInk, title: L10n.app.say("« C’est quoi, ça ? »", "“What’s this?”"),
+                    detail: L10n.app.say("Donne le nom d’une icône et son info-bulle. Aussi « à quoi ça sert ? ».", "Tells the name of an icon and its tooltip. Also “what does this do?”.")
                 )
             }
         }
@@ -56,7 +57,7 @@ struct SettingsRowLabel: View {
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: 26, height: 26)
-                .background(RoundedRectangle(cornerRadius: 6).fill(tint.gradient))
+                .background(RoundedRectangle(cornerRadius: Theme.Radius.small, style: .continuous).fill(tint.gradient))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
@@ -89,7 +90,7 @@ struct SettingsFootnote: View {
     }
 }
 
-/// What someone says and what Skyfall makes of it, as two bubbles.
+/// What someone says and what Nacre makes of it, as two bubbles.
 struct SpokenExchange: View {
     let said: String
     let reply: String
@@ -170,24 +171,24 @@ private struct PointingPreview: View {
     private var window: some View {
         VStack(spacing: 0) {
             HStack(spacing: 6) {
-                ForEach([Color.red, .yellow, .green], id: \.self) { Circle().fill($0).frame(width: 9, height: 9) }
+                ForEach([Theme.pink, Theme.sky, Theme.electric], id: \.self) { Circle().fill($0).frame(width: 9, height: 9) }
                 Spacer()
                 ForEach(Self.icons.indices, id: \.self, content: button)
             }
             .padding(.horizontal, 12)
             .frame(height: 44)
-            .background(.quaternary.opacity(0.5))
+            .background(Theme.tray)
             VStack(alignment: .leading, spacing: 8) {
                 ForEach([150, 260, 220], id: \.self) { width in
-                    Capsule().fill(.quaternary).frame(width: width, height: 6)
+                    Capsule().fill(Theme.hairline).frame(width: width, height: 6)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             .padding(.horizontal, 14)
         }
-        .background(.background)
-        .clipShape(RoundedRectangle(cornerRadius: 9))
-        .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(.separator))
+        .background(Theme.surface)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.tile))
+        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.tile).strokeBorder(Theme.hairline))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(l10n.string("pointing.sample", table: .settings))
     }
@@ -197,8 +198,8 @@ private struct PointingPreview: View {
         return Image(systemName: Self.icons[index].symbol)
             .font(.system(size: 14))
             .frame(width: 32, height: 28)
-            .background(RoundedRectangle(cornerRadius: 6).fill(on ? Color.accentColor.opacity(0.16) : .clear))
-            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(on ? Color.accentColor : .clear, lineWidth: 1.5))
+            .background(RoundedRectangle(cornerRadius: 6).fill(on ? Theme.surface : .clear))
+            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(on ? Theme.electric : .clear, lineWidth: 1.5))
             .overlay(alignment: .bottomTrailing) {
                 if on, hovered == nil {
                     Image(systemName: "cursorarrow")

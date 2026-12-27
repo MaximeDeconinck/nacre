@@ -1,0 +1,16 @@
+"appName" = "Nacre";
+"ok" = "OK";
+"cancel" = "Annuler";
+"confirm" = "Confirmer";
+"close" = "Fermer";
+"stop" = "Arrêter";
+"resume" = "Reprendre";
+"undo" = "Annuler";
+"yes" = "Oui";
+"no" = "Non";
+"allow" = "Autoriser";
+"mute" = "Couper le micro";
+"unmute" = "Activer le micro";
+"request" = "Demande";
+"typeRequest" = "Écris une demande…";
+"voiceInput" = "Commande vocale";

@@ -1,0 +1,305 @@
+{
+ "note": "Blind routing exam, written without knowing the program: spoken requests, about one in five badly transcribed. `changes`: what the person says while the tool's proposal (`before`) is on the screen. Not to be read before the measure.",
+ "requests": [
+  {
+   "place": "folder",
+   "text": "whats the difference between these too quotes for the driveway",
+   "tool": "quotes"
+  },
+  {
+   "place": "folder",
+   "text": "add these up would you",
+   "tool": "total"
+  },
+  {
+   "place": "browser",
+   "text": "put two of these in my basket",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "is the second electrician's quote any better than the first",
+   "tool": "quotes"
+  },
+  {
+   "place": "folder",
+   "text": "i'd like the scans to say what they are instead of img 4410",
+   "tool": "rename"
+  },
+  {
+   "place": "browser",
+   "text": "put my address and policy number in the boxes where there asking",
+   "tool": "form"
+  },
+  {
+   "place": "folder",
+   "text": "where did i put the birth certificate",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "rename the lot based on whats inside",
+   "tool": "rename"
+  },
+  {
+   "place": "folder",
+   "text": "make a spreadsheet out of these receipts",
+   "tool": "table"
+  },
+  {
+   "place": "browser",
+   "text": "see if anyone else sells this cheaper on google",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "fill this out for me, it's all in my papers",
+   "tool": "form"
+  },
+  {
+   "place": "folder",
+   "text": "pull up the title for the truck",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "this folder's a tip, tidy it up",
+   "tool": "sort"
+  },
+  {
+   "place": "folder",
+   "text": "call each file by the date and whoever sent it",
+   "tool": "rename"
+  },
+  {
+   "place": "folder",
+   "text": "school stuff in one place, house stuff in another please",
+   "tool": "sort"
+  },
+  {
+   "place": "folder",
+   "text": "which gas bill was the lowest",
+   "tool": "extreme"
+  },
+  {
+   "place": "browser",
+   "text": "pop my details in here, you'll find them in my documents",
+   "tool": "form"
+  },
+  {
+   "place": "folder",
+   "text": "put everything in folders by what it is",
+   "tool": "sort"
+  },
+  {
+   "place": "browser",
+   "text": "go down a bit",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "i can't face typing all this into the form, you do it",
+   "tool": "form"
+  },
+  {
+   "place": "browser",
+   "text": "when does my passport run out",
+   "tool": "own"
+  },
+  {
+   "place": "folder",
+   "text": "dig out the m o t certificate for me",
+   "tool": "find"
+  },
+  {
+   "place": "browser",
+   "text": "i've got for hotels open, witch has the best reviews",
+   "tool": "tabs"
+  },
+  {
+   "place": "folder",
+   "text": "do me a table of the builders bills with the dates",
+   "tool": "table"
+  },
+  {
+   "place": "folder",
+   "text": "line up the kitchen estimates next to each other",
+   "tool": "quotes"
+  },
+  {
+   "place": "browser",
+   "text": "there's only two of us tonight, change the amounts",
+   "tool": "recipe"
+  },
+  {
+   "place": "folder",
+   "text": "whats the excess on the car policy",
+   "tool": "read"
+  },
+  {
+   "place": "browser",
+   "text": "compare the strollers i have open",
+   "tool": "tabs"
+  },
+  {
+   "place": "folder",
+   "text": "which of these bills stung me the most",
+   "tool": "extreme"
+  },
+  {
+   "place": "folder",
+   "text": "how much have we paid for water since last spring",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "can i get all this in excel for my taxes",
+   "tool": "table"
+  },
+  {
+   "place": "browser",
+   "text": "make this a double batch",
+   "tool": "recipe"
+  },
+  {
+   "place": "folder",
+   "text": "never mind, that's all for now",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "whats the weather doing tomorrow",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "how much notice do i have to give on the apartment",
+   "tool": "read"
+  },
+  {
+   "place": "browser",
+   "text": "what's my national insurance number again",
+   "tool": "own"
+  },
+  {
+   "place": "folder",
+   "text": "what did the dog cost me at the vet's this year",
+   "tool": "total"
+  },
+  {
+   "place": "browser",
+   "text": "what's their returns policy",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "what do all these come too",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "make a new folder called summer 2027",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "out of all the flats i've got open which one's the cheapest",
+   "tool": "tabs"
+  },
+  {
+   "place": "folder",
+   "text": "i've got three prices for the roof, who should i go with",
+   "tool": "quotes"
+  },
+  {
+   "place": "folder",
+   "text": "which bank statement is the latest",
+   "tool": "extreme"
+  },
+  {
+   "place": "folder",
+   "text": "none of these names mean anything, can you fix them",
+   "tool": "rename"
+  },
+  {
+   "place": "browser",
+   "text": "open a new tab",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "how many files are their in here",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "how much did i earn last year, it'll be on my w-2",
+   "tool": "own"
+  },
+  {
+   "place": "folder",
+   "text": "split these into folders buy year",
+   "tool": "sort"
+  },
+  {
+   "place": "folder",
+   "text": "show these as icons",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "how much of everything for ate people",
+   "tool": "recipe"
+  },
+  {
+   "place": "browser",
+   "text": "how long does this go in the oven for",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "is there anything in the contract about subletting",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "i need that letter from the school about the ski trip",
+   "tool": "find"
+  },
+  {
+   "place": "browser",
+   "text": "how much is this coat",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "does my home insurance cover a burst pipe",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "i want one line per bill with who, when and how much",
+   "tool": "table"
+  },
+  {
+   "place": "browser",
+   "text": "read this page out loud",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "arrange them by date added",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "whats the oldest thing in here",
+   "tool": "extreme"
+  },
+  {
+   "place": "folder",
+   "text": "find me a decent locksmith in Leeds on the web",
+   "tool": "none"
+  }
+ ]
+}

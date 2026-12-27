@@ -21,7 +21,7 @@ final class SingleCopy {
 
     init(
         url: URL = SingleCopy.defaultURL, olderCopy: @escaping () -> pid_t? = SingleCopy.runningOlderCopy,
-        l10n: L10n = .english
+        l10n: L10n = .app
     ) {
         self.l10n = l10n
         self.url = url

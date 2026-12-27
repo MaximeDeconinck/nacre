@@ -21,6 +21,13 @@ are not.
 | `libLiteRtDispatch_AppleCoreAI.dylib` | `ai-edge-litert-sdk-apple-coreai-nightly 2.6.0.dev20261218` (PyPI) | Apache-2.0 (Apple Core AI dispatch for LiteRT) |
 | `libsherpa-onnx-c-api.dylib`, `libonnxruntime.dylib` | sherpa-onnx 2.0.4 macOS arm64 shared tarball (GitHub release) | [Apache-2.0](https://github.com/k2-fsa/sherpa-onnx/blob/v2.0.4/LICENSE) (bundles [onnxruntime](https://github.com/microsoft/onnxruntime), MIT) |
 
+## Added by Nacre
+
+| Item | License |
+|---|---|
+| `llama-server` and its libraries, [llama.cpp](https://github.com/ggml-org/llama.cpp) b13660, carried by the shared app | MIT |
+| [d1-2B](https://huggingface.co/LiquidAI/d1-2B-GGUF), [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF), [LFM3-VL-2B](https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF) (Liquid AI), downloaded at first launch, pinned in `config/nacre-models.lock` | [LFM Open License 1.0](https://huggingface.co/LiquidAI/d1-2B-GGUF/blob/main/LICENSE) |
+
 ## Models (downloaded by onboarding or in Settings, pinned in `config/models.lock`)
 
 | Model | License |

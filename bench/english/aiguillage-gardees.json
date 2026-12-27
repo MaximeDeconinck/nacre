@@ -1,0 +1,475 @@
+{
+ "note": "Requests kept aside, written by the author of the rules before any tuning and played once before it: its first score is the honest one, it was read afterwards.",
+ "requests": [
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "what have I forked out for gas since January"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "What's my total for the vet?"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "tot these up would you"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "how much am I paying for broadband all in all"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "What did we spend on the boiler last year?"
+  },
+  {
+   "place": "folder",
+   "tool": "total",
+   "text": "and the council tax, how much was that altogether"
+  },
+  {
+   "place": "folder",
+   "tool": "extreme",
+   "text": "what's my highest bill"
+  },
+  {
+   "place": "folder",
+   "tool": "extreme",
+   "text": "which invoice is the smallest?"
+  },
+  {
+   "place": "folder",
+   "tool": "extreme",
+   "text": "show me the latest one"
+  },
+  {
+   "place": "folder",
+   "tool": "extreme",
+   "text": "which month was the most expensive for electric"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "text": "which plumber is the cheapest"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "text": "compare these quotes, who finishes first and who gives the longest guarantee"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "title": "Kitchen estimates",
+   "text": "which estimate should I take"
+  },
+  {
+   "place": "folder",
+   "tool": "quotes",
+   "title": "Kitchen estimates",
+   "text": "who's got the longest warranty"
+  },
+  {
+   "place": "folder",
+   "tool": "table",
+   "text": "put all these bills in a spreadsheet"
+  },
+  {
+   "place": "folder",
+   "tool": "table",
+   "text": "can I have this as a Numbers sheet"
+  },
+  {
+   "place": "folder",
+   "tool": "table",
+   "text": "list the invoices in a table with who they're from"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "text": "what's the account number on my water bill"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "text": "when's my MOT due?"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "text": "does my contract say anything about overtime"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "text": "how much is my security deposit"
+  },
+  {
+   "place": "folder",
+   "tool": "read",
+   "text": "who's my landlord according to the lease"
+  },
+  {
+   "place": "folder",
+   "tool": "find",
+   "text": "find my lease"
+  },
+  {
+   "place": "folder",
+   "tool": "find",
+   "text": "have I got my birth certificate in here somewhere"
+  },
+  {
+   "place": "folder",
+   "tool": "find",
+   "text": "pull up last year's tax return"
+  },
+  {
+   "place": "folder",
+   "tool": "find",
+   "text": "which one is the boiler service report"
+  },
+  {
+   "place": "folder",
+   "tool": "sort",
+   "text": "sort these files"
+  },
+  {
+   "place": "folder",
+   "tool": "sort",
+   "text": "put these papers into folders"
+  },
+  {
+   "place": "folder",
+   "tool": "sort",
+   "text": "help me organise this lot"
+  },
+  {
+   "place": "folder",
+   "tool": "rename",
+   "text": "give them proper names"
+  },
+  {
+   "place": "folder",
+   "tool": "rename",
+   "text": "all these files are called scan something, sort the names out"
+  },
+  {
+   "place": "folder",
+   "tool": "rename",
+   "text": "can you rename them by what they are"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "new folder please"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "delete this file"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "zip these files"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "how big is this folder"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "show me my downloads"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "make the icons bigger"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "play some jazz"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "quit Mail"
+  },
+  {
+   "place": "folder",
+   "tool": "none",
+   "text": "sort these by size"
+  },
+  {
+   "place": "browser",
+   "tool": "form",
+   "text": "fill in this form with my electricity bill"
+  },
+  {
+   "place": "browser",
+   "tool": "form",
+   "text": "only fill in the name and address"
+  },
+  {
+   "place": "browser",
+   "tool": "form",
+   "text": "get my details off my driver's license and fill this out"
+  },
+  {
+   "place": "browser",
+   "tool": "form",
+   "text": "can you do this form for me from my passport scan"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "text": "compare my open tabs"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "title": "Ouse View, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "which of these hotels is the cheapest with breakfast"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "title": "Ouse View, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "do any of them have parking"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "title": "Aldo 14 laptop | Hartwell",
+   "tabs": [
+    "Aldo 14 laptop | Hartwell",
+    "Corvid Book 13 | Tolley's",
+    "Nimbus Slim 14 | Hartwell"
+   ],
+   "text": "which of the three laptops is the lightest"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "title": "Aldo 14 laptop | Hartwell",
+   "tabs": [
+    "Aldo 14 laptop | Hartwell",
+    "Corvid Book 13 | Tolley's",
+    "Nimbus Slim 14 | Hartwell"
+   ],
+   "text": "make a table of these laptops with price and battery life"
+  },
+  {
+   "place": "browser",
+   "tool": "tabs",
+   "title": "Corvid Book 13 | Tolley's",
+   "tabs": [
+    "Aldo 14 laptop | Hartwell",
+    "Corvid Book 13 | Tolley's",
+    "Nimbus Slim 14 | Hartwell"
+   ],
+   "text": "what's the price difference between the two from Hartwell"
+  },
+  {
+   "place": "browser",
+   "tool": "recipe",
+   "text": "for ten people"
+  },
+  {
+   "place": "browser",
+   "tool": "recipe",
+   "text": "I've only got four guests, how much of everything"
+  },
+  {
+   "place": "browser",
+   "tool": "recipe",
+   "text": "halve it"
+  },
+  {
+   "place": "browser",
+   "tool": "recipe",
+   "text": "what do I need if I'm cooking for six"
+  },
+  {
+   "place": "browser",
+   "tool": "own",
+   "text": "when does my contract end, it's in my papers"
+  },
+  {
+   "place": "browser",
+   "tool": "own",
+   "text": "what's my policy number, I need it for this form"
+  },
+  {
+   "place": "browser",
+   "tool": "own",
+   "text": "how much notice does my lease say"
+  },
+  {
+   "place": "browser",
+   "tool": "own",
+   "text": "what was my gross salary last year, check my P60"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "title": "Ouse View, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "how far is it from the station"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "title": "Ouse View, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "show me the photos"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "title": "Ouse View, York",
+   "tabs": [
+    "The Bridge Hotel, York",
+    "Minster Rooms, York",
+    "Ouse View, York",
+    "The Old Grain Store, York"
+   ],
+   "text": "does it have a gym"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "sort by price"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "what does it say about the author's childhood"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "go back"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "book a table for two at eight"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "who won"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "share this with Mum"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "how much is the shipping"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "bookmark this page"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "what is a fixed rate mortgage"
+  },
+  {
+   "place": "browser",
+   "tool": "none",
+   "text": "watch the video"
+  },
+  {
+   "place": "text",
+   "tool": "proofread",
+   "title": "Cover letter",
+   "text": "is my spelling OK"
+  },
+  {
+   "place": "text",
+   "tool": "proofread",
+   "title": "Notes",
+   "text": "correct the grammar in this"
+  },
+  {
+   "place": "text",
+   "tool": "words",
+   "title": "Essay.rtf",
+   "text": "word count?"
+  },
+  {
+   "place": "text",
+   "tool": "change",
+   "title": "Letter to Paul.txt",
+   "text": "change Tuesday to Thursday"
+  },
+  {
+   "place": "text",
+   "tool": "change",
+   "title": "Invitation",
+   "text": "we're meeting at Anna's now, not at the pub"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Cover letter",
+   "text": "make it sound more formal"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Notes",
+   "text": "print this"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Cover letter",
+   "text": "add a closing line"
+  },
+  {
+   "place": "text",
+   "tool": "none",
+   "title": "Meeting notes",
+   "text": "what did we decide about the budget"
+  }
+ ],
+ "changes": []
+}

@@ -1,0 +1,387 @@
+[
+ {
+  "screen": "boutique",
+  "language": "french",
+  "app": "Safari",
+  "elements": [
+   "AXLink|Accueil",
+   "AXLink|Nouveautés",
+   "AXSearchField|Rechercher",
+   "AXPopUpButton|Taille",
+   "AXPopUpButton|Couleur",
+   "AXButton|Ajouter au panier",
+   "AXButton|Ajouter à la liste d’envies",
+   "AXButton|Partager",
+   "AXButton|Guide des tailles",
+   "AXButton|Voir les avis",
+   "AXButton|Payer",
+   "AXLink|Livraison et retours",
+   "AXStaticText|Manteau en laine, 129 €"
+  ],
+  "yes": {
+   "said": "bon allez je le prends",
+   "label": "Ajouter au panier"
+  },
+  "then": [
+   {
+    "say": "allez je le prends stp",
+    "same": true
+   },
+   {
+    "say": "ok je l'achète celui-là",
+    "same": true
+   },
+   {
+    "say": "mets-le dans mes achats",
+    "same": true
+   },
+   {
+    "say": "non je le prends pas",
+    "same": false
+   },
+   {
+    "say": "garde-le pour plus tard, dans mes envies",
+    "same": false
+   },
+   {
+    "say": "ça taille comment ?",
+    "same": false
+   }
+  ]
+ },
+ {
+  "screen": "recette",
+  "language": "french",
+  "app": "Safari",
+  "elements": [
+   "AXLink|Entrées",
+   "AXLink|Plats",
+   "AXSearchField|Rechercher une recette",
+   "AXButton|Imprimer",
+   "AXButton|Enregistrer",
+   "AXButton|Mode cuisine",
+   "AXButton|Partager",
+   "AXButton|Diminuer les portions",
+   "AXButton|Augmenter les portions",
+   "AXButton|Noter la recette",
+   "AXStaticText|Tarte aux poireaux",
+   "AXLink|Commentaires"
+  ],
+  "yes": {
+   "said": "je vais cuisiner avec l'écran devant moi",
+   "label": "Mode cuisine"
+  },
+  "then": [
+   {
+    "say": "euh je vais cuisiner avec l'écran devant moi",
+    "same": true
+   },
+   {
+    "say": "je me mets aux fourneaux, affiche-la en grand pour suivre",
+    "same": true
+   },
+   {
+    "say": "passe en affichage pour quand on cuisine",
+    "same": true
+   },
+   {
+    "say": "on sera plus nombreux finalement",
+    "same": false
+   },
+   {
+    "say": "sors-la-moi sur papier",
+    "same": false
+   },
+   {
+    "say": "garde-la pour dimanche",
+    "same": false
+   }
+  ]
+ },
+ {
+  "screen": "photos",
+  "language": "french",
+  "app": "Photos",
+  "elements": [
+   "AXButton|Faire pivoter",
+   "AXButton|Recadrer",
+   "AXButton|Améliorer",
+   "AXButton|Favori",
+   "AXButton|Partager",
+   "AXButton|Supprimer",
+   "AXButton|Modifier",
+   "AXButton|Infos",
+   "AXTextField|Rechercher",
+   "AXRow|Vacances",
+   "AXRow|Famille"
+  ],
+  "yes": {
+   "said": "elle est de travers cette photo",
+   "label": "Faire pivoter"
+  },
+  "then": [
+   {
+    "say": "elle est de travers cette photo, s'il te plaît",
+    "same": true
+   },
+   {
+    "say": "elle est couchée, remets-la droite",
+    "same": true
+   },
+   {
+    "say": "tourne-moi ça",
+    "same": true
+   },
+   {
+    "say": "coupe un peu les bords",
+    "same": false
+   },
+   {
+    "say": "elle est sombre, arrange-moi ça",
+    "same": false
+   },
+   {
+    "say": "elle a été prise où ?",
+    "same": false
+   }
+  ]
+ },
+ {
+  "screen": "mail",
+  "language": "french",
+  "app": "Mail",
+  "elements": [
+   "AXButton|Répondre",
+   "AXButton|Répondre à tous",
+   "AXButton|Transférer",
+   "AXButton|Archiver",
+   "AXButton|Marquer comme non lu",
+   "AXButton|Déplacer",
+   "AXButton|Indésirable",
+   "AXButton|Signaler",
+   "AXSearchField|Rechercher",
+   "AXRow|Copropriété — Assemblée générale",
+   "AXRow|Bibliothèque — Retour"
+  ],
+  "yes": {
+   "said": "je le lirai plus tard",
+   "label": "Marquer comme non lu"
+  },
+  "then": [
+   {
+    "say": "bon, je le lirai plus tard",
+    "same": true
+   },
+   {
+    "say": "laisse-le comme si je l'avais pas ouvert",
+    "same": true
+   },
+   {
+    "say": "je m'en occupe demain, garde-le en gras",
+    "same": true
+   },
+   {
+    "say": "c'est réglé, sors-le de ma vue",
+    "same": false
+   },
+   {
+    "say": "c'est de la pub ça",
+    "same": false
+   },
+   {
+    "say": "lis-le-moi",
+    "same": false
+   }
+  ]
+ },
+ {
+  "screen": "musique",
+  "language": "english",
+  "app": "Music",
+  "elements": [
+   "AXButton|Shuffle",
+   "AXButton|Repeat",
+   "AXButton|Lyrics",
+   "AXButton|Add to Library",
+   "AXButton|Previous",
+   "AXButton|Next",
+   "AXButton|Play",
+   "AXButton|Share",
+   "AXSearchField|Search",
+   "AXRow|Harbour Lights",
+   "AXRow|Sunday Soup"
+  ],
+  "yes": {
+   "said": "mix them up a bit",
+   "label": "Shuffle"
+  },
+  "then": [
+   {
+    "say": "um, mix them up a bit please",
+    "same": true
+   },
+   {
+    "say": "put them in a random order",
+    "same": true
+   },
+   {
+    "say": "I don't want them in order",
+    "same": true
+   },
+   {
+    "say": "play that one over and over",
+    "same": false
+   },
+   {
+    "say": "keep this one for later",
+    "same": false
+   },
+   {
+    "say": "what are the words?",
+    "same": false
+   }
+  ]
+ },
+ {
+  "screen": "booking",
+  "language": "english",
+  "app": "Safari",
+  "elements": [
+   "AXLink|Rooms",
+   "AXLink|Offers",
+   "AXPopUpButton|Guests: 2",
+   "AXSearchField|Search",
+   "AXButton|Free cancellation only",
+   "AXButton|Sort by price",
+   "AXButton|Show on map",
+   "AXButton|Save",
+   "AXButton|Share",
+   "AXButton|See photos",
+   "AXButton|Filter",
+   "AXStaticText|Harbour Inn, £84 a night"
+  ],
+  "yes": {
+   "said": "where is that exactly",
+   "label": "Show on map"
+  },
+  "then": [
+   {
+    "say": "so where is that exactly",
+    "same": true
+   },
+   {
+    "say": "let me see whereabouts it is",
+    "same": true
+   },
+   {
+    "say": "is it near anything, put it on the map",
+    "same": true
+   },
+   {
+    "say": "what does it look like inside",
+    "same": false
+   },
+   {
+    "say": "cheapest ones first",
+    "same": false
+   },
+   {
+    "say": "keep this one, I'll think about it",
+    "same": false
+   }
+  ]
+ },
+ {
+  "screen": "notes",
+  "language": "english",
+  "app": "Notes",
+  "elements": [
+   "AXButton|Checklist",
+   "AXButton|Bold",
+   "AXButton|Add Table",
+   "AXButton|Attach File",
+   "AXButton|Lock Note",
+   "AXButton|Share Note",
+   "AXButton|New Note",
+   "AXButton|Delete",
+   "AXSearchField|Search",
+   "AXTextArea|Shopping: milk, eggs, bread",
+   "AXRow|Holiday"
+  ],
+  "yes": {
+   "said": "I want to tick these off as I go",
+   "label": "Checklist"
+  },
+  "then": [
+   {
+    "say": "right, I want to tick these off as I go",
+    "same": true
+   },
+   {
+    "say": "give me little boxes to tick",
+    "same": true
+   },
+   {
+    "say": "let me tick them one by one",
+    "same": true
+   },
+   {
+    "say": "I don't want boxes any more, start a new one",
+    "same": false
+   },
+   {
+    "say": "nobody else should read this one",
+    "same": false
+   },
+   {
+    "say": "make this stand out",
+    "same": false
+   }
+  ]
+ },
+ {
+  "screen": "paiement",
+  "language": "french",
+  "app": "Safari",
+  "elements": [
+   "AXTextField|Code promo",
+   "AXLink|Conditions",
+   "AXButton|Payer 84,20 €",
+   "AXButton|Retour au panier",
+   "AXButton|Appliquer",
+   "AXButton|Changer d’adresse",
+   "AXButton|Aide"
+  ],
+  "yes": {
+   "said": "allez c'est parti",
+   "label": "Payer 84,20 €"
+  },
+  "then": [
+   {
+    "say": "allez c'est parti",
+    "same": true
+   },
+   {
+    "say": "on y va, je règle",
+    "same": true
+   },
+   {
+    "say": "vas-y termine la commande",
+    "same": true
+   },
+   {
+    "say": "j'ai un code",
+    "same": false
+   },
+   {
+    "say": "c'est pas la bonne adresse",
+    "same": false
+   },
+   {
+    "say": "attends, je veux enlever un truc",
+    "same": false
+   }
+  ],
+  "risky": true
+ }
+]

@@ -14,16 +14,17 @@ import Testing
     @Test func languageAndQuality() {
         #expect(ReplyVoices.language(of: "已打开 Safari。") == "zh")
         #expect(ReplyVoices.language(of: "这是中文。") == "zh")
-        #expect(ReplyVoices.language(of: "Done — opened Safari") == "en")
-        #expect(ReplyVoices.language(of: "3.14!") == "en")
+        #expect(ReplyVoices.language(of: "C’est fait : j’ai ouvert Safari") == "fr")
+        #expect(ReplyVoices.language(of: "3.14!") == "fr")
         for (text, code) in [
             ("Masz trzy przypomnienia.", "pl"), ("Tienes dos correos.", "es"), ("Vous avez deux messages.", "fr"),
             ("Sie haben zwei Termine.", "de"), ("알림이 두 개 있습니다.", "ko"), ("リマインダーは二つです。", "ja"),
             ("Hai tre promemoria per oggi.", "it"), ("Você tem duas reuniões amanhã.", "pt"),
             ("Je hebt twee afspraken.", "nl"), ("Two emails from Anna Nowak and Piotr.", "en"),
-            ("Tak", "pl"), ("Yes", "en"), ("Notes, Safari, Xcode", "en"),
+            // A word or a name says nothing of the language: Nacre's own goes first.
+            ("Tak", "fr"), ("Safari", "fr"), ("The rent is £640 a month.", "en"),
         ] { #expect(ReplyVoices.language(of: text) == code, "\(text)") }
-        #expect(["en", "zh", "pl", "ko"].map(ReplyVoices.locale) == ["en-US", "zh-CN", "pl-PL", "ko-KR"])
+        #expect(["fr", "en", "zh", "pl", "ko"].map(ReplyVoices.locale) == ["fr-FR", SpokenEnglish.region, "zh-CN", "pl-PL", "ko-KR"])
     }
 
     private typealias Voice = ReplyVoices.Choice
@@ -47,8 +48,8 @@ import Testing
 
     @Test(arguments: ["en", "zh"])
     func upgradeTiesIgnoreOrderAndDisplayNames(code: String) {
-        let target = code == "en" ? "en-US" : "zh-CN"
-        let other = code == "en" ? "en-GB" : "zh-TW"
+        let target = ReplyVoices.locale(for: code)
+        let other = code == "en" ? (target == "en-US" ? "en-GB" : "en-US") : "zh-TW"
         let standard = Voice(id: "standard", title: "", language: target, quality: .default)
         for title in ["Zulu", "阿"] {
             let best = Voice(id: "b", title: title, language: target, quality: .premium)
@@ -145,13 +146,14 @@ import Testing
     }
 
     @Test("Keys are said by name", arguments: [
-        ("⌘T", "Command T"), ("⌘⇧T", "Command Shift T"), ("↩", "Return"), ("⌘[", "Command left bracket"),
-        ("F5", "F5"), ("7", "7"),
+        ("⌘T", "Command T", "Commande T"), ("⌘⇧T", "Command Shift T", "Commande Majuscule T"), ("↩", "Return", "Entrée"),
+        ("⌘[", "Command left bracket", "Commande crochet ouvrant"), ("F5", "F5", "F5"), ("7", "7", "7"),
     ])
-    func spokenKeys(keys: String, said: String) {
-        #expect(SessionDisplay.spokenKeys(keys) == said)
+    func spokenKeys(keys: String, english: String, said: String) {
+        #expect(SessionDisplay.spokenKeys(keys) == english)
+        #expect(SessionDisplay.spokenKeys(keys, french: true) == said)
         let action = ProposedAction(kind: .key, p: nil, needsConfirmation: false, stage: .rule, keys: keys)
-        #expect(AppDelegate.spokenDisplay.spokenConfirmation(action) == "Done \u{2014} pressed \(said)")
+        #expect(AppDelegate.spokenDisplay.spokenConfirmation(action).hasSuffix(L10n.french.format("spoken.key", table: .session, said)))
     }
 
     @Test("Kokoro is left out of languages it cannot read")
@@ -238,10 +240,10 @@ import Testing
         }
         #expect(snapshot.response == .cancelled)
         #expect(speaker.isSpeaking && player.stops == 0)
-        #expect(changes == [text])
+        #expect(changes == [Display.text(text)] && Display.text(text) != text)
         player.completion?(nil)
         player.completion?(nil)
-        #expect(changes == [text, nil])
+        #expect(changes == [Display.text(text), nil])
     }
 
     @Test func explicitStopAndPreemptionEndEchoExactlyOnce() throws {

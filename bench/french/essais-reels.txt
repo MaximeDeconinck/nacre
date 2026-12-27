@@ -1,0 +1,31 @@
+idle 8
+ask Ouvre Safari
+read
+ask Ouvre un nouvel onglet avec Wikipédia
+read
+ask Où est la barre de recherche ?
+read
+ask Cherche des recettes de gratin sur internet
+read
+ask Descends un peu
+read
+ask Reviens en arrière
+read
+ask Où est né Teddy Riner ?
+read
+ask Elle est née quand, Simone Veil ?
+read
+ask Combien font douze fois quarante-cinq ?
+read
+ask Tu dors parfois ?
+read
+ask Ouvre Zoom
+read
+ask Ouvre le dossier Téléchargements
+read
+ask C'est quoi ça ?
+read
+ask J'ai fait quoi cette dernière heure ?
+read
+ask Mets la fenêtre en plein écran
+read

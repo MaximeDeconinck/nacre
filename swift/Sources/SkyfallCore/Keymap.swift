@@ -34,25 +34,16 @@ public struct Keymap: Sendable {
         self.path = path
     }
 
-    /// The repository root, derived from this file's location.
-    private static var repoRoot: URL {
-        URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent() // SkyfallCore
-            .deletingLastPathComponent() // Sources
-            .deletingLastPathComponent() // swift
-            .deletingLastPathComponent() // repo root
-    }
-
     /// The copy inside the packaged app when there is one, else the file at
-    /// the repo root (the CLI and tests run from a checkout). `#filePath` names
-    /// a folder that exists only on the Mac that built the app.
+    /// the repo root (the CLI and tests run from a checkout).
+    /// Not from `#filePath`, which would put a private path in a shared app.
     static func defaultURL(resources: URL? = Bundle.main.resourceURL) -> URL {
         if let bundled = resources?.appendingPathComponent("keymap.json"),
            FileManager.default.fileExists(atPath: bundled.path)
         {
             return bundled
         }
-        return repoRoot.appendingPathComponent("keymap.json")
+        return SkyfallCore.repoRoot().appendingPathComponent("keymap.json")
     }
 
     private struct FileStamp: Equatable {

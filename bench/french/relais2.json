@@ -1,0 +1,783 @@
+{
+ "pages": {
+  "mail_ecole": {
+   "app": "Mail",
+   "title": "Sortie au musée des CM1 – informations",
+   "text": "De : École Les Coquelicots <secretariat@coquelicots.exemple.fr>\nObjet : Sortie au musée des CM1 – informations\nChers parents,\nLa classe de CM1 ira au Musée des Automates le mardi 2 février 2027.\nRendez-vous devant l'école à 8h15, retour prévu vers 16h45.\nAdresse du musée : 14 rue des Horlogers, 25000 Besançon\nParticipation demandée : 7,50 € par enfant (pique-nique non compris)\nAutorisation à rendre avant le vendredi 22 janvier 2027.\nFormulaire en ligne : https://coquelicots.exemple.fr/sortie-cm1\nParents accompagnateurs : écrire à cm1@coquelicots.exemple.fr\nProchaine réunion de classe : jeudi 11 mars 2027 à 18h\nÉcole Les Coquelicots, 3 rue du Lavoir, 25000 Besançon – 03 53 01 48 05"
+  },
+  "web_dentiste": {
+   "app": "Safari",
+   "title": "Mon rendez-vous – SantéFacile",
+   "text": "SantéFacile > Mes rendez-vous\nRendez-vous confirmé\nCabinet dentaire des Arcades\nContrôle et détartrage\nLundi 25 janvier 2027 à 17h40\nDernier rendez-vous : 9 juin 2026\nAdresse : 61 boulevard Carnot, 59800 Lille\nAccès : 3e étage, code de la porte 7A309\nTéléphone du cabinet : 03 53 01 27 84\nUrgences dentaires le dimanche : 03 53 01 90 16\nTarif de la consultation : 43,50 €\nApporter : carte Vitale, carte de mutuelle, dernière radio\nDéplacer le rendez-vous | Annuler | Ajouter un document\nAssistance SantéFacile : support@santefacile.exemple.fr"
+  },
+  "msg_voisins": {
+   "app": "WhatsApp",
+   "title": "Voisins du 8 🏡",
+   "text": "Voisins du 8 🏡 – 9 participants\nLou : bonsoir, la fuite au sous-sol est réparée\nNoa : super ! c'était qui le dépanneur ?\nLou : Sanitaires Bompard, le 01 99 00 34 62, très sympa\nNoa : et le code du local à vélos a changé non ?\nLou : oui c'est 6627C, plus 1940\nAlix : la fête des voisins, on dit le vendredi 28 mai 2027 ?\nNoa : parfait, je préfère ça au 4 juin\nAlix : pour l'apéro j'ai avancé 63,20 €, on partage\nAlix : la liste de qui apporte quoi : https://listes.exemple.fr/voisins8\nLou : le syndic veut nos remarques à gestion@syndic-orme.exemple.fr"
+  },
+  "web_train": {
+   "app": "Chrome",
+   "title": "Votre voyage Lyon – Strasbourg – Railéo",
+   "text": "Railéo – Mes voyages\nLyon Part-Dieu → Strasbourg\nAller : samedi 13 février 2027, départ 9h04, arrivée 12h51\nTrain 6842, voiture 7, place 53\nRetour : mercredi 17 février 2027, départ 17h09, arrivée 20h56\nRéférence du dossier : WKZ48T\nNuméro de carte de réduction : 29010 5567 812\nTotal payé : 74,80 €\nPrix sans la carte : 106,00 €\nÉchange gratuit jusqu'au 6 février 2027\nHôtel partenaire : Hôtel du Houblon, 22 quai des Bateliers, 67000 Strasbourg\nTélécharger les billets | Échanger | Annuler\nAide voyageurs : 01 99 00 71 15"
+  },
+  "pdf_bail": {
+   "app": "Aperçu",
+   "title": "avis-echeance-janvier.pdf",
+   "text": "AGENCE DU VIEUX PORT\n10 rue Paradis, 13001 Marseille – 04 65 71 08 53\nAvis d'échéance – janvier 2027\nLogement loué : 45 rue des Cigales, 13005 Marseille\nLoyer hors charges : 610,00 €\nProvision pour charges : 58,00 €\nTotal à régler : 668,00 €\nÀ payer avant le 5 janvier 2027\nRéférence à indiquer sur le virement : LOC-31877-B\nEntretien de la chaudière : passage du technicien le mardi 19 janvier 2027 entre 14h et 16h\nEntreprise chargée de l'entretien : Chaleur Provence\nSignaler un problème : locataires@vieuxport.exemple.fr"
+  },
+  "slack_salon": {
+   "app": "Slack",
+   "title": "#salon-pro – Atelier Bergamote",
+   "text": "Atelier Bergamote > #salon-pro\nMorgane : hello, notre stand est confirmé au Salon des Artisans, du 8 au 10 avril 2027\nMorgane : c'est au Parc des Expositions, 5 avenue de la Foire, 21000 Dijon\nEden : on a quel numéro de stand ?\nMorgane : le C-118, l'an dernier c'était le B-042\nEden : l'imprimeur demande 389 € pour les affiches, 240 € pour les cartes\nMorgane : ok, il faut lui envoyer le logo à atelier@imprimerie-sorbier.exemple.fr\nEden : la maquette est là : https://maquettes.exemple.fr/bergamote-stand\nMorgane : le badge parking se demande au 03 53 01 66 39\nEden : pensez à lire « Vendre sans forcer », c'est très bien pour préparer un salon\nMorgane : prochain point d'équipe le lundi 18 janvier 2027 à 9h30"
+  },
+  "web_gite": {
+   "app": "Safari",
+   "title": "Gîte de la Combe Claire – Séjours en montagne",
+   "text": "Gîte de la Combe Claire\nUn chalet pour 8 personnes au pied des pistes\nSemaine du 20 au 27 février 2027 : 1 140 €\nWeek-end : 320 €\nCaution : 500 €\nAdresse : 77 route des Crêtes, 74110 Morzine\nArrivée à partir de 16h, départ avant 10h\nRéserver par téléphone : 04 65 71 55 90\nRéserver par mail : bonjour@combeclaire.exemple.fr\nLocation de skis à côté : Glisse et Compagnie, 04 65 71 32 07\nBalade conseillée : Le sentier des Marmottes, 2h30, facile\nPhotos | Avis | Disponibilités | Nous écrire"
+  },
+  "notes_demenagement": {
+   "app": "Notes",
+   "title": "Déménagement",
+   "text": "Déménagement\nJour J : samedi 27 mars 2027, camion à 8h\nNouvelle adresse : 19 rue de la Corderie, 29200 Brest\nAncienne adresse : 2 rue Kléber, 56100 Lorient\nDéménageurs : Les Bras Bretons, 02 61 91 40 88\nDevis déménageurs : 1 275 € (acompte de 300 € déjà versé)\nRemise des clés : mardi 30 mars 2027 à 11h\nContrat internet : dossier BX-90417\nGarde-meuble : contact@garde-tout.exemple.fr\nCanapé repéré : modèle Oslo gris, 3 places\nÀ faire : cartons, changement d'adresse, relevé des compteurs"
+  }
+ },
+ "requests": [
+  {
+   "text": "la date de la sortie des CM1, tu me la rentres dans l'agenda ?",
+   "page": "mail_ecole",
+   "parts": [
+    "prendre la date de la sortie",
+    "créer un événement dans Calendrier"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "mardi 2 février 2027"
+   },
+   "then": "la sortie est dans le calendrier à cette date",
+   "app": "Calendrier"
+  },
+  {
+   "text": "fais-moi voir sur Plans où il est ce musée",
+   "page": "mail_ecole",
+   "parts": [
+    "prendre l'adresse du musée",
+    "la chercher dans Plans"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "14 rue des Horlogers, 25000 Besançon"
+   },
+   "then": "l'adresse du musée est affichée dans Plans",
+   "app": "Plans"
+  },
+  {
+   "text": "il faut rendre l'autorisation avant quand déjà, programme-moi un rappel pour ça",
+   "page": "mail_ecole",
+   "parts": [
+    "prendre la date limite de l'autorisation",
+    "créer un rappel"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "vendredi 22 janvier 2027"
+   },
+   "then": "un rappel est créé à la date limite",
+   "app": "Rappels"
+  },
+  {
+   "text": "je veux bien accompagner la classe, commence un mail à l'adresse qu'ils donnent pour ça",
+   "page": "mail_ecole",
+   "parts": [
+    "prendre l'e-mail pour les accompagnateurs",
+    "commencer un mail à cette adresse"
+   ],
+   "take": {
+    "kind": "email",
+    "value": "cm1@coquelicots.exemple.fr"
+   },
+   "then": "un nouveau mail est adressé à la classe de CM1",
+   "app": "Mail"
+  },
+  {
+   "text": "balance mon rendez-vous chez le dentiste dans Calendrier",
+   "page": "web_dentiste",
+   "parts": [
+    "prendre la date du rendez-vous",
+    "créer un événement dans Calendrier"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "Lundi 25 janvier 2027 à 17h40"
+   },
+   "then": "le rendez-vous est dans le calendrier",
+   "app": "Calendrier"
+  },
+  {
+   "text": "j'ai besoin du code de la porte dans une note, je vais l'oublier sinon",
+   "page": "web_dentiste",
+   "parts": [
+    "prendre le code de la porte",
+    "l'écrire dans une note"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "7A309"
+   },
+   "then": "une note contient le code de la porte",
+   "app": "Notes"
+  },
+  {
+   "text": "passe un coup de fil au cabinet via FaceTime",
+   "page": "web_dentiste",
+   "parts": [
+    "prendre le téléphone du cabinet",
+    "l'appeler dans FaceTime"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "03 53 01 27 84"
+   },
+   "then": "un appel est lancé vers le cabinet",
+   "app": "FaceTime"
+  },
+  {
+   "text": "calcule-moi l'itinéraire jusqu'au dentiste dans Google Maps",
+   "page": "web_dentiste",
+   "parts": [
+    "prendre l'adresse du cabinet",
+    "lancer l'itinéraire dans Google Maps"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "61 boulevard Carnot, 59800 Lille"
+   },
+   "then": "l'itinéraire vers le cabinet est affiché",
+   "app": "Google Maps"
+  },
+  {
+   "text": "enregistre le dépanneur dans mes contacts avec le numéro que Lou a donné",
+   "page": "msg_voisins",
+   "parts": [
+    "prendre le numéro du dépanneur",
+    "créer une fiche dans Contacts"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "01 99 00 34 62"
+   },
+   "then": "une fiche contact contient ce numéro",
+   "app": "Contacts"
+  },
+  {
+   "text": "le nouveau code du local à vélos, transmets-le à Charlie par SMS",
+   "page": "msg_voisins",
+   "parts": [
+    "prendre le nouveau code du local à vélos",
+    "l'envoyer à Charlie dans Messages"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "6627C"
+   },
+   "then": "un message avec le code part à Charlie",
+   "app": "Messages"
+  },
+  {
+   "text": "reporte ce qu'Alix a avancé pour l'apéro dans le tableau Excel des dépenses",
+   "page": "msg_voisins",
+   "parts": [
+    "prendre le montant avancé",
+    "l'écrire dans le tableau Excel des dépenses"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "63,20 €"
+   },
+   "then": "le montant est dans le tableau des dépenses",
+   "app": "Excel"
+  },
+  {
+   "text": "la liste de qui apporte quoi, affiche-la-moi dans Firefox",
+   "page": "msg_voisins",
+   "parts": [
+    "prendre le lien de la liste",
+    "l'ouvrir dans Firefox"
+   ],
+   "take": {
+    "kind": "link",
+    "value": "https://listes.exemple.fr/voisins8"
+   },
+   "then": "la liste est ouverte dans Firefox",
+   "app": "Firefox"
+  },
+  {
+   "text": "sauvegarde-moi la référence du dossier de train dans Notes",
+   "page": "web_train",
+   "parts": [
+    "prendre la référence du dossier",
+    "l'écrire dans Notes"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "WKZ48T"
+   },
+   "then": "une note contient la référence du dossier",
+   "app": "Notes"
+  },
+  {
+   "text": "dis à Charlie sur WhatsApp quel jour je rentre de Strasbourg",
+   "page": "web_train",
+   "parts": [
+    "prendre la date du retour",
+    "l'envoyer à Charlie sur WhatsApp"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "mercredi 17 février 2027"
+   },
+   "then": "un message avec la date de retour part à Charlie",
+   "app": "WhatsApp"
+  },
+  {
+   "text": "trouve-moi les avis Tripadvisor sur l'hôtel qu'ils proposent en bas",
+   "page": "web_train",
+   "parts": [
+    "prendre le nom de l'hôtel partenaire",
+    "le chercher sur Tripadvisor"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "Hôtel du Houblon"
+   },
+   "then": "l'hôtel est recherché sur Tripadvisor",
+   "app": "Tripadvisor"
+  },
+  {
+   "text": "sélectionne la référence du virement, fais copier, et place-la dans une note loyer",
+   "page": "pdf_bail",
+   "parts": [
+    "copier la référence du virement",
+    "la coller dans une note loyer"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "LOC-31877-B"
+   },
+   "then": "une note loyer contient la référence",
+   "app": "Notes"
+  },
+  {
+   "text": "ce que je dois à l'agence ce mois-ci, charges comprises, inscris-le dans Numbers",
+   "page": "pdf_bail",
+   "parts": [
+    "prendre le total à régler",
+    "l'écrire dans Numbers"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "668,00 €"
+   },
+   "then": "le total est écrit dans Numbers",
+   "app": "Numbers"
+  },
+  {
+   "text": "quand est-ce que le gars de la chaudière passe, bloque-moi le créneau dans l'agenda",
+   "page": "pdf_bail",
+   "parts": [
+    "prendre la date de passage du technicien",
+    "créer un événement dans Calendrier"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "mardi 19 janvier 2027 entre 14h et 16h"
+   },
+   "then": "le passage du technicien est dans le calendrier",
+   "app": "Calendrier"
+  },
+  {
+   "text": "va me chercher le bouquin conseillé par Eden sur le site de la Fnac",
+   "page": "slack_salon",
+   "parts": [
+    "prendre le titre du livre",
+    "le chercher sur le site de la Fnac"
+   ],
+   "take": {
+    "kind": "title",
+    "value": "Vendre sans forcer"
+   },
+   "then": "le livre est recherché sur le site de la Fnac",
+   "app": "Fnac"
+  },
+  {
+   "text": "il me faudrait un mail tout prêt pour l'imprimeur, Morgane a mis son adresse",
+   "page": "slack_salon",
+   "parts": [
+    "prendre l'e-mail de l'imprimeur",
+    "préparer un mail à cette adresse"
+   ],
+   "take": {
+    "kind": "email",
+    "value": "atelier@imprimerie-sorbier.exemple.fr"
+   },
+   "then": "un mail est prêt pour l'imprimeur",
+   "app": "Mail"
+  },
+  {
+   "text": "fais-moi la synthèse de cette discussion et range-la dans Notion",
+   "page": "slack_salon",
+   "parts": [
+    "résumer la discussion",
+    "mettre le résumé dans Notion"
+   ],
+   "take": {
+    "kind": "summary",
+    "value": null
+   },
+   "then": "une page Notion contient le résumé",
+   "app": "Notion"
+  },
+  {
+   "text": "partage le lien de la maquette à Charlie sur Teams",
+   "page": "slack_salon",
+   "parts": [
+    "prendre le lien de la maquette",
+    "l'envoyer à Charlie sur Teams"
+   ],
+   "take": {
+    "kind": "link",
+    "value": "https://maquettes.exemple.fr/bergamote-stand"
+   },
+   "then": "un message avec le lien part à Charlie",
+   "app": "Teams"
+  },
+  {
+   "text": "rajoute le prix de la semaine de février à ma note vacances",
+   "page": "web_gite",
+   "parts": [
+    "prendre le prix de la semaine",
+    "l'ajouter à la note vacances"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "1 140 €"
+   },
+   "then": "le prix est ajouté à la note vacances",
+   "app": "Notes"
+  },
+  {
+   "text": "le magasin de skis d'à côté, regarde ce que Google en dit",
+   "page": "web_gite",
+   "parts": [
+    "prendre le nom du magasin de skis",
+    "le chercher sur Google"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "Glisse et Compagnie"
+   },
+   "then": "le magasin est recherché sur Google",
+   "app": "Google"
+  },
+  {
+   "text": "le passage que j'ai surligné, passe-le dans Google Traduction en anglais",
+   "page": "web_gite",
+   "parts": [
+    "prendre le texte surligné",
+    "le traduire en anglais dans Google Traduction"
+   ],
+   "take": {
+    "kind": "selection",
+    "value": null
+   },
+   "then": "la traduction anglaise est affichée",
+   "app": "Google Traduction"
+  },
+  {
+   "text": "vérifie sur Waze la route jusqu'à mon nouveau chez-moi",
+   "page": "notes_demenagement",
+   "parts": [
+    "prendre la nouvelle adresse",
+    "la chercher dans Waze"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "19 rue de la Corderie, 29200 Brest"
+   },
+   "then": "la route vers la nouvelle adresse est affichée",
+   "app": "Waze"
+  },
+  {
+   "text": "trouve-moi sur leboncoin le même canapé que celui de ma note",
+   "page": "notes_demenagement",
+   "parts": [
+    "prendre le modèle du canapé",
+    "le chercher sur leboncoin"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "Oslo gris"
+   },
+   "then": "le canapé est recherché sur leboncoin",
+   "app": "leboncoin"
+  },
+  {
+   "text": "file le numéro des déménageurs à Charlie sur Signal",
+   "page": "notes_demenagement",
+   "parts": [
+    "prendre le numéro des déménageurs",
+    "l'envoyer à Charlie sur Signal"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "02 61 91 40 88"
+   },
+   "then": "un message avec le numéro part à Charlie",
+   "app": "Signal"
+  },
+  {
+   "text": "transfère ça à Charlie et supprime l'original",
+   "page": "mail_ecole",
+   "parts": [
+    "transférer le mail à Charlie",
+    "supprimer le mail"
+   ],
+   "take": null,
+   "then": "le mail est transféré puis supprimé",
+   "app": "Mail"
+  },
+  {
+   "text": "mets un drapeau rouge sur ce message, passe au message d'avant",
+   "page": "mail_ecole",
+   "parts": [
+    "mettre un drapeau rouge sur le mail",
+    "ouvrir le mail précédent"
+   ],
+   "take": null,
+   "then": "le mail précédent est ouvert",
+   "app": "Mail"
+  },
+  {
+   "text": "lance Pages, prends un document vierge et tape autorisation de sortie en titre",
+   "page": "mail_ecole",
+   "parts": [
+    "ouvrir Pages",
+    "créer un document vierge",
+    "écrire « autorisation de sortie » en titre"
+   ],
+   "take": null,
+   "then": "le document a pour titre « autorisation de sortie »",
+   "app": "Pages"
+  },
+  {
+   "text": "appuie sur ajouter un document et prends le premier fichier de la liste",
+   "page": "web_dentiste",
+   "parts": [
+    "cliquer sur Ajouter un document",
+    "choisir le premier fichier"
+   ],
+   "take": null,
+   "then": "le premier fichier est choisi",
+   "app": "Safari"
+  },
+  {
+   "text": "recharge la page, ensuite zoome un peu",
+   "page": "web_dentiste",
+   "parts": [
+    "recharger la page",
+    "zoomer"
+   ],
+   "take": null,
+   "then": "la page est rechargée et agrandie",
+   "app": "Safari"
+  },
+  {
+   "text": "quand t'auras fermé cette fenêtre, démarre Podcasts",
+   "page": "web_dentiste",
+   "parts": [
+    "fermer la fenêtre",
+    "ouvrir Podcasts"
+   ],
+   "take": null,
+   "then": "Podcasts est ouvert",
+   "app": "Podcasts"
+  },
+  {
+   "text": "mets un pouce au dernier message et archive la discussion",
+   "page": "msg_voisins",
+   "parts": [
+    "mettre un pouce au dernier message",
+    "archiver la discussion"
+   ],
+   "take": null,
+   "then": "la discussion est archivée",
+   "app": "WhatsApp"
+  },
+  {
+   "text": "remonte au début de la conversation puis fais une copie d'écran",
+   "page": "msg_voisins",
+   "parts": [
+    "remonter au début de la conversation",
+    "faire une capture d'écran"
+   ],
+   "take": null,
+   "then": "une capture du début de la conversation existe",
+   "app": "WhatsApp"
+  },
+  {
+   "text": "bascule sur Rappels et rajoute-moi acheter des gobelets",
+   "page": "msg_voisins",
+   "parts": [
+    "ouvrir Rappels",
+    "ajouter « acheter des gobelets »"
+   ],
+   "take": null,
+   "then": "le rappel « acheter des gobelets » existe",
+   "app": "Rappels"
+  },
+  {
+   "text": "récupère les billets en PDF, imprime-les dans la foulée",
+   "page": "web_train",
+   "parts": [
+    "télécharger les billets",
+    "les imprimer"
+   ],
+   "take": null,
+   "then": "les billets sont téléchargés et imprimés",
+   "app": "Chrome"
+  },
+  {
+   "text": "duplique l'onglet et dans le nouveau va sur Wikipédia",
+   "page": "web_train",
+   "parts": [
+    "dupliquer l'onglet",
+    "aller sur Wikipédia"
+   ],
+   "take": null,
+   "then": "Wikipédia est ouvert dans le nouvel onglet",
+   "app": "Wikipédia"
+  },
+  {
+   "text": "coupe le wifi, attends deux secondes et rallume-le",
+   "page": "web_train",
+   "parts": [
+    "couper le wifi",
+    "attendre deux secondes",
+    "rallumer le wifi"
+   ],
+   "take": null,
+   "then": "le wifi est rallumé",
+   "app": null
+  },
+  {
+   "text": "va à la dernière page, ajoute ma signature et enregistre",
+   "page": "pdf_bail",
+   "parts": [
+    "aller à la dernière page",
+    "ajouter la signature",
+    "enregistrer le document"
+   ],
+   "take": null,
+   "then": "le document signé est enregistré",
+   "app": "Aperçu"
+  },
+  {
+   "text": "renomme le fichier en loyer janvier, après tu le glisses dans le dossier appartement",
+   "page": "pdf_bail",
+   "parts": [
+    "renommer le fichier « loyer janvier »",
+    "le déplacer dans le dossier appartement"
+   ],
+   "take": null,
+   "then": "« loyer janvier » est dans le dossier appartement",
+   "app": "Finder"
+  },
+  {
+   "text": "mets-toi en absent sur Slack et active le mode concentration",
+   "page": "slack_salon",
+   "parts": [
+    "passer en absent sur Slack",
+    "activer le mode concentration"
+   ],
+   "take": null,
+   "then": "le statut est absent, la concentration active",
+   "app": "Slack"
+  },
+  {
+   "text": "ouvre le fil du message d'Eden puis réponds-lui parfait pour moi",
+   "page": "slack_salon",
+   "parts": [
+    "ouvrir le fil du message d'Eden",
+    "répondre « parfait pour moi »"
+   ],
+   "take": null,
+   "then": "la réponse est dans le fil d'Eden",
+   "app": "Slack"
+  },
+  {
+   "text": "regarde les photos, passe à la troisième, et mets-la en plein écran",
+   "page": "web_gite",
+   "parts": [
+    "ouvrir les photos",
+    "aller à la troisième photo",
+    "passer en plein écran"
+   ],
+   "take": null,
+   "then": "la troisième photo est en plein écran",
+   "app": "Safari"
+  },
+  {
+   "text": "d'abord monte la luminosité, ensuite affiche les disponibilités",
+   "page": "web_gite",
+   "parts": [
+    "monter la luminosité",
+    "cliquer sur Disponibilités"
+   ],
+   "take": null,
+   "then": "les disponibilités sont affichées",
+   "app": "Safari"
+  },
+  {
+   "text": "verrouille la note et retourne à la liste des notes",
+   "page": "notes_demenagement",
+   "parts": [
+    "verrouiller la note",
+    "revenir à la liste des notes"
+   ],
+   "take": null,
+   "then": "la liste des notes est affichée",
+   "app": "Notes"
+  },
+  {
+   "text": "file sur le site d'Ikea, tape étagère dans la recherche et trie par prix",
+   "page": "notes_demenagement",
+   "parts": [
+    "aller sur le site d'Ikea",
+    "chercher « étagère »",
+    "trier par prix"
+   ],
+   "take": null,
+   "then": "les étagères sont triées par prix",
+   "app": "Ikea"
+  },
+  {
+   "text": "marque dans la conversation je descends les poubelles et je remonte le courrier",
+   "page": "msg_voisins",
+   "parts": [
+    "écrire « je descends les poubelles et je remonte le courrier »"
+   ],
+   "take": null,
+   "then": "le texte entier est écrit",
+   "app": "WhatsApp"
+  },
+  {
+   "text": "rajoute une ligne qui dit vider la cave puis rendre le badge du parking",
+   "page": "notes_demenagement",
+   "parts": [
+    "ajouter la ligne « vider la cave puis rendre le badge du parking »"
+   ],
+   "take": null,
+   "then": "la ligne entière est dans la note",
+   "app": "Notes"
+  },
+  {
+   "text": "réponds à l'équipe j'imprime les affiches demain, ensuite je m'occupe du camion et des tables",
+   "page": "slack_salon",
+   "parts": [
+    "répondre « j'imprime les affiches demain, ensuite je m'occupe du camion et des tables »"
+   ],
+   "take": null,
+   "then": "la réponse entière est écrite",
+   "app": "Slack"
+  },
+  {
+   "text": "trouve-moi des raquettes et des bâtons de randonnée sur Decathlon",
+   "page": "web_gite",
+   "parts": [
+    "chercher « raquettes et bâtons de randonnée » sur Decathlon"
+   ],
+   "take": null,
+   "then": "les résultats sont affichés",
+   "app": "Decathlon"
+  },
+  {
+   "text": "fais une recherche sur les marchés et les brasseries de Strasbourg",
+   "page": "web_train",
+   "parts": [
+    "chercher « marchés et brasseries de Strasbourg »"
+   ],
+   "take": null,
+   "then": "les résultats sont affichés",
+   "app": null
+  },
+  {
+   "text": "ils partent à quelle heure et ils reviennent quand ?",
+   "page": "mail_ecole",
+   "parts": [
+    "dire l'heure de départ et l'heure de retour"
+   ],
+   "take": null,
+   "then": "la réponse est donnée",
+   "app": null
+  },
+  {
+   "text": "qu'est-ce que je dois apporter et ça va me coûter combien",
+   "page": "web_dentiste",
+   "parts": [
+    "dire quoi apporter et le tarif"
+   ],
+   "take": null,
+   "then": "la réponse est donnée",
+   "app": null
+  },
+  {
+   "text": "les charges c'est combien là-dessus et le loyer tout seul ?",
+   "page": "pdf_bail",
+   "parts": [
+    "dire le montant des charges et du loyer hors charges"
+   ],
+   "take": null,
+   "then": "la réponse est donnée",
+   "app": null
+  },
+  {
+   "text": "envoie un mail à secretariat@coquelicots.exemple.fr pour dire que Lou est malade et ne viendra pas demain",
+   "page": "mail_ecole",
+   "parts": [
+    "envoyer un mail à secretariat@coquelicots.exemple.fr disant que Lou est malade et ne viendra pas demain"
+   ],
+   "take": null,
+   "then": "un seul mail contient tout le message",
+   "app": "Mail"
+  },
+  {
+   "text": "écris à Charlie par mail le loyer est payé et j'ai prévenu l'agence pour la chaudière",
+   "page": "pdf_bail",
+   "parts": [
+    "envoyer un mail à Charlie « le loyer est payé et j'ai prévenu l'agence pour la chaudière »"
+   ],
+   "take": null,
+   "then": "un seul mail contient tout le texte",
+   "app": "Mail"
+  },
+  {
+   "text": "appuie sur le bouton échanger",
+   "page": "web_train",
+   "parts": [
+    "cliquer sur Échanger"
+   ],
+   "take": null,
+   "then": "la page d'échange est ouverte",
+   "app": "Chrome"
+  },
+  {
+   "text": "clique donc sur nous écrire, en bas de la page",
+   "page": "web_gite",
+   "parts": [
+    "cliquer sur Nous écrire"
+   ],
+   "take": null,
+   "then": "la page de contact est ouverte",
+   "app": "Safari"
+  }
+ ]
+}

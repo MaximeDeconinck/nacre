@@ -1,0 +1,469 @@
+{
+ "pages": {
+  "mail_garage": {
+   "app": "Mail",
+   "title": "Your MOT is booked – Fenwick Road Garage",
+   "text": "From: bookings@fenwickroad.example.co.uk\nTo: me\nReceived Monday 4 January 2027 at 09:12\nSubject: Your MOT is booked\n\nHello,\nYour car is booked in for its MOT on Thursday 14 January 2027 at 8:45am.\nFenwick Road Garage, 61 Fenwick Road, Leeds LS8 2QF\nCustomer parking: 4 Mill Yard, Leeds LS8 2QB\nBooking reference: FRG-7720\nPhone: 0113 496 0147\nMOT fee: £54.85, payable on the day\nTo change your booking, let us know before Tuesday 12 January 2027.\nHead office: 200 Kirkgate, Wakefield WF1 1JG"
+  },
+  "mail_order": {
+   "app": "Mail",
+   "title": "Your order has shipped",
+   "text": "From: Pine & Harbor <orders@pineharbor.example.com>\nSubject: Your order has shipped\nOrder #4418-2093 placed on December 29, 2026\nTracking number: 1PH88204417563\nEstimated delivery: Friday, January 8, 2027, by 8 PM\nTrack your package: https://track.pineharbor.example.com/1PH88204417563\nNot home? We'll leave it at Corner Drugstore, 815 Maple Avenue, Madison, WI 53703\nPickup code: 6274\nOrder total: $68.40 (shipping $5.95)\nQuestions? help@pineharbor.example.com or (608) 555-0136, Monday to Saturday"
+  },
+  "web_flat": {
+   "app": "Safari",
+   "title": "Two-bedroom flat to rent – Nestwell",
+   "text": "Nestwell > To rent > Bristol\nBright two-bedroom flat with garden\nRent: £1,350 a month\nDeposit: £1,557\nAddress: 22 Cotham Vale, Bristol BS6 6HR\nUnfurnished, second floor\nAvailable from 1 February 2027\nAdded on 18 December 2026\nAgent: Harper & Lyle, 9 Park Row, Bristol BS1 5LJ\nAgent's phone: 0117 496 0182\nListing reference: NW-30517\nViewings: viewings@harperlyle.example.co.uk\nCouncil tax band: B"
+  },
+  "notes_trip": {
+   "app": "Notes",
+   "title": "Denver weekend",
+   "text": "Denver weekend\nFly out Friday, March 12, 2027, flight BX 218 at 7:05 AM, terminal B\nFly home Monday, March 15, 2027, flight BX 231 at 6:40 PM\nAirline confirmation: KW4T9Z\nHotel: The Larimer House, 1420 Blake Street, Denver, CO 80202\nHotel phone: (303) 555-0178\nHotel booking: 55-20871\nBudget for the hotel: $465\nBudget for food: $240\nTo do: botanic garden, train museum, green chili\nDon't forget: boots, sunscreen, charger"
+  },
+  "web_recipe": {
+   "app": "Safari",
+   "title": "Leek and cheddar pie – The Copper Pan",
+   "text": "The Copper Pan\nLeek and cheddar pie\nPrep: 25 min – Bake: 35 min – Serves 6\nIngredients: 4 leeks, 40 g butter, 3 tbsp flour, 300 ml milk, 180 g mature cheddar, 320 g ready-rolled puff pastry, 1 egg\n1. Heat the oven to 200°C.\n2. Slice the leeks and soften them in the butter for 10 minutes.\n3. Stir in the flour, then pour in the milk and let it thicken.\n4. Take the pan off the heat and add the cheddar.\n5. Tip into a dish, cover with the pastry, brush with egg and bake for 35 minutes.\nYou might also like: Celeriac and apple soup\nShare: https://copperpan.example.co.uk/leek-cheddar-pie"
+  },
+  "msg_party": {
+   "app": "Messages",
+   "title": "Block party 🎈",
+   "text": "Block party 🎈 – 7 people\nDee: change of plan, it's Saturday, January 23, not the 30th!\nMarco: ok! where do we meet?\nDee: Alder Park, shelter 2, 3300 Alder Street, Portland, OR 97202\nDee: the new code for the shelter kitchen is 7719B, the old one 4402 doesn't work anymore\nMarco: how much for the food?\nDee: $12 each, here's the link https://chipin.example.com/alder23\nMarco: what about the cake?\nDee: ordered from Juniper Cakes, (503) 555-0119\nMarco: nice, I'm at 3318 Alder Street if anybody wants to drop stuff off"
+  },
+  "web_article": {
+   "app": "Chrome",
+   "title": "The quiet return of the neighborhood repair shop – The Lantern Weekly",
+   "text": "The Lantern Weekly\nThe quiet return of the neighborhood repair shop\nPublished December 16, 2026 – 5 min read\nToasters, lamps, winter coats: people are lining up to have them fixed again.\nIn Duluth, Second Spin reopens on May 8, 2027, after two years of closed doors.\nA basic repair costs from $15 there, against $90 for a new toaster.\nVolunteers say what they miss most is spare parts.\nThe movement's handbook, \"Fix It Once\", is on its fourth printing.\nAlso read: Why libraries lend out drills\nContact the editors: letters@lanternweekly.example.com"
+  },
+  "web_class": {
+   "app": "Safari",
+   "title": "Beginners' pottery, evenings – Kiln Lane Studio",
+   "text": "Kiln Lane Studio\nBeginners' pottery, evenings\nTen Mondays from 18 January 2027, 7pm to 9pm\nSecond group: Thursdays from 8 April 2027\nPrice: £185, clay and firing included\nTaster evening: £22\nStudio: 3 Kiln Lane, Norwich NR3 1DP\nParking: Anglia Yard car park, two minutes away\nDiscount code until 10 January: FIRSTPOT\nBook: https://kilnlane.example.co.uk/evenings\nQuestions: hello@kilnlane.example.co.uk – 01632 960 355\nSend us a message: (message box)\nWebsite by Tern Studio, hi@ternstudio.example.co.uk"
+  }
+ },
+ "requests": [
+  {
+   "text": "add at the end of the note call the neighbor, then water the plants and lock the shed",
+   "page": "notes_trip",
+   "parts": [
+    "add \"call the neighbor, then water the plants and lock the shed\""
+   ],
+   "take": null,
+   "then": "the whole sentence is at the end of the note",
+   "app": "Notes"
+  },
+  {
+   "text": "write i'll bring chips and then help with the chairs",
+   "page": "msg_party",
+   "parts": [
+    "write \"i'll bring chips and then help with the chairs\""
+   ],
+   "take": null,
+   "then": "the whole text is written",
+   "app": "Messages"
+  },
+  {
+   "text": "search Amazon for the handbook they mention",
+   "page": "web_article",
+   "parts": [
+    "take the title of the handbook",
+    "search for it on Amazon"
+   ],
+   "take": {
+    "kind": "title",
+    "value": "Fix It Once"
+   },
+   "then": "the handbook is searched on Amazon",
+   "app": "Amazon"
+  },
+  {
+   "text": "look up the hotel from this note on Booking",
+   "page": "notes_trip",
+   "parts": [
+    "take the name of the hotel",
+    "search for it on Booking"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "The Larimer House"
+   },
+   "then": "the hotel is searched on Booking",
+   "app": "Booking"
+  },
+  {
+   "text": "what goes in after the leeks and the butter",
+   "page": "web_recipe",
+   "parts": [
+    "say what goes in after the leeks and the butter"
+   ],
+   "take": null,
+   "then": "the answer is given",
+   "app": null
+  },
+  {
+   "text": "answer that the box came but the lid's cracked and i'd like a new one",
+   "page": "mail_order",
+   "parts": [
+    "reply that the box came but the lid is cracked and that I'd like a new one"
+   ],
+   "take": null,
+   "then": "one reply holds the whole message",
+   "app": "Mail"
+  },
+  {
+   "text": "open the link for the food money in Chrome",
+   "page": "msg_party",
+   "parts": [
+    "take the link to pay for the food",
+    "open it in Chrome"
+   ],
+   "take": {
+    "kind": "link",
+    "value": "https://chipin.example.com/alder23"
+   },
+   "then": "the payment page is open in Chrome",
+   "app": "Chrome"
+  },
+  {
+   "text": "turn on do not disturb and open Zoom",
+   "page": "web_class",
+   "parts": [
+    "turn on Do Not Disturb",
+    "open Zoom"
+   ],
+   "take": null,
+   "then": "Zoom is open, notifications are off",
+   "app": "Zoom"
+  },
+  {
+   "text": "open a new tab and search for van hire in Bristol",
+   "page": "web_flat",
+   "parts": [
+    "open a new tab",
+    "search for \"van hire in Bristol\""
+   ],
+   "take": null,
+   "then": "the results are shown",
+   "app": "Safari"
+  },
+  {
+   "text": "flag this email and then go back to the inbox",
+   "page": "mail_garage",
+   "parts": [
+    "flag the email",
+    "go back to the inbox"
+   ],
+   "take": null,
+   "then": "the inbox is shown",
+   "app": "Mail"
+  },
+  {
+   "text": "remind me on friday to pick up the package and take some ID",
+   "page": "mail_order",
+   "parts": [
+    "create a reminder on Friday \"pick up the package and take some ID\""
+   ],
+   "take": null,
+   "then": "a single reminder is created",
+   "app": "Reminders"
+  },
+  {
+   "text": "go back, then open the third result",
+   "page": "web_class",
+   "parts": [
+    "go back",
+    "open the third result"
+   ],
+   "take": null,
+   "then": "the third result is open",
+   "app": "Safari"
+  },
+  {
+   "text": "type in the message box hi, i'm a beginner and i can come mondays, then thursdays after easter",
+   "page": "web_class",
+   "parts": [
+    "write \"hi, i'm a beginner and i can come mondays, then thursdays after easter\""
+   ],
+   "take": null,
+   "then": "the whole text is in the message box",
+   "app": "Safari"
+  },
+  {
+   "text": "zoom out a bit, then print the page",
+   "page": "web_flat",
+   "parts": [
+    "zoom out",
+    "print the page"
+   ],
+   "take": null,
+   "then": "the page is printed",
+   "app": "Safari"
+  },
+  {
+   "text": "put the garage's address in Maps for me",
+   "page": "mail_garage",
+   "parts": [
+    "take the garage's address",
+    "look it up in Maps"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "61 Fenwick Road, Leeds LS8 2QF"
+   },
+   "then": "the garage's address is shown in Maps",
+   "app": "Maps"
+  },
+  {
+   "text": "go full screen and scroll down to the bottom",
+   "page": "web_recipe",
+   "parts": [
+    "go full screen",
+    "scroll to the bottom of the page"
+   ],
+   "take": null,
+   "then": "the bottom of the page is shown in full screen",
+   "app": "Safari"
+  },
+  {
+   "text": "find me a recipe with mushrooms and barley",
+   "page": "web_recipe",
+   "parts": [
+    "search for a recipe with mushrooms and barley"
+   ],
+   "take": null,
+   "then": "the results are shown",
+   "app": null
+  },
+  {
+   "text": "take the bit i've selected and add it to my shopping list in Reminders",
+   "page": "web_recipe",
+   "parts": [
+    "take the selected text",
+    "add it to the shopping list in Reminders"
+   ],
+   "take": {
+    "kind": "selection",
+    "value": null
+   },
+   "then": "the selection is in the shopping list",
+   "app": "Reminders"
+  },
+  {
+   "text": "bookmark this, close the tab and open Mail",
+   "page": "web_article",
+   "parts": [
+    "bookmark the page",
+    "close the tab",
+    "open Mail"
+   ],
+   "take": null,
+   "then": "Mail is open",
+   "app": "Mail"
+  },
+  {
+   "text": "put this window on the right and make it fill half the screen",
+   "page": "web_article",
+   "parts": [
+    "place the window on the right half"
+   ],
+   "take": null,
+   "then": "the window fills the right half",
+   "app": "Chrome"
+  },
+  {
+   "text": "open the Finder, go to downloads and sort them by size",
+   "page": "mail_order",
+   "parts": [
+    "open the Finder",
+    "go to the Downloads folder",
+    "sort by size"
+   ],
+   "take": null,
+   "then": "the Downloads folder is sorted by size",
+   "app": "Finder"
+  },
+  {
+   "text": "grab the tracking number and stick it in a new note",
+   "page": "mail_order",
+   "parts": [
+    "copy the tracking number",
+    "paste it into a new note"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "1PH88204417563"
+   },
+   "then": "a new note holds the tracking number",
+   "app": "Notes"
+  },
+  {
+   "text": "search for salt and pepper pots on Etsy",
+   "page": "web_class",
+   "parts": [
+    "search for \"salt and pepper pots\" on Etsy"
+   ],
+   "take": null,
+   "then": "the results are shown",
+   "app": "Etsy"
+  },
+  {
+   "text": "call the hotel on FaceTime, i wrote the number down here",
+   "page": "notes_trip",
+   "parts": [
+    "take the hotel's phone number",
+    "call it in FaceTime"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "(303) 555-0178"
+   },
+   "then": "a call to that number is started",
+   "app": "FaceTime"
+  },
+  {
+   "text": "lock this note and make a new one called packing",
+   "page": "notes_trip",
+   "parts": [
+    "lock the note",
+    "create a note called \"packing\""
+   ],
+   "take": null,
+   "then": "a note called \"packing\" exists",
+   "app": "Notes"
+  },
+  {
+   "text": "take the day and time of the MOT and add it to my calendar",
+   "page": "mail_garage",
+   "parts": [
+    "take the date of the MOT",
+    "create an event in Calendar"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "Thursday 14 January 2027 at 8:45am"
+   },
+   "then": "an event is created at that date",
+   "app": "Calendar"
+  },
+  {
+   "text": "set a timer for 35 minutes and turn the brightness down",
+   "page": "web_recipe",
+   "parts": [
+    "set a timer for 35 minutes",
+    "turn the brightness down"
+   ],
+   "take": null,
+   "then": "the timer is running and the screen is dimmer",
+   "app": "Clock"
+  },
+  {
+   "text": "start an email to the pottery studio, their address is on the page",
+   "page": "web_class",
+   "parts": [
+    "take the studio's email address",
+    "start an email to that address"
+   ],
+   "take": {
+    "kind": "email",
+    "value": "hello@kilnlane.example.co.uk"
+   },
+   "then": "a new email is addressed to the studio",
+   "app": "Mail"
+  },
+  {
+   "text": "is it furnished and when could i move in",
+   "page": "web_flat",
+   "parts": [
+    "say if it is furnished and from when it is available"
+   ],
+   "take": null,
+   "then": "the answer is given",
+   "app": null
+  },
+  {
+   "text": "open Music, find my road trip playlist and shuffle it",
+   "page": "notes_trip",
+   "parts": [
+    "open Music",
+    "find the road trip playlist",
+    "play it shuffled"
+   ],
+   "take": null,
+   "then": "the road trip playlist plays shuffled",
+   "app": "Music"
+  },
+  {
+   "text": "when's the MOT and what does it cost",
+   "page": "mail_garage",
+   "parts": [
+    "say the date of the MOT and its price"
+   ],
+   "take": null,
+   "then": "the answer is given",
+   "app": null
+  },
+  {
+   "text": "copy the monthly rent into my Numbers sheet",
+   "page": "web_flat",
+   "parts": [
+    "take the monthly rent",
+    "write it in the Numbers sheet"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "£1,350"
+   },
+   "then": "the rent is written in the sheet",
+   "app": "Numbers"
+  },
+  {
+   "text": "send Robin the pickup code in Messages",
+   "page": "mail_order",
+   "parts": [
+    "take the pickup code",
+    "send it to Robin in Messages"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "6274"
+   },
+   "then": "a message with the code goes to Robin",
+   "app": "Messages"
+  },
+  {
+   "text": "reply that we're walking over and that we'll be hungry",
+   "page": "msg_party",
+   "parts": [
+    "reply that we're walking over and that we'll be hungry"
+   ],
+   "take": null,
+   "then": "one reply holds the whole message",
+   "app": "Messages"
+  },
+  {
+   "text": "sum this up and email the summary to Robin",
+   "page": "web_article",
+   "parts": [
+    "sum up the page",
+    "email the summary to Robin"
+   ],
+   "take": {
+    "kind": "summary",
+    "value": null
+   },
+   "then": "an email with the summary is addressed to Robin",
+   "app": "Mail"
+  },
+  {
+   "text": "reply count me in and after that open Photos",
+   "page": "msg_party",
+   "parts": [
+    "reply \"count me in\"",
+    "open Photos"
+   ],
+   "take": null,
+   "then": "Photos is open",
+   "app": "Photos"
+  }
+ ]
+}

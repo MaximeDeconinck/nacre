@@ -1,0 +1,78 @@
+# Safari, facture d’électricité d’un fournisseur fictif, 1440x900 points.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Safari|30|0|60|24
+AXMenuBarItem|Fichier|96|0|68|24
+AXMenuBarItem|Édition|170|0|68|24
+AXMenuBarItem|Présentation|244|0|108|24
+AXMenuBarItem|Historique|358|0|92|24
+AXMenuBarItem|Signets|456|0|68|24
+AXMenuBarItem|Fenêtre|530|0|68|24
+AXMenuBarItem|Aide|604|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils de Safari
+AXButton|Afficher la barre latérale|120|54|28|28
+AXButton|Précédent|160|54|28|28
+AXButton|Suivant|192|54|28|28
+AXTextField|Adresse et recherche|420|54|600|28
+AXButton|Actualiser cette page|1024|54|28|28
+AXButton|Nouvel onglet|1390|54|28|28
+# Onglets
+AXButton|Ma facture – Luméva Énergie|20|86|690|24
+AXButton|Idées de rangement|714|86|690|24
+# Navigation du site
+AXLink|Tableau de bord|40|118|132|22
+AXLink|Mes factures|186|118|108|22
+AXLink|Ma consommation|308|118|132|22
+AXLink|Mon contrat|454|118|100|22
+AXLink|Aide|568|118|44|22
+AXLink|Se déconnecter|626|118|124|22
+# Texte
+AXHeading|Facture d’électricité du 16 décembre 2025|40|150|640|22
+AXStaticText|Facture n° F-2025-118204. Titulaire : Mme Aurore Delmessin, 14 rue des Tisserands, Valbrune.|40|176|640|19
+AXStaticText|Période de consommation : du 12 octobre au 11 décembre 2025. Relevé réel transmis par le compteur communicant.|40|199|640|36
+AXHeading|Montant à payer : 188,28 € TTC|40|239|640|22
+AXStaticText|Cette somme sera prélevée automatiquement le 8 janvier 2026. Vous n’avez rien à faire.|40|265|640|19
+AXStaticText|Votre facture précédente, du 15 octobre 2025, s’élevait à 146,03 €. Elle a bien été réglée.|40|288|640|19
+# Tableau, une cellule par élément
+AXStaticText|Détail|40|360|292|20
+AXStaticText|Quantité|340|360|102|20
+AXStaticText|Prix unitaire HT|450|360|122|20
+AXStaticText|Montant HT|580|360|102|20
+AXStaticText|Abonnement mensuel, 6 kVA|40|382|292|20
+AXStaticText|2 mois|340|382|102|20
+AXStaticText|14,98 €|450|382|122|20
+AXStaticText|29,96 €|580|382|102|20
+AXStaticText|Heures pleines|40|404|292|20
+AXStaticText|498 kWh|340|404|102|20
+AXStaticText|0,1620 €|450|404|122|20
+AXStaticText|80,68 €|580|404|102|20
+AXStaticText|Heures creuses|40|426|292|20
+AXStaticText|244 kWh|340|426|102|20
+AXStaticText|0,1240 €|450|426|122|20
+AXStaticText|30,26 €|580|426|102|20
+AXStaticText|Taxes sur l’électricité|40|448|292|20
+AXStaticText|16,00 €|580|448|102|20
+AXStaticText|Total hors taxes|40|470|292|20
+AXStaticText|156,90 €|580|470|102|20
+AXStaticText|TVA à 20 %|40|492|292|20
+AXStaticText|31,38 €|580|492|102|20
+AXStaticText|Total TTC|40|514|292|20
+AXStaticText|188,28 €|580|514|102|20
+AXButton|Télécharger la facture|40|560|200|32
+AXButton|Payer maintenant|260|560|160|32
+# Texte
+AXHeading|Votre consommation|740|150|640|22
+AXStaticText|Vous avez consommé 742 kWh sur la période, contre 689 kWh à la même période l’an dernier. La hausse vient surtout de la deuxième quinzaine de novembre, plus froide que d’habitude.|740|176|640|36
+AXStaticText|Vos heures creuses vont de 23 h 30 à 7 h 30. Lancer le lave-linge ou le chauffe-eau dans ce créneau vous permet de payer le kilowattheure moins cher.|740|216|640|36
+AXHeading|À noter|740|256|640|22
+AXStaticText|Le prochain relevé aura lieu le 10 février 2026. Votre prochaine facture sera disponible dans votre espace client environ cinq jours plus tard.|740|282|640|36
+AXStaticText|Vous préférez étaler vos paiements ? La mensualisation est gratuite et peut être activée à tout moment depuis la rubrique Mon contrat.|740|322|640|36
+AXStaticText|En cas de retard de paiement, des pénalités de 7,50 € peuvent s’appliquer après une première relance. Si vous rencontrez des difficultés, contactez-nous avant la date de prélèvement : un délai peut être accordé.|740|362|640|53
+AXHeading|Nous joindre|740|419|640|22
+AXStaticText|Service client : 01 99 00 42 10, du lundi au samedi, de 8 h à 19 h. Appel non surtaxé.|740|445|640|19
+AXStaticText|Urgence et dépannage : 01 99 00 42 17, tous les jours, 24 heures sur 24.|740|468|640|19
+AXStaticText|Une réclamation ? Écrivez-nous depuis votre espace client. Nous répondons sous 10 jours ouvrés. Sans réponse satisfaisante au bout de deux mois, vous pouvez saisir le médiateur.|740|491|640|36

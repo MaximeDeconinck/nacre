@@ -1,0 +1,43 @@
+# TextEdit en français, 1440x900 points. Document « Discours de mariage » ouvert,
+# du texte est sélectionné, barre de recherche affichée ; deux onglets de documents.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|TextEdit|30|0|76|24
+AXMenuBarItem|Fichier|112|0|68|24
+AXMenuBarItem|Édition|186|0|68|24
+AXMenuBarItem|Format|260|0|60|24
+AXMenuBarItem|Présentation|326|0|108|24
+AXMenuBarItem|Fenêtre|440|0|68|24
+AXMenuBarItem|Aide|514|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre de mise en forme
+AXPopUpButton|Styles de paragraphe|30|90|150|26
+AXPopUpButton|Famille de polices|190|90|170|26
+AXPopUpButton|Style de police|370|90|120|26
+AXTextField|Taille de la police|500|90|50|26
+AXButton|Couleur du texte|560|90|28|26
+AXButton|Couleur de fond du texte|592|90|28|26
+AXCheckBox|Gras|640|90|28|26
+AXCheckBox|Italique|672|90|28|26
+AXCheckBox|Souligné|704|90|28|26
+AXButton|Aligner à gauche|760|90|28|26
+AXButton|Centrer|792|90|28|26
+AXButton|Justifier|824|90|28|26
+AXButton|Aligner à droite|856|90|28|26
+AXPopUpButton|Interligne|910|90|70|26
+AXPopUpButton|Puces et numérotation|990|90|60|26
+# Onglets
+AXButton|Discours de mariage|20|124|680|26
+AXButton|Liste des invités|704|124|680|26
+AXButton|Nouvel onglet|1390|124|28|26
+# Barre de recherche
+AXSearchField|Rechercher|30|158|400|26
+AXButton|Occurrence précédente|440|158|30|26
+AXButton|Occurrence suivante|474|158|30|26
+AXCheckBox|Remplacer|1200|158|110|26
+AXButton|Terminé|1330|158|80|26
+# Document
+AXTextArea|Contenu du document|30|200|1380|580

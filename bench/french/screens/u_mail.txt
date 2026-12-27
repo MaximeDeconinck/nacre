@@ -1,0 +1,39 @@
+# Boîte de réception de Mail en français, message de Léa Fontaine sélectionné et affiché à droite, 1190x773 points.
+AXMenuBarItem|Mail|42|0|48|24
+AXMenuBarItem|Fichier|94|0|72|24
+AXMenuBarItem|Édition|170|0|72|24
+AXMenuBarItem|Présentation|246|0|112|24
+AXMenuBarItem|Boîte aux lettres|362|0|152|24
+AXMenuBarItem|Message|518|0|72|24
+AXMenuBarItem|Format|594|0|64|24
+AXMenuBarItem|Fenêtre|662|0|72|24
+AXMenuBarItem|Aide|738|0|48|24
+AXButton|bouton Fermer|18|44|14|14
+AXButton|bouton Réduire|38|44|14|14
+AXButton|bouton Plein écran|58|44|14|14
+AXButton|Relever le courrier|430|36|32|28
+AXButton|Nouveau message|470|36|32|28
+AXButton|Archiver|620|36|32|28
+AXButton|Supprimer|656|36|32|28
+AXButton|Déplacer vers les indésirables|692|36|32|28
+AXButton|Répondre|750|36|32|28
+AXButton|Répondre à tous|786|36|32|28
+AXButton|Transférer|822|36|32|28
+AXButton|Signaler d’un drapeau|870|36|32|28
+AXSearchField|Rechercher|960|36|200|28
+AXStaticText|Boîte de réception|30|90|150|24
+AXStaticText|VIP|30|120|150|24
+AXStaticText|Avec drapeau|30|150|150|24
+AXStaticText|Brouillons|30|180|150|24
+AXStaticText|Envoyés|30|210|150|24
+AXStaticText|Indésirables|30|240|150|24
+AXStaticText|Corbeille|30|270|150|24
+AXStaticText|Archive|30|300|150|24
+AXStaticText|Léa Fontaine, Photos du week-end, 10:42|210|90|300|70
+AXStaticText|La Poste, Votre colis arrive demain, 09:15|210|166|300|70
+AXStaticText|Dr Marchand, Rappel de rendez-vous, Hier|210|242|300|70
+AXStaticText|Hugo Perrin, Covoiturage de vendredi, Hier|210|318|300|70
+AXStaticText|Léa Fontaine|560|90|200|22
+AXStaticText|Photos du week-end|560|116|300|22
+AXStaticText|Coucou, voici les photos de samedi au lac. On remet ça le 17 janvier chez Paul ? Bises, Léa|560|160|560|60
+AXButton|photos-lac.zip|560|240|160|44

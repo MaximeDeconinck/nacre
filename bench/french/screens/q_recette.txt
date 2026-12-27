@@ -1,0 +1,67 @@
+# Safari, recette sur un blog de cuisine fictif, 1440x900 points.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Safari|30|0|60|24
+AXMenuBarItem|Fichier|96|0|68|24
+AXMenuBarItem|Édition|170|0|68|24
+AXMenuBarItem|Présentation|244|0|108|24
+AXMenuBarItem|Historique|358|0|92|24
+AXMenuBarItem|Signets|456|0|68|24
+AXMenuBarItem|Fenêtre|530|0|68|24
+AXMenuBarItem|Aide|604|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils de Safari
+AXButton|Afficher la barre latérale|120|54|28|28
+AXButton|Précédent|160|54|28|28
+AXButton|Suivant|192|54|28|28
+AXTextField|Adresse et recherche|420|54|600|28
+AXButton|Actualiser cette page|1024|54|28|28
+AXButton|Nouvel onglet|1390|54|28|28
+# Onglets
+AXButton|Gratin de courge aux lentilles – La Table de Mirande|20|86|690|24
+AXButton|Convertisseur de mesures|714|86|690|24
+# Navigation du site
+AXLink|Entrées|40|118|68|22
+AXLink|Plats|122|118|52|22
+AXLink|Desserts|188|118|76|22
+AXLink|De saison|278|118|84|22
+AXLink|Mes favoris|376|118|100|22
+# Texte
+AXHeading|Ingrédients pour 6 personnes|40|150|420|22
+AXStaticText|1,2 kg de courge butternut|40|176|420|19
+AXStaticText|250 g de lentilles vertes|40|199|420|19
+AXStaticText|2 oignons jaunes|40|222|420|19
+AXStaticText|2 gousses d’ail|40|245|420|19
+AXStaticText|20 cl de crème liquide|40|268|420|19
+AXStaticText|15 cl de bouillon de légumes|40|291|420|19
+AXStaticText|120 g de comté râpé|40|314|420|19
+AXStaticText|40 g de noisettes|40|337|420|19
+AXStaticText|3 cuillères à soupe d’huile d’olive|40|360|420|19
+AXStaticText|1 cuillère à café de cumin|40|383|420|19
+AXStaticText|Sel et poivre|40|406|420|19
+AXHeading|En bref|40|429|420|22
+AXStaticText|Préparation : 25 minutes|40|455|420|19
+AXStaticText|Cuisson au four : 45 minutes|40|478|420|19
+AXStaticText|Repos : 10 minutes|40|501|420|19
+AXStaticText|Difficulté : facile|40|524|420|19
+AXButton|Imprimer la recette|40|640|180|30
+AXButton|Ajouter aux favoris|240|640|180|30
+# Texte
+AXHeading|Gratin de courge aux lentilles et aux noisettes|500|150|880|22
+AXStaticText|Un plat complet et réconfortant, que Mirande prépare dès les premiers froids. Il se suffit à lui-même avec une salade verte.|500|176|880|19
+AXHeading|Étape 1 : les lentilles|500|199|880|22
+AXStaticText|Rincez les lentilles, puis plongez-les dans une grande casserole d’eau froide non salée. Portez à ébullition et laissez cuire 20 minutes à petits bouillons. Elles doivent rester un peu fermes, car elles finiront de cuire au four.|500|225|880|36
+AXHeading|Étape 2 : la courge|500|265|880|22
+AXStaticText|Préchauffez le four à 200 °C. Épluchez la courge, retirez les graines et coupez la chair en cubes de 2 centimètres. Mélangez-les avec 2 cuillères à soupe d’huile et le cumin, puis faites-les rôtir 15 minutes sur une plaque.|500|291|880|36
+AXHeading|Étape 3 : les oignons|500|331|880|22
+AXStaticText|Pendant ce temps, émincez les oignons et faites-les fondre à la poêle dans le reste d’huile, 10 minutes à feu doux. Ajoutez l’ail haché en fin de cuisson pour qu’il ne brûle pas.|500|357|880|36
+AXHeading|Étape 4 : le gratin|500|397|880|22
+AXStaticText|Baissez le four à 180 °C. Mélangez les lentilles égouttées, la courge et les oignons dans un plat. Versez la crème et le bouillon, salez, poivrez, puis couvrez de comté. Enfournez pour 30 minutes.|500|423|880|36
+AXStaticText|Parsemez de noisettes concassées seulement 5 minutes avant la fin, sinon elles noircissent. Laissez reposer 10 minutes hors du four avant de servir.|500|463|880|36
+AXHeading|Les conseils de Mirande|500|503|880|22
+AXStaticText|Pas de butternut ? Le potimarron convient très bien, et il est inutile de l’éplucher. Pour une version sans produits laitiers, remplacez la crème par du lait de coco et le fromage par de la chapelure.|500|529|880|36
+AXStaticText|Le gratin se garde 3 jours au réfrigérateur dans une boîte fermée. Réchauffez-le au four plutôt qu’au micro-ondes, il restera croustillant.|500|569|880|36
+AXStaticText|Recette notée 4,6 sur 5 par 218 lecteurs. Dernière mise à jour le 4 novembre 2025.|500|609|880|19

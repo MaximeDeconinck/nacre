@@ -1,0 +1,1957 @@
+[
+ {
+  "app": "Moniteur d’activité",
+  "dit": "tu peux forcer cette appli à s'arrêter elle est plantée",
+  "ok": [
+   "Présentation › Quitter l’opération"
+  ]
+ },
+ {
+  "app": "Moniteur d’activité",
+  "dit": "je voudrais voir seulement ce qui tourne en ce moment",
+  "ok": [
+   "Présentation › Opérations en cours",
+   "Présentation › Filtrer les opérations"
+  ]
+ },
+ {
+  "app": "Moniteur d’activité",
+  "dit": "affiche les opérations du GPU",
+  "ok": [
+   "Présentation › Opérations du GPU"
+  ]
+ },
+ {
+  "app": "Moniteur d’activité",
+  "dit": "fais en sorte que les chiffres se rafraîchissent toutes les secondes",
+  "ok": [
+   "Présentation › Fréquence de mise à jour › Très souvent (1 s)"
+  ]
+ },
+ {
+  "app": "Moniteur d’activité",
+  "dit": "montre-moi les applis que j'ai utilisées depuis ce matin",
+  "ok": [
+   "Présentation › Applications ces 12 dernières heures"
+  ]
+ },
+ {
+  "app": "Moniteur d’activité",
+  "dit": "c'est quoi le truc qui me bouffe toute ma batterie là",
+  "ok": []
+ },
+ {
+  "app": "App Store",
+  "dit": "est-ce qu'il y a des applis à mettre à jour",
+  "ok": [
+   "Store › Mises à jour"
+  ]
+ },
+ {
+  "app": "App Store",
+  "dit": "j'aimerais chercher une appli",
+  "ok": [
+   "Store › Rechercher"
+  ]
+ },
+ {
+  "app": "App Store",
+  "dit": "emmène-moi au rayon des jeux",
+  "ok": [
+   "Store › Jouer"
+  ]
+ },
+ {
+  "app": "App Store",
+  "dit": "montre-moi les catégories",
+  "ok": [
+   "Store › Catégories"
+  ]
+ },
+ {
+  "app": "App Store",
+  "dit": "reviens à la page d'avant",
+  "ok": [
+   "Store › Retour"
+  ]
+ },
+ {
+  "app": "App Store",
+  "dit": "installe-moi WhatsApp",
+  "ok": []
+ },
+ {
+  "app": "App Store",
+  "dit": "elle est bien notée cette appli ou pas",
+  "ok": []
+ },
+ {
+  "app": "Livres",
+  "dit": "lis un peu plus vite genre une fois et demie",
+  "ok": [
+   "Commandes › Vitesse de lecture › 1,5×"
+  ]
+ },
+ {
+  "app": "Livres",
+  "dit": "coupe la lecture dans une demi-heure je vais m'endormir",
+  "ok": [
+   "Commandes › Minuterie de veille › 30 minutes"
+  ]
+ },
+ {
+  "app": "Livres",
+  "dit": "marque cette page pour que je la retrouve",
+  "ok": [
+   "Édition › Ajouter un signet à la page"
+  ]
+ },
+ {
+  "app": "Livres",
+  "dit": "passe au chapitre suivant",
+  "ok": [
+   "Commandes › Chapitre suivant"
+  ]
+ },
+ {
+  "app": "Livres",
+  "dit": "surligne-moi ce passage en jaune",
+  "ok": [
+   "Édition › Surligner › Jaune"
+  ]
+ },
+ {
+  "app": "Livres",
+  "dit": "tu peux me résumer le chapitre que je viens de lire",
+  "ok": []
+ },
+ {
+  "app": "Échecs",
+  "dit": "oups je me suis trompé reprends mon dernier coup",
+  "ok": [
+   "Déplacements › Annuler le déplacement",
+   "Édition › Annuler"
+  ]
+ },
+ {
+  "app": "Échecs",
+  "dit": "je sais pas quoi jouer donne-moi un petit coup de pouce",
+  "ok": [
+   "Déplacements › Afficher une indication"
+  ]
+ },
+ {
+  "app": "Échecs",
+  "dit": "c'est bon j'ai perdu je laisse tomber la partie",
+  "ok": [
+   "Déplacements › Abandonner"
+  ]
+ },
+ {
+  "app": "Échecs",
+  "dit": "propose une partie nulle",
+  "ok": [
+   "Déplacements › Offrir une partie nulle"
+  ]
+ },
+ {
+  "app": "Échecs",
+  "dit": "je voudrais revoir ce que l'ordinateur vient de jouer",
+  "ok": [
+   "Déplacements › Afficher le dernier déplacement"
+  ]
+ },
+ {
+  "app": "Échecs",
+  "dit": "avance le pion devant mon roi de deux cases",
+  "ok": []
+ },
+ {
+  "app": "Horloge",
+  "dit": "je voudrais voir mes réveils",
+  "ok": [
+   "Présentation › Alarmes"
+  ]
+ },
+ {
+  "app": "Horloge",
+  "dit": "va sur le chronomètre",
+  "ok": [
+   "Présentation › Chronomètre"
+  ]
+ },
+ {
+  "app": "Horloge",
+  "dit": "ouvre la partie minuteur c'est pour mes pâtes",
+  "ok": [
+   "Présentation › Minuteurs"
+  ]
+ },
+ {
+  "app": "Horloge",
+  "dit": "quelle heure il est dans les autres villes montre-moi ça",
+  "ok": [
+   "Présentation › Horloges"
+  ]
+ },
+ {
+  "app": "Horloge",
+  "dit": "je préfère le chrono avec une aiguille",
+  "ok": [
+   "Présentation › Afficher le chronomètre analogique"
+  ]
+ },
+ {
+  "app": "Horloge",
+  "dit": "réveille-moi demain à sept heures moins le quart",
+  "ok": []
+ },
+ {
+  "app": "Utilitaire ColorSync",
+  "dit": "ouvre-moi un profil de couleur que j'ai sur le disque",
+  "ok": [
+   "Fichier › Ouvrir…"
+  ]
+ },
+ {
+  "app": "Utilitaire ColorSync",
+  "dit": "j'aimerais sauvegarder ça sous un autre nom",
+  "ok": [
+   "Fichier › Enregistrer sous…"
+  ]
+ },
+ {
+  "app": "Utilitaire ColorSync",
+  "dit": "sors-moi ça sur papier",
+  "ok": [
+   "Fichier › Imprimer…"
+  ]
+ },
+ {
+  "app": "Utilitaire ColorSync",
+  "dit": "ouvre une nouvelle fenêtre",
+  "ok": [
+   "Fichier › Nouvelle fenêtre"
+  ]
+ },
+ {
+  "app": "Utilitaire ColorSync",
+  "dit": "j'ai besoin d'aide pour cet utilitaire",
+  "ok": [
+   "Aide › Aide Utilitaire ColorSync"
+  ]
+ },
+ {
+  "app": "Utilitaire ColorSync",
+  "dit": "à quoi ça sert un profil de couleur en fait",
+  "ok": []
+ },
+ {
+  "app": "Console",
+  "dit": "montre-moi uniquement les erreurs",
+  "ok": [
+   "Action › Erreurs et pannes"
+  ]
+ },
+ {
+  "app": "Console",
+  "dit": "vide-moi tout ça que je reparte de zéro",
+  "ok": [
+   "Action › Effacer"
+  ]
+ },
+ {
+  "app": "Console",
+  "dit": "va directement aux messages les plus récents",
+  "ok": [
+   "Action › Maintenant"
+  ]
+ },
+ {
+  "app": "Console",
+  "dit": "affiche les détails",
+  "ok": [
+   "Présentation › Afficher les détails"
+  ]
+ },
+ {
+  "app": "Console",
+  "dit": "tu peux me montrer où il est ce fichier sur mon Mac",
+  "ok": [
+   "Fichier › Afficher dans le Finder"
+  ]
+ },
+ {
+  "app": "Console",
+  "dit": "pourquoi mon Mac a redémarré tout seul cette nuit",
+  "ok": []
+ },
+ {
+  "app": "Contacts",
+  "dit": "je voudrais ajouter quelqu'un dans mon carnet d'adresses",
+  "ok": [
+   "Fichier › Nouvelle fiche"
+  ]
+ },
+ {
+  "app": "Contacts",
+  "dit": "j'ai des gens en double tu peux vérifier",
+  "ok": [
+   "Fiche › Rechercher les doublons…"
+  ]
+ },
+ {
+  "app": "Contacts",
+  "dit": "il faut que je change des infos sur cette personne",
+  "ok": [
+   "Édition › Modifier la fiche"
+  ]
+ },
+ {
+  "app": "Contacts",
+  "dit": "montre-moi ma propre fiche",
+  "ok": [
+   "Fiche › Accéder à ma fiche"
+  ]
+ },
+ {
+  "app": "Contacts",
+  "dit": "ajoute une date de naissance",
+  "ok": [
+   "Fiche › Ajouter un champ › Date de naissance"
+  ]
+ },
+ {
+  "app": "Contacts",
+  "dit": "appelle maman",
+  "ok": []
+ },
+ {
+  "app": "Contacts",
+  "dit": "c'est quoi l'adresse de Julien",
+  "ok": []
+ },
+ {
+  "app": "Dictionnaire",
+  "dit": "j'ai un autre mot à chercher",
+  "ok": [
+   "Édition › Rechercher › Rechercher un nouveau mot…"
+  ]
+ },
+ {
+  "app": "Dictionnaire",
+  "dit": "reviens au mot d'avant",
+  "ok": [
+   "Aller › Précédent"
+  ]
+ },
+ {
+  "app": "Dictionnaire",
+  "dit": "cherche dans tous les dictionnaires",
+  "ok": [
+   "Rechercher › Tous les dictionnaires"
+  ]
+ },
+ {
+  "app": "Dictionnaire",
+  "dit": "ouvre un nouvel onglet",
+  "ok": [
+   "Fichier › Nouvel onglet"
+  ]
+ },
+ {
+  "app": "Dictionnaire",
+  "dit": "imprime-moi cette définition",
+  "ok": [
+   "Fichier › Imprimer…"
+  ]
+ },
+ {
+  "app": "Dictionnaire",
+  "dit": "ça s'écrit avec un ou deux n le mot millionnaire",
+  "ok": []
+ },
+ {
+  "app": "Colorimètre numérique",
+  "dit": "copie-moi le code de cette couleur",
+  "ok": [
+   "Couleur › Copier la couleur en tant que texte"
+  ]
+ },
+ {
+  "app": "Colorimètre numérique",
+  "dit": "grossis au maximum",
+  "ok": [
+   "Présentation › Agrandissement › x 8"
+  ]
+ },
+ {
+  "app": "Colorimètre numérique",
+  "dit": "je voudrais les valeurs en hexadécimal",
+  "ok": [
+   "Présentation › Afficher les valeurs › en tant qu’hexadécimal"
+  ]
+ },
+ {
+  "app": "Colorimètre numérique",
+  "dit": "ne bouge plus reste sur ce point là",
+  "ok": [
+   "Présentation › Verrouiller la position"
+  ]
+ },
+ {
+  "app": "Colorimètre numérique",
+  "dit": "affiche l'emplacement de la souris",
+  "ok": [
+   "Présentation › Afficher l’emplacement de la souris"
+  ]
+ },
+ {
+  "app": "Colorimètre numérique",
+  "dit": "elle s'appelle comment cette couleur c'est du turquoise non",
+  "ok": []
+ },
+ {
+  "app": "Utilitaire de disque",
+  "dit": "vérifie si mon disque a un problème et répare-le",
+  "ok": [
+   "Fichier › Exécuter S.O.S…"
+  ]
+ },
+ {
+  "app": "Utilitaire de disque",
+  "dit": "je veux retirer ma clé USB proprement",
+  "ok": [
+   "Fichier › Éjecter",
+   "Fichier › Démonter"
+  ]
+ },
+ {
+  "app": "Utilitaire de disque",
+  "dit": "il faudrait que je formate ce disque",
+  "ok": [
+   "Édition › Effacer…"
+  ]
+ },
+ {
+  "app": "Utilitaire de disque",
+  "dit": "partitionner le disque",
+  "ok": [
+   "Édition › Partitionner…"
+  ]
+ },
+ {
+  "app": "Utilitaire de disque",
+  "dit": "fais voir tous les appareils pas juste les volumes",
+  "ok": [
+   "Présentation › Afficher tous les appareils"
+  ]
+ },
+ {
+  "app": "Utilitaire de disque",
+  "dit": "il me reste combien de place sur mon disque dur",
+  "ok": []
+ },
+ {
+  "app": "Localiser",
+  "dit": "où sont mes affaires avec les AirTag",
+  "ok": [
+   "Présentation › Objets"
+  ]
+ },
+ {
+  "app": "Localiser",
+  "dit": "je cherche mon iPhone montre-moi mes appareils",
+  "ok": [
+   "Présentation › Appareils"
+  ]
+ },
+ {
+  "app": "Localiser",
+  "dit": "je voudrais que mes proches puissent voir où je suis",
+  "ok": [
+   "Présentation › Partager ma position"
+  ]
+ },
+ {
+  "app": "Localiser",
+  "dit": "passe en vue satellite",
+  "ok": [
+   "Présentation › Mode Plan › Satellite"
+  ]
+ },
+ {
+  "app": "Localiser",
+  "dit": "rapproche un peu la carte",
+  "ok": [
+   "Présentation › Agrandir"
+  ]
+ },
+ {
+  "app": "Localiser",
+  "dit": "fais sonner mes AirPods",
+  "ok": []
+ },
+ {
+  "app": "Livre des polices",
+  "dit": "je viens de télécharger une police je veux l'installer",
+  "ok": [
+   "Fichier › Ajouter des polices à Utilisateur actif…"
+  ]
+ },
+ {
+  "app": "Livre des polices",
+  "dit": "tu peux regarder si j'ai des polices en double",
+  "ok": [
+   "Fichier › Gérer les doublons…"
+  ]
+ },
+ {
+  "app": "Livre des polices",
+  "dit": "désactive cette police je m'en sers jamais",
+  "ok": [
+   "Édition › Désactiver"
+  ]
+ },
+ {
+  "app": "Livre des polices",
+  "dit": "affiche-les en grille",
+  "ok": [
+   "Présentation › Afficher sous forme de grille"
+  ]
+ },
+ {
+  "app": "Livre des polices",
+  "dit": "agrandis un peu les lettres j'y vois rien",
+  "ok": [
+   "Présentation › Augmenter la taille de la police"
+  ]
+ },
+ {
+  "app": "Livre des polices",
+  "dit": "quelle police irait bien pour un faire-part de mariage",
+  "ok": []
+ },
+ {
+  "app": "Freeform",
+  "dit": "commence un tableau tout neuf",
+  "ok": [
+   "Fichier › Nouveau tableau"
+  ]
+ },
+ {
+  "app": "Freeform",
+  "dit": "colle-moi un post-it",
+  "ok": [
+   "Insérer › Note"
+  ]
+ },
+ {
+  "app": "Freeform",
+  "dit": "je voudrais mettre une photo de mes vacances dessus",
+  "ok": [
+   "Insérer › Choisir une photo ou une vidéo"
+  ]
+ },
+ {
+  "app": "Freeform",
+  "dit": "regroupe ces éléments ensemble",
+  "ok": [
+   "Organiser › Grouper"
+  ]
+ },
+ {
+  "app": "Freeform",
+  "dit": "exporter le tableau au format PDF",
+  "ok": [
+   "Fichier › Exporter le tableau au format PDF…"
+  ]
+ },
+ {
+  "app": "Freeform",
+  "dit": "écris idées pour l'anniversaire de Léa dans la note jaune",
+  "ok": []
+ },
+ {
+  "app": "Jeux",
+  "dit": "mets le jeu sur tout l'écran",
+  "ok": [
+   "Présentation › Activer le mode plein écran"
+  ]
+ },
+ {
+  "app": "Jeux",
+  "dit": "ouvre les réglages",
+  "ok": [
+   "Jeux › Réglages…"
+  ]
+ },
+ {
+  "app": "Jeux",
+  "dit": "je comprends pas comment ça marche tu as une aide",
+  "ok": [
+   "Aide › Aide Jeux"
+  ]
+ },
+ {
+  "app": "Jeux",
+  "dit": "j'ai fini de jouer ferme complètement l'appli",
+  "ok": [
+   "Jeux › Quitter Jeux"
+  ]
+ },
+ {
+  "app": "Jeux",
+  "dit": "range la fenêtre dans le Dock",
+  "ok": [
+   "Fenêtre › Minimiser"
+  ]
+ },
+ {
+  "app": "Jeux",
+  "dit": "tu me conseilles quoi comme jeu pour ce soir",
+  "ok": []
+ },
+ {
+  "app": "Jeux",
+  "dit": "lance le premier jeu de la liste",
+  "ok": []
+ },
+ {
+  "app": "Grapher",
+  "dit": "je veux démarrer un nouveau graphique",
+  "ok": [
+   "Fichier › Nouveau…"
+  ]
+ },
+ {
+  "app": "Grapher",
+  "dit": "affiche la palette d'équation",
+  "ok": [
+   "Fenêtre › Afficher la palette d’équation"
+  ]
+ },
+ {
+  "app": "Grapher",
+  "dit": "montre-moi des exemples en trois dimensions",
+  "ok": [
+   "Exemples › 3D Examples"
+  ]
+ },
+ {
+  "app": "Grapher",
+  "dit": "sauvegarde ma courbe",
+  "ok": [
+   "Fichier › Enregistrer"
+  ]
+ },
+ {
+  "app": "Grapher",
+  "dit": "j'aimerais récupérer ma courbe dans un autre format",
+  "ok": [
+   "Fichier › Exporter…"
+  ]
+ },
+ {
+  "app": "Grapher",
+  "dit": "trace la courbe de x au carré plus trois",
+  "ok": []
+ },
+ {
+  "app": "Maison",
+  "dit": "crée une scène pour quand je vais me coucher",
+  "ok": [
+   "Fichier › Ajouter une scène"
+  ]
+ },
+ {
+  "app": "Maison",
+  "dit": "je voudrais que des choses se fassent toutes seules dans la maison ajoute ça",
+  "ok": [
+   "Fichier › Ajouter une automatisation"
+  ]
+ },
+ {
+  "app": "Maison",
+  "dit": "ajoute une pièce",
+  "ok": [
+   "Fichier › Ajouter une pièce"
+  ]
+ },
+ {
+  "app": "Maison",
+  "dit": "invite ma femme pour qu'elle puisse aussi contrôler la maison",
+  "ok": [
+   "Fichier › Ajouter des personnes"
+  ]
+ },
+ {
+  "app": "Maison",
+  "dit": "montre-moi les automatisations déjà en place",
+  "ok": [
+   "Présentation › Automatisation"
+  ]
+ },
+ {
+  "app": "Maison",
+  "dit": "éteins la lumière du salon",
+  "ok": []
+ },
+ {
+  "app": "Maison",
+  "dit": "il fait combien dans la chambre",
+  "ok": []
+ },
+ {
+  "app": "Transfert d’images",
+  "dit": "sélectionne toutes les photos",
+  "ok": [
+   "Édition › Tout sélectionner"
+  ]
+ },
+ {
+  "app": "Transfert d’images",
+  "dit": "elle est de travers tourne-la vers la gauche",
+  "ok": [
+   "Édition › Rotation à gauche"
+  ]
+ },
+ {
+  "app": "Transfert d’images",
+  "dit": "enlève cette photo",
+  "ok": [
+   "Édition › Supprimer"
+  ]
+ },
+ {
+  "app": "Transfert d’images",
+  "dit": "fais apparaître la colonne sur le côté",
+  "ok": [
+   "Présentation › Afficher la barre latérale"
+  ]
+ },
+ {
+  "app": "Transfert d’images",
+  "dit": "passe en plein écran",
+  "ok": [
+   "Présentation › Activer le mode plein écran"
+  ]
+ },
+ {
+  "app": "Transfert d’images",
+  "dit": "importe tout dans le dossier Vacances",
+  "ok": []
+ },
+ {
+  "app": "Journal",
+  "dit": "j'ai envie d'écrire sur ma journée",
+  "ok": [
+   "Fichier › Nouvelle entrée"
+  ]
+ },
+ {
+  "app": "Journal",
+  "dit": "mets une photo dans ce que je viens d'écrire",
+  "ok": [
+   "Entrée › Choisir une photo ou une vidéo"
+  ]
+ },
+ {
+  "app": "Journal",
+  "dit": "c'était hier en fait change la date",
+  "ok": [
+   "Entrée › Ajuster la date de l’entrée…"
+  ]
+ },
+ {
+  "app": "Journal",
+  "dit": "je voudrais que personne puisse lire ferme mon journal à clé",
+  "ok": [
+   "Journal › Verrouiller le journal"
+  ]
+ },
+ {
+  "app": "Journal",
+  "dit": "supprime l'entrée",
+  "ok": [
+   "Entrée › Supprimer l’entrée"
+  ]
+ },
+ {
+  "app": "Journal",
+  "dit": "écris aujourd'hui on est allés à la plage avec les enfants",
+  "ok": []
+ },
+ {
+  "app": "Keynote",
+  "dit": "c'est parti lance ma présentation",
+  "ok": [
+   "Lecture › Lancer le diaporama"
+  ]
+ },
+ {
+  "app": "Keynote",
+  "dit": "ajoute une page à ma présentation",
+  "ok": [
+   "Diapositive › Nouvelle diapositive"
+  ]
+ },
+ {
+  "app": "Keynote",
+  "dit": "j'ai besoin de voir mes notes pendant que je prépare",
+  "ok": [
+   "Présentation › Afficher les notes de l’intervenant"
+  ]
+ },
+ {
+  "app": "Keynote",
+  "dit": "tu peux me la convertir en PowerPoint",
+  "ok": [
+   "Fichier › Exporter vers › PowerPoint…"
+  ]
+ },
+ {
+  "app": "Keynote",
+  "dit": "va à la dernière diapositive",
+  "ok": [
+   "Diapositive › Aller à › Dernière diapositive"
+  ]
+ },
+ {
+  "app": "Keynote",
+  "dit": "mets comme titre bilan de l'année deux mille vingt-six",
+  "ok": []
+ },
+ {
+  "app": "Mail",
+  "dit": "je voudrais écrire un mail",
+  "ok": [
+   "Fichier › Nouveau message"
+  ]
+ },
+ {
+  "app": "Mail",
+  "dit": "réponds à tout le monde",
+  "ok": [
+   "Message › Répondre à tous"
+  ]
+ },
+ {
+  "app": "Mail",
+  "dit": "est-ce que j'ai du nouveau courrier va vérifier",
+  "ok": [
+   "Boîte aux lettres › Relever le courrier"
+  ]
+ },
+ {
+  "app": "Mail",
+  "dit": "transfère ce mail à quelqu'un",
+  "ok": [
+   "Message › Réexpédier"
+  ]
+ },
+ {
+  "app": "Mail",
+  "dit": "remets-moi ce mail sous le nez demain",
+  "ok": [
+   "Message › Rappel › Me le rappeler demain"
+  ]
+ },
+ {
+  "app": "Mail",
+  "dit": "qu'est-ce qu'il me veut dans ce mail",
+  "ok": []
+ },
+ {
+  "app": "Mail",
+  "dit": "ouvre le mail de la banque",
+  "ok": []
+ },
+ {
+  "app": "Messages",
+  "dit": "je veux écrire à quelqu'un d'autre",
+  "ok": [
+   "Fichier › Nouveau message"
+  ]
+ },
+ {
+  "app": "Messages",
+  "dit": "appelle-le en visio",
+  "ok": [
+   "Conversation › FaceTime vidéo"
+  ]
+ },
+ {
+  "app": "Messages",
+  "dit": "je veux plus recevoir de notifications de cette discussion",
+  "ok": [
+   "Conversation › Masquer les alertes"
+  ]
+ },
+ {
+  "app": "Messages",
+  "dit": "envoie-lui un document",
+  "ok": [
+   "Conversation › Envoyer un fichier…"
+  ]
+ },
+ {
+  "app": "Messages",
+  "dit": "j'ai fait une faute dans ce que je viens d'envoyer je veux corriger",
+  "ok": [
+   "Édition › Modifier le dernier message…"
+  ]
+ },
+ {
+  "app": "Messages",
+  "dit": "dis-lui que j'arrive dans dix minutes",
+  "ok": []
+ },
+ {
+  "app": "Messages",
+  "dit": "à quelle heure elle a dit qu'on se retrouvait",
+  "ok": []
+ },
+ {
+  "app": "Musique",
+  "dit": "change de chanson",
+  "ok": [
+   "Commandes › Piste suivante"
+  ]
+ },
+ {
+  "app": "Musique",
+  "dit": "monte un peu le son",
+  "ok": [
+   "Commandes › Augmenter le volume"
+  ]
+ },
+ {
+  "app": "Musique",
+  "dit": "je veux voir les paroles",
+  "ok": [
+   "Présentation › Afficher les paroles"
+  ]
+ },
+ {
+  "app": "Musique",
+  "dit": "mets cette chanson en boucle",
+  "ok": [
+   "Commandes › Répétition › Morceau seul"
+  ]
+ },
+ {
+  "app": "Musique",
+  "dit": "crée-moi une playlist",
+  "ok": [
+   "Fichier › Créer › Playlist"
+  ]
+ },
+ {
+  "app": "Musique",
+  "dit": "c'est sorti en quelle année cette chanson",
+  "ok": []
+ },
+ {
+  "app": "Numbers",
+  "dit": "ajoute une ligne en dessous",
+  "ok": [
+   "Tableau › Insérer un rang en dessous"
+  ]
+ },
+ {
+  "app": "Numbers",
+  "dit": "fais-moi le total",
+  "ok": [
+   "Insérer › Formule › Somme"
+  ]
+ },
+ {
+  "app": "Numbers",
+  "dit": "sors-moi ce tableau en Excel",
+  "ok": [
+   "Fichier › Exporter vers › Excel…"
+  ]
+ },
+ {
+  "app": "Numbers",
+  "dit": "je voudrais un camembert avec ces chiffres",
+  "ok": [
+   "Insérer › Graphique › Circulaire 2D",
+   "Insérer › Graphique › Circulaire 3D"
+  ]
+ },
+ {
+  "app": "Numbers",
+  "dit": "fusionner les cellules",
+  "ok": [
+   "Tableau › Fusionner les cellules"
+  ]
+ },
+ {
+  "app": "Numbers",
+  "dit": "écris douze euros cinquante dans la case B4",
+  "ok": []
+ },
+ {
+  "app": "Pages",
+  "dit": "enregistre-le en PDF pour que je l'envoie",
+  "ok": [
+   "Fichier › Exporter vers › PDF…"
+  ]
+ },
+ {
+  "app": "Pages",
+  "dit": "combien de mots j'ai écrit affiche-moi le compteur",
+  "ok": [
+   "Présentation › Afficher le nombre de mots"
+  ]
+ },
+ {
+  "app": "Pages",
+  "dit": "mets ce mot en gras",
+  "ok": [
+   "Format › Police › Gras"
+  ]
+ },
+ {
+  "app": "Pages",
+  "dit": "je voudrais passer à une nouvelle page ici",
+  "ok": [
+   "Insérer › Saut de page"
+  ]
+ },
+ {
+  "app": "Pages",
+  "dit": "centre-moi ce titre",
+  "ok": [
+   "Format › Texte › Alignement au centre"
+  ]
+ },
+ {
+  "app": "Pages",
+  "dit": "corrige les fautes et rends le texte plus poli",
+  "ok": []
+ },
+ {
+  "app": "Téléphone",
+  "dit": "coupe mon micro deux secondes",
+  "ok": [
+   "Audio › Silence"
+  ]
+ },
+ {
+  "app": "Téléphone",
+  "dit": "garde l'appel toujours au premier plan",
+  "ok": [
+   "Audio › Toujours au premier plan"
+  ]
+ },
+ {
+  "app": "Téléphone",
+  "dit": "emmène-moi dans les préférences de l'appli",
+  "ok": [
+   "Téléphone › Réglages…"
+  ]
+ },
+ {
+  "app": "Téléphone",
+  "dit": "agrandis sur tout l'écran",
+  "ok": [
+   "Audio › Activer le mode plein écran"
+  ]
+ },
+ {
+  "app": "Téléphone",
+  "dit": "j'ai besoin d'aide pour passer des appels",
+  "ok": [
+   "Aide › Aide Téléphone"
+  ]
+ },
+ {
+  "app": "Téléphone",
+  "dit": "rappelle le dernier numéro qui m'a appelé",
+  "ok": []
+ },
+ {
+  "app": "Téléphone",
+  "dit": "compose le zéro six douze trente-quatre cinquante-six soixante-dix-huit",
+  "ok": []
+ },
+ {
+  "app": "Photos",
+  "dit": "crée un album pour les photos de Noël",
+  "ok": [
+   "Fichier › Nouvel album"
+  ]
+ },
+ {
+  "app": "Photos",
+  "dit": "elle est un peu terne améliore-la automatiquement",
+  "ok": [
+   "Image › Amélioration automatique"
+  ]
+ },
+ {
+  "app": "Photos",
+  "dit": "j'adore celle-là mets-la dans mes favorites",
+  "ok": [
+   "Image › Photo favorite"
+  ]
+ },
+ {
+  "app": "Photos",
+  "dit": "fais défiler mes photos en diaporama",
+  "ok": [
+   "Fichier › Lancer le diaporama"
+  ]
+ },
+ {
+  "app": "Photos",
+  "dit": "rotation à droite",
+  "ok": [
+   "Image › Rotation à droite"
+  ]
+ },
+ {
+  "app": "Photos",
+  "dit": "c'est où que j'ai pris cette photo",
+  "ok": []
+ },
+ {
+  "app": "Podcasts",
+  "dit": "passe la pub avance de trente secondes",
+  "ok": [
+   "Commandes › Ignorer 30 s"
+  ]
+ },
+ {
+  "app": "Podcasts",
+  "dit": "j'ai pas entendu reviens un peu en arrière",
+  "ok": [
+   "Commandes › Retour rapide 15 s"
+  ]
+ },
+ {
+  "app": "Podcasts",
+  "dit": "il parle trop lentement accélère",
+  "ok": [
+   "Commandes › Vitesse de lecture › Plus rapide"
+  ]
+ },
+ {
+  "app": "Podcasts",
+  "dit": "regarde s'il y a de nouveaux épisodes",
+  "ok": [
+   "Fichier › Actualiser les flux"
+  ]
+ },
+ {
+  "app": "Podcasts",
+  "dit": "baisse le volume",
+  "ok": [
+   "Commandes › Diminuer le volume"
+  ]
+ },
+ {
+  "app": "Podcasts",
+  "dit": "de quoi ça parle cet épisode",
+  "ok": []
+ },
+ {
+  "app": "Aperçu",
+  "dit": "je dois signer ce document",
+  "ok": [
+   "Outils › Annoter › Signature › Gérer les signatures…"
+  ]
+ },
+ {
+  "app": "Aperçu",
+  "dit": "la photo est à l'envers fais-la tourner vers la droite",
+  "ok": [
+   "Outils › Rotation à droite"
+  ]
+ },
+ {
+  "app": "Aperçu",
+  "dit": "cette image est trop lourde je veux changer ses dimensions",
+  "ok": [
+   "Outils › Ajuster la taille…"
+  ]
+ },
+ {
+  "app": "Aperçu",
+  "dit": "enlève le fond de l'image",
+  "ok": [
+   "Outils › Supprimer l’arrière-plan"
+  ]
+ },
+ {
+  "app": "Aperçu",
+  "dit": "aller à la page",
+  "ok": [
+   "Aller › Aller à la page…"
+  ]
+ },
+ {
+  "app": "Aperçu",
+  "dit": "traduis-moi ce document en anglais",
+  "ok": []
+ },
+ {
+  "app": "QuickTime Player",
+  "dit": "je voudrais filmer ce qui se passe sur mon écran",
+  "ok": [
+   "Fichier › Nouvel enregistrement de l’écran"
+  ]
+ },
+ {
+  "app": "QuickTime Player",
+  "dit": "coupe le début et la fin de la vidéo",
+  "ok": [
+   "Édition › Élaguer…"
+  ]
+ },
+ {
+  "app": "QuickTime Player",
+  "dit": "enregistre juste ma voix",
+  "ok": [
+   "Fichier › Nouvel enregistrement audio"
+  ]
+ },
+ {
+  "app": "QuickTime Player",
+  "dit": "supprimer l'audio",
+  "ok": [
+   "Édition › Supprimer l’audio"
+  ]
+ },
+ {
+  "app": "QuickTime Player",
+  "dit": "que la vidéo recommence toute seule quand elle est finie",
+  "ok": [
+   "Présentation › Boucle"
+  ]
+ },
+ {
+  "app": "QuickTime Player",
+  "dit": "mets la vidéo sur YouTube",
+  "ok": []
+ },
+ {
+  "app": "Rappels",
+  "dit": "il faut que je note un truc à faire",
+  "ok": [
+   "Fichier › Nouveau rappel"
+  ]
+ },
+ {
+  "app": "Rappels",
+  "dit": "c'est fait tu peux le cocher",
+  "ok": [
+   "Édition › Marquer comme terminé"
+  ]
+ },
+ {
+  "app": "Rappels",
+  "dit": "qu'est-ce que j'ai de prévu aujourd'hui affiche-le",
+  "ok": [
+   "Présentation › Aller à › Aujourd’hui",
+   "Présentation › Afficher la liste intelligente › Aujourd’hui"
+  ]
+ },
+ {
+  "app": "Rappels",
+  "dit": "repousse ça à demain",
+  "ok": [
+   "Édition › Marquer l’échéance comme › Demain"
+  ]
+ },
+ {
+  "app": "Rappels",
+  "dit": "crée une nouvelle liste",
+  "ok": [
+   "Fichier › Nouvelle liste"
+  ]
+ },
+ {
+  "app": "Rappels",
+  "dit": "change la couleur de la liste en vert",
+  "ok": []
+ },
+ {
+  "app": "Raccourcis",
+  "dit": "lance ce raccourci",
+  "ok": [
+   "Raccourci › Exécuter"
+  ]
+ },
+ {
+  "app": "Raccourcis",
+  "dit": "j'aimerais fabriquer un nouveau raccourci",
+  "ok": [
+   "Fichier › Nouveau raccourci"
+  ]
+ },
+ {
+  "app": "Raccourcis",
+  "dit": "montre-moi des raccourcis tout faits",
+  "ok": [
+   "Présentation › Galerie"
+  ]
+ },
+ {
+  "app": "Raccourcis",
+  "dit": "ajoute-le au Dock",
+  "ok": [
+   "Fichier › Ajouter au Dock"
+  ]
+ },
+ {
+  "app": "Raccourcis",
+  "dit": "stop arrête tout de suite ce qu'il est en train de faire",
+  "ok": [
+   "Raccourci › Arrêter"
+  ]
+ },
+ {
+  "app": "Raccourcis",
+  "dit": "explique-moi à quoi sert la deuxième action",
+  "ok": []
+ },
+ {
+  "app": "Aide-mémoire",
+  "dit": "donne-moi un nouveau post-it",
+  "ok": [
+   "Fichier › Nouvelle note"
+  ]
+ },
+ {
+  "app": "Aide-mémoire",
+  "dit": "celui-là mets-le en rose",
+  "ok": [
+   "Couleur › Rose"
+  ]
+ },
+ {
+  "app": "Aide-mémoire",
+  "dit": "écris plus gros",
+  "ok": [
+   "Police › Plus grande"
+  ]
+ },
+ {
+  "app": "Aide-mémoire",
+  "dit": "ajoute un lien",
+  "ok": [
+   "Édition › Ajouter un lien…"
+  ]
+ },
+ {
+  "app": "Aide-mémoire",
+  "dit": "je voudrais récupérer tous mes post-it dans l'appli Notes",
+  "ok": [
+   "Fichier › Exporter tout vers Notes…"
+  ]
+ },
+ {
+  "app": "Aide-mémoire",
+  "dit": "note acheter du pain et des œufs",
+  "ok": []
+ },
+ {
+  "app": "Bourse",
+  "dit": "mets à jour les cours",
+  "ok": [
+   "Présentation › Actualiser"
+  ]
+ },
+ {
+  "app": "Bourse",
+  "dit": "je veux suivre cette action ajoute-la",
+  "ok": [
+   "Fichier › Ajouter à la liste de suivi",
+   "Fichier › Ajouter aux listes de suivi favorites… › Mes symboles"
+  ]
+ },
+ {
+  "app": "Bourse",
+  "dit": "je cherche une entreprise",
+  "ok": [
+   "Édition › Recherche"
+  ]
+ },
+ {
+  "app": "Bourse",
+  "dit": "range-les par nom",
+  "ok": [
+   "Présentation › Trier la liste de suivi par › Nom"
+  ]
+ },
+ {
+  "app": "Bourse",
+  "dit": "article suivant",
+  "ok": [
+   "Présentation › Article suivant"
+  ]
+ },
+ {
+  "app": "Bourse",
+  "dit": "tu crois que je devrais vendre mes actions Apple",
+  "ok": []
+ },
+ {
+  "app": "Informations système",
+  "dit": "donne-moi le rapport complet de ma machine",
+  "ok": [
+   "Fichier › Afficher le rapport système"
+  ]
+ },
+ {
+  "app": "Informations système",
+  "dit": "lis-moi le numéro de série à voix haute",
+  "ok": [
+   "Fichier › Lire le numéro de série"
+  ]
+ },
+ {
+  "app": "Informations système",
+  "dit": "j'ai branché un truc rafraîchis la liste",
+  "ok": [
+   "Fichier › Actualiser les informations"
+  ]
+ },
+ {
+  "app": "Informations système",
+  "dit": "tu peux m'enregistrer tout ça dans un fichier",
+  "ok": [
+   "Fichier › Enregistrer…"
+  ]
+ },
+ {
+  "app": "Informations système",
+  "dit": "imprimer",
+  "ok": [
+   "Fichier › Imprimer…"
+  ]
+ },
+ {
+  "app": "Informations système",
+  "dit": "il est encore bon mon Mac ou il faut que j'en rachète un",
+  "ok": []
+ },
+ {
+  "app": "Réglages Système",
+  "dit": "je trouve pas un réglage je voudrais faire une recherche",
+  "ok": [
+   "Présentation › Rechercher"
+  ]
+ },
+ {
+  "app": "Réglages Système",
+  "dit": "retourne en arrière",
+  "ok": [
+   "Présentation › Retour"
+  ]
+ },
+ {
+  "app": "Réglages Système",
+  "dit": "tu as un mode d'emploi du Mac quelque part",
+  "ok": [
+   "Aide › Guide d’utilisation du Mac",
+   "Aide › Manuel d’utilisation"
+  ]
+ },
+ {
+  "app": "Réglages Système",
+  "dit": "quitte les réglages système",
+  "ok": [
+   "Réglages Système › Quitter Réglages Système"
+  ]
+ },
+ {
+  "app": "Réglages Système",
+  "dit": "j'ai un souci avec mon Mac où est-ce que je trouve l'assistance",
+  "ok": [
+   "Aide › Assistance macOS",
+   "Aide › Assistance pour le matériel"
+  ]
+ },
+ {
+  "app": "Réglages Système",
+  "dit": "active le mode sombre",
+  "ok": []
+ },
+ {
+  "app": "Réglages Système",
+  "dit": "connecte-moi au wifi de la maison",
+  "ok": []
+ },
+ {
+  "app": "TV",
+  "dit": "mets le film en route",
+  "ok": [
+   "Commandes › Lecture"
+  ]
+ },
+ {
+  "app": "TV",
+  "dit": "c'est pas assez fort",
+  "ok": [
+   "Commandes › Augmenter le volume"
+  ]
+ },
+ {
+  "app": "TV",
+  "dit": "télécharge-le pour que je le regarde dans le train",
+  "ok": [
+   "Actions › Télécharger"
+  ]
+ },
+ {
+  "app": "TV",
+  "dit": "celui-là je l'ai déjà vu",
+  "ok": [
+   "Actions › Marquer comme visionné"
+  ]
+ },
+ {
+  "app": "TV",
+  "dit": "rechercher",
+  "ok": [
+   "Présentation › Rechercher"
+  ]
+ },
+ {
+  "app": "TV",
+  "dit": "il y a qui comme acteurs dans ce film",
+  "ok": []
+ },
+ {
+  "app": "Astuces",
+  "dit": "qu'est-ce qui a changé dans la dernière version de macOS",
+  "ok": [
+   "Aide › Nouveautés de macOS"
+  ]
+ },
+ {
+  "app": "Astuces",
+  "dit": "ouvre le guide d'utilisation du Mac",
+  "ok": [
+   "Aide › Guide d’utilisation du Mac"
+  ]
+ },
+ {
+  "app": "Astuces",
+  "dit": "je voudrais garder cette astuce sur papier",
+  "ok": [
+   "Fichier › Imprimer…"
+  ]
+ },
+ {
+  "app": "Astuces",
+  "dit": "je cherche un mot dans la page",
+  "ok": [
+   "Édition › Rechercher › Rechercher…"
+  ]
+ },
+ {
+  "app": "Astuces",
+  "dit": "ouvre-moi le panneau de gauche",
+  "ok": [
+   "Présentation › Afficher la barre latérale"
+  ]
+ },
+ {
+  "app": "Astuces",
+  "dit": "clique sur la troisième astuce",
+  "ok": []
+ },
+ {
+  "app": "Dictaphone",
+  "dit": "vas-y commence à enregistrer",
+  "ok": [
+   "Fichier › Lancer un nouvel enregistrement"
+  ]
+ },
+ {
+  "app": "Dictaphone",
+  "dit": "donne-lui un autre nom",
+  "ok": [
+   "Fichier › Renommer…"
+  ]
+ },
+ {
+  "app": "Dictaphone",
+  "dit": "fais-moi réécouter ça",
+  "ok": [
+   "Commandes › Lire/Suspendre l’enregistrement"
+  ]
+ },
+ {
+  "app": "Dictaphone",
+  "dit": "il y a plein de bruit derrière tu peux nettoyer le son",
+  "ok": [
+   "Édition › Améliorer l’enregistrement",
+   "Édition › Son studio"
+  ]
+ },
+ {
+  "app": "Dictaphone",
+  "dit": "ignorer les silences",
+  "ok": [
+   "Édition › Ignorer les silences"
+  ]
+ },
+ {
+  "app": "Dictaphone",
+  "dit": "envoie cet enregistrement à Sophie par mail",
+  "ok": []
+ },
+ {
+  "app": "Météo",
+  "dit": "est-ce qu'il va pleuvoir dans le coin montre-moi la carte",
+  "ok": [
+   "Présentation › Carte des précipitations"
+  ]
+ },
+ {
+  "app": "Météo",
+  "dit": "mets les températures en Celsius",
+  "ok": [
+   "Présentation › Celsius"
+  ]
+ },
+ {
+  "app": "Météo",
+  "dit": "reviens à la météo de là où je suis",
+  "ok": [
+   "Présentation › Aller au lieu actuel"
+  ]
+ },
+ {
+  "app": "Météo",
+  "dit": "garde cette ville dans ma liste",
+  "ok": [
+   "Fichier › Ajouter le lieu à la liste"
+  ]
+ },
+ {
+  "app": "Météo",
+  "dit": "je voudrais voir d'où vient le vent sur la carte",
+  "ok": [
+   "Présentation › Carte des vents"
+  ]
+ },
+ {
+  "app": "Météo",
+  "dit": "est-ce que je dois prendre un parapluie demain",
+  "ok": []
+ },
+ {
+  "app": "Plans",
+  "dit": "il y a des bouchons fais-moi voir le trafic",
+  "ok": [
+   "Présentation › Afficher la circulation",
+   "Présentation › En voiture"
+  ]
+ },
+ {
+  "app": "Plans",
+  "dit": "montre-moi où je suis",
+  "ok": [
+   "Présentation › Aller au lieu actuel"
+  ]
+ },
+ {
+  "app": "Plans",
+  "dit": "je voudrais voir les métros et les bus",
+  "ok": [
+   "Présentation › Transports"
+  ]
+ },
+ {
+  "app": "Plans",
+  "dit": "envoie ça sur mon téléphone",
+  "ok": [
+   "Fichier › Envoyer à l’appareil"
+  ]
+ },
+ {
+  "app": "Plans",
+  "dit": "zoom par défaut",
+  "ok": [
+   "Présentation › Zoom par défaut"
+  ]
+ },
+ {
+  "app": "Plans",
+  "dit": "combien de temps il faut pour aller à Lyon en train",
+  "ok": []
+ },
+ {
+  "app": "Plans",
+  "dit": "trouve-moi une pharmacie ouverte",
+  "ok": []
+ },
+ {
+  "app": "Notes",
+  "dit": "ouvre une note vierge",
+  "ok": [
+   "Fichier › Nouvelle note"
+  ]
+ },
+ {
+  "app": "Notes",
+  "dit": "garde cette note tout en haut",
+  "ok": [
+   "Fichier › Épingler la note"
+  ]
+ },
+ {
+  "app": "Notes",
+  "dit": "protège cette note avec un mot de passe",
+  "ok": [
+   "Fichier › Verrouiller la note"
+  ]
+ },
+ {
+  "app": "Notes",
+  "dit": "transforme ça en liste avec des cases à cocher",
+  "ok": [
+   "Format › Liste de pointage"
+  ]
+ },
+ {
+  "app": "Notes",
+  "dit": "insère un tableau",
+  "ok": [
+   "Format › Tableau"
+  ]
+ },
+ {
+  "app": "Notes",
+  "dit": "ajoute lait beurre et farine à ma liste de courses",
+  "ok": []
+ },
+ {
+  "app": "Notes",
+  "dit": "ouvre la note qui parle du déménagement",
+  "ok": []
+ },
+ {
+  "app": "Safari",
+  "dit": "recharge la page",
+  "ok": [
+   "Présentation › Recharger la page",
+   "Présentation › Recharger la page depuis son origine"
+  ]
+ },
+ {
+  "app": "Safari",
+  "dit": "c'est en anglais je comprends rien mets-le en français",
+  "ok": [
+   "Présentation › Traduction › Traduire en Français"
+  ]
+ },
+ {
+  "app": "Safari",
+  "dit": "c'est écrit trop petit",
+  "ok": [
+   "Présentation › Zoom avant",
+   "Présentation › Agrandir le texte"
+  ]
+ },
+ {
+  "app": "Safari",
+  "dit": "où est passé le fichier que je viens de télécharger",
+  "ok": [
+   "Présentation › Afficher les téléchargements"
+  ]
+ },
+ {
+  "app": "Safari",
+  "dit": "je veux pas qu'on voie les sites que j'ai visités supprime tout ça",
+  "ok": [
+   "Safari › Effacer l’historique…",
+   "Safari › Effacer l’historique et conserver les données de sites…"
+  ]
+ },
+ {
+  "app": "Safari",
+  "dit": "cherche une recette de tarte aux pommes sur internet",
+  "ok": []
+ },
+ {
+  "app": "Safari",
+  "dit": "clique sur le bouton accepter les cookies",
+  "ok": []
+ },
+ {
+  "app": "TextEdit",
+  "dit": "je voudrais un document vide",
+  "ok": [
+   "Fichier › Nouveau"
+  ]
+ },
+ {
+  "app": "TextEdit",
+  "dit": "remplace un mot par un autre dans tout le texte",
+  "ok": [
+   "Édition › Rechercher › Rechercher et remplacer…"
+  ]
+ },
+ {
+  "app": "TextEdit",
+  "dit": "sauvegarde",
+  "ok": [
+   "Fichier › Enregistrer"
+  ]
+ },
+ {
+  "app": "TextEdit",
+  "dit": "exporter au format PDF",
+  "ok": [
+   "Fichier › Exporter au format PDF…"
+  ]
+ },
+ {
+  "app": "TextEdit",
+  "dit": "mets ça en italique s'il te plaît",
+  "ok": [
+   "Format › Police › Italique"
+  ]
+ },
+ {
+  "app": "TextEdit",
+  "dit": "écris madame monsieur je vous contacte au sujet de ma facture",
+  "ok": []
+ },
+ {
+  "app": "Calculatrice",
+  "dit": "j'ai besoin des sinus et des cosinus",
+  "ok": [
+   "Présentation › Scientifique"
+  ]
+ },
+ {
+  "app": "Calculatrice",
+  "dit": "montre-moi mes calculs précédents",
+  "ok": [
+   "Présentation › Afficher l’historique"
+  ]
+ },
+ {
+  "app": "Calculatrice",
+  "dit": "je voudrais passer des euros en dollars",
+  "ok": [
+   "Présentation › Convertir"
+  ]
+ },
+ {
+  "app": "Calculatrice",
+  "dit": "garde deux chiffres après la virgule",
+  "ok": [
+   "Présentation › Nombre de chiffres après la virgule › 2"
+  ]
+ },
+ {
+  "app": "Calculatrice",
+  "dit": "repasse sur la calculatrice toute simple",
+  "ok": [
+   "Présentation › Élémentaire"
+  ]
+ },
+ {
+  "app": "Calculatrice",
+  "dit": "combien font quarante-sept fois douze",
+  "ok": []
+ },
+ {
+  "app": "Finder",
+  "dit": "va dans les téléchargements",
+  "ok": [
+   "Aller › Téléchargements"
+  ]
+ },
+ {
+  "app": "Finder",
+  "dit": "fais-moi un nouveau dossier",
+  "ok": [
+   "Fichier › Nouveau dossier"
+  ]
+ },
+ {
+  "app": "Finder",
+  "dit": "vide la corbeille",
+  "ok": [
+   "Finder › Vider la corbeille…",
+   "Finder › Vider la corbeille"
+  ]
+ },
+ {
+  "app": "Finder",
+  "dit": "il est trop gros ce dossier tu peux en faire un zip",
+  "ok": [
+   "Fichier › Compresser"
+  ]
+ },
+ {
+  "app": "Finder",
+  "dit": "mets les plus récemment modifiés en premier",
+  "ok": [
+   "Présentation › Trier par › Date de modification",
+   "Présentation › Aligner par › Date de modification"
+  ]
+ },
+ {
+  "app": "Finder",
+  "dit": "ouvre Spotify",
+  "ok": []
+ },
+ {
+  "app": "Finder",
+  "dit": "c'est quoi ce fichier je peux le supprimer sans risque",
+  "ok": []
+ },
+ {
+  "app": "Calendrier",
+  "dit": "j'ai un rendez-vous à noter",
+  "ok": [
+   "Fichier › Nouveau rappel ou évènement"
+  ]
+ },
+ {
+  "app": "Calendrier",
+  "dit": "montre-moi toute la semaine",
+  "ok": [
+   "Présentation › Par semaine"
+  ]
+ },
+ {
+  "app": "Calendrier",
+  "dit": "reviens à aujourd'hui",
+  "ok": [
+   "Présentation › Aller à Aujourd’hui"
+  ]
+ },
+ {
+  "app": "Calendrier",
+  "dit": "je veux que ma femme voie mon agenda",
+  "ok": [
+   "Édition › Partager le calendrier…"
+  ]
+ },
+ {
+  "app": "Calendrier",
+  "dit": "affiche le temps de trajet",
+  "ok": [
+   "Présentation › Afficher le temps de trajet"
+  ]
+ },
+ {
+  "app": "Calendrier",
+  "dit": "est-ce que je suis libre jeudi après-midi",
+  "ok": []
+ }
+]

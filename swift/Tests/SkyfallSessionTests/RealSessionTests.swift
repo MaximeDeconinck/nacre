@@ -696,14 +696,28 @@ final class FakeModel: Model, @unchecked Sendable {
 
     // MARK: RequestGate - fillers, fragments, answers (round 10b item 1)
 
+    @Test("What is kept of a step never holds a typed password")
+    func passwordsAreNotKept() {
+        func field(_ role: String) -> Element {
+            Element(id: "1", role: role, label: "Password", x: 0, y: 0, width: 200, height: 24, enabled: true)
+        }
+        #expect(livePerformedSummary(.type(text: "hunter2", into: field("AXSecureTextField"))) == "type a password into Password")
+        #expect(livePerformedSummary(.type(text: "Lyon", into: field("AXTextField"))) == "type \"Lyon\" into Password")
+    }
+
     @Test("The gate classifies fillers, answers, fragments and phrases")
     func requestGateClassification() async throws {
         #expect(RequestGate.isFiller("Okay."))
         #expect(RequestGate.isFiller("Yeah."))
-        for hum in ["嗯。", "嗯嗯。", "Mm-hmm.", "Oh, thank you.", "谢谢。"] { #expect(RequestGate.isFiller(hum), "\(hum)") }
+        for hum in ["嗯。", "嗯嗯。", "Mm-hmm."] { #expect(RequestGate.isFiller(hum), "\(hum)") }
         #expect(!RequestGate.isFiller("嗯，打开 Safari。"))
         #expect(!RequestGate.isFiller("Thank you, open Safari."))
+        // Said to someone, or to Nacre, which answers it: not a noise.
+        for thanks in ["Oh, thank you.", "谢谢。", "Merci."] { #expect(!RequestGate.isFiller(thanks), "\(thanks)") }
         #expect(RequestGate.isFiller("Um, uh."))
+        for hum in ["Euh.", "Hum, euh…", "Oh.", "Mhm.", "Erm."] { #expect(RequestGate.isFiller(hum), "\(hum)") }
+        // These have an answer, or something to do.
+        for said in ["Merci.", "Thank you.", "Oh, ouvre Safari.", "Euh, clique sur Envoyer."] { #expect(!RequestGate.isFiller(said), "\(said)") }
         #expect(RequestGate.isFiller("And then."))
         #expect(RequestGate.isFiller("That's."))
         #expect(!RequestGate.isFiller("Okay. Open the calendar."))
@@ -793,6 +807,18 @@ final class FakeModel: Model, @unchecked Sendable {
         #expect(model.decideCalls == 0)
 
         driver.routeFinal("Okay.")
+        try await Task.sleep(nanoseconds: 200_000_000)
+        #expect(requestTexts(collector.all).isEmpty)
+        #expect(model.decideCalls == 0)
+    }
+
+    @Test("A yes to no question is no request", arguments: ["Oui, vas-y.", "vas-y", "d'accord, merci"])
+    func loneYes(_ said: String) async throws {
+        let model = FakeModel()
+        let (session, driver) = makeSession(model: model)
+        driver.frontAppOverride = FrontAppInfo(name: "Finder", bundleId: "com.apple.finder")
+        let collector = startCollecting(session)
+        driver.routeFinal(said)
         try await Task.sleep(nanoseconds: 200_000_000)
         #expect(requestTexts(collector.all).isEmpty)
         #expect(model.decideCalls == 0)
@@ -908,8 +934,8 @@ final class FakeModel: Model, @unchecked Sendable {
 
         // The model routes to ask: the decision carries the question, the
         // request completes, but the question stays pending. (Nothing on
-        // screen is named "forecast", so the display rule stays out.)
-        driver.submitRequest("Show me the forecast")
+        // screen is named "gadget", so the display rule stays out.)
+        driver.submitRequest("Show me the gadget")
         try await collector.waitUntil { $0.lastResponse() != nil }
         #expect(collector.all.lastResponse() == .completed)
 

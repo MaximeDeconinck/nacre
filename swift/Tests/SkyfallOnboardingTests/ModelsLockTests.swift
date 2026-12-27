@@ -59,14 +59,14 @@ final class ModelsLockTests: XCTestCase {
         XCTAssertEqual(model.bytes, 3_193_123_456)
         XCTAssertNil(model.archive)
         XCTAssertFalse(model.gated)
-        XCTAssertEqual(model.sizeLabel, "3.2 GB")
+        XCTAssertEqual(model.sizeLabel, "3,2 Go")
 
         let runtime = try XCTUnwrap(lock.voice.first { $0.id == "sherpa-onnx-runtime" })
         XCTAssertEqual(runtime.archive, "sherpa-onnx-v2.0.4-osx-arm64-shared.tar.bz2")
 
         let vad = try XCTUnwrap(lock.voice.first { $0.id == "silero-vad" })
         XCTAssertEqual(vad.dest, "voice/silero_vad_v5.onnx")
-        XCTAssertEqual(vad.sizeLabel, "2 MB")
+        XCTAssertEqual(vad.sizeLabel, "2 Mo")
     }
 
     func testMissingRequiredKeyThrows() {
@@ -144,5 +144,18 @@ final class ModelsLockTests: XCTestCase {
             XCTAssertFalse(artifact.license.isEmpty)
             XCTAssertFalse(artifact.licenseURL.isEmpty)
         }
+    }
+
+    /// Nacre downloads its own models only: Skyfall's beside d1 would be taken
+    /// instead of it, and the shared app carries nothing to run it with.
+    func testNacreLock() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let lock = try ModelsLock.load(url: root.appendingPathComponent("config/nacre-models.lock"))
+        let files = lock.artifacts.map { $0.dest }
+        XCTAssertTrue(lock.artifacts.allSatisfy { $0.group == "model" && $0.url.contains("huggingface.co/LiquidAI/") && $0.archive == nil })
+        for start in ["d1-", "mmproj-d1-", "LFM3-", "draft-LFM3-", "vue-", "mmproj-vue-"] {
+            XCTAssertEqual(files.filter { $0.hasPrefix(start) }.count, 1, "one file for \(start)")
+        }
+        XCTAssertEqual(files.count, 6)
     }
 }

@@ -44,6 +44,23 @@ private let searchTemplates: [(names: [String], template: String)] = [
     (["hacker news"], "https://hn.algolia.com/?q=%@"),
 ]
 
+func webSearchAddress(_ query: String) -> String? {
+    var address = URLComponents(string: "https://www.google.com/search")!
+    address.queryItems = [URLQueryItem(name: "q", value: query)]
+    // "C++": a plus sign would be read as a space.
+    let encoded = address.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+    address.percentEncodedQuery = encoded
+    return query.isEmpty ? nil : address.string
+}
+
+public func isWebBrowser(_ bundleId: String?) -> Bool {
+    let known: Set<String> = [
+        "com.apple.safari", "com.google.chrome", "org.mozilla.firefox", "com.microsoft.edgemac", "com.brave.browser",
+        "company.thebrowser.browser", "company.thebrowser.dia", "com.vivaldi.vivaldi", "com.operasoftware.opera", "app.zen-browser.zen",
+    ]
+    return bundleId.map { known.contains($0.lowercased()) } ?? false
+}
+
 /// Accept only http(s) URLs with a real host. Everything else is refused.
 public func validateHTTPURL(_ raw: String) -> String? {
     var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)

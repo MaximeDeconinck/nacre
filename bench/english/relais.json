@@ -1,0 +1,1043 @@
+{
+ "note": "Written by the author of the rules, before the rules: a tuning set, not a blind one.",
+ "pages": {
+  "mail_table": {
+   "app": "Mail",
+   "title": "Your table is booked – The Copper Kettle",
+   "text": "From: bookings@copperkettle.example.co.uk\nTo: me\nReceived Tuesday 5 January 2027 at 10:42\nSubject: Your table is booked\n\nHello,\nYour table for 4 is booked for Saturday 16 January 2027 at 8.15pm.\nThe restaurant: The Copper Kettle, 18 Tanner Street, Bristol BS1 6HX\nTelephone: 0117 496 0127\nBooking reference: CKT-4471\nTo cancel free of charge, let us know before Thursday 14 January 2027.\nParking we recommend: 3 Quay Road, Bristol BS1 4RW\nThe Kettle Group, head office: 52 Harbour Lane, Leeds LS1 4AP"
+  },
+  "mail_parcel": {
+   "app": "Mail",
+   "title": "Your package is on its way",
+   "text": "From: Swift Parcel <tracking@swiftparcel.example.com>\nSubject: Your package is on its way\nOrder #80032217 placed on December 28, 2026\nYour package was handed to the carrier this morning.\nTracking number: 6A19284730255\nEstimated delivery: Friday, January 8, 2027 between 9 AM and 1 PM\nTrack my package: https://track.swiftparcel.example.com/6A19284730255\nIf you are out, we leave it at Corner Drugstore, 7 Station Plaza, Springfield, IL 62701\nPickup code: 5839\nCustomer service: (555) 010-2108, Monday to Saturday\nQuestions? help@swiftparcel.example.com"
+  },
+  "web_bill": {
+   "app": "Safari",
+   "title": "My bills – Voltway Energy",
+   "text": "Voltway Energy – My account\nBill no. F-2026-118834 of 12 December 2026\nAmount due: £87.46\nPrevious bill (October): £92.10\nVAT included: £4.16\nPay by: 4 January 2027\nNext meter reading: 11 February 2027\nCustomer reference: 7700 418 265\nContact: billing@voltway.example.co.uk\nEmergency line 24/7: 0800 555 0160\nDownload the bill | Pay online | History"
+  },
+  "notes_trip": {
+   "app": "Notes",
+   "title": "Lisbon trip",
+   "text": "Lisbon trip\nOut Thursday 18 March 2027, flight TP 439 at 11:35, terminal 1\nBack Monday 22 March 2027, flight TP 442 at 19:10\nPlane booking: QX7RLM\nHotel: Casa do Limoeiro, Rua das Flores 41, 1200-194 Lisboa\nHotel booking: 339-120-88\nHotel phone: +351 21 555 01 34\nHotel budget: £412\nFood budget: £200\nTo do: tram 28, Belém, custard tarts\nDon't forget: adapter, sun cream, passport"
+  },
+  "web_plumber": {
+   "app": "Chrome",
+   "title": "Hollis Plumbing – Contact",
+   "text": "Hollis Plumbing\nServing Denver since 1998\nOffice: (555) 014-2036\nEmergencies, nights and weekends: (555) 019-5107\nEmail: contact@hollisplumbing.example.com\nWorkshop: 1210 Larimer Street, Denver, CO 80204\nHours: Mon–Fri 8 AM – 6 PM\nCall-out fee: $79\nReviews 4.7/5 (212)"
+  },
+  "mail_meeting": {
+   "app": "Mail",
+   "title": "Horizon project – meeting moved",
+   "text": "From: Camille Moreau\nSubject: Horizon project – meeting moved\nHi all,\nThe meeting on Monday 11 January is moved to Wednesday 13 January at 2:30 pm, room Birch.\nVideo link: https://meet.example.com/horizon-752\nThe client, Castle Joinery, wants to see the drawings again.\nPlease send me your comments before Friday.\nCamille"
+  },
+  "web_flat": {
+   "app": "Safari",
+   "title": "2 bed flat to rent – Bath",
+   "text": "2 bed flat to rent – Bath\n27 Market Street, Bath BA1 5NF\nRent: £845 a month, bills £70\nDeposit: £975\nAvailable from 1 February 2027\nReference: AN-20931\nAgency: Rowan Lettings, 01225 496 073\nMessage the agency | Save | Share | Next listing"
+  },
+  "web_recipe": {
+   "app": "Safari",
+   "title": "Squash gratin with hazelnuts – Plain Table",
+   "text": "Squash gratin with hazelnuts\nBy June Atwell\nPrep 20 minutes, bake 45 minutes at 350°F\nServes 4\n1 butternut squash\n1 cup heavy cream\n2 cloves garlic\n3 oz hazelnuts\nHeat the oven. Slice the squash. Pour over the cream and garlic, then the hazelnuts.\nPrint | Save | Reviews"
+  },
+  "msg_party": {
+   "app": "Messages",
+   "title": "Priya",
+   "text": "Priya: hey! the party is on Saturday 23 January from 7pm\nPriya: the hall is at 12 Poplar Way, Austin, TX 78702\nMe: great, is there a door code?\nPriya: 48A12\nPriya: no wait that's the old one, it's 48B12\nPriya: Leo's bringing the cake\nMe: ok I'll do the drinks"
+  },
+  "web_article": {
+   "app": "Chrome",
+   "title": "Night trains are back – The Long Track",
+   "text": "Night trains are back\nBy Owen Marsh, published 3 January 2027\nMore and more travellers go to sleep in one city and wake up in another. In her book \"Asleep on the Rails\", the reporter Nora Feld tells the story of the last sleeper to Vienna.\nTickets start at $59 one way.\nThe line from Boston to Montreal reopens on May 14, 2027."
+  },
+  "pdf_quote": {
+   "app": "Preview",
+   "title": "Quote 2027-018.pdf",
+   "text": "Maple Kitchens – Quote 2027-018\nFor: D. Reyes\nUnits: $3,150.00\nWorktop: $980.00\nFitting: $720.00\nSubtotal: $4,850.00\nSales tax: $392.88\nTotal: $5,242.88\nValid until February 15, 2027\nPlease return the signed quote to quotes@maplekitchens.example.com"
+  },
+  "web_gig": {
+   "app": "Safari",
+   "title": "The Low Tides – live at The Foundry",
+   "text": "The Low Tides – live\nThe Foundry, 40 Mill Road, Leeds LS2 8JT\nFriday 26 February 2027, doors 7.30pm\nStanding £24, seated £31\nOn sale now | Book | Add to favourites\nBox office 0113 496 0518"
+  }
+ },
+ "requests": [
+  {
+   "text": "take the restaurant's address from this email and open it in Maps",
+   "page": "mail_table",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "18 Tanner Street, Bristol BS1 6HX"
+   },
+   "then": null,
+   "app": "Maps"
+  },
+  {
+   "text": "open Notes, make a new note and write buy bread",
+   "page": "mail_table",
+   "parts": [
+    "step",
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "can you put the date of the booking in my calendar please",
+   "page": "mail_table",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "Saturday 16 January 2027 at 8.15pm"
+   },
+   "then": null,
+   "app": "Calendar"
+  },
+  {
+   "text": "archive this email then open the next one",
+   "page": "mail_table",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "um copy the booking reference and paste it in a new note",
+   "page": "mail_table",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "CKT-4471"
+   },
+   "then": null,
+   "app": "Notes"
+  },
+  {
+   "text": "reply thanks, noted and send it",
+   "page": "mail_table",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "look up the address of the car park they recommend on Google Maps",
+   "page": "mail_table",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "3 Quay Road, Bristol BS1 4RW"
+   },
+   "then": null,
+   "app": "Google Maps"
+  },
+  {
+   "text": "move this email to the shopping folder, then go back to the inbox",
+   "page": "mail_parcel",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "get the tracking number and search for it on the Post Office website",
+   "page": "mail_parcel",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "6A19284730255"
+   },
+   "then": null,
+   "app": "Post Office"
+  },
+  {
+   "text": "close Mail and open Safari",
+   "page": "mail_parcel",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "set me a reminder for the day the package comes",
+   "page": "mail_parcel",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "Friday, January 8, 2027"
+   },
+   "then": null,
+   "app": "Reminders"
+  },
+  {
+   "text": "go to YouTube and search for how to pack something fragile",
+   "page": "mail_parcel",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "text Camille the code to pick up the package",
+   "page": "mail_parcel",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "5839"
+   },
+   "then": null,
+   "app": "Messages"
+  },
+  {
+   "text": "download the bill and then open the downloads folder",
+   "page": "web_bill",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "open the tracking link from this email in Chrome",
+   "page": "mail_parcel",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "link",
+    "value": "https://track.swiftparcel.example.com/6A19284730255"
+   },
+   "then": null,
+   "app": "Chrome"
+  },
+  {
+   "text": "click History then scroll all the way down",
+   "page": "web_bill",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "see how much I have to pay and add it to my budget note",
+   "page": "web_bill",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "£87.46"
+   },
+   "then": null,
+   "app": "Notes"
+  },
+  {
+   "text": "open a new tab and go to gov.uk",
+   "page": "web_bill",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "I'd like you to take the payment deadline and make me a reminder",
+   "page": "web_bill",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "4 January 2027"
+   },
+   "then": null,
+   "app": "Reminders"
+  },
+  {
+   "text": "pin this note and make another one called suitcase",
+   "page": "notes_trip",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "copy the contact email then open Mail and start a message to them",
+   "page": "web_bill",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "email",
+    "value": "billing@voltway.example.co.uk"
+   },
+   "then": null,
+   "app": "Mail"
+  },
+  {
+   "text": "open Weather then look for Lisbon",
+   "page": "notes_trip",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "search for the hotel in my note on Booking",
+   "page": "notes_trip",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "Casa do Limoeiro"
+   },
+   "then": null,
+   "app": "Booking"
+  },
+  {
+   "text": "can you open Calendar and switch to month view",
+   "page": "notes_trip",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "take the date we fly back and block it out in the calendar",
+   "page": "notes_trip",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "Monday 22 March 2027"
+   },
+   "then": null,
+   "app": "Calendar"
+  },
+  {
+   "text": "go to Google Maps, search for Lisbon airport and start the directions",
+   "page": "notes_trip",
+   "parts": [
+    "step",
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "show me on the map where the hotel address I wrote down is",
+   "page": "notes_trip",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "Rua das Flores 41, 1200-194 Lisboa"
+   },
+   "then": null,
+   "app": "Maps"
+  },
+  {
+   "text": "add this page to my bookmarks and close the tab",
+   "page": "web_plumber",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "grab the plumber's emergency number and call it with FaceTime",
+   "page": "web_plumber",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "(555) 019-5107"
+   },
+   "then": null,
+   "app": "FaceTime"
+  },
+  {
+   "text": "go back and open the second result",
+   "page": "web_plumber",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "write an email to the plumber, the address is on the page",
+   "page": "web_plumber",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "email",
+    "value": "contact@hollisplumbing.example.com"
+   },
+   "then": null,
+   "app": "Mail"
+  },
+  {
+   "text": "open Reminders and add call the plumber tomorrow morning",
+   "page": "web_plumber",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "add the plumber's office number to Contacts, not the emergency one",
+   "page": "web_plumber",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "(555) 014-2036"
+   },
+   "then": null,
+   "app": "Contacts"
+  },
+  {
+   "text": "turn the volume down, mute notifications and open Zoom",
+   "page": "mail_meeting",
+   "parts": [
+    "step",
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "grab the new meeting date and put it in Calendar",
+   "page": "mail_meeting",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "Wednesday 13 January at 2:30 pm"
+   },
+   "then": null,
+   "app": "Calendar"
+  },
+  {
+   "text": "mark this email as important and once that's done open Slack",
+   "page": "mail_meeting",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "copy the video link and send it on Slack in the project channel",
+   "page": "mail_meeting",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "link",
+    "value": "https://meet.example.com/horizon-752"
+   },
+   "then": null,
+   "app": "Slack"
+  },
+  {
+   "text": "I'd like you to open Keynote and create a new presentation",
+   "page": "mail_meeting",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "summarise this email and put the summary in a note",
+   "page": "mail_meeting",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "summary",
+    "value": null
+   },
+   "then": null,
+   "app": "Notes"
+  },
+  {
+   "text": "open Slack, go to the general channel and write good morning everyone",
+   "page": "mail_meeting",
+   "parts": [
+    "step",
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "do a Google search on the client company they mention here",
+   "page": "mail_meeting",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "Castle Joinery"
+   },
+   "then": null,
+   "app": "Google"
+  },
+  {
+   "text": "save the listing and go to the next one",
+   "page": "web_flat",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "the address of the flat there, open it in Google Maps",
+   "page": "web_flat",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "27 Market Street, Bath BA1 5NF"
+   },
+   "then": null,
+   "app": "Google Maps"
+  },
+  {
+   "text": "open eBay in a new tab and search for corner sofa",
+   "page": "web_flat",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "put the rent in my Numbers spreadsheet",
+   "page": "web_flat",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "£845"
+   },
+   "then": null,
+   "app": "Numbers"
+  },
+  {
+   "text": "take a screenshot and then open it in Preview",
+   "page": "web_flat",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "copy the agency's phone number, then send it to Sasha on WhatsApp",
+   "page": "web_flat",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "01225 496 073"
+   },
+   "then": null,
+   "app": "WhatsApp"
+  },
+  {
+   "text": "print the recipe, then close the window",
+   "page": "web_recipe",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "take the title of the recipe and find a video on YouTube",
+   "page": "web_recipe",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "title",
+    "value": "Squash gratin with hazelnuts"
+   },
+   "then": null,
+   "app": "YouTube"
+  },
+  {
+   "text": "start a 45 minute timer and play some music",
+   "page": "web_recipe",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "copy what I've selected and paste it in my shopping list in Notes",
+   "page": "web_recipe",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "selection",
+    "value": null
+   },
+   "then": null,
+   "app": "Notes"
+  },
+  {
+   "text": "open Reminders, go to the shopping list, add heavy cream",
+   "page": "web_recipe",
+   "parts": [
+    "step",
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "put the address of the hall Priya sent in Maps",
+   "page": "msg_party",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "12 Poplar Way, Austin, TX 78702"
+   },
+   "then": null,
+   "app": "Maps"
+  },
+  {
+   "text": "reply sounds good and then open Calendar",
+   "page": "msg_party",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "the door code that works, keep it in a note for me",
+   "page": "msg_party",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "48B12"
+   },
+   "then": null,
+   "app": "Notes"
+  },
+  {
+   "text": "mute this conversation and go back to Safari",
+   "page": "msg_party",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "translate the selected text in DeepL",
+   "page": "web_article",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "selection",
+    "value": null
+   },
+   "then": null,
+   "app": "DeepL"
+  },
+  {
+   "text": "switch to reader view and make the text bigger",
+   "page": "web_article",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "make a summary of the page and then email it to Sasha",
+   "page": "web_article",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "summary",
+    "value": null
+   },
+   "then": null,
+   "app": "Mail"
+  },
+  {
+   "text": "uh open Spotify and play my morning playlist",
+   "page": "web_article",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "look on Amazon for the book the article talks about",
+   "page": "web_article",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "title",
+    "value": "Asleep on the Rails"
+   },
+   "then": null,
+   "app": "Amazon"
+  },
+  {
+   "text": "rotate the page then save the document",
+   "page": "pdf_quote",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "get the total from the quote and put it in Numbers",
+   "page": "pdf_quote",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "$5,242.88"
+   },
+   "then": null,
+   "app": "Numbers"
+  },
+  {
+   "text": "open the Finder, create a folder and call it kitchen work",
+   "page": "pdf_quote",
+   "parts": [
+    "step",
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "can you take the email address to send the quote back to and get a message ready in Mail",
+   "page": "pdf_quote",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "email",
+    "value": "quotes@maplekitchens.example.com"
+   },
+   "then": null,
+   "app": "Mail"
+  },
+  {
+   "text": "click Book and choose two standing tickets",
+   "page": "web_gig",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "take the name of the band and play it on Spotify",
+   "page": "web_gig",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "The Low Tides"
+   },
+   "then": null,
+   "app": "Spotify"
+  },
+  {
+   "text": "before you close the tab, add the page to the reading list",
+   "page": "web_gig",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "write I'll be there around seven and I'm bringing the drinks",
+   "page": "msg_party",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "reply we'll pick up the cake then come straight over",
+   "page": "msg_party",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "tell them I'm going over the file and I'll send my comments after",
+   "page": "mail_meeting",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "when is the booking and how many of us are there",
+   "page": "mail_table",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "what goes in after the cream and garlic?",
+   "page": "web_recipe",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "find a recipe with chicken and mushrooms",
+   "page": "web_recipe",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "add take the tram, then visit Belém and eat custard tarts to the end of the note",
+   "page": "notes_trip",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "put the window on the left and make it half the screen",
+   "page": "web_article",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "search for Simon and Garfunkel on Spotify",
+   "page": "web_gig",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "is fitting included in the total and how long is it valid",
+   "page": "pdf_quote",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "type in the message hello, I'm interested and I can visit on Saturday, then Sunday if need be",
+   "page": "web_flat",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "remind me tomorrow to go to the drugstore and take my ID",
+   "page": "mail_parcel",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 import Foundation
 
 // ---------------------------------------------------------------------------
-// WakePhrase: "Hey Skyfall, open Safari"
+// WakePhrase: "Dis Nacre, ouvre Safari", "Hey Skyfall, open Safari"
 //
 // Looked for in the transcript, only at its start: in the middle of a
 // sentence the name is just being talked about. Parakeet writes it right for
@@ -11,11 +11,11 @@ import Foundation
 // ---------------------------------------------------------------------------
 
 /// What the speech engine makes of "hey", too.
-private let wakeGreetings: Set<String> = ["hey", "hay", "hi", "hello", "ok", "okay", "a", "ey", "eh"]
+private let wakeGreetings: Set<String> = ["hey", "hay", "hi", "hello", "ok", "okay", "a", "ey", "eh", "dis", "dit", "salut", "bonjour", "hé", "he"]
 /// Heard for "hey" in noise. They count only before the name written right.
 private let nearGreetings: Set<String> = ["they", "pay", "day"]
 /// Said before getting to the point.
-private let wakeHesitations: Set<String> = ["um", "uh", "so", "well", "oh"]
+private let wakeHesitations: Set<String> = ["um", "uh", "so", "well", "oh", "euh", "bon", "alors"]
 private let wakeName = "skyfall"
 
 /// What was said after the wake phrase, "" when nothing was; nil when `text`
@@ -58,7 +58,7 @@ public func afterWakePhrase(_ text: String, nameAlone: Bool = false) -> String? 
 }
 
 private func soundsLikeName(_ word: String, greeted: Bool) -> Bool {
-    word == wakeName || (
+    word == wakeName || OwnName.known.contains(word) || word.hasPrefix("survol") || greeted && ["surveille", "surville", "sirvole", "survolle", "servole", "survaul"].contains(word) || (
         word.hasPrefix(greeted ? "s" : "sk") && word.count >= 6 && editDistance(word, wakeName) <= 2
     )
 }

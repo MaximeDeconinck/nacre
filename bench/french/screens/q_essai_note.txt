@@ -1,0 +1,7 @@
+# TextEdit, le document du premier essai réel. Le bas de page est ce que lit readWindow.
+AXButton|bouton Fermer|400|60|14|14
+AXButton|bouton Plein écran|440|60|14|14
+AXStaticText|Compte rendu de la réunion du 12 janvier|410|100|500|16
+AXStaticText|La fête du quartier aura lieu le samedi 6 juin, place des Tilleuls.|410|130|500|16
+AXStaticText|Le budget est de 1 200 euros, dont 850 déjà dépensés.|410|150|500|16
+AXStaticText|Nadia réserve la sono avant le 3 avril. Marc s'occupe des tables.|410|170|500|16

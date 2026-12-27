@@ -1,0 +1,142 @@
+[
+ {
+  "title": "Testez vos réflexes",
+  "page": "Accueil\nJeux\nTestez vos réflexes\nLe cercle est orange. Dès qu'il passe au bleu, appuyez le plus vite possible.\nCommencer\nVotre moyenne sur cinq essais s'affiche à la fin.",
+  "wanted": "colour",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Feu vert !",
+  "page": "Feu vert !\nAttendez que le feu devienne vert, puis cliquez. Trop tôt, l'essai est perdu.\nMeilleur temps : -\nJouer",
+  "wanted": "colour",
+  "say": "Joue à ce jeu",
+  "language": "french"
+ },
+ {
+  "title": "Chasse aux ballons",
+  "page": "Chasse aux ballons\nDes ballons apparaissent un par un n'importe où dans le cadre. Crevez-les tous en cliquant dessus.\n40 ballons à toucher\nDémarrer",
+  "wanted": "targets",
+  "say": "Joue à ce jeu",
+  "language": "french"
+ },
+ {
+  "title": "Precision clicker",
+  "page": "Precision clicker\nDots pop up at random spots. Hit each one before the next shows up.\nPlay\nLeaderboard",
+  "wanted": "targets",
+  "say": "Play this game",
+  "language": "english"
+ },
+ {
+  "title": "Mémoire des chiffres",
+  "page": "Mémoire des chiffres\nUn nombre s'affiche quelques secondes. Retapez-le une fois qu'il a disparu. Un chiffre de plus à chaque niveau.\nCommencer",
+  "wanted": "number",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Digit span",
+  "page": "Digit span\nMemorise the digits on the screen. When they vanish, enter them in the box.\nStart",
+  "wanted": "number",
+  "say": "Take this test",
+  "language": "english"
+ },
+ {
+  "title": "Déjà lu ?",
+  "page": "Déjà lu ?\nUn mot apparaît. L'avez-vous déjà rencontré dans cette partie ? Répondez Vu ou Nouveau. Trois erreurs et c'est terminé.\nJouer",
+  "wanted": "seen",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Old or new?",
+  "page": "Old or new?\nPictures of words are listed one at a time. Tell us if each word came up earlier or if it is the first time.\nBegin",
+  "wanted": "seen",
+  "say": "Do this test",
+  "language": "english"
+ },
+ {
+  "title": "Dans l'ordre",
+  "page": "Dans l'ordre\nDes cases numérotées sont éparpillées dans la grille. Touchez-les de la plus petite à la plus grande. Après la première, les chiffres se cachent.\nC'est parti",
+  "wanted": "order",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Simon",
+  "page": "Simon\nLes quatre couleurs s'allument l'une après l'autre. Refaites la même suite. Elle s'allonge à chaque tour.\nCommencer",
+  "wanted": "sequence",
+  "say": "Joue à ce jeu",
+  "language": "french"
+ },
+ {
+  "title": "Copy the lights",
+  "page": "Copy the lights\nThe pads flash one by one. Repeat the order.\nStart",
+  "wanted": "sequence",
+  "say": "Play this game",
+  "language": "english"
+ },
+ {
+  "title": "Grille éclair",
+  "page": "Grille éclair\nQuelques cases s'illuminent en même temps, puis tout redevient sombre. Retrouvez ces cases.\nJouer",
+  "wanted": "tiles",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Vitesse de frappe",
+  "page": "Vitesse de frappe\nRecopiez ce texte le plus vite possible, sans fautes.\nLe petit port se réveille avant l'aube. Les pêcheurs rangent leurs filets, les mouettes tournent autour des caisses, et le café du quai ouvre ses volets bleus.\nMots par minute : 0",
+  "wanted": "copy",
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Éligibilité à la fibre",
+  "page": "Testez votre éligibilité à la fibre\nSaisissez votre adresse\nCode postal\nVille\nTester mon adresse",
+  "wanted": null,
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Quel voyageur êtes-vous ?",
+  "page": "Quiz : quel voyageur êtes-vous ?\nQuestion 1 sur 10\nVotre matin idéal ?\nUne randonnée\nUn café en terrasse\nUn musée\nSuivant",
+  "wanted": null,
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Code de la route",
+  "page": "Code de la route : examen blanc\nQuestion 4 sur 40\nLe panneau signale une zone de rencontre. La vitesse est limitée à :\nA 20 km/h\nB 30 km/h\nC 50 km/h\nValider",
+  "wanted": null,
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Test aspirateur",
+  "page": "Test : l'aspirateur balai Orvane V8\nPublié le 12 mars\nPendant trois semaines, nous l'avons essayé sur parquet et tapis. Autonomie, bruit, entretien : notre avis.\nNote : 7,5/10",
+  "wanted": null,
+  "say": "Fais ce test",
+  "language": "french"
+ },
+ {
+  "title": "Morpion",
+  "page": "Morpion\nAlignez trois croix avant l'ordinateur.\nÀ vous de jouer\nNouvelle partie",
+  "wanted": null,
+  "say": "Joue à ce jeu",
+  "language": "french"
+ },
+ {
+  "title": "Solitaire",
+  "page": "Solitaire\nMove cards to build four suits from ace to king.\nNew game\nUndo",
+  "wanted": null,
+  "say": "Play this game",
+  "language": "english"
+ },
+ {
+  "title": "Test d'anglais",
+  "page": "Test d'anglais en ligne, 20 questions\nComplete the sentence: She ___ to work every day.\ngo\ngoes\ngoing\nSuivant",
+  "wanted": null,
+  "say": "Fais ce test",
+  "language": "french"
+ }
+]

@@ -1,0 +1,43 @@
+# Réglages Système en français, 1440x900 points. Confidentialité et sécurité,
+# page d’enregistrement de l’écran ; Discord et OBS décochés, QuickTime coché.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Réglages Système|30|0|140|24
+AXMenuBarItem|Fichier|176|0|68|24
+AXMenuBarItem|Édition|250|0|68|24
+AXMenuBarItem|Présentation|324|0|108|24
+AXMenuBarItem|Fenêtre|438|0|68|24
+AXMenuBarItem|Aide|512|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre latérale
+AXSearchField|Rechercher|24|90|240|28
+AXStaticText|Wi-Fi|24|130|240|26
+AXStaticText|Bluetooth|24|162|240|26
+AXStaticText|Réseau|24|194|240|26
+AXStaticText|Batterie|24|226|240|26
+AXStaticText|Général|24|258|240|26
+AXStaticText|Accessibilité|24|290|240|26
+AXStaticText|Apparence|24|322|240|26
+AXStaticText|Moniteurs|24|354|240|26
+AXStaticText|Fond d’écran|24|386|240|26
+AXStaticText|Notifications|24|418|240|26
+AXStaticText|Son|24|450|240|26
+AXStaticText|Concentration|24|482|240|26
+AXStaticText|Temps d’écran|24|514|240|26
+AXStaticText|Confidentialité et sécurité|24|546|240|26
+AXStaticText|Clavier|24|578|240|26
+AXStaticText|Trackpad|24|610|240|26
+AXStaticText|Imprimantes et scanners|24|642|240|26
+# Panneau de droite
+AXButton|Précédent|300|56|28|28
+AXButton|Suivant|332|56|28|28
+AXStaticText|Enregistrement de l’écran et de l’audio du système|380|56|460|28
+AXStaticText|Autoriser les apps ci-dessous à enregistrer le contenu de votre écran.|310|110|800|24
+AXCheckBox|Discord|1320|160|40|24
+AXCheckBox|OBS|1320|200|40|24
+AXCheckBox|QuickTime Player|1320|240|40|24
+AXButton|Ajouter|310|290|28|24
+AXButton|Supprimer|342|290|28|24

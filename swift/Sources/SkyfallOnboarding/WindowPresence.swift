@@ -19,7 +19,7 @@ public enum WindowPresence {
     private static var observers: [ObjectIdentifier: NSObjectProtocol] = [:]
 
     /// Track `window`: the app is a regular app until it closes.
-    public static func track(_ window: NSWindow, l10n: L10n = .english) {
+    public static func track(_ window: NSWindow, l10n: L10n = .app) {
         let id = ObjectIdentifier(window)
         if open.insert(id).inserted {
             observers[id] = NotificationCenter.default.addObserver(
@@ -47,7 +47,7 @@ public enum WindowPresence {
 
     /// A minimal main menu, shown only while the app is regular: ⌘Q, ⌘H,
     /// the standard Edit shortcuts for text fields, and ⌘W / ⌘M.
-    private static func installMainMenuIfNeeded(l10n: L10n = .english) {
+    private static func installMainMenuIfNeeded(l10n: L10n = .app) {
         guard NSApp.mainMenu == nil else { return }
         let main = NSMenu()
 

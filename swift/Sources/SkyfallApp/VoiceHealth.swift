@@ -30,7 +30,7 @@ final class VoiceHealth {
     private var silentSince: Date?
     private var shownWarning: String?
 
-    init(silenceWindow: TimeInterval = 3, l10n: L10n = .english) {
+    init(silenceWindow: TimeInterval = 3, l10n: L10n = .app) {
         self.silenceWindow = silenceWindow
         self.l10n = l10n
     }
@@ -46,7 +46,7 @@ final class VoiceHealth {
     /// The voice parts the engine needs that are not installed, by name;
     /// empty when the stack is complete. Same paths VoiceEngine loads.
     static func missingVoiceParts(
-        modelsRoot: URL, engine: VoiceEngineKind = .parakeet, l10n: L10n = .english
+        modelsRoot: URL, engine: VoiceEngineKind = .parakeet, l10n: L10n = .app
     ) -> [String] {
         // Apple SpeechAnalyzer ships with the OS; nothing to download.
         guard engine == .parakeet || engine == .qwen3ASR else { return [] }
@@ -80,7 +80,7 @@ final class VoiceHealth {
         snapshot.statusIsError = false
     }
 
-    static func missingMessage(_ parts: [String], l10n: L10n = .english) -> String {
+    static func missingMessage(_ parts: [String], l10n: L10n = .app) -> String {
         l10n.format("voice.missing", table: .app, l10n.joinList(parts))
     }
 
@@ -159,9 +159,9 @@ final class VoiceHealth {
         self.shownWarning = nil
     }
 
-    /// "No sound from <device>": with the lid closed (no built-in display
+    /// "Pas de son : <device>": with the lid closed (no built-in display
     /// active) and a built-in default input, say so — that microphone is off.
-    static func silenceMessage(l10n: L10n = .english) -> String {
+    static func silenceMessage(l10n: L10n = .app) -> String {
         // Without the chosen one Skyfall listens to the system's.
         let device = VoiceSettings().inputDevice.flatMap(AVCaptureDevice.init(uniqueID:))
             ?? AVCaptureDevice.default(for: .audio)

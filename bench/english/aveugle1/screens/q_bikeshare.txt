@@ -1,0 +1,21 @@
+# Safari: How it works – Riverloop Bike Share
+AXWindow|How it works – Riverloop Bike Share|0|38|1200|900
+AXStaticText|Riverloop Bike Share|20|60|900|18
+AXStaticText|How it works|20|82|900|18
+AXStaticText|Pick up a bike at any of our 58 stations and return it to any other.|20|104|900|18
+AXStaticText|Prices|20|126|900|18
+AXStaticText|Single ride: $2.75 for 30 minutes, then $0.20 per extra minute.|20|148|900|18
+AXStaticText|Day pass: $9, unlimited rides of up to 45 minutes each.|20|170|900|18
+AXStaticText|Membership: $84 paid once a year, or $7.50 a month with a one-year commitment.|20|192|900|18
+AXStaticText|Students pay $49 a year with a valid student ID.|20|214|900|18
+AXStaticText|Electric bikes cost an extra $0.15 per minute for everyone, members included.|20|236|900|18
+AXStaticText|Unlocking a bike|20|258|900|18
+AXStaticText|Scan the code on the handlebar with the app. A green light means the bike is yours. A red light means the bike is waiting for repair: please take another one.|20|280|900|18
+AXStaticText|You must be 16 or older to ride.|20|302|900|18
+AXStaticText|Station full?|20|324|900|18
+AXStaticText|Tap "No dock" in the app. You get 15 free minutes to reach another station.|20|346|900|18
+AXStaticText|Lost or stolen bike|20|368|900|18
+AXStaticText|Call us within 24 hours. After that we charge $950.|20|390|900|18
+AXStaticText|Winter|20|412|900|18
+AXStaticText|Stations are closed from January 4 to February 15.|20|434|900|18
+AXStaticText|Support: every day from 6 AM to 11 PM, (612) 555-0148.|20|456|900|18

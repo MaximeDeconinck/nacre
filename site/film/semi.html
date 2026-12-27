@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Semi-marathon en douze semaines</title><style>
+:root{color-scheme:light;--b:#e9f5ef;--i:#10382b;--a:#0c7a55}
+*{box-sizing:border-box}body{margin:0;font:15px/1.35 "Avenir Next",system-ui;color:var(--i);background:var(--b)}
+header{height:104px;display:flex;justify-content:space-between;align-items:center;padding:0 34px;font-weight:700;font-size:20px}header span{font-weight:500;font-size:16px;opacity:.75}
+main{width:880px;margin:auto;background:#fff;border-radius:22px;padding:18px 26px}h1{margin:0 0 10px;font-size:24px;letter-spacing:-.02em}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--a);font-size:14px;padding:6px 8px}td{padding:6.500px 8px;border-top:1px solid #d5e8df}td:first-child{font-weight:600}
+</style></head><body><header>Foulées du dimanche<span>Plans d’entraînement</span></header>
+<main><h1>Semi-marathon en douze semaines</h1><table id="t"></table></main><script>
+const rows=[["Semaine","Mardi","Jeudi","Dimanche","Total"],["1","5 km souple","6 km","8 km","19 km"],["2","6 km souple","6 km","9 km","21 km"],["3","6 km souple","7 km vallonné","10 km","23 km"],["4","5 km souple","5 km","8 km","18 km"],["5","7 km souple","8 km allure","11 km","26 km"],["6","7 km souple","8 km vallonné","13 km","28 km"],["7","8 km souple","9 km allure","14 km","31 km"],["8","6 km souple","6 km","10 km","22 km"],["9","8 km souple","10 km allure","16 km","34 km"],["10","8 km souple","9 km vallonné","18 km","35 km"],["11","7 km souple","7 km allure","12 km","26 km"],["12","5 km souple","4 km","21,1 km","30,1 km"]];
+document.getElementById('t').innerHTML=rows.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');
+</script></body></html>

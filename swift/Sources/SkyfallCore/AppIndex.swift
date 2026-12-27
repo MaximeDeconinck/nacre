@@ -121,6 +121,12 @@ public struct AppIndex: Sendable {
         return AppRef(bundleId: bundleId, name: name, url: url.path)
     }
 
+    /// The app macOS shows under this name in one of those languages.
+    func shown(as name: String) -> AppRef? {
+        let said = French.plain(name)
+        return apps.first { app in localNames[app.bundleId]?.contains { French.plain($0) == said } == true }
+    }
+
     /// The translated names of an app: from one table for all languages, as Apple's apps have
     /// it, or from a file for each.
     private static func readLocalNames(_ url: URL) -> [String] {

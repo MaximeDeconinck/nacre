@@ -248,10 +248,10 @@ struct LocalizationTests {
             .replacing("\\\"", with: "\"")
     }
 
-    @MainActor @Test func repliesAreSpokenInEnglish() {
-        #expect(AppDelegate.spokenDisplay.l10n == .english)
+    @MainActor @Test func repliesAreSpokenInFrench() {
+        #expect(AppDelegate.spokenDisplay.l10n == .french)
         let action = ProposedAction(kind: .open, p: nil, needsConfirmation: false, stage: .rule, app: "Safari")
-        #expect(AppDelegate.spokenDisplay.spokenConfirmation(action) == "Done — opened Safari")
+        #expect(AppDelegate.spokenDisplay.spokenConfirmation(action) == "C’est fait : j’ai ouvert Safari")
     }
 
     @Test func languagePrecedenceAndScript() {
@@ -263,7 +263,7 @@ struct LocalizationTests {
         ) == .chinese)
         #expect(L10n.resolved(preference: .english, preferredLocalizations: ["zh-Hans"]) == .english)
         #expect(L10n.resolved(preference: .simplifiedChinese, preferredLocalizations: ["en"]) == .chinese)
-        #expect(L10n.resolved(preference: .system, preferredLocalizations: ["fr", "zh-Hans-CN"]) == .chinese)
+        #expect(L10n.resolved(preference: .system, preferredLocalizations: ["fr", "zh-Hans-CN"]) == .french)
         #expect(L10n.resolved(preference: .system, preferredLocalizations: ["en", "zh-Hans"]) == .english)
         #expect(L10n.resolved(preference: .system, preferredLocalizations: ["zh-Hant", "zh-TW"]) == .english)
         #expect(L10n.resolved(preference: .system, preferredLocalizations: []) == .english)

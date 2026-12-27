@@ -45,7 +45,7 @@ public struct FocusedField: Sendable, Equatable {
     public var isSearchOrAddress: Bool {
         if subrole == "AXSearchField" { return true }
         let named = Set(words(label))
-        if !named.isDisjoint(with: ["search", "find"]) { return true }
+        if named.contains("find") || !named.isDisjoint(with: SEARCH_FIELD_WORDS) { return true }
         // The address bar is the browser's own. "Email address" and
         // "Location" on a page are fields of a form.
         return !inPage && !named.contains("email") && !named.isDisjoint(with: ["address", "url", "location"])

@@ -1,0 +1,44 @@
+# Page d’accueil de Wikipédia en français dans Safari, un seul onglet, 1190x773 points.
+AXMenuBarItem|Safari|42|0|64|24
+AXMenuBarItem|Fichier|110|0|72|24
+AXMenuBarItem|Édition|186|0|72|24
+AXMenuBarItem|Présentation|262|0|112|24
+AXMenuBarItem|Historique|378|0|96|24
+AXMenuBarItem|Signets|478|0|72|24
+AXMenuBarItem|Fenêtre|554|0|72|24
+AXMenuBarItem|Aide|630|0|48|24
+AXButton|bouton Fermer|18|44|14|14
+AXButton|bouton Réduire|38|44|14|14
+AXButton|bouton Plein écran|58|44|14|14
+AXButton|Afficher la barre latérale|92|36|28|28
+AXButton|Précédent|150|36|24|28
+AXButton|Suivant|178|36|24|28
+AXTextField|Adresse et recherche|352|36|488|28
+AXButton|Actualiser cette page|816|40|20|20
+AXButton|Nouvel onglet|1108|36|28|28
+AXButton|Menu principal|20|84|32|32
+AXLink|Wikipédia, l’encyclopédie libre|64|82|150|36
+AXSearchField|Rechercher sur Wikipédia|250|84|420|32
+AXButton|Rechercher|672|84|96|32
+AXLink|Faire un don|846|88|84|24
+AXLink|Créer un compte|940|88|110|24
+AXLink|Se connecter|1060|88|90|24
+AXLink|Accueil|250|140|54|28
+AXLink|Discussion|316|140|74|28
+AXLink|Lire|820|140|32|28
+AXLink|Voir le texte source|862|140|130|28
+AXLink|Voir l’historique|1002|140|110|28
+AXHeading|Bienvenue sur Wikipédia|250|186|320|34
+AXStaticText|L’encyclopédie libre que chacun peut améliorer|250|222|330|20
+AXLink|Portails thématiques|700|190|150|22
+AXLink|Article au hasard|860|190|120|22
+AXLink|Contact|990|190|60|22
+AXHeading|Lumière sur|250|270|200|28
+AXLink|Phare de Cordouan|250|306|150|20
+AXLink|Lire la suite|250|470|90|20
+AXHeading|Actualités et événements|700|270|260|28
+AXLink|Solstice d’hiver|700|306|120|20
+AXHeading|Le saviez-vous ?|250|520|200|28
+AXLink|Pieuvre à anneaux bleus|250|556|180|20
+AXHeading|Image du jour|700|520|200|28
+AXLink|Aide et communauté|700|700|150|20

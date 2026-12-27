@@ -1,0 +1,354 @@
+[
+ {
+  "id": "hotels",
+  "split": "dev",
+  "text": "Hôtels à La Rochelle\n5 hôtels disponibles du 14 au 16 février\nHôtel du Vieux Port\n8,4 · 1 203 avis\n129 € 98 € la nuit\nHôtel des Minimes\n7,9 · 640 avis\n104 € la nuit\nRésidence Les Tamaris\n8,1 · 312 avis\n89 € la nuit\nTaxe de séjour : 2,53 €\nHôtel Saint-Nicolas\n8,8 · 951 avis\n142 € la nuit\nChambres d’hôtes Le Clos\n9,2 · 88 avis\n160 € 135 € la nuit",
+  "items": [
+   {
+    "ask": "quel est l'hôtel le moins cher ?",
+    "must": "Tamaris.*89"
+   },
+   {
+    "ask": "quel est l'hôtel le plus cher ?",
+    "must": "Saint-Nicolas.*142"
+   },
+   {
+    "ask": "combien y a-t-il d'hôtels ?",
+    "must": "\\b5\\b|cinq"
+   }
+  ]
+ },
+ {
+  "id": "gateau",
+  "split": "dev",
+  "text": "Gâteau au yaourt de mamie\nPrêt en 45 minutes\nIngrédients pour 6 personnes\n1 yaourt nature, 3 œufs, 250 g de farine, 150 g de sucre, 10 cl d’huile, 1 sachet de levure, 1 pincée de sel\nPréparation\nMélangez le yaourt et le sucre. Ajoutez les 3 œufs, puis la farine et la levure. Versez l’huile. Enfournez 35 minutes à 180 °C.",
+  "items": [
+   {
+    "ask": "quels sont les ingrédients ?",
+    "must": "(?=.*yaourt)(?=.*3 œufs)(?=.*250 g)(?=.*150 g)(?=.*10 cl)(?=.*levure)(?=.*sel)"
+   },
+   {
+    "ask": "et pour douze personnes ?",
+    "must": "(?=.*2 yaourts)(?=.*6 œufs)(?=.*500 g)(?=.*300 g)(?=.*20 cl)(?=.*2 sachets)"
+   },
+   {
+    "ask": "les ingrédients pour 3 personnes",
+    "must": "(?=.*1,5 œuf)(?=.*125 g)(?=.*75 g)(?=.*5 cl)"
+   }
+  ]
+ },
+ {
+  "id": "ordinateurs",
+  "split": "dev",
+  "text": "Ordinateurs portables\nModèle\nÉcran\nPrix\nPortable Aria 14\n14 pouces\n1 299,00 €\nPortable Nova 13\n13 pouces\n899,00 €\nPortable Atlas 16\n16 pouces\n2 149,00 €\nPortable Plume 13\n13 pouces\n1 049,00 €\nLivraison offerte dès 50 €. Paiement en 4 fois 25 €.",
+  "items": [
+   {
+    "ask": "quel est l'ordinateur le moins cher ?",
+    "must": "Nova.*899"
+   },
+   {
+    "ask": "c'est lequel le plus cher ?",
+    "must": "Atlas.*2 149"
+   },
+   {
+    "ask": "combien y a-t-il de portables sur cette page ?",
+    "must": "\\b4\\b|quatre"
+   }
+  ]
+ },
+ {
+  "id": "soupe",
+  "split": "dev",
+  "text": "Soupe de courge\nPar Lise, le 3 octobre\nPour 4 parts\nIngrédients\n- 1 kg de courge\n- 2 pommes de terre\n- 1 oignon\n- 75 cl de bouillon\n- 1/2 citron\n- 2 c. à soupe d’huile d’olive\n- sel et poivre\nÉtapes\nCoupez la courge. Faites revenir l’oignon. Ajoutez le bouillon, cuisez 25 minutes, mixez.\nCommentaires (12)\nPaul : j’ai mis 3 oignons, parfait !",
+  "items": [
+   {
+    "ask": "il faut quoi comme ingrédients ?",
+    "must": "(?=.*1 kg)(?=.*2 pommes)(?=.*1 oignon)(?=.*75 cl)(?=.*citron)(?=.*huile)(?=.*sel)(?!.*3 oignons)"
+   },
+   {
+    "ask": "et pour 8 personnes ?",
+    "must": "(?=.*2 kg)(?=.*4 pommes)(?=.*2 oignons)(?=.*150 cl)(?=.*1 citron)(?=.*4 c)|ne dit pas pour combien"
+   }
+  ]
+ },
+ {
+  "id": "trains",
+  "split": "dev",
+  "text": "Paris Gare de Lyon – Lyon Part-Dieu\nsamedi 21 février\n07:58 – 10:02\nTGV INOUI 6603\n2 h 04, direct\n74 €\n09:04 – 13:51\nTER 17757\n4 h 47, 1 correspondance\n38,50 €\n10:20 – 12:18\nOUIGO 7805\n1 h 58, direct\n25 €\nOption bagage : 5 €\n12:58 – 14:56\nTGV INOUI 6613\n1 h 58, direct\n92 €\nCarte Avantage à 49 €",
+  "items": [
+   {
+    "ask": "quel est le train le moins cher ?",
+    "must": "(OUIGO|10:20).*25 €"
+   },
+   {
+    "ask": "quel est le train le plus cher ?",
+    "must": "(6613|12:58).*92"
+   },
+   {
+    "ask": "combien y a-t-il de TGV ?",
+    "must": "\\b2\\b|deux"
+   }
+  ]
+ },
+ {
+  "id": "annonces",
+  "split": "dev",
+  "text": "Vélos d’occasion près de Nantes\n4 annonces\nVélo de ville Peugeot\nNantes, aujourd’hui 08:12\n120 €\nVélo électrique Moustache\nRezé, hier 19:40\n1 450 €\nVélo enfant 20 pouces\nNantes, hier 11:05\n45 €\nVélo de course Lapierre\nOrvault, lundi 14:30\n380 €\nPorte-bébé offert\nVendre un vélo",
+  "items": [
+   {
+    "ask": "quel est le vélo le moins cher ?",
+    "must": "enfant.*45"
+   },
+   {
+    "ask": "c'est quoi le plus cher ?",
+    "must": "Moustache.*1 450"
+   },
+   {
+    "ask": "combien y a-t-il de vélos ?",
+    "must": "\\b4\\b|quatre"
+   },
+   {
+    "ask": "combien coûte le vélo de course ?",
+    "must": "380"
+   }
+  ]
+ },
+ {
+  "id": "agenda",
+  "split": "dev",
+  "text": "Mardi 3 février\n09:00\nDentiste, docteur Lemoine\n11:30\nAppel avec Karim\n14:00\nAppel avec Inès\n18:30\nPiscine\nMercredi 4 février\n10:00\nAppel avec Karim, suite",
+  "items": [
+   {
+    "ask": "combien y a-t-il d'appels mardi ?",
+    "must": "\\b2\\b|deux"
+   },
+   {
+    "ask": "combien j'ai de rendez-vous mardi ?",
+    "must": "\\b4\\b|quatre"
+   }
+  ]
+ },
+ {
+  "id": "restaurants",
+  "split": "dev",
+  "text": "Restaurants italiens à Lille\n12 résultats\nTrattoria Bella\nItalien · 4,5 (820 avis)\nMenu à 24 €\nChez Gino\nItalien, pizza · 4,2 (1 310 avis)\nMenu à 17,50 €\nLa Piccola\nItalien · 4,8 (96 avis)\nMenu à 39 €\nOsteria Nonna\nItalien · 4,6 (412 avis)\nMenu à 28 €\nRéserver une table\nBon cadeau dès 50 €",
+  "items": [
+   {
+    "ask": "quel est le restaurant le moins cher ?",
+    "must": "Gino.*17,50"
+   },
+   {
+    "ask": "quel est le plus cher ?",
+    "must": "Piccola.*39"
+   },
+   {
+    "ask": "combien y a-t-il de résultats ?",
+    "must": "\\b12\\b"
+   }
+  ]
+ },
+ {
+  "id": "crepes",
+  "split": "dev",
+  "text": "Crêpes de la Chandeleur\n4,7/5\n312 avis\n15 min\nFacile\nIngrédients\n-\n8 personnes\n+\n300 g\nde\nfarine\n3\nœufs\n60 cl\nde\nlait\n2 cuillères à soupe\nde\nsucre\n50 g\nde\nbeurre fondu\n1 pincée\nde\nsel\nUstensiles\n1 poêle\n1 saladier\nÉtape 1\nMettez la farine dans un saladier.",
+  "items": [
+   {
+    "ask": "c'est quoi les ingrédients ?",
+    "must": "(?=.*300 g)(?=.*3 œufs)(?=.*60 cl)(?=.*2 cuill)(?=.*50 g)(?=.*sel)(?!.*poêle)"
+   },
+   {
+    "ask": "et pour quatre personnes ?",
+    "must": "(?=.*150 g)(?=.*1,5 œuf)(?=.*30 cl)(?=.*1 cuill)(?=.*25 g)"
+   },
+   {
+    "ask": "et pour 16 personnes ?",
+    "must": "(?=.*600 g)(?=.*6 œufs)(?=.*120 cl)(?=.*4 cuill)(?=.*100 g)"
+   }
+  ]
+ },
+ {
+  "id": "casques",
+  "split": "dev",
+  "text": "Casques audio\nAccueil > Audio > Casques\nCasque Lumen 2\nPrix conseillé 199 €\n149 €\nEn stock\nCasque Lumen Pro\n329 €\nEn stock\nCasque Bora\n79,99 €\nPlus que 2 en stock\nCasque Bora Mini\nPrix conseillé 89 €\n59,99 €\nEn stock\nCasque Sirocco\n249 €\nRupture\nGarantie 3 ans : 19 €",
+  "items": [
+   {
+    "ask": "quel est le casque le moins cher ?",
+    "must": "Mini.*59,99"
+   },
+   {
+    "ask": "quel est le casque le plus cher ?",
+    "must": "Pro.*329"
+   },
+   {
+    "ask": "combien y a-t-il de casques sur cette page ?",
+    "must": "\\b5\\b|cinq"
+   }
+  ]
+ },
+ {
+  "id": "cours",
+  "split": "dev",
+  "text": "Cours de poterie\nAtelier découverte\n2 h, samedi matin\n45 €\nStage du week-end\n12 h, matériel compris\n210 €\nCours du soir, au trimestre\n11 séances\n260 €\nAtelier parent-enfant\n1 h 30\n38 €\nTerre et cuisson : 12 € le kilo",
+  "items": [
+   {
+    "ask": "quel est le cours le moins cher ?",
+    "must": "parent-enfant.*38"
+   },
+   {
+    "ask": "lequel est le plus cher ?",
+    "must": "soir.*260"
+   },
+   {
+    "ask": "combien y a-t-il d'ateliers ?",
+    "must": "\\b2\\b|deux"
+   }
+  ]
+ },
+ {
+  "id": "bibliotheque",
+  "split": "dev",
+  "text": "Mes emprunts\n3 livres à rendre avant le 12 mars\nLe Comte de Monte-Cristo, tome 1\nà rendre le 28 février\nLa Horde du Contrevent\nà rendre le 6 mars\nPetit Pays\nà rendre le 12 mars\nProlonger tout\nRéservations\nLivre audio : L’Étranger",
+  "items": [
+   {
+    "ask": "combien y a-t-il de livres à rendre ?",
+    "must": "^(?!.*quatre).*(\\b3\\b|trois)"
+   },
+   {
+    "ask": "combien j'ai de réservations ?",
+    "must": "\\b1\\b|une"
+   }
+  ]
+ },
+ {
+  "id": "tarte",
+  "split": "dev",
+  "text": "Tarte aux pommes\n4,8/5\nTemps total : 1 h\nIngrédients\n4 personnes\n1\npâte brisée\n5\npommes\n2\nœufs\n10 cl\nde\ncrème liquide\n80 g\nde\nsucre roux\n1 sachet\nde\nsucre vanillé\ncannelle\nEn cuisine\nÉtape 1\nÉtalez la pâte dans un moule de 28 cm.",
+  "items": [
+   {
+    "ask": "quels sont les ingrédients ?",
+    "must": "(?=.*pâte)(?=.*5 pommes)(?=.*2 œufs)(?=.*10 cl)(?=.*80 g)(?=.*vanillé)(?=.*cannelle)(?!.*28)"
+   },
+   {
+    "ask": "et pour six personnes ?",
+    "must": "(?=.*1,5 pâte)(?=.*7,5 pommes)(?=.*3 œufs)(?=.*15 cl)(?=.*120 g)(?=.*1,5 sachet)"
+   }
+  ]
+ },
+ {
+  "id": "chili",
+  "split": "dev",
+  "text": "Chili aux haricots\nPour 5 personnes\nINGRÉDIENTS :\n500 g de haricots rouges\n400 g de tomates concassées\n2 oignons\n1 poivron rouge\n3 gousses d'ail\n1 cuillère à café de cumin\nPRÉPARATION :\nFaites revenir les oignons 10 minutes, ajoutez les 400 g de tomates.",
+  "items": [
+   {
+    "ask": "dis-moi les ingrédients",
+    "must": "(?=.*500 g)(?=.*400 g)(?=.*2 oignons)(?=.*1 poivron)(?=.*3 gousses)(?=.*cumin)"
+   },
+   {
+    "ask": "les ingrédients pour dix personnes",
+    "must": "(?=.*1000 g|.*1 000 g|.*1 kg)(?=.*800 g)(?=.*4 oignons)(?=.*2 poivrons)(?=.*6 gousses)(?=.*2 cuillères)"
+   }
+  ]
+ },
+ {
+  "id": "campings",
+  "split": "dev",
+  "text": "Campings en Ardèche\nTrier : prix\nCamping des Gorges\nEmplacement dès 22 €\nCamping La Rivière\n31 € la nuit au lieu de 38 €\nCamping Le Chêne\n19,90 € la nuit\nAnimaux acceptés : + 3 €\nCamping Soleil Levant\n27 € la nuit\nVoir la carte",
+  "items": [
+   {
+    "ask": "quel est le camping le moins cher ?",
+    "must": "Chêne.*19,90"
+   },
+   {
+    "ask": "et le plus cher ?",
+    "must": "Rivière.*31"
+   },
+   {
+    "ask": "combien y a-t-il de campings ?",
+    "must": "\\b4\\b|quatre"
+   }
+  ]
+ },
+ {
+  "id": "livres",
+  "split": "dev",
+  "text": "Rayon policier\nLe Chien des Baskerville\nArthur Conan Doyle\n4,90 €\nLe Mystère de la chambre jaune\nGaston Leroux\n6,20 €\nPars vite et reviens tard\nFred Vargas\n8,90 €\nMaigret tend un piège\nGeorges Simenon\n7,60 €\nFrais de port : 0,01 €\nPanier : 0 €",
+  "items": [
+   {
+    "ask": "quel est le livre le moins cher ?",
+    "must": "Baskerville.*4,90"
+   },
+   {
+    "ask": "c'est quoi le plus cher ?",
+    "must": "Pars vite.*8,90"
+   }
+  ]
+ },
+ {
+  "id": "films",
+  "split": "unseen",
+  "text": "À l'affiche ce soir\nLe Dernier Phare\nde Claire Morin\nComédie dramatique, 1 h 48\nSéance 20:15, 9,50 €\nLes Oubliés du Vercors\nde Hugo Prat\nDocumentaire, 1 h 22\nSéance 18:30, 6,00 €\nMinuit moins dix\nde Ana Costa\nPolicier, 2 h 04\nSéance 21:00, 11,20 €\nSupplément lunettes 3D : 1 €",
+  "items": [
+   {
+    "ask": "quel est le film le moins cher ?",
+    "must": "Vercors.*6,00"
+   },
+   {
+    "ask": "quel est le film le plus cher ?",
+    "must": "Minuit.*11,20"
+   }
+  ]
+ },
+ {
+  "id": "risotto",
+  "split": "unseen",
+  "text": "Risotto aux champignons\nPour 2 personnes\nIngrédients\n160 g de riz arborio\n250 g de champignons\n1 échalote\n50 cl de bouillon de légumes\n5 cl de vin blanc\n30 g de parmesan\nPréparation\nÉmincez l'échalote et 250 g de champignons.",
+  "items": [
+   {
+    "ask": "quels sont les ingrédients ?",
+    "must": "(?=.*160 g)(?=.*250 g)(?=.*1 échalote)(?=.*50 cl)(?=.*5 cl)(?=.*30 g)"
+   },
+   {
+    "ask": "et pour cinq personnes ?",
+    "must": "(?=.*400 g)(?=.*625 g)(?=.*2,5 échalotes)(?=.*125 cl)(?=.*12,5 cl)(?=.*75 g)"
+   }
+  ]
+ },
+ {
+  "id": "lampes",
+  "split": "unseen",
+  "text": "Luminaires en promotion\nLampe Galet\n59 €\n41,30 €\n-30 %\nLampe Tige\n75 €\nLampe Nuage\n49 €\n44,10 €\n-10 %\nLampadaire Arc\n180 €\n126 €\n-30 %\nÉco-participation : 0,20 €",
+  "items": [
+   {
+    "ask": "quelle est la lampe la moins chère ?",
+    "must": "Galet.*41,30"
+   },
+   {
+    "ask": "combien y a-t-il de lampes ?",
+    "must": "\\b3\\b|trois"
+   },
+   {
+    "ask": "quel est le luminaire le plus cher ?",
+    "must": "Arc.*126"
+   }
+  ]
+ },
+ {
+  "id": "forfaits",
+  "split": "unseen",
+  "text": "Forfaits mobiles\nForfait Mini\n2 h, 1 Go\n4,99 €/mois\nForfait Essentiel\nAppels illimités, 60 Go\n11,99 €/mois\nForfait Voyage\nAppels illimités, 150 Go dont 40 Go en Europe\n19,99 €/mois\nCarte SIM : 10 €",
+  "items": [
+   {
+    "ask": "quel est le forfait le moins cher ?",
+    "must": "Mini.*4,99"
+   },
+   {
+    "ask": "quel est le forfait le plus cher ?",
+    "must": "Voyage.*19,99"
+   },
+   {
+    "ask": "combien il y a de forfaits ?",
+    "must": "\\b3\\b|trois"
+   }
+  ]
+ }
+]

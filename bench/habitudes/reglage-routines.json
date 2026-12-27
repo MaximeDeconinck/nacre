@@ -1,0 +1,418 @@
+[
+ {
+  "language": "french",
+  "say": "le 1er du mois, range mes factures et fais le tableau",
+  "routine": {
+   "when": "monthly 1 09:00",
+   "what": "range mes factures et fais le tableau"
+  }
+ },
+ {
+  "language": "french",
+  "say": "tous les lundis à 9 h, ouvre mes mails",
+  "routine": {
+   "when": "weekly mon 09:00",
+   "what": "ouvre mes mails"
+  }
+ },
+ {
+  "language": "french",
+  "say": "range mes téléchargements tous les vendredis à dix-huit heures trente",
+  "routine": {
+   "when": "weekly fri 18:30",
+   "what": "range mes téléchargements"
+  }
+ },
+ {
+  "language": "french",
+  "say": "chaque soir passe en mode sombre",
+  "routine": {
+   "when": "daily 18:00",
+   "what": "passe en mode sombre"
+  }
+ },
+ {
+  "language": "french",
+  "say": "tous les matins, ouvre la météo et Calendrier",
+  "routine": {
+   "when": "daily 09:00",
+   "what": "ouvre la météo et Calendrier"
+  }
+ },
+ {
+  "language": "french",
+  "say": "à partir de maintenant, le mardi et le jeudi à midi, lance ma playlist calme",
+  "routine": {
+   "when": "weekly tue,thu 12:00",
+   "what": "lance ma playlist calme"
+  }
+ },
+ {
+  "language": "french",
+  "say": "vide la corbeille à la fin du mois",
+  "routine": {
+   "when": "monthly last 09:00",
+   "what": "vide la corbeille"
+  }
+ },
+ {
+  "language": "french",
+  "say": "en semaine à 8h15 ouvre Slack et Mail",
+  "routine": {
+   "when": "weekly mon,tue,wed,thu,fri 08:15",
+   "what": "ouvre Slack et Mail"
+  }
+ },
+ {
+  "language": "french",
+  "say": "le premier lundi du mois, fais-moi le total des factures",
+  "routine": {
+   "when": "monthly first-mon 09:00",
+   "what": "fais-moi le total des factures"
+  }
+ },
+ {
+  "language": "french",
+  "say": "tous les jours sauf que non",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "je voudrais que tu ranges mon bureau tous les dimanches soir",
+  "routine": {
+   "when": "weekly sun 18:00",
+   "what": "ranges mon bureau"
+  }
+ },
+ {
+  "language": "french",
+  "say": "tu peux baisser le son tous les soirs à 22 h ?",
+  "routine": {
+   "when": "daily 22:00",
+   "what": "baisser le son"
+  }
+ },
+ {
+  "language": "french",
+  "say": "coupe les notifications tous les soirs à 8 h sans me demander",
+  "routine": {
+   "when": "daily 20:00",
+   "what": "coupe les notifications"
+  }
+ },
+ {
+  "language": "french",
+  "say": "chaque mois le 15, prépare le tableau des dépenses",
+  "routine": {
+   "when": "monthly 15 09:00",
+   "what": "prépare le tableau des dépenses"
+  }
+ },
+ {
+  "language": "french",
+  "say": "le vingt-cinq de chaque mois à 14 heures, ouvre le site de la banque",
+  "routine": {
+   "when": "monthly 25 14:00",
+   "what": "ouvre le site de la banque"
+  }
+ },
+ {
+  "language": "french",
+  "say": "le week-end à 10h, ouvre Photos",
+  "routine": {
+   "when": "weekly sat,sun 10:00",
+   "what": "ouvre Photos"
+  }
+ },
+ {
+  "language": "french",
+  "say": "ouvre Musique du lundi au vendredi vers midi et demi",
+  "routine": {
+   "when": "weekly mon,tue,wed,thu,fri 12:30",
+   "what": "ouvre Musique"
+  }
+ },
+ {
+  "language": "french",
+  "say": "tous les jours à 18:00, ferme toutes les fenêtres",
+  "routine": {
+   "when": "daily 18:00",
+   "what": "ferme toutes les fenêtres"
+  }
+ },
+ {
+  "language": "french",
+  "say": "chaque lundi matin range le dossier Téléchargements et compte les factures",
+  "routine": {
+   "when": "weekly mon 09:00",
+   "what": "range le dossier Téléchargements et compte les factures"
+  }
+ },
+ {
+  "language": "french",
+  "say": "rappelle-moi tous les lundis de sortir les poubelles",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "tous les lundis, rappelle-moi d'appeler maman",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "réveille-moi tous les jours à 7 h",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "mets un rendez-vous tous les mardis à 10 h avec le kiné",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "c'est ouvert tous les dimanches ?",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "écris à Zoé que je viens tous les mardis",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "lundi, range mes fichiers",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "demain matin ouvre mes mails",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "signe toujours Max",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "cherche les marchés ouverts tous les dimanches",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "le lundi 12 mai, ouvre le dossier",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "qu'est-ce que j'ai tous les jeudis ?",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "dis à Paul que le loyer tombe le 5 du mois",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "combien je paie tous les mois",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "ouvre le tableau du mois",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "ajoute piscine tous les mercredis dans mon agenda",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "fais le total du mois",
+  "routine": null
+ },
+ {
+  "language": "french",
+  "say": "trouve la facture du 1er du mois",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "on the first of the month, sort my bills and make the table",
+  "routine": {
+   "when": "monthly 1 09:00",
+   "what": "sort my bills and make the table"
+  }
+ },
+ {
+  "language": "english",
+  "say": "every Monday at 9, open my emails",
+  "routine": {
+   "when": "weekly mon 09:00",
+   "what": "open my emails"
+  }
+ },
+ {
+  "language": "english",
+  "say": "tidy my downloads every Friday at half past six",
+  "routine": {
+   "when": "weekly fri 18:30",
+   "what": "tidy my downloads"
+  }
+ },
+ {
+  "language": "english",
+  "say": "every evening switch to dark mode",
+  "routine": {
+   "when": "daily 18:00",
+   "what": "switch to dark mode"
+  }
+ },
+ {
+  "language": "english",
+  "say": "on Tuesdays and Thursdays at noon play my calm playlist",
+  "routine": {
+   "when": "weekly tue,thu 12:00",
+   "what": "play my calm playlist"
+  }
+ },
+ {
+  "language": "english",
+  "say": "empty the trash at the end of every month",
+  "routine": {
+   "when": "monthly last 09:00",
+   "what": "empty the trash"
+  }
+ },
+ {
+  "language": "english",
+  "say": "weekdays at 8:15 open Slack and Mail",
+  "routine": {
+   "when": "weekly mon,tue,wed,thu,fri 08:15",
+   "what": "open Slack and Mail"
+  }
+ },
+ {
+  "language": "english",
+  "say": "on the first Monday of the month, add up my bills",
+  "routine": {
+   "when": "monthly first-mon 09:00",
+   "what": "add up my bills"
+  }
+ },
+ {
+  "language": "english",
+  "say": "could you turn the volume down every night at 10pm",
+  "routine": {
+   "when": "daily 22:00",
+   "what": "turn the volume down"
+  }
+ },
+ {
+  "language": "english",
+  "say": "turn off notifications every evening at 8 without asking",
+  "routine": {
+   "when": "daily 20:00",
+   "what": "turn off notifications"
+  }
+ },
+ {
+  "language": "english",
+  "say": "on the 25th of each month at 2 pm open the bank's website",
+  "routine": {
+   "when": "monthly 25 14:00",
+   "what": "open the bank's website"
+  }
+ },
+ {
+  "language": "english",
+  "say": "at weekends open Photos at ten in the morning",
+  "routine": {
+   "when": "weekly sat,sun 10:00",
+   "what": "open Photos"
+  }
+ },
+ {
+  "language": "english",
+  "say": "every day at 5, close all the windows",
+  "routine": {
+   "when": "daily 17:00",
+   "what": "close all the windows"
+  }
+ },
+ {
+  "language": "english",
+  "say": "every single morning open the weather and my calendar",
+  "routine": {
+   "when": "daily 09:00",
+   "what": "open the weather and my calendar"
+  }
+ },
+ {
+  "language": "english",
+  "say": "remind me every Monday to take the bins out",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "wake me up every day at 7",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "put yoga in my calendar every Wednesday",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "is it open every Sunday?",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "tell Zoe I'm there every Tuesday",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "on Monday, tidy my files",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "tomorrow morning open my mail",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "always sign my emails Max",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "search for markets open every Sunday",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "what do I have on Thursdays",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "how much do I pay every month",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "open the monthly table",
+  "routine": null
+ },
+ {
+  "language": "english",
+  "say": "find the bill from the first of the month",
+  "routine": null
+ }
+]

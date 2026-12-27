@@ -26,6 +26,11 @@ import SkyfallSession
         #expect(read.replySpeed == 1.2)
         settings.replyVoice = nil
         #expect(read.replyVoice == nil)
+        // The voice chosen before stays, until another is.
+        defaults.set("before", forKey: "skyfall.englishReplyVoice")
+        #expect(read.replyVoice == "before")
+        settings.replyVoice = "new"
+        #expect(read.replyVoice == "new")
         settings.kokoroSpeakerId = 102
         #expect(read.kokoroSpeakerId == 102)
         settings.kokoroSpeakerId = 0

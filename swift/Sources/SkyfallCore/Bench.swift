@@ -239,7 +239,7 @@ public func benchAction(_ action: PlannedAction) -> BenchAction {
     case .open(let app): return .open(app: app.name)
     case .openURL(let url, _): return .open(app: url)
     case .point(_, _, _, let target): return .click(label: target)
-    case .highlight(let text, _, _, _, _): return .answer(text: text)
+    case .highlight(let text, _, _, _, _), .annotate(_, let text): return .answer(text: text)
     case .answer(let text): return .answer(text: text)
     case .decline: return .decline
     case .ask(let question): return .ask(question: question)
@@ -343,7 +343,7 @@ public func benchEveryday(_ args: EverydayArgs) throws {
     }
     let cases = try loadCases(casesPath)
     let modelPath = resolvedPaths()
-    guard FileManager.default.fileExists(atPath: modelPath.path) else {
+    guard FileManager.default.fileExists(atPath: modelPath.path) || D1Model.files(besides: modelPath) != nil else {
         throw SkyfallError("model not found: \(modelPath.path) ")
     }
 
@@ -603,7 +603,7 @@ public func benchSpeed(_ args: SpeedArgs) throws {
         }
     }
     let modelPath = resolvedPaths()
-    guard FileManager.default.fileExists(atPath: modelPath.path) else {
+    guard FileManager.default.fileExists(atPath: modelPath.path) || D1Model.files(besides: modelPath) != nil else {
         throw SkyfallError("model not found: \(modelPath.path) ")
     }
 

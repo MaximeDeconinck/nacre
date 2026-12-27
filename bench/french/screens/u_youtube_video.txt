@@ -1,0 +1,47 @@
+# Vidéo YouTube en cours de lecture dans Safari, un seul onglet, 1190x773 points.
+AXMenuBarItem|Safari|42|0|64|24
+AXMenuBarItem|Fichier|110|0|72|24
+AXMenuBarItem|Édition|186|0|72|24
+AXMenuBarItem|Présentation|262|0|112|24
+AXMenuBarItem|Historique|378|0|96|24
+AXMenuBarItem|Signets|478|0|72|24
+AXMenuBarItem|Fenêtre|554|0|72|24
+AXMenuBarItem|Aide|630|0|48|24
+AXButton|bouton Fermer|18|44|14|14
+AXButton|bouton Réduire|38|44|14|14
+AXButton|bouton Plein écran|58|44|14|14
+AXButton|Afficher la barre latérale|92|36|28|28
+AXButton|Précédent|150|36|24|28
+AXButton|Suivant|178|36|24|28
+AXTextField|Adresse et recherche|352|36|488|28
+AXButton|Actualiser cette page|816|40|20|20
+AXButton|Nouvel onglet|1108|36|28|28
+AXButton|Guide|18|84|24|24
+AXLink|Accueil YouTube|56|84|90|24
+AXComboBox|Rechercher|346|80|420|32
+AXButton|Rechercher|768|80|48|32
+AXButton|Notifications|1090|84|24|24
+AXButton|Menu du compte|1134|82|28|28
+AXSlider|Curseur de recherche|24|520|740|8
+AXButton|Pause (k)|32|532|36|36
+AXLink|Suivante (MAJ+n)|70|532|36|36
+AXButton|Désactiver le son (m)|108|532|36|36
+AXStaticText|2:14 / 11:48|150|540|90|20
+AXCheckBox|Lecture automatique|520|532|40|36
+AXButton|Sous-titres (c)|564|532|36|36
+AXButton|Paramètres|604|532|36|36
+AXButton|Mode cinéma (t)|684|532|36|36
+AXButton|Plein écran (f)|724|532|36|36
+AXHeading|Faire son pain maison sans machine|24|582|480|28
+AXLink|Le Fournil de Jules|70|622|150|20
+AXStaticText|214 k abonnés|70|642|110|18
+AXButton|S’abonner|240|622|96|36
+AXButton|J’aime cette vidéo|430|622|80|36
+AXButton|Je n’aime pas cette vidéo|512|622|48|36
+AXButton|Partager|568|622|96|36
+AXButton|Enregistrer dans une playlist|672|622|96|36
+AXStaticText|182 431 vues il y a 3 mois|24|676|240|20
+AXLink|Brioche tressée : la recette facile|800|130|360|90
+AXLink|5 erreurs à éviter avec le levain|800|230|360|90
+AXLink|Visite d’un moulin à farine|800|330|360|90
+AXLink|Pizza maison comme en Italie|800|430|360|90

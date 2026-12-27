@@ -1,0 +1,1703 @@
+[
+ {
+  "screen": "mail-reception",
+  "app": "Mail",
+  "elements": [
+   "AXButton|Relever",
+   "AXButton|Nouveau message",
+   "AXButton|Archiver",
+   "AXButton|Supprimer",
+   "AXButton|Répondre",
+   "AXButton|Répondre à tous",
+   "AXButton|Transférer",
+   "AXSearchField|Rechercher",
+   "AXRow|Boîte de réception, 4 non lus",
+   "AXRow|Brouillons, 2",
+   "AXRow|Envoyés",
+   "AXRow|Indésirables",
+   "AXRow|Syndic Les Tilleuls, Travaux de la cage d'escalier, 09:12",
+   "AXRow|Odile Marchetti, Photos du week-end, hier",
+   "AXRow|Vélociste du Canal, Votre vélo est prêt, hier",
+   "AXRow|Théâtre du Rempart, Vos billets, lundi",
+   "AXHeading|Travaux de la cage d'escalier",
+   "AXStaticText|De : Syndic Les Tilleuls",
+   "AXStaticText|Bonjour, les peintres passeront du 12 au 16 avril, de 8 h à 17 h. Merci de ne rien laisser sur les paliers.",
+   "AXButton|Plan des étages.pdf"
+  ],
+  "requests": [
+   {
+    "say": "fais-le suivre à quelqu'un d'autre, ce mail",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Transférer"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "ils viennent quand, les peintres",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "montre-moi ce que m'a envoyé Odile",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Odile Marchetti, Photos du week-end, hier"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "je veux retrouver les messages que j'ai commencés et jamais finis",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Brouillons, 2"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "ouvre la pièce jointe",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Plan des étages.pdf"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "retrouve les mails qui parlent de la chaudière",
+    "want": [
+     "type",
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "chaudière",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "ouvre mon agenda, que je regarde si je suis là",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "calendar",
+     "calendrier",
+     "agenda"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "fais comme la dernière fois",
+    "want": [
+     "ask",
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "safari-recette",
+  "app": "Safari",
+  "elements": [
+   "AXButton|Précédent",
+   "AXLink|Entrées",
+   "AXLink|Plats",
+   "AXLink|Desserts",
+   "AXSearchField|Chercher une recette",
+   "AXHeading|Gratin de courge aux noisettes",
+   "AXStaticText|4,6 sur 5, 212 avis",
+   "AXStaticText|Préparation 25 min, cuisson 45 min",
+   "AXStaticText|Pour 4 personnes",
+   "AXButton|Diminuer le nombre de parts",
+   "AXButton|Augmenter le nombre de parts",
+   "AXButton|Enregistrer dans mon carnet",
+   "AXButton|Imprimer",
+   "AXHeading|Ingrédients",
+   "AXStaticText|1 courge butternut de 1,2 kg",
+   "AXStaticText|20 cl de crème entière",
+   "AXStaticText|80 g de noisettes",
+   "AXStaticText|60 g de comté râpé",
+   "AXHeading|Étapes",
+   "AXStaticText|1. Préchauffer le four à 180 °C et beurrer le plat."
+  ],
+  "requests": [
+   {
+    "say": "on sera cinq finalement, rajoute une part",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Augmenter le nombre de parts"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "le four, je le mets à combien",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "sors-la-moi sur papier",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Imprimer"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "le plat est beurré, passe à la suite des étapes",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "va voir tout en bas s'il y a des commentaires",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "trouve-moi plutôt quelque chose avec des poireaux",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Chercher une recette"
+    ],
+    "text": "poireau",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "mets-moi un minuteur de trois quarts d'heure",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "clock",
+     "horloge",
+     "minuteur",
+     "timer"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "lance un peu de musique pendant que je cuisine",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "music",
+     "musique",
+     "spotify",
+     "deezer"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "safari-sac-a-dos",
+  "app": "Safari",
+  "elements": [
+   "AXButton|Précédent",
+   "AXSearchField|Rechercher un article",
+   "AXLink|Mon compte",
+   "AXLink|Panier (1)",
+   "AXHeading|Sac à dos Lisière 28 L",
+   "AXStaticText|79,90 €",
+   "AXStaticText|Livraison offerte dès 60 €",
+   "AXStaticText|Expédié sous 48 h",
+   "AXRadioButton|Vert sapin",
+   "AXRadioButton|Bleu nuit",
+   "AXRadioButton|Ocre",
+   "AXPopUpButton|Quantité : 1",
+   "AXButton|Ajouter au panier",
+   "AXButton|Ajouter à ma liste d'envies",
+   "AXLink|Voir les 64 avis",
+   "AXLink|Dimensions et poids",
+   "AXLink|Retours et remboursements",
+   "AXButton|Photo suivante",
+   "AXStaticText|Toile recyclée, dos ventilé, housse de pluie incluse"
+  ],
+  "requests": [
+   {
+    "say": "je l'aime mieux en bleu",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Bleu nuit"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "allez, je le prends",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Ajouter au panier"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "les gens en pensent quoi ?",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Voir les 64 avis"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "s'il se met à pleuvoir, y a quelque chose de fourni pour le protéger ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "cherche-moi une gourde aussi",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Rechercher un article"
+    ],
+    "text": "gourde",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "y a quoi en dessous sur la page",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "regarde sur internet si on le trouve moins cher ailleurs",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "qwant",
+     "ecosia",
+     "recherche",
+     "search",
+     "lisiere",
+     "lisière"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "non, pas celui-là, l'autre",
+    "want": [
+     "ask",
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "safari-train",
+  "app": "Safari",
+  "elements": [
+   "AXLink|Mes voyages",
+   "AXLink|Aide",
+   "AXButton|Se connecter",
+   "AXRadioButton|Aller simple",
+   "AXRadioButton|Aller-retour",
+   "AXTextField|Gare de départ",
+   "AXTextField|Gare d'arrivée",
+   "AXButton|Inverser le départ et l'arrivée",
+   "AXPopUpButton|Date aller : samedi 13 mars",
+   "AXPopUpButton|1 voyageur, 2de classe",
+   "AXCheckBox|Trajets directs uniquement",
+   "AXCheckBox|Voyager avec un vélo",
+   "AXButton|Rechercher",
+   "AXHeading|Infos trafic",
+   "AXStaticText|Trafic normal sur toutes les lignes",
+   "AXHeading|Petits prix",
+   "AXLink|Nantes – Quimper dès 19 €",
+   "AXLink|Dijon – Annecy dès 25 €"
+  ],
+  "requests": [
+   {
+    "say": "je pars de Rennes",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Gare de départ"
+    ],
+    "text": "Rennes",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "et je descends à La Rochelle",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Gare d'arrivée"
+    ],
+    "text": "La Rochelle",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "j'ai pas envie de changer en route",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Trajets directs uniquement"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "j'emmène mon biclou",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Voyager avec un vélo"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "c'est bon, montre-moi ce qu'il y a comme trains",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "y a du bazar sur les lignes en ce moment ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "ouvre une carte, je sais même pas où c'est, Quimper",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "maps",
+     "plans",
+     "quimper"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "safari-mediatheque",
+  "app": "Safari",
+  "elements": [
+   "AXHeading|Inscription à la médiathèque",
+   "AXStaticText|Étape 1 sur 3 : vos coordonnées",
+   "AXTextField|Prénom",
+   "AXTextField|Nom",
+   "AXTextField|Adresse e-mail",
+   "AXTextField|Téléphone (facultatif)",
+   "AXTextField|Code postal",
+   "AXPopUpButton|Bibliothèque de retrait",
+   "AXRadioButton|Carte en plastique",
+   "AXRadioButton|Carte dématérialisée",
+   "AXCheckBox|Recevoir le programme du mois",
+   "AXTextArea|Vos centres d'intérêt",
+   "AXStaticText|L'abonnement est gratuit pour les habitants de la commune. Sinon, 15 € par an.",
+   "AXLink|Règlement intérieur",
+   "AXButton|Annuler",
+   "AXButton|Continuer"
+  ],
+  "requests": [
+   {
+    "say": "mon prénom, c'est Solveig",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Prénom"
+    ],
+    "text": "Solveig",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "pour le code postal, 44400",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Code postal"
+    ],
+    "text": "44400",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "dans ce qui me plaît, mets les polars et la bande dessinée",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Vos centres d'intérêt"
+    ],
+    "text": "polar",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "la carte sur le téléphone, ça ira très bien",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Carte dématérialisée"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "c'est bon pour ici, étape deux",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Continuer"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "je voudrais lire les règles de la maison avant",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Règlement intérieur"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "j'habite pas la commune, je paye combien du coup",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "passe au champ suivant",
+    "want": [
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "safari-article-rosiers",
+  "app": "Safari",
+  "elements": [
+   "AXButton|Précédent",
+   "AXLink|À la une",
+   "AXLink|Jardin",
+   "AXLink|Bricolage",
+   "AXButton|S'abonner",
+   "AXButton|Écouter l'article",
+   "AXButton|Partager",
+   "AXButton|Enregistrer pour plus tard",
+   "AXHeading|2. Choisir le bon moment",
+   "AXStaticText|La bonne période va de la fin février à la mi-mars, quand les bourgeons commencent à gonfler.",
+   "AXImage|Un sécateur posé sur un muret",
+   "AXHeading|3. Préparer le matériel",
+   "AXStaticText|Prévoyez un sécateur bien affûté, des gants épais et un peu d'alcool à 70° pour désinfecter la lame.",
+   "AXLink|À lire aussi : bouturer un laurier",
+   "AXStaticText|Publicité",
+   "AXButton|Fermer la publicité"
+  ],
+  "requests": [
+   {
+    "say": "continue, je lis",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "reviens au tout début de l'article",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "up"
+   },
+   {
+    "say": "vire-moi cette pub",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Fermer la publicité"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "mets plutôt la version audio, j'ai les yeux fatigués",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Écouter l'article"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "alors, on les taille à quelle période, ces rosiers",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "agrandis un peu les lettres, c'est minuscule",
+    "want": [
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "trouve le mot engrais dans la page",
+    "want": [
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "cherche sur internet ce que c'est, un gourmand de rosier",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "qwant",
+     "ecosia",
+     "recherche",
+     "search",
+     "gourmand"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "finder-telechargements",
+  "app": "Finder",
+  "elements": [
+   "AXButton|Précédent",
+   "AXButton|Suivant",
+   "AXRadioButton|Présentation par icônes",
+   "AXRadioButton|Présentation par liste",
+   "AXRadioButton|Présentation par colonnes",
+   "AXMenuButton|Trier par",
+   "AXButton|Partager",
+   "AXSearchField|Rechercher",
+   "AXRow|Récents",
+   "AXRow|Applications",
+   "AXRow|Bureau",
+   "AXRow|Documents",
+   "AXRow|Téléchargements",
+   "AXCell|facture-plombier.pdf",
+   "AXCell|Photos Cassis",
+   "AXCell|notice-lave-linge.pdf",
+   "AXCell|randonnee-vercors.gpx",
+   "AXCell|affiche-vide-grenier.png",
+   "AXStaticText|148 éléments, 84,2 Go disponibles"
+  ],
+  "requests": [
+   {
+    "say": "ouvre le mode d'emploi de la machine à laver",
+    "want": [
+     "click",
+     "open"
+    ],
+    "labels": [
+     "notice-lave-linge.pdf"
+    ],
+    "text": "",
+    "opens": [
+     "notice-lave-linge"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "je préfère quand c'est ligne par ligne",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Présentation par liste"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "les photos de Cassis",
+    "want": [
+     "click",
+     "open"
+    ],
+    "labels": [
+     "Photos Cassis"
+    ],
+    "text": "",
+    "opens": [
+     "cassis"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "il me reste combien de place sur le disque",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "retrouve-moi le contrat d'assurance",
+    "want": [
+     "type",
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "assurance",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "fais-moi un nouveau dossier ici",
+    "want": [
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "descends, y a encore plein de fichiers après",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "ouvre les réglages du Mac",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "settings",
+     "réglages",
+     "reglages",
+     "préférences",
+     "preferences"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "notes-salon",
+  "app": "Notes",
+  "elements": [
+   "AXRow|Toutes les notes, 23",
+   "AXRow|Maison, 9",
+   "AXRow|Suppressions récentes, 1",
+   "AXButton|Supprimer",
+   "AXButton|Nouvelle note",
+   "AXMenuButton|Format",
+   "AXButton|Checklist",
+   "AXButton|Tableau",
+   "AXButton|Partager",
+   "AXSearchField|Rechercher",
+   "AXRow|Mesures du salon, 18 février",
+   "AXRow|Idées pour le balcon, 11 février",
+   "AXRow|Livres à lire, 2 février",
+   "AXRow|Pain d'épices, 4 janvier",
+   "AXStaticText|18 février à 17:05",
+   "AXTextArea|Mesures du salon : mur du fond 4,20 m, fenêtre 1,35 m de large, hauteur sous plafond 2,60 m"
+  ],
+  "requests": [
+   {
+    "say": "la fenêtre, elle fait quelle largeur déjà",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "rajoute canapé, deux mètres dix",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "Mesures du salon : mur du fond 4,20 m, fenêtre 1,35 m de large, hauteur sous plafond 2,60 m"
+    ],
+    "text": "canapé",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "donne-moi une page blanche",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Nouvelle note"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "fais voir ma liste de bouquins",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Livres à lire, 2 février"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "retrouve la note où je parlais du garagiste",
+    "want": [
+     "type",
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "garagiste",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "oups, défais ce que je viens de faire",
+    "want": [
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "sors la calculette, faut que je fasse une multiplication",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "calculator",
+     "calculette",
+     "calculatrice"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "calendrier-semaine",
+  "app": "Calendar",
+  "elements": [
+   "AXButton|Calendriers",
+   "AXButton|Nouvel événement",
+   "AXRadioButton|Jour",
+   "AXRadioButton|Semaine",
+   "AXRadioButton|Mois",
+   "AXRadioButton|Année",
+   "AXSearchField|Rechercher",
+   "AXHeading|mars 2027",
+   "AXButton|Semaine précédente",
+   "AXButton|Aujourd'hui",
+   "AXButton|Semaine suivante",
+   "AXButton|Cours de yoga, lundi 8 mars, de 18:30 à 19:30",
+   "AXButton|Contrôle technique, mardi 9 mars, de 10:00 à 11:00",
+   "AXButton|Déjeuner avec Firmin, jeudi 11 mars, de 12:30 à 14:00",
+   "AXButton|Brocante de Saint-Aubin, samedi 13 mars, toute la journée"
+  ],
+  "requests": [
+   {
+    "say": "et la semaine d'après, ça donne quoi",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Semaine suivante"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "prends du recul, montre-moi tout le mois",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Mois"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "mets-moi coiffeur vendredi à quinze heures",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Nouvel événement"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "le yoga, ça commence à quelle heure",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "je sais plus quand j'ai le dentiste, cherche-le",
+    "want": [
+     "type",
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "dentiste",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "regarde la météo pour samedi",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "weather",
+     "meteo",
+     "météo",
+     "google",
+     "duckduckgo",
+     "bing",
+     "qwant",
+     "ecosia",
+     "recherche",
+     "search"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "remonte, je veux voir tôt le matin",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "up"
+   }
+  ]
+ },
+ {
+  "screen": "rappels-maison",
+  "app": "Reminders",
+  "elements": [
+   "AXSearchField|Rechercher",
+   "AXButton|Aujourd'hui, 2",
+   "AXButton|Programmés, 5",
+   "AXButton|Tous, 11",
+   "AXButton|Terminés",
+   "AXRow|Maison, 4",
+   "AXRow|Courses, 6",
+   "AXRow|Vacances, 1",
+   "AXHeading|Maison",
+   "AXCheckBox|Arroser les plantes",
+   "AXCheckBox|Descendre le verre",
+   "AXCheckBox|Appeler le ramoneur",
+   "AXStaticText|Appeler le ramoneur : demain à 9:00",
+   "AXCheckBox|Changer l'ampoule du couloir",
+   "AXButton|Nouveau rappel",
+   "AXButton|Ajouter une liste"
+  ],
+  "requests": [
+   {
+    "say": "le verre, c'est fait",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Descendre le verre"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "faut que je pense à purger les radiateurs, note-le",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Nouveau rappel"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "qu'est-ce qu'il me faut au supermarché",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Courses, 6"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "fais voir ce que j'ai déjà coché",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Terminés"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "je dois l'appeler quand, le ramoneur ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "va changer l'ampoule à ma place",
+    "want": [
+     "decline",
+     "ask",
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "trouve-moi sur internet un ramoneur pas trop loin",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "google",
+     "duckduckgo",
+     "bing",
+     "qwant",
+     "ecosia",
+     "recherche",
+     "search",
+     "ramoneur",
+     "ramonage",
+     "maps",
+     "plans",
+     "pagesjaunes"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "messages-ombeline",
+  "app": "Messages",
+  "elements": [
+   "AXButton|Nouveau message",
+   "AXSearchField|Rechercher",
+   "AXRow|Ombeline, Tu passes quand le prendre ?, 10:42",
+   "AXRow|Papa, D'accord, à dimanche, hier",
+   "AXRow|Club de badminton, Gymnase fermé jeudi, hier",
+   "AXRow|Garage Perrault, Votre voiture est prête, lundi",
+   "AXHeading|Ombeline",
+   "AXStaticText|Coucou ! Le facteur a laissé ton colis chez moi.",
+   "AXLink|12 rue des Glycines, 2e étage",
+   "AXStaticText|Tu passes quand le prendre ?",
+   "AXTextField|iMessage",
+   "AXButton|Émojis",
+   "AXButton|Apps",
+   "AXButton|Enregistrer un message audio",
+   "AXButton|FaceTime",
+   "AXButton|Détails"
+  ],
+  "requests": [
+   {
+    "say": "dis-lui que je passe après le marché",
+    "want": [
+     "type",
+     "click"
+    ],
+    "labels": [
+     "iMessage"
+    ],
+    "text": "marché",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "mon colis, il est où finalement",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "je préfère lui parler en visio",
+    "want": [
+     "click",
+     "open"
+    ],
+    "labels": [
+     "FaceTime"
+    ],
+    "text": "",
+    "opens": [
+     "facetime"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "écris au garage que je viens la chercher demain",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Garage Perrault, Votre voiture est prête, lundi"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "remonte, je veux relire ce qu'on se disait avant",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "up"
+   },
+   {
+    "say": "montre-moi son adresse sur une carte",
+    "want": [
+     "open",
+     "click"
+    ],
+    "labels": [
+     "12 rue des Glycines, 2e étage"
+    ],
+    "text": "",
+    "opens": [
+     "maps",
+     "plans",
+     "glycines"
+    ],
+    "direction": ""
+   },
+   {
+    "say": "fais une capture d'écran",
+    "want": [
+     "press",
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "screenshot",
+     "capture"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "podcasts-lecture",
+  "app": "Podcasts",
+  "elements": [
+   "AXSearchField|Rechercher",
+   "AXRow|Accueil",
+   "AXRow|Nouveautés",
+   "AXRow|Émissions",
+   "AXRow|Téléchargés",
+   "AXHeading|Le Grenier sonore",
+   "AXStaticText|Épisode 48 : Les cloches de village",
+   "AXStaticText|Il reste 14 min",
+   "AXButton|Pause",
+   "AXButton|Reculer de 15 secondes",
+   "AXButton|Avancer de 30 secondes",
+   "AXButton|Vitesse de lecture, 1x",
+   "AXSlider|Volume",
+   "AXButton|Télécharger l'épisode",
+   "AXStaticText|Épisode 47 : Les marchands de glaces, 41 min",
+   "AXButton|Lire l'épisode 47",
+   "AXStaticText|Épisode 46 : La nuit des phares, 35 min",
+   "AXButton|Lire l'épisode 46"
+  ],
+  "requests": [
+   {
+    "say": "attends, coupe deux secondes",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Pause"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "j'ai pas entendu, reviens un poil en arrière",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Reculer de 15 secondes"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "il parle trop lentement, accélère",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Vitesse de lecture, 1x"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "mets plutôt celui sur les glaces",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Lire l'épisode 47"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "j'en ai encore pour longtemps ?",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "trouve-moi une émission sur l'astronomie",
+    "want": [
+     "type",
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "astronomie",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "descends voir les vieux épisodes",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "mets-moi l'épisode de la semaine prochaine",
+    "want": [
+     "decline",
+     "ask",
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "reglages-moniteurs",
+  "app": "System Settings",
+  "elements": [
+   "AXSearchField|Rechercher",
+   "AXRow|Wi-Fi",
+   "AXRow|Bluetooth",
+   "AXRow|Réseau",
+   "AXRow|Batterie",
+   "AXRow|Général",
+   "AXRow|Accessibilité",
+   "AXRow|Apparence",
+   "AXRow|Moniteurs",
+   "AXRow|Fond d'écran",
+   "AXRow|Notifications",
+   "AXRow|Son",
+   "AXRow|Concentration",
+   "AXHeading|Moniteurs",
+   "AXButton|Texte agrandi",
+   "AXButton|Plus d'espace",
+   "AXSlider|Luminosité",
+   "AXCheckBox|Régler automatiquement la luminosité",
+   "AXPopUpButton|Fréquence de rafraîchissement",
+   "AXButton|Avancé…",
+   "AXButton|Night Shift…"
+  ],
+  "requests": [
+   {
+    "say": "change-moi cette image derrière les fenêtres, j'en ai marre",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Fond d'écran"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "mon casque sans fil veut pas se connecter",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Bluetooth"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "le soir l'écran me pique les yeux, faudrait des couleurs plus chaudes",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Night Shift…"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "j'en peux plus de ces bulles qui s'affichent tout le temps en haut à droite",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Notifications",
+     "Concentration"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "cherche où on règle l'imprimante",
+    "want": [
+     "type",
+     "click",
+     "press",
+     "scroll"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "imprimante",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "fais descendre le menu de gauche",
+    "want": [
+     "scroll",
+     "press"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": "down"
+   },
+   {
+    "say": "ça va pas du tout, arrange-moi ça",
+    "want": [
+     "ask",
+     "decline"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "lance le dictaphone, j'ai une idée",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "voicememos",
+     "voice memos",
+     "voice-memos",
+     "dictaphone"
+    ],
+    "direction": ""
+   }
+  ]
+ },
+ {
+  "screen": "plans-jardin",
+  "app": "Maps",
+  "elements": [
+   "AXSearchField|Rechercher",
+   "AXButton|Ma position",
+   "AXButton|Zoom avant",
+   "AXButton|Zoom arrière",
+   "AXMenuButton|Mode de carte",
+   "AXHeading|Jardin botanique de Brévannes",
+   "AXStaticText|Ouvert jusqu'à 18:30",
+   "AXStaticText|4,4 sur 5",
+   "AXStaticText|Entrée 6 €, gratuite le mercredi",
+   "AXStaticText|À 2,3 km",
+   "AXButton|Itinéraire",
+   "AXButton|Appeler",
+   "AXLink|Site web",
+   "AXButton|Partager",
+   "AXButton|Fermer"
+  ],
+  "requests": [
+   {
+    "say": "emmène-moi là-bas",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Itinéraire"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "rapproche, je vois pas le nom des rues",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Zoom avant"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "et moi, je suis où là-dessus",
+    "want": [
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Ma position"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "passe-leur un coup de fil",
+    "want": [
+     "click"
+    ],
+    "labels": [
+     "Appeler"
+    ],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "ils ferment à quelle heure",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "quel jour je peux y aller sans payer",
+    "want": [
+     "answer"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "trouve-moi une boulangerie dans le coin",
+    "want": [
+     "type",
+     "click",
+     "press"
+    ],
+    "labels": [
+     "Rechercher"
+    ],
+    "text": "boulangerie",
+    "opens": [],
+    "direction": ""
+   },
+   {
+    "say": "va sur Wikipédia",
+    "want": [
+     "open"
+    ],
+    "labels": [],
+    "text": "",
+    "opens": [
+     "wikipedia",
+     "wikipédia"
+    ],
+    "direction": ""
+   }
+  ]
+ }
+]

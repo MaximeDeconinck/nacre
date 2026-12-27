@@ -1,0 +1,15 @@
+# Mail: Lift and water works, 8 to 19 February
+AXWindow|Lift and water works, 8 to 19 February|0|38|1200|900
+AXStaticText|From: Harbour Court Management <office@harbourcourt.example.co.uk>|20|60|900|18
+AXStaticText|To: all residents|20|82|900|18
+AXStaticText|Subject: Lift and water works, 8 to 19 February|20|104|900|18
+AXStaticText|Dear residents,|20|126|900|18
+AXStaticText|The lift in block B will be replaced between Monday 8 and Friday 19 February 2027. Blocks A and C are not affected.|20|148|900|18
+AXStaticText|During the works, please use the stairs or, on request, the goods lift in block C. To book it, call the porter, Mr Adeyemi, on 01632 960 214, before 6pm the day before.|20|170|900|18
+AXStaticText|The water will be turned off in all three blocks on Wednesday 10 February, from 9.30am to 1pm. Please fill a few bottles the evening before.|20|192|900|18
+AXStaticText|The works cost £74,000. Of this, £52,000 comes from the reserve fund. The rest is split equally between the 40 flats and will be added to the service charge in April.|20|214|900|18
+AXStaticText|Couriers will leave parcels at the porter's lodge, open from 8am to 7pm.|20|236|900|18
+AXStaticText|There will be a meeting for your questions on Thursday 28 January at 6.30pm in the residents' lounge.|20|258|900|18
+AXStaticText|If stairs are difficult for you, tell us by 22 January and we will find a solution together.|20|280|900|18
+AXStaticText|Kind regards,|20|302|900|18
+AXStaticText|Lorna Whitcombe, Harbour Court Management|20|324|900|18

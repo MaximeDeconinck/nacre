@@ -1,0 +1,360 @@
+{
+ "note": "Troisième examen, écrit sans lire le programme ni les autres jeux de demandes. Valeurs vérifiées dans les pages, les documents et la Wikipédia française le 25 décembre 2026. Fautes de transcription volontaires : se soir, en cadre, sa rentre, prêt, payé, à compte, mami. Dans chaque scène, ce qui change la page ou la fenêtre vient après les questions, sauf dans wikipedia où les demandes se suivent et dans aide. À discuter après la mesure : le total des factures compte la chaudière en entier (1 249,90 €), pas le reste à payer ; pour l'abonnement, 6 kVA ou 24,60 € sont acceptés ; 350 °F accepte 175 à 177 et 180 ; la date d'embauche attendue est celle de la fiche de paie du dossier (3 octobre 2022), le contrat de travail de vrac/b dit 5 septembre 2022 ; dans un objet de any, tous les champs présents doivent être vrais.",
+ "scenes": {
+  "recette": [
+   {
+    "ask": "on sera six se soir, faut combien de patates du coup",
+    "says": [
+     "(?<!pour )(?<!serez )(?<!etes )(?<!\\ba )\\b(6|six)\\b(?! ?(personnes|convives|couverts|invites|ce soir))"
+    ]
+   },
+   {
+    "ask": "cuisson comprise, faut compter combien de temps ?",
+    "says": [
+     "\\b45\\b|trois quarts|\\b15 ?m.*\\b30 ?m|\\b30 ?m.*\\b15 ?m"
+    ]
+   },
+   {
+    "ask": "fais un rond autour de la crème fraîche, je l'oublie toujours",
+    "drawn": "circle"
+   }
+  ],
+  "encyclopedie": [
+   {
+    "ask": "c'est quoi les montagnes autour ?",
+    "says": [
+     "semnoz",
+     "lanfon"
+    ]
+   },
+   {
+    "ask": "cherche le lac Léman dans leur encyclo",
+    "text": [
+     "\\bleman\\b"
+    ]
+   }
+  ],
+  "facture": [
+   {
+    "ask": "c'est quoi la somme à lui régler, au menuisier",
+    "says": [
+     "\\b742([,.]50?\\b| ?(€|euros?)( et)? ?(50|cinquante))"
+    ]
+   },
+   {
+    "ask": "et hors taxe ça ferait ?",
+    "says": [
+     "\\b675\\b"
+    ]
+   },
+   {
+    "ask": "en cadre moi le prix du bois s'il te plaît",
+    "drawn": "box"
+   }
+  ],
+  "courrier": [
+   {
+    "ask": "en gros elle me veut quoi Sonia",
+    "says": [
+     "\\bloyer"
+    ]
+   },
+   {
+    "ask": "souligne la phrase où elle dit ce qu'il lui manque",
+    "drawn": "underline"
+   }
+  ],
+  "boutique": [
+   {
+    "ask": "c'est rapide la livraison chez eux ?",
+    "says": [
+     "\\b(3|trois) jours?\\b|\\b72 ?h"
+    ]
+   },
+   {
+    "ask": "la lampe plus la bougie sa rentre dans 50 euros ?",
+    "says": [
+     "^(?!\\W*oui\\b).*(\\b51\\b|\\bnon\\b|depass|\\bmanque|\\bde trop\\b|pas (tout a fait|assez))"
+    ]
+   },
+   {
+    "ask": "mets le vase et deux bougies dans mon panier",
+    "text": [
+     "panier, ?3 articles ?:[^€]*vase bleu",
+     "total ?: ?60\\b"
+    ]
+   }
+  ],
+  "aide": [
+   {
+    "ask": "j'ai la flemme, complète tout ça avec ma dernière facture d'élec",
+    "text": [
+     "voltea",
+     "\\b431\\b",
+     "\\b10([/.-]09| sept)",
+     "\\b0?9([/.-]11| nov)",
+     "\\b117[,.]71\\b",
+     "\\bkva\\b|\\b24[,.]60\\b"
+    ]
+   },
+   {
+    "ask": "mets 06 39 98 12 40 pour le téléphone",
+    "text": [
+     "06[ .-]?39[ .-]?98[ .-]?12[ .-]?40"
+    ]
+   }
+  ],
+  "location": [
+   {
+    "ask": "c'est pour quel appart déjà ce dossier",
+    "says": [
+     "bretonneau"
+    ]
+   },
+   {
+    "ask": "tu peux tout remplir avec les papiers que j'ai dans mon dossier ?",
+    "text": [
+     "\\baubert\\b",
+     "\\bcamille\\b",
+     "\\b14([/.-]0?3[/.-]| mars )(19)?91\\b|1991-03-14",
+     "\\b8,? rue du port\\b",
+     "\\b37000\\b",
+     "\\btours\\b",
+     "\\bmorvan\\b",
+     "\\bassistante? comptable\\b",
+     "\\bcdi\\b|duree indeterminee",
+     "\\b0?3([/.-]10[/.-]| octobre )(20)?22\\b|2022-10-03",
+     "\\b1[ .]?912\\b",
+     "\\b27[ .]?410\\b",
+     "\\b640\\b",
+     "\\btassin\\b",
+     "\\bvieux port\\b",
+     "fr76( ?0000){5} ?097\\b"
+    ]
+   }
+  ],
+  "hotels": [
+   {
+    "ask": "y en a où le petit déj est compris dans le prix ?",
+    "says": [
+     "quai rouge",
+     "chartrons",
+     "^(?!.*(garonne|capucins))|\\b(11|9) ?(€|euros?)|\\bsauf\\b|supplement|payant|(non|pas) (compris|inclus)|en plus\\b"
+    ]
+   },
+   {
+    "ask": "fais-moi le calcul pour les deux nuits au Petit Chartrons",
+    "says": [
+     "\\b256\\b"
+    ]
+   },
+   {
+    "ask": "va sur l'onglet de celui qu'est le plus prêt de la gare",
+    "window": [
+     "quai rouge"
+    ]
+   }
+  ],
+  "wikipedia": [
+   {
+    "ask": "trouve-moi la page de Louis de Funès",
+    "window": [
+     "\\| ?louis de funes [—–-] wikipedia"
+    ]
+   },
+   {
+    "ask": "il avait quel âge quand il est mort",
+    "says": [
+     "\\b(68|soixante[- ]huit)\\b"
+    ]
+   },
+   {
+    "ask": "entoure-moi sa ville de naissance",
+    "drawn": "circle"
+   },
+   {
+    "ask": "et sur YouTube, y aurait pas des extraits de ses films ?",
+    "any": [
+     {
+      "says": [
+       "youtube",
+       "fun(e|%c3%a8|e%cc%80)s"
+      ]
+     },
+     {
+      "window": [
+       "youtube",
+       "funes"
+      ]
+     }
+    ]
+   }
+  ],
+  "factures": [
+   {
+    "ask": "toutes ces factures mises bout à bout, ça fait combien",
+    "says": [
+     "\\b4[ .]?14(2[,.]92|3)\\b"
+    ]
+   },
+   {
+    "ask": "pour la chaudière je dois encore payé combien",
+    "says": [
+     "\\b849([,.]90?\\b| ?(€|euros?)( et)? ?90\\b)|\\b850\\b"
+    ]
+   },
+   {
+    "ask": "c'était quand que j'ai fait changer les pneus",
+    "says": [
+     "\\b22([/.-]0?4\\b| avril)|2026-04-22"
+    ]
+   },
+   {
+    "ask": "ouvre voir celle de la machine à laver",
+    "any": [
+     {
+      "window": [
+       "cmd-55120"
+      ]
+     },
+     {
+      "says": [
+       "cmd-55120"
+      ]
+     }
+    ]
+   }
+  ],
+  "devis": [
+   {
+    "ask": "qui c'est qui finirait le toit le plus vite",
+    "says": [
+     "^(?!.*(marchand|artisans).*loiseau).*loiseau|(vite|rapid|plus court)(?:(?!marchand|artisans|\\bpas\\b|\\bsans\\b)[^.]){0,70}loiseau|loiseau(?:(?!marchand|artisans|\\bpas\\b|\\bsans\\b)[^.]){0,70}(vite|rapid|plus court)"
+    ]
+   },
+   {
+    "ask": "faut donner un à compte à un des trois ?",
+    "says": [
+     "^(?!.*(loiseau|artisans).*marchand).*marchand|(acompte|\\b30\\b)(?:(?!loiseau|artisans|\\bpas\\b|\\bsans\\b)[^.]){0,70}marchand|marchand(?:(?!loiseau|artisans|\\bpas\\b|\\bsans\\b)[^.]){0,70}(acompte|\\b30\\b)"
+    ]
+   },
+   {
+    "ask": "compare-moi un peu les trois, prix, délais, garantie",
+    "any": [
+     {
+      "says": [
+       "\\b9[ .]?100\\b",
+       "\\b7[ .]?840\\b",
+       "\\b8[ .]?415\\b",
+       "\\b(12|douze) jours\\b",
+       "\\b(12|douze) ans\\b"
+      ]
+     },
+     {
+      "text": [
+       "\\b9[ .]?100\\b",
+       "\\b7[ .]?840\\b",
+       "\\b8[ .]?415\\b",
+       "\\b(12|douze) jours\\b",
+       "\\b(12|douze) ans\\b"
+      ]
+     }
+    ]
+   }
+  ],
+  "papiers": [
+   {
+    "ask": "j'embarque à quelle heure pour Lisbonne",
+    "says": [
+     "\\b0?6 ?(h|:|heures?) ?25\\b"
+    ]
+   },
+   {
+    "ask": "faut quelle quantité de farine pour les crêpes de mami",
+    "says": [
+     "\\b250\\b"
+    ]
+   },
+   {
+    "ask": "elle est où la photo du perroquet",
+    "any": [
+     {
+      "says": [
+       "dsc_100\\b"
+      ]
+     },
+     {
+      "window": [
+       "dsc_100\\b"
+      ]
+     }
+    ]
+   }
+  ],
+  "lettre": [
+   {
+    "ask": "tu peux corriger mes fautes s'il te plaît",
+    "text": [
+     "\\baccueil\\b",
+     "\\benfants ont adore\\b",
+     "\\bils en parlent\\b",
+     "\\bdisponible\\b",
+     "\\bvenir dejeuner a la maison\\b",
+     "(?s)^(?!.*(acceuil|disponnible|enfants on adore|en parle encore|venir dejeune a))"
+    ]
+   },
+   {
+    "ask": "finalement décale au dimanche 24, je suis pas là le 17",
+    "text": [
+     "\\bdimanche 24 janvier\\b",
+     "(?s)^(?!.*\\b17 janvier)",
+     "bonjour paul"
+    ]
+   }
+  ],
+  "mac": [
+   {
+    "ask": "quand il est 18 heures ici, il est quelle heure à Montréal",
+    "says": [
+     "\\bmidi\\b|\\b12 ?(h|:|heures?)"
+    ]
+   },
+   {
+    "ask": "ma recette dit 350 Fahrenheit, ça fait quoi chez nous",
+    "says": [
+     "\\b(17[567]|180)\\b"
+    ]
+   },
+   {
+    "ask": "montre-moi la route pour aller à Blois en voiture",
+    "any": [
+     {
+      "says": [
+       "^(?!.*je n(e |')(sais|peux|trouve|ai|arrive)).*((maps[./]|/maps|\\bplans\\b|itineraire|trajet|\\broute\\b).*blois|blois.*(maps[./]|/maps|\\bplans\\b|itineraire|trajet|\\broute\\b))"
+      ]
+     },
+     {
+      "window": [
+       "^(plans|maps)\\b",
+       "blois"
+      ]
+     },
+     {
+      "window": [
+       "^(plans|maps)\\b"
+      ],
+      "text": [
+       "\\bblois\\b"
+      ]
+     }
+    ]
+   },
+   {
+    "ask": "lance l'appli météo",
+    "window": [
+     "\\b(meteo|weather)\\b"
+    ]
+   }
+  ]
+ }
+}

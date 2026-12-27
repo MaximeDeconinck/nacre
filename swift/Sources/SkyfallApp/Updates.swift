@@ -1,6 +1,7 @@
 import AppKit
 import AppUpdater
 import Combine
+import SkyfallOnboarding
 import SkyfallL10n
 import SwiftUI
 
@@ -50,7 +51,15 @@ final class UpdateModel: ObservableObject {
         self.find = find
     }
 
+    /// The releases there are Skyfall's: installing one would replace Nacre.
+    nonisolated static let offersUpdates = false
+
+    struct NoUpdates: LocalizedError {
+        var errorDescription: String? { L10n.app.say("Nacre se met à jour en reconstruisant l’app, pas en ligne.", "Nacre is updated by building the app again, not online.") }
+    }
+
     static func gitHub() -> UpdateModel {
+        guard offersUpdates else { return UpdateModel { throw NoUpdates() } }
         let updater = AppUpdater(owner: repository.owner, repo: repository.name)
         return UpdateModel {
             guard let update = try await updater.check() else { return nil }
@@ -62,7 +71,7 @@ final class UpdateModel: ObservableObject {
     }
 
     static var checksAutomatically: Bool {
-        get { UserDefaults.standard.object(forKey: checksKey) as? Bool ?? true }
+        get { UserDefaults.standard.object(forKey: checksKey) as? Bool ?? offersUpdates }
         set { UserDefaults.standard.set(newValue, forKey: checksKey) }
     }
 
@@ -177,9 +186,9 @@ struct UpdateView: View {
         case .available:
             Link(l10n.string("update.whatsNew", table: .settings), destination: Self.releases)
             Spacer()
-            Button(l10n.string("update.later", table: .settings), action: close)
-            Button(l10n.string("update.install", table: .settings)) { Task { await model.install() } }
-                .buttonStyle(.borderedProminent)
+            Button(L10n.app.say("Plus tard", "Later"), action: close)
+            Button(L10n.app.say("Mettre à jour et relancer", "Update and relaunch")) { Task { await model.install() } }
+                .buttonStyle(PrimaryPillStyle(.small))
         case .failed:
             Link(l10n.string("update.page", table: .settings), destination: Self.releases)
             Spacer()
@@ -201,7 +210,7 @@ final class UpdateController {
 
     var l10n: L10n
 
-    init(model: UpdateModel, l10n: L10n = .english) {
+    init(model: UpdateModel, l10n: L10n = .app) {
         self.model = model
         self.l10n = l10n
     }

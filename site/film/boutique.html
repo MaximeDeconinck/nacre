@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>La Maison claire</title><style>
+:root{color-scheme:light;--b:#fbf3ea;--i:#3a241b;--a:#b5482f}
+*{box-sizing:border-box}body{margin:0;font:17px/1.45 "Avenir Next",system-ui;color:var(--i);background:var(--b)}
+header{height:118px;display:flex;justify-content:space-between;align-items:center;padding:0 34px;font-weight:700;font-size:20px}header span{font-weight:500;font-size:16px;opacity:.75}
+main{width:580px;margin:auto}h1{margin:0 0 14px;font-size:27px;letter-spacing:-.02em}button{font:600 15px "Avenir Next",system-ui;border:0;border-radius:20px;padding:10px 18px;background:var(--a);color:#fff}
+ul{list-style:none;margin:0;padding:0;background:#fff;border-radius:24px;overflow:hidden}
+li{display:grid;grid-template-columns:62px 1fr 64px auto;gap:16px;align-items:center;padding:10px 16px}li+li{border-top:1px solid #f1e2d3}li svg{width:62px;height:62px;border-radius:16px;background:#f7e3d0}li a{color:inherit;text-decoration:none;font-weight:600;font-size:18px}li b{text-align:right}
+#p{margin-top:14px;background:#3a241b;color:#fff;border-radius:22px;padding:14px 22px;display:flex;justify-content:space-between;font-weight:600;font-size:18px}
+</style></head><body>
+<header>La Maison claire<span>Livraison sous trois jours</span></header>
+<main><ul id="l"></ul><div id="p"><span id="n"></span><span id="t"></span></div></main>
+<script>
+const P=[
+["Théière en fonte",49,'<path d="M20 38h22c0-13-22-13-22 0Z" fill="#30424f"/><path d="M16 38h30l-3 13H19Z" fill="#3e5665"/><path d="M45 42l8-6M20 26c3-9 19-9 22 0" fill="none" stroke="#30424f" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="27" r="2.500" fill="#b5482f"/>'],
+["Lampe de bureau",35,'<path d="M20 52h22M31 52V34l-9-10" fill="none" stroke="#3a241b" stroke-width="3" stroke-linecap="round"/><path d="M12 28l12-14 10 8Z" fill="#e6a532"/>'],
+["Vase bleu",28,'<path d="M26 12h11l-2 10c10 6 8 24 2 30H26c-6-6-8-24 2-30Z" fill="#3f78b5"/><path d="M23 34h17" stroke="#cfe2f5" stroke-width="3"/>'],
+["Bougie à la figue",16,'<rect x="20" y="26" width="22" height="26" rx="4" fill="#6b7f4e"/><path d="M31 26v-6" stroke="#3a241b" stroke-width="2"/><path d="M31 10c5 5 3 10 0 10s-5-5 0-10Z" fill="#e6a532"/>'],
+["Plaid en laine",59,'<path d="M12 20h38v28H12Z" fill="#b5482f"/><path d="M12 28h38M12 40h38M24 20v28M38 20v28" stroke="#f7e3d0" stroke-width="2.500"/>']];
+const $=i=>document.getElementById(i),cart=[];
+const draw=()=>{const n=cart.length;$("n").textContent="Panier, "+n+" article"+(n>1?"s":"")+(n?" : "+cart.map(p=>p[0]).join(", "):"");$("t").textContent=n?"Total : "+cart.reduce((s,p)=>s+p[1],0)+" €":""};
+for(const p of P){const li=document.createElement("li"),a=document.createElement("a"),b=document.createElement("b"),k=document.createElement("button");li.innerHTML='<svg viewBox="0 0 62 62" aria-hidden="true">'+p[2]+"</svg>";a.href="#";a.textContent=p[0];b.textContent=p[1]+" €";k.textContent="Ajouter au panier";k.onclick=()=>{cart.push(p);draw()};li.append(a,b,k);$("l").append(li)}
+draw();
+</script>
+</body></html>

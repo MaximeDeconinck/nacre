@@ -1,0 +1,793 @@
+{
+ "note": "Demandes de réglage pour l'aiguilleur (Route.swift), écrites en connaissant les outils. La mesure se fait sur aiguillage-final.json, écrit par quelqu'un qui n'a pas lu le code.",
+ "requests": [
+  {
+   "place": "folder",
+   "text": "Ça m'a coûté combien l'électricité cette année",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "J'en ai eu pour combien chez le garagiste ?",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "J'en ai eu pour combien d'électricité cette année ?",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "Ça fait quel budget, le chauffage ?",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "Et l'eau, on en est à combien ?",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "Tu peux additionner tout ça",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "Je dépense combien en téléphone à peu près ?",
+   "tool": "total"
+  },
+  {
+   "place": "folder",
+   "text": "C'est laquelle la plus salée ?",
+   "tool": "extreme"
+  },
+  {
+   "place": "folder",
+   "text": "Quelle facture m'a coûté le plus",
+   "tool": "extreme"
+  },
+  {
+   "place": "folder",
+   "text": "La dernière en date, c'est laquelle ?",
+   "tool": "extreme"
+  },
+  {
+   "place": "folder",
+   "text": "Il y a laquelle de moins chère dans le lot",
+   "tool": "extreme"
+  },
+  {
+   "place": "folder",
+   "text": "C'est quoi le plus vieux papier là-dedans",
+   "tool": "extreme"
+  },
+  {
+   "place": "folder",
+   "text": "Je prends qui pour le toit ?",
+   "tool": "quotes"
+  },
+  {
+   "place": "folder",
+   "text": "Lequel est le plus intéressant des trois devis",
+   "tool": "quotes"
+  },
+  {
+   "place": "folder",
+   "text": "Quel artisan demande le moins",
+   "tool": "quotes"
+  },
+  {
+   "place": "folder",
+   "text": "Mets les trois propositions côte à côte",
+   "tool": "quotes"
+  },
+  {
+   "place": "folder",
+   "text": "Tu choisirais lequel pour les travaux ?",
+   "tool": "quotes"
+  },
+  {
+   "place": "folder",
+   "text": "Fais-moi une feuille de calcul avec tout ça",
+   "tool": "table"
+  },
+  {
+   "place": "folder",
+   "text": "Je voudrais tout voir dans un tableau",
+   "tool": "table"
+  },
+  {
+   "place": "folder",
+   "text": "Récapitule-moi ça dans Excel",
+   "tool": "table"
+  },
+  {
+   "place": "folder",
+   "text": "Sors-moi la liste avec les montants et les dates",
+   "tool": "table"
+  },
+  {
+   "place": "folder",
+   "text": "Transforme ce dossier en tableau de dépenses",
+   "tool": "table"
+  },
+  {
+   "place": "folder",
+   "text": "Il finit quand, mon bail ?",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "La garantie du lave-linge court jusqu'à quand",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "C'est quoi mon numéro de contrat d'assurance ?",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "J'ai combien de préavis pour partir",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "Mon salaire net, c'est combien ?",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "À quelle heure part mon train ?",
+   "tool": "read"
+  },
+  {
+   "place": "folder",
+   "text": "Où est passée ma facture du dentiste",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "Sors-moi le contrat de travail",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "J'ai besoin de l'ordonnance",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "Montre voir la notice du four",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "Elle est où la photo du perroquet",
+   "tool": "find"
+  },
+  {
+   "place": "folder",
+   "text": "C'est le bazar là-dedans, range un peu",
+   "tool": "sort"
+  },
+  {
+   "place": "folder",
+   "text": "Fais des dossiers par thème",
+   "tool": "sort"
+  },
+  {
+   "place": "folder",
+   "text": "Tu peux classer tout ça ?",
+   "tool": "sort"
+  },
+  {
+   "place": "folder",
+   "text": "Mets chaque papier avec ceux qui vont avec",
+   "tool": "sort"
+  },
+  {
+   "place": "folder",
+   "text": "Trie-moi ces documents par sujet dans des dossiers",
+   "tool": "sort"
+  },
+  {
+   "place": "folder",
+   "text": "Donne-leur des noms qui veulent dire quelque chose",
+   "tool": "rename"
+  },
+  {
+   "place": "folder",
+   "text": "Ces noms de fichiers sont nuls, change-les",
+   "tool": "rename"
+  },
+  {
+   "place": "folder",
+   "text": "Renomme-moi tout ça proprement",
+   "tool": "rename"
+  },
+  {
+   "place": "folder",
+   "text": "Appelle chaque fichier par ce qu'il contient",
+   "tool": "rename"
+  },
+  {
+   "place": "folder",
+   "text": "Mets des vrais noms sur ces scans",
+   "tool": "rename"
+  },
+  {
+   "place": "folder",
+   "text": "Il y a combien de fichiers ici ?",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Trie par date",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Affiche en liste",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Crée un dossier Vacances",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Vide la corbeille",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Il me reste combien de place sur le disque ?",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Ouvre Safari",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Reviens au dossier d'avant",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Quel temps il fait demain ?",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Mets la fenêtre à gauche",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Sélectionne tout",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Copie ce fichier sur le bureau",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Merci, t'es sympa",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "Baisse le son",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Remplis-moi cette page avec ma facture d'électricité",
+   "tool": "form"
+  },
+  {
+   "place": "browser",
+   "text": "Complète le dossier avec mes papiers",
+   "tool": "form"
+  },
+  {
+   "place": "browser",
+   "text": "Tu peux mettre mes infos dedans à partir de mes documents",
+   "tool": "form"
+  },
+  {
+   "place": "browser",
+   "text": "Sers-toi de mon avis d'impôt pour remplir ça",
+   "tool": "form"
+  },
+  {
+   "place": "browser",
+   "text": "Le formulaire, remplis-le avec ma dernière fiche de paie",
+   "tool": "form"
+  },
+  {
+   "place": "browser",
+   "text": "Compare ce que j'ai ouvert",
+   "tool": "tabs"
+  },
+  {
+   "place": "browser",
+   "text": "C'est lequel le mieux parmi mes onglets",
+   "tool": "tabs"
+  },
+  {
+   "place": "browser",
+   "text": "Mets les vélos des onglets côte à côte",
+   "tool": "tabs"
+  },
+  {
+   "place": "browser",
+   "text": "Fais un comparatif des pages ouvertes",
+   "tool": "tabs"
+  },
+  {
+   "place": "browser",
+   "text": "Entre tous ces hôtels ouverts, lequel est le moins cher",
+   "tool": "tabs"
+  },
+  {
+   "place": "browser",
+   "text": "On est huit ce soir, ça change quoi pour les quantités",
+   "tool": "recipe"
+  },
+  {
+   "place": "browser",
+   "text": "Et si je le fais pour deux ?",
+   "tool": "recipe"
+  },
+  {
+   "place": "browser",
+   "text": "Il me faut combien de farine pour dix personnes",
+   "tool": "recipe"
+  },
+  {
+   "place": "browser",
+   "text": "Double la recette",
+   "tool": "recipe"
+  },
+  {
+   "place": "browser",
+   "text": "Adapte ça pour trois",
+   "tool": "recipe"
+  },
+  {
+   "place": "browser",
+   "text": "C'est combien mon loyer sur mon bail",
+   "tool": "own"
+  },
+  {
+   "place": "browser",
+   "text": "Rappelle-moi mon numéro de sécurité sociale, il est sur ma fiche de paie",
+   "tool": "own"
+  },
+  {
+   "place": "browser",
+   "text": "Je gagne combien net d'après mon bulletin de salaire",
+   "tool": "own"
+  },
+  {
+   "place": "browser",
+   "text": "Mon contrat d'assurance expire quand",
+   "tool": "own"
+  },
+  {
+   "place": "browser",
+   "text": "Il y a quoi comme franchise dans mon contrat auto",
+   "tool": "own"
+  },
+  {
+   "place": "browser",
+   "text": "Ça coûte combien ce vélo",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Descends un peu",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Ajoute-le au panier",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Résume l'article",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Il ouvre à quelle heure ce musée",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Compare ce prix avec Amazon",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Clique sur le deuxième lien",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Cherche une recette de crêpes",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Il y a combien de calories",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "C'est qui l'auteur",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Ouvre un nouvel onglet",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Remplis le champ prénom avec Camille",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Ferme cet onglet",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Traduis cette page en français",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Ça cuit combien de temps",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Envoie cette page à Paul",
+   "tool": "none"
+  },
+  {
+   "place": "browser",
+   "text": "Écris bonjour dans la recherche",
+   "tool": "none"
+  },
+  {
+   "place": "folder",
+   "text": "fais-moi un comparatif des trois couvreurs",
+   "tool": "quotes",
+   "title": "Devis toiture"
+  },
+  {
+   "place": "folder",
+   "text": "c'est qui le plus rapide pour le chantier",
+   "tool": "quotes",
+   "title": "Devis toiture"
+  },
+  {
+   "place": "folder",
+   "text": "je prends qui pour le toit",
+   "tool": "quotes",
+   "title": "Devis toiture"
+  },
+  {
+   "place": "folder",
+   "text": "elle date de quand ma vidange",
+   "tool": "read",
+   "title": "Factures 2026"
+  },
+  {
+   "place": "folder",
+   "text": "et l'eau, on en est à combien",
+   "tool": "total",
+   "title": "Factures 2026"
+  },
+  {
+   "place": "folder",
+   "text": "ouvre un nouvel onglet",
+   "tool": "none",
+   "title": "Factures 2026"
+  },
+  {
+   "place": "folder",
+   "text": "affiche les fichiers en liste",
+   "tool": "none",
+   "title": "Factures 2026"
+  },
+  {
+   "place": "browser",
+   "text": "mets-moi les prix des quatre hôtels côte à côte",
+   "tool": "tabs",
+   "title": "Hôtel des Capucins — Bordeaux",
+   "tabs": [
+    "Hôtel des Capucins — Bordeaux",
+    "Hôtel Garonne — Bordeaux",
+    "Le Quai Rouge — Bordeaux",
+    "Les Chartrons — Bordeaux"
+   ]
+  },
+  {
+   "place": "browser",
+   "text": "lequel est le plus près de la gare",
+   "tool": "tabs",
+   "title": "Hôtel des Capucins — Bordeaux",
+   "tabs": [
+    "Hôtel des Capucins — Bordeaux",
+    "Hôtel Garonne — Bordeaux",
+    "Le Quai Rouge — Bordeaux",
+    "Les Chartrons — Bordeaux"
+   ]
+  },
+  {
+   "place": "browser",
+   "text": "y en a un qu'on peut pas annuler",
+   "tool": "tabs",
+   "title": "Hôtel des Capucins — Bordeaux",
+   "tabs": [
+    "Hôtel des Capucins — Bordeaux",
+    "Hôtel Garonne — Bordeaux",
+    "Le Quai Rouge — Bordeaux",
+    "Les Chartrons — Bordeaux"
+   ]
+  },
+  {
+   "place": "browser",
+   "text": "entre tous ces hôtels lequel est le moins cher",
+   "tool": "tabs",
+   "title": "Hôtel Garonne — Bordeaux",
+   "tabs": [
+    "Hôtel des Capucins — Bordeaux",
+    "Hôtel Garonne — Bordeaux",
+    "Le Quai Rouge — Bordeaux",
+    "Les Chartrons — Bordeaux"
+   ]
+  },
+  {
+   "place": "browser",
+   "text": "il y a une piscine dans celui-là",
+   "tool": "none",
+   "title": "Hôtel Garonne — Bordeaux",
+   "tabs": [
+    "Hôtel des Capucins — Bordeaux",
+    "Hôtel Garonne — Bordeaux",
+    "Le Quai Rouge — Bordeaux",
+    "Les Chartrons — Bordeaux"
+   ]
+  },
+  {
+   "place": "browser",
+   "text": "clique sur réserver",
+   "tool": "none",
+   "title": "Hôtel Garonne — Bordeaux",
+   "tabs": [
+    "Hôtel des Capucins — Bordeaux",
+    "Hôtel Garonne — Bordeaux",
+    "Le Quai Rouge — Bordeaux",
+    "Les Chartrons — Bordeaux"
+   ]
+  },
+  {
+   "place": "browser",
+   "text": "cherche un hôtel à Lyon",
+   "tool": "none",
+   "title": "Hôtel Garonne — Bordeaux",
+   "tabs": [
+    "Hôtel des Capucins — Bordeaux",
+    "Hôtel Garonne — Bordeaux",
+    "Le Quai Rouge — Bordeaux",
+    "Les Chartrons — Bordeaux"
+   ]
+  },
+  {
+   "place": "browser",
+   "text": "il coûte combien",
+   "tool": "none",
+   "title": "Hôtel Garonne — Bordeaux",
+   "tabs": [
+    "Hôtel des Capucins — Bordeaux",
+    "Hôtel Garonne — Bordeaux",
+    "Le Quai Rouge — Bordeaux",
+    "Les Chartrons — Bordeaux"
+   ]
+  },
+  {
+   "place": "browser",
+   "text": "c'est combien mon loyer, regarde dans le bail",
+   "tool": "own",
+   "title": "Boîte de réception",
+   "tabs": [
+    "Boîte de réception",
+    "Météo"
+   ]
+  },
+  {
+   "place": "text",
+   "text": "y a des fautes je crois, tu me corriges tout",
+   "tool": "proofread",
+   "title": "Lettre à Paul.txt"
+  },
+  {
+   "place": "text",
+   "text": "vérifie l'orthographe s'il te plaît",
+   "tool": "proofread",
+   "title": "Lettre à Paul.txt"
+  },
+  {
+   "place": "text",
+   "text": "relis-moi ça et enlève les fautes",
+   "tool": "proofread",
+   "title": "Notes"
+  },
+  {
+   "place": "text",
+   "text": "ça fait combien de mots tout ça",
+   "tool": "words",
+   "title": "Lettre à Paul.txt"
+  },
+  {
+   "place": "text",
+   "text": "c'est long comment, en mots",
+   "tool": "words",
+   "title": "Devoir.rtf"
+  },
+  {
+   "place": "text",
+   "text": "finalement c'est samedi 16, change le jour",
+   "tool": "change",
+   "title": "Lettre à Paul.txt"
+  },
+  {
+   "place": "text",
+   "text": "en fait il s'appelle Karim, pas Paul",
+   "tool": "change",
+   "title": "Lettre à Paul.txt"
+  },
+  {
+   "place": "text",
+   "text": "le rendez-vous est à 15 h maintenant",
+   "tool": "change",
+   "title": "Invitation"
+  },
+  {
+   "place": "text",
+   "text": "mets plutôt le 20 mars",
+   "tool": "change",
+   "title": "Invitation"
+  },
+  {
+   "place": "text",
+   "text": "mets le titre en gras",
+   "tool": "none",
+   "title": "Lettre à Paul.txt"
+  },
+  {
+   "place": "text",
+   "text": "écris une phrase pour remercier ma tante",
+   "tool": "none",
+   "title": "Lettre à Paul.txt"
+  },
+  {
+   "place": "text",
+   "text": "agrandis un peu le texte",
+   "tool": "none",
+   "title": "Lettre à Paul.txt"
+  },
+  {
+   "place": "text",
+   "text": "ouvre Safari",
+   "tool": "none",
+   "title": "Lettre à Paul.txt"
+  },
+  {
+   "place": "text",
+   "text": "enregistre-le sur le bureau",
+   "tool": "none",
+   "title": "Lettre à Paul.txt"
+  },
+  {
+   "place": "text",
+   "text": "résume ce texte",
+   "tool": "none",
+   "title": "Compte rendu"
+  },
+  {
+   "place": "text",
+   "text": "quel temps fait-il demain",
+   "tool": "none",
+   "title": "Notes"
+  },
+  {
+   "place": "text",
+   "text": "il parle de quoi ce texte",
+   "tool": "none",
+   "title": "Compte rendu"
+  },
+  {
+   "place": "text",
+   "text": "annule",
+   "tool": "none",
+   "title": "Notes"
+  }
+ ],
+ "changes": [
+  {
+   "text": "Bonjour Paul,\n\nJe vous remercie pour votre accueil samedi. Les enfants ont adoré le jardin et ils en parlent encore.\nEst-ce que vous seriez disponible le dimanche 17 janvier pour venir déjeuner à la maison ?\n\nA bientôt,\nCamille",
+   "ask": "finalement c'est samedi 16, change le jour",
+   "old": "dimanche 17",
+   "new": "samedi 16"
+  },
+  {
+   "text": "Bonjour Paul,\n\nJe vous remercie pour votre accueil samedi. Les enfants ont adoré le jardin et ils en parlent encore.\nEst-ce que vous seriez disponible le dimanche 17 janvier pour venir déjeuner à la maison ?\n\nA bientôt,\nCamille",
+   "ask": "en fait il s'appelle Karim, pas Paul",
+   "old": "Paul",
+   "new": "Karim"
+  },
+  {
+   "text": "Bonjour Paul,\n\nJe vous remercie pour votre accueil samedi. Les enfants ont adoré le jardin et ils en parlent encore.\nEst-ce que vous seriez disponible le dimanche 17 janvier pour venir déjeuner à la maison ?\n\nA bientôt,\nCamille",
+   "ask": "c'est pas déjeuner c'est dîner",
+   "old": "déjeuner",
+   "new": "dîner"
+  },
+  {
+   "text": "Bonjour Paul,\n\nJe vous remercie pour votre accueil samedi. Les enfants ont adoré le jardin et ils en parlent encore.\nEst-ce que vous seriez disponible le dimanche 17 janvier pour venir déjeuner à la maison ?\n\nA bientôt,\nCamille",
+   "ask": "mets plutôt le dimanche 24",
+   "old": "dimanche 17",
+   "new": "dimanche 24"
+  },
+  {
+   "text": "Bonjour Paul,\n\nJe vous remercie pour votre accueil samedi. Les enfants ont adoré le jardin et ils en parlent encore.\nEst-ce que vous seriez disponible le dimanche 17 janvier pour venir déjeuner à la maison ?\n\nA bientôt,\nCamille",
+   "ask": "signe Camille et Hugo",
+   "old": "Camille",
+   "new": "Camille et Hugo"
+  },
+  {
+   "text": "Bonjour Paul,\n\nJe vous remercie pour votre accueil samedi. Les enfants ont adoré le jardin et ils en parlent encore.\nEst-ce que vous seriez disponible le dimanche 17 janvier pour venir déjeuner à la maison ?\n\nA bientôt,\nCamille",
+   "ask": "remplace le jardin par la piscine",
+   "old": "le jardin",
+   "new": "la piscine"
+  },
+  {
+   "text": "Chers voisins,\nNous organisons un apéritif vendredi 20 mars à 19 h dans la cour. Apportez une bouteille.\nLes Morin, 3e étage",
+   "ask": "l'apéro est à 18 h 30 maintenant",
+   "old": "19 h",
+   "new": "18 h 30"
+  },
+  {
+   "text": "Chers voisins,\nNous organisons un apéritif vendredi 20 mars à 19 h dans la cour. Apportez une bouteille.\nLes Morin, 3e étage",
+   "ask": "on est au 4e étage, pas au 3e",
+   "old": "3e",
+   "new": "4e"
+  },
+  {
+   "text": "Chers voisins,\nNous organisons un apéritif vendredi 20 mars à 19 h dans la cour. Apportez une bouteille.\nLes Morin, 3e étage",
+   "ask": "non c'est samedi 21",
+   "old": "vendredi 20",
+   "new": "samedi 21"
+  },
+  {
+   "text": "Chers voisins,\nNous organisons un apéritif vendredi 20 mars à 19 h dans la cour. Apportez une bouteille.\nLes Morin, 3e étage",
+   "ask": "dis plutôt dans le jardin que dans la cour",
+   "old": "dans la cour",
+   "new": "dans le jardin"
+  }
+ ]
+}

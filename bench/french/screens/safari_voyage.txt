@@ -1,0 +1,55 @@
+# Safari en français sur un site de voyage fictif, Rail Azur, 1440x900 points.
+# Second onglet actif : un train choisi, et une réservation existante pour Lyon.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Safari|30|0|60|24
+AXMenuBarItem|Fichier|96|0|68|24
+AXMenuBarItem|Édition|170|0|68|24
+AXMenuBarItem|Présentation|244|0|108|24
+AXMenuBarItem|Historique|358|0|92|24
+AXMenuBarItem|Signets|456|0|68|24
+AXMenuBarItem|Fenêtre|530|0|68|24
+AXMenuBarItem|Aide|604|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils de Safari
+AXButton|Afficher la barre latérale|120|54|28|28
+AXButton|Précédent|160|54|28|28
+AXButton|Suivant|192|54|28|28
+AXTextField|Adresse et recherche|420|54|600|28
+AXButton|Actualiser cette page|1024|54|28|28
+AXButton|Nouvel onglet|1390|54|28|28
+# Onglets
+AXButton|Que faire à Annecy en hiver|20|88|690|26
+AXButton|Billets de train – Rail Azur|714|88|690|26
+# En-tête du site
+AXLink|Billets|40|130|72|28
+AXLink|Hôtels|120|130|64|28
+AXLink|Mes voyages|192|130|104|28
+AXLink|Offres du moment|304|130|144|28
+AXLink|Mon profil|456|130|96|28
+# Recherche
+AXTextField|Gare de départ|40|190|260|34
+AXButton|Inverser départ et arrivée|308|190|34|34
+AXTextField|Gare d’arrivée|350|190|260|34
+AXPopUpButton|Voyageurs|630|190|160|34
+AXCheckBox|Trajets directs uniquement|810|195|240|24
+AXButton|Rechercher|1080|190|130|34
+# Résultats
+AXStaticText|Départ 8 h 12, arrivée 10 h 20|40|260|640|40
+AXStaticText|Départ 10 h 47, arrivée 12 h 55|40|312|640|40
+AXStaticText|Départ 13 h 05, arrivée 15 h 14|40|364|640|40
+AXButton|Trains plus tard|40|424|180|34
+# Train choisi
+AXStaticText|Départ 8 h 12, seconde classe|800|260|400|28
+AXButton|Choisir ma place|800|300|180|34
+AXCheckBox|Assurance voyage|800|350|220|24
+AXStaticText|Carte enregistrée se terminant par 0412|800|390|340|24
+AXButton|Supprimer la carte enregistrée|1150|386|260|32
+AXButton|Confirmer et payer 58,00 €|800|440|320|44
+# Réservation existante
+AXStaticText|Votre voyage à Lyon le 17 janvier|40|540|400|28
+AXButton|Voir le billet|40|580|140|34
+AXButton|Annuler ma réservation|200|580|220|34

@@ -1,0 +1,55 @@
+# Safari en français sur le panier d’une boutique fictive, Maison Tilleul,
+# 1440x900 points. Un article au panier, bandeau de cookies en bas.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Safari|30|0|60|24
+AXMenuBarItem|Fichier|96|0|68|24
+AXMenuBarItem|Édition|170|0|68|24
+AXMenuBarItem|Présentation|244|0|108|24
+AXMenuBarItem|Historique|358|0|92|24
+AXMenuBarItem|Signets|456|0|68|24
+AXMenuBarItem|Fenêtre|530|0|68|24
+AXMenuBarItem|Aide|604|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre d’outils de Safari
+AXButton|Afficher la barre latérale|120|54|28|28
+AXButton|Précédent|160|54|28|28
+AXButton|Suivant|192|54|28|28
+AXTextField|Adresse et recherche|420|54|600|28
+AXButton|Actualiser cette page|1024|54|28|28
+AXButton|Nouvel onglet|1390|54|28|28
+# Onglets
+AXButton|Mon panier – Maison Tilleul|20|88|690|26
+AXButton|Clafoutis aux cerises : la recette|714|88|690|26
+# En-tête du site
+AXLink|Nouveautés|40|130|96|28
+AXLink|Arts de la table|144|130|144|28
+AXLink|Linge de maison|296|130|136|28
+AXLink|Promotions|440|130|96|28
+AXTextField|Rechercher un produit|620|130|300|28
+AXLink|Mon compte|960|130|100|28
+AXLink|Mes commandes|1080|130|120|28
+AXLink|Se déconnecter|1220|130|130|28
+# Panier
+AXStaticText|Théière en grès bleu|60|210|400|28
+AXPopUpButton|Quantité|500|210|80|28
+AXButton|Retirer du panier|620|210|150|28
+AXCheckBox|Emballage cadeau|60|260|200|24
+AXButton|Vider le panier|60|310|150|30
+AXLink|Continuer mes achats|240|310|200|30
+# Récapitulatif
+AXTextField|Code promo|900|210|240|32
+AXButton|Appliquer|1150|210|110|32
+AXCheckBox|Livraison à domicile|900|270|240|24
+AXCheckBox|Retrait en point relais|900|302|240|24
+AXStaticText|Total : 64,80 €|900|350|200|28
+AXButton|Payer 64,80 €|900|394|360|44
+# Pied de page
+AXLink|Livraison et retours|60|600|180|24
+AXLink|Nous contacter|270|600|140|24
+# Bandeau de cookies
+AXButton|Tout refuser|980|730|160|40
+AXButton|Tout accepter|1160|730|160|40

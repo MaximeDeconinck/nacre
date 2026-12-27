@@ -138,6 +138,10 @@ public protocol Model: AnyObject {
     /// question of its own. `instructions` are kept prepared between calls.
     func judge(instructions: String, question: String, answers: [String]) throws -> [Double]
 
+    /// False for a model that only chooses: it cannot put anything in words.
+    var writesText: Bool { get }
+    /// From this score on, `secondOpinion` means asking the person.
+    var opinionThreshold: Double { get }
     /// Use the drafter or not from now on. A loaded model loads again, and the
     /// old one is gone before that.
     func setSpeculativeDecoding(_ on: Bool) throws
@@ -188,6 +192,8 @@ extension Model {
         throw SkyfallError("judge is unsupported by \(name)")
     }
 
+    public var writesText: Bool { true }
+    public var opinionThreshold: Double { SECOND_OPINION_THRESHOLD }
     // A backend without a drafter has nothing to change.
     public func setSpeculativeDecoding(_ on: Bool) throws {}
 
@@ -429,6 +435,9 @@ public func repoRoot() -> URL {
     return walkUp(from: cwd) ?? cwd
 }
 
+/// The app of this fork, and not a test or the command line.
+public let isNacre = Bundle.main.bundleIdentifier == "local.survol"
+
 /// Where the app keeps its models: `~/Library/Application Support/Skyfall/models`
 /// by default. `SKYFALL_MODEL_PATH` overrides for development so the repo's
 /// `models/` directory keeps working.
@@ -439,7 +448,8 @@ public func modelRoot() -> URL {
     }
     let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
         ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-    return support.appendingPathComponent("Skyfall/models", isDirectory: true)
+    // Nacre has other models: Skyfall's next to them would be taken first.
+    return support.appendingPathComponent(isNacre ? "Nacre/models" : "Skyfall/models", isDirectory: true)
 }
 
 /// The file name of the model (Gemma 4 E2B fine-tuned for Skyfall) inside the model root.
@@ -447,9 +457,11 @@ public let LITERT_MODEL_FILENAME = "gemma-4-E2B-skyfall_coreai_4k.litertlm"
 public let DEFAULT_LITERT_MODEL = "models/\(LITERT_MODEL_FILENAME)"
 
 /// Spawn the in-process FFI backend. `litertLib`/`dispatchDir` override the
-/// dylib and dispatch library locations.
+/// dylib and dispatch library locations. Where the model's file is missing but
+/// d1 lies next to its place, d1 is the model.
 public func spawnModel(model: URL, litertLib: URL?, dispatchDir: URL?) throws -> any Model {
-    try FfiModel(model: model, libOverride: litertLib, dispatchOverride: dispatchDir)
+    if let files = D1Model.files(besides: model) { return D1Model(files) }
+    return try FfiModel(model: model, libOverride: litertLib, dispatchOverride: dispatchDir)
 }
 
 // ---------------------------------------------------------------------------

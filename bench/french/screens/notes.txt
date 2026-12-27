@@ -1,0 +1,45 @@
+# Notes en français, 1440x900 points. Dossier de toutes les notes, note
+# « Courses du samedi » ouverte, curseur dans le texte.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Notes|30|0|52|24
+AXMenuBarItem|Fichier|88|0|68|24
+AXMenuBarItem|Édition|162|0|68|24
+AXMenuBarItem|Format|236|0|60|24
+AXMenuBarItem|Présentation|302|0|108|24
+AXMenuBarItem|Fenêtre|416|0|68|24
+AXMenuBarItem|Aide|490|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Dossiers
+AXStaticText|Toutes les notes iCloud|24|120|190|24
+AXStaticText|Partagées|24|150|190|24
+AXStaticText|Recettes|24|180|190|24
+AXStaticText|Voyages|24|210|190|24
+AXStaticText|Travail|24|240|190|24
+AXStaticText|Supprimés récemment|24|270|190|24
+AXButton|Nouveau dossier|24|760|150|26
+# Barre d’outils
+AXButton|Présentation par liste|240|54|30|28
+AXButton|Présentation par galerie|274|54|30|28
+AXButton|Supprimer|500|54|30|28
+AXButton|Nouvelle note|560|54|30|28
+AXButton|Liste de pointage|760|54|30|28
+AXButton|Tableau|794|54|30|28
+AXButton|Joindre un fichier|828|54|30|28
+AXButton|Verrouiller la note|1060|54|30|28
+AXButton|Partager la note|1100|54|30|28
+AXSearchField|Rechercher|1220|54|200|28
+# Liste des notes
+AXStaticText|Courses du samedi|240|120|280|44
+AXStaticText|Idées cadeaux de Noël|240|180|280|44
+AXStaticText|Tarte aux poireaux|240|240|280|44
+AXStaticText|Codes du portail|240|300|280|44
+AXStaticText|Itinéraire Islande|240|360|280|44
+# Note ouverte
+AXCheckBox|Lait|570|170|300|24
+AXCheckBox|Poireaux|570|200|300|24
+AXCheckBox|Crème fraîche|570|230|300|24
+AXTextArea|Contenu de la note|570|270|830|500

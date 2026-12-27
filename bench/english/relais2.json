@@ -1,0 +1,336 @@
+{
+ "note": "Written by the author of the rules, before the rules, and read again only once they were done.",
+ "pages": {
+  "mail_table": {
+   "app": "Mail",
+   "title": "Your table is booked – The Copper Kettle",
+   "text": "From: bookings@copperkettle.example.co.uk\nTo: me\nReceived Tuesday 5 January 2027 at 10:42\nSubject: Your table is booked\n\nHello,\nYour table for 4 is booked for Saturday 16 January 2027 at 8.15pm.\nThe restaurant: The Copper Kettle, 18 Tanner Street, Bristol BS1 6HX\nTelephone: 0117 496 0127\nBooking reference: CKT-4471\nTo cancel free of charge, let us know before Thursday 14 January 2027.\nParking we recommend: 3 Quay Road, Bristol BS1 4RW\nThe Kettle Group, head office: 52 Harbour Lane, Leeds LS1 4AP"
+  },
+  "mail_parcel": {
+   "app": "Mail",
+   "title": "Your package is on its way",
+   "text": "From: Swift Parcel <tracking@swiftparcel.example.com>\nSubject: Your package is on its way\nOrder #80032217 placed on December 28, 2026\nYour package was handed to the carrier this morning.\nTracking number: 6A19284730255\nEstimated delivery: Friday, January 8, 2027 between 9 AM and 1 PM\nTrack my package: https://track.swiftparcel.example.com/6A19284730255\nIf you are out, we leave it at Corner Drugstore, 7 Station Plaza, Springfield, IL 62701\nPickup code: 5839\nCustomer service: (555) 010-2108, Monday to Saturday\nQuestions? help@swiftparcel.example.com"
+  },
+  "web_bill": {
+   "app": "Safari",
+   "title": "My bills – Voltway Energy",
+   "text": "Voltway Energy – My account\nBill no. F-2026-118834 of 12 December 2026\nAmount due: £87.46\nPrevious bill (October): £92.10\nVAT included: £4.16\nPay by: 4 January 2027\nNext meter reading: 11 February 2027\nCustomer reference: 7700 418 265\nContact: billing@voltway.example.co.uk\nEmergency line 24/7: 0800 555 0160\nDownload the bill | Pay online | History"
+  },
+  "notes_trip": {
+   "app": "Notes",
+   "title": "Lisbon trip",
+   "text": "Lisbon trip\nOut Thursday 18 March 2027, flight TP 439 at 11:35, terminal 1\nBack Monday 22 March 2027, flight TP 442 at 19:10\nPlane booking: QX7RLM\nHotel: Casa do Limoeiro, Rua das Flores 41, 1200-194 Lisboa\nHotel booking: 339-120-88\nHotel phone: +351 21 555 01 34\nHotel budget: £412\nFood budget: £200\nTo do: tram 28, Belém, custard tarts\nDon't forget: adapter, sun cream, passport"
+  },
+  "web_plumber": {
+   "app": "Chrome",
+   "title": "Hollis Plumbing – Contact",
+   "text": "Hollis Plumbing\nServing Denver since 1998\nOffice: (555) 014-2036\nEmergencies, nights and weekends: (555) 019-5107\nEmail: contact@hollisplumbing.example.com\nWorkshop: 1210 Larimer Street, Denver, CO 80204\nHours: Mon–Fri 8 AM – 6 PM\nCall-out fee: $79\nReviews 4.7/5 (212)"
+  },
+  "mail_meeting": {
+   "app": "Mail",
+   "title": "Horizon project – meeting moved",
+   "text": "From: Camille Moreau\nSubject: Horizon project – meeting moved\nHi all,\nThe meeting on Monday 11 January is moved to Wednesday 13 January at 2:30 pm, room Birch.\nVideo link: https://meet.example.com/horizon-752\nThe client, Castle Joinery, wants to see the drawings again.\nPlease send me your comments before Friday.\nCamille"
+  },
+  "web_flat": {
+   "app": "Safari",
+   "title": "2 bed flat to rent – Bath",
+   "text": "2 bed flat to rent – Bath\n27 Market Street, Bath BA1 5NF\nRent: £845 a month, bills £70\nDeposit: £975\nAvailable from 1 February 2027\nReference: AN-20931\nAgency: Rowan Lettings, 01225 496 073\nMessage the agency | Save | Share | Next listing"
+  },
+  "web_recipe": {
+   "app": "Safari",
+   "title": "Squash gratin with hazelnuts – Plain Table",
+   "text": "Squash gratin with hazelnuts\nBy June Atwell\nPrep 20 minutes, bake 45 minutes at 350°F\nServes 4\n1 butternut squash\n1 cup heavy cream\n2 cloves garlic\n3 oz hazelnuts\nHeat the oven. Slice the squash. Pour over the cream and garlic, then the hazelnuts.\nPrint | Save | Reviews"
+  },
+  "msg_party": {
+   "app": "Messages",
+   "title": "Priya",
+   "text": "Priya: hey! the party is on Saturday 23 January from 7pm\nPriya: the hall is at 12 Poplar Way, Austin, TX 78702\nMe: great, is there a door code?\nPriya: 48A12\nPriya: no wait that's the old one, it's 48B12\nPriya: Leo's bringing the cake\nMe: ok I'll do the drinks"
+  },
+  "web_article": {
+   "app": "Chrome",
+   "title": "Night trains are back – The Long Track",
+   "text": "Night trains are back\nBy Owen Marsh, published 3 January 2027\nMore and more travellers go to sleep in one city and wake up in another. In her book \"Asleep on the Rails\", the reporter Nora Feld tells the story of the last sleeper to Vienna.\nTickets start at $59 one way.\nThe line from Boston to Montreal reopens on May 14, 2027."
+  },
+  "pdf_quote": {
+   "app": "Preview",
+   "title": "Quote 2027-018.pdf",
+   "text": "Maple Kitchens – Quote 2027-018\nFor: D. Reyes\nUnits: $3,150.00\nWorktop: $980.00\nFitting: $720.00\nSubtotal: $4,850.00\nSales tax: $392.88\nTotal: $5,242.88\nValid until February 15, 2027\nPlease return the signed quote to quotes@maplekitchens.example.com"
+  },
+  "web_gig": {
+   "app": "Safari",
+   "title": "The Low Tides – live at The Foundry",
+   "text": "The Low Tides – live\nThe Foundry, 40 Mill Road, Leeds LS2 8JT\nFriday 26 February 2027, doors 7.30pm\nStanding £24, seated £31\nOn sale now | Book | Add to favourites\nBox office 0113 496 0518"
+  }
+ },
+ "requests": [
+  {
+   "text": "stick the concert date in my diary",
+   "page": "web_gig",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "Friday 26 February 2027, doors 7.30pm"
+   },
+   "then": null,
+   "app": "Calendar"
+  },
+  {
+   "text": "how do I get to that venue, open the route in Maps",
+   "page": "web_gig",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "address",
+    "value": "40 Mill Road, Leeds LS2 8JT"
+   },
+   "then": null,
+   "app": "Maps"
+  },
+  {
+   "text": "phone the box office",
+   "page": "web_gig",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "0113 496 0518"
+   },
+   "then": null,
+   "app": "FaceTime"
+  },
+  {
+   "text": "email the agency reference of this flat to Leo",
+   "page": "web_flat",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "AN-20931"
+   },
+   "then": null,
+   "app": "Mail"
+  },
+  {
+   "text": "save the deposit amount to a note",
+   "page": "web_flat",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "amount",
+    "value": "£975"
+   },
+   "then": null,
+   "app": "Notes"
+  },
+  {
+   "text": "what's this hotel like? search for it on Tripadvisor",
+   "page": "notes_trip",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "name",
+    "value": "Casa do Limoeiro"
+   },
+   "then": null,
+   "app": "Tripadvisor"
+  },
+  {
+   "text": "copy the customer reference",
+   "page": "web_bill",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "send the plane booking code to Sam on WhatsApp",
+   "page": "notes_trip",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "code",
+    "value": "QX7RLM"
+   },
+   "then": null,
+   "app": "WhatsApp"
+  },
+  {
+   "text": "add the expiry date of this quote to my reminders",
+   "page": "pdf_quote",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "February 15, 2027"
+   },
+   "then": null,
+   "app": "Reminders"
+  },
+  {
+   "text": "give the plumber a call",
+   "page": "web_plumber",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "phone",
+    "value": "(555) 014-2036"
+   },
+   "then": null,
+   "app": "FaceTime"
+  },
+  {
+   "text": "add this appointment to my calendar",
+   "page": "mail_meeting",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "Wednesday 13 January at 2:30 pm"
+   },
+   "then": null,
+   "app": "Calendar"
+  },
+  {
+   "text": "remind me to pay this bill on the due date",
+   "page": "web_bill",
+   "parts": [
+    "take",
+    "use"
+   ],
+   "take": {
+    "kind": "date",
+    "value": "4 January 2027"
+   },
+   "then": null,
+   "app": "Reminders"
+  },
+  {
+   "text": "scroll down and click Reviews",
+   "page": "web_recipe",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "open Calculator and then Notes",
+   "page": "web_bill",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "select everything and copy it",
+   "page": "web_article",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "find the word garlic and close the search",
+   "page": "web_recipe",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "open the Downloads folder, then sort it by date",
+   "page": "web_bill",
+   "parts": [
+    "step",
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "write milk and eggs",
+   "page": "notes_trip",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "play something by Florence and the Machine",
+   "page": "web_gig",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "search for salt and pepper mills on Amazon",
+   "page": "web_recipe",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "email sam@example.com and tell him the flat is taken",
+   "page": "web_flat",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  },
+  {
+   "text": "make a note that the boiler man comes on Tuesday and that the key is next door",
+   "page": "web_flat",
+   "parts": [
+    "step"
+   ],
+   "take": null,
+   "then": null,
+   "app": null
+  }
+ ]
+}

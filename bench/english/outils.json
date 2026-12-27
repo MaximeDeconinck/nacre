@@ -1,0 +1,1551 @@
+{
+ "note": "Written by the author of the rules, before the rules: a tuning set, not a blind one.",
+ "requests": [
+  {
+   "id": "o-001",
+   "kind": "mail",
+   "text": "email paul at example dot com, subject Monday's meeting, tell him the room has changed",
+   "want": {
+    "to": [
+     "paul@example.com"
+    ],
+    "subject": "Monday's meeting",
+    "body_exact": null,
+    "body_about": [
+     "room"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-002",
+   "kind": "mail",
+   "text": "send an email to lucy@example.org saying the keys are under the mat",
+   "want": {
+    "to": [
+     "lucy@example.org"
+    ],
+    "subject": null,
+    "body_exact": "the keys are under the mat",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-003",
+   "kind": "mail",
+   "text": "write an email to the council, parking at example dot org, to complain that my permit still hasn't arrived",
+   "want": {
+    "to": [
+     "parking@example.org"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "permit"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-004",
+   "kind": "mail",
+   "text": "new email to marc@example.com",
+   "want": {
+    "to": [
+     "marc@example.com"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-005",
+   "kind": "mail",
+   "text": "could you draft an email to my landlord asking when the boiler will be fixed",
+   "want": {
+    "to": [
+     "my landlord"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "boiler"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-006",
+   "kind": "mail",
+   "text": "email dana dot reyes at example dot com and ask if she can move our call to Thursday",
+   "want": {
+    "to": [
+     "dana.reyes@example.com"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "call",
+     "Thursday"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-007",
+   "kind": "mail",
+   "text": "subject swimming lessons, to club at example dot com, write hello I'd like to sign my son up for the May lessons and send it",
+   "want": {
+    "to": [
+     "club@example.com"
+    ],
+    "subject": "swimming lessons",
+    "body_exact": "hello I'd like to sign my son up for the May lessons",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-008",
+   "kind": "mail",
+   "text": "Please send an email to contact@example.com with the subject Appointment request and the body Hello, do you have a slot on Tuesday morning?",
+   "want": {
+    "to": [
+     "contact@example.com"
+    ],
+    "subject": "Appointment request",
+    "body_exact": "Hello, do you have a slot on Tuesday morning?",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-009",
+   "kind": "mail",
+   "text": "compose a polite email asking for two more weeks to pay, it's for billing@example.com",
+   "want": {
+    "to": [
+     "billing@example.com"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "two",
+     "weeks",
+     "pay"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-010",
+   "kind": "mail",
+   "text": "shoot an email to jo@example.com subject BBQ on Saturday and tell her to bring a salad",
+   "want": {
+    "to": [
+     "jo@example.com"
+    ],
+    "subject": "BBQ on Saturday",
+    "body_exact": null,
+    "body_about": [
+     "salad"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-011",
+   "kind": "mail",
+   "text": "write an email to the school, office@example.org, to say that my daughter Zoe is ill and won't be in today. The subject is Zoe's absence",
+   "want": {
+    "to": [
+     "office@example.org"
+    ],
+    "subject": "Zoe's absence",
+    "body_exact": null,
+    "body_about": [
+     "Zoe",
+     "ill"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-012",
+   "kind": "mail",
+   "text": "email sam@example.com and cc priya@example.com, subject train tickets, say I've booked the 9.40",
+   "want": {
+    "to": [
+     "sam@example.com",
+     "priya@example.com"
+    ],
+    "subject": "train tickets",
+    "body_exact": "I've booked the 9.40",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-013",
+   "kind": "mail",
+   "text": "write “I confirm I'll be there” in an email to amy@example.com, subject Seminar",
+   "want": {
+    "to": [
+     "amy@example.com"
+    ],
+    "subject": "Seminar",
+    "body_exact": "I confirm I'll be there",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-014",
+   "kind": "mail",
+   "text": "draft an email to hr@example.com telling them I'm taking the last week of August off, but don't send it",
+   "want": {
+    "to": [
+     "hr@example.com"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "August"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-015",
+   "kind": "mail",
+   "text": "can you start a new message to garage at example dot com with service for the Clio as the subject and ask how much a full service costs",
+   "want": {
+    "to": [
+     "garage@example.com"
+    ],
+    "subject": "service for the Clio",
+    "body_exact": null,
+    "body_about": [
+     "service"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-016",
+   "kind": "mail",
+   "text": "send ben at example dot co dot uk an email about the broken fence, ask him to split the cost with me",
+   "want": {
+    "to": [
+     "ben@example.co.uk"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "fence",
+     "cost"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-017",
+   "kind": "mail",
+   "text": "write me an invitation email for my birthday on April 12 at my place, I'll add the addresses later",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "birthday",
+     "April 12"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-018",
+   "kind": "mail",
+   "text": "put happy new year everyone as the subject of a new email to team@example.org",
+   "want": {
+    "to": [
+     "team@example.org"
+    ],
+    "subject": "happy new year everyone",
+    "body_exact": null,
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-019",
+   "kind": "mail",
+   "text": "email the plumber at leaks@example.com, tell him the tap is dripping again and I need him before Friday, let me read it before it goes",
+   "want": {
+    "to": [
+     "leaks@example.com"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "tap",
+     "Friday"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-020",
+   "kind": "mail",
+   "text": "send an email to eric@example.com subject drill and ask him if he can lend it to me on Saturday",
+   "want": {
+    "to": [
+     "eric@example.com"
+    ],
+    "subject": "drill",
+    "body_exact": null,
+    "body_about": [
+     "Saturday"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-021",
+   "kind": "mail",
+   "text": "I need to email the bank at claims@example.com to dispute a $42 charge from a store I never went to",
+   "want": {
+    "to": [
+     "claims@example.com"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "42"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-022",
+   "kind": "mail",
+   "text": "email Grandma's nurse at care@example.org, subject Sunday visit, message: We'll be there around three.",
+   "want": {
+    "to": [
+     "care@example.org"
+    ],
+    "subject": "Sunday visit",
+    "body_exact": "We'll be there around three",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-023",
+   "kind": "mail",
+   "text": "write to ollie@example.com that the tickets are sold out",
+   "want": {
+    "to": [
+     "ollie@example.com"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "tickets",
+     "sold"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-024",
+   "kind": "mail",
+   "text": "new email, subject Refund for order 5512, to help@example.com, body I returned the lamp two weeks ago and haven't had my money back",
+   "want": {
+    "to": [
+     "help@example.com"
+    ],
+    "subject": "Refund for order 5512",
+    "body_exact": "I returned the lamp two weeks ago and haven't had my money back",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-025",
+   "kind": "reply",
+   "text": "reply that I'll be there at six",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "six"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-026",
+   "kind": "reply",
+   "text": "reply to this email and say thanks but we've already found someone",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": "thanks but we've already found someone",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-027",
+   "kind": "reply",
+   "text": "write a reply saying the price is too high, don't send it yet",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": "the price is too high",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-028",
+   "kind": "reply",
+   "text": "answer Paula that I've passed the file on to the accountant and send it",
+   "want": {
+    "to": [
+     "Paula"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "file",
+     "accountant"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-029",
+   "kind": "reply",
+   "text": "tell them I accept the offer and I can start on the 3rd",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "offer",
+     "3"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-030",
+   "kind": "reply",
+   "text": "reply yes that works for me, see you tomorrow",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": "yes that works for me, see you tomorrow",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-031",
+   "kind": "reply",
+   "text": "draft a polite reply turning down the invitation because I'm away that weekend",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "weekend"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-032",
+   "kind": "reply",
+   "text": "write back and ask what time the delivery is coming",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "time",
+     "delivery"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-033",
+   "kind": "reply",
+   "text": "respond to this message with: Received, thank you.",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": "Received, thank you",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-034",
+   "kind": "reply",
+   "text": "let him know Tuesday at 2 is fine",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "Tuesday",
+     "2"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-035",
+   "kind": "chat",
+   "text": "send I'm on my way",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": "I'm on my way",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-036",
+   "kind": "chat",
+   "text": "text mum that I'll be ten minutes late",
+   "want": {
+    "to": [
+     "mum"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "ten"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-037",
+   "kind": "chat",
+   "text": "message Karim on WhatsApp: are you bringing dessert?",
+   "want": {
+    "to": [
+     "Karim"
+    ],
+    "subject": null,
+    "body_exact": "are you bringing dessert?",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-038",
+   "kind": "chat",
+   "text": "tell her the film starts at 8.15",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "8.15"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-039",
+   "kind": "chat",
+   "text": "type good luck with your exam in the message and send it",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": "good luck with your exam",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-040",
+   "kind": "chat",
+   "text": "text my sister happy birthday",
+   "want": {
+    "to": [
+     "my sister"
+    ],
+    "subject": null,
+    "body_exact": "happy birthday",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-041",
+   "kind": "chat",
+   "text": "send a Slack message to Nina saying the build is green again",
+   "want": {
+    "to": [
+     "Nina"
+    ],
+    "subject": null,
+    "body_exact": "the build is green again",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-042",
+   "kind": "chat",
+   "text": "write see you Sunday but don't send it",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": "see you Sunday",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-043",
+   "kind": "chat",
+   "text": "ask Tom on iMessage if he still has my ladder",
+   "want": {
+    "to": [
+     "Tom"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "ladder"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-044",
+   "kind": "chat",
+   "text": "let Ana know on WhatsApp that the table is booked for seven",
+   "want": {
+    "to": [
+     "Ana"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "table",
+     "seven"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-045",
+   "kind": "chat",
+   "text": "send a text to Dad asking what time his flight lands",
+   "want": {
+    "to": [
+     "Dad"
+    ],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [
+     "time",
+     "flight"
+    ],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-046",
+   "kind": "chat",
+   "text": "reply no worries, take your time",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": "no worries, take your time",
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {},
+    "send": true
+   }
+  },
+  {
+   "id": "o-047",
+   "kind": "reminder",
+   "text": "remind me to call the plumber tomorrow at 9",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "call the plumber",
+    "when": "tomorrow at 9",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-048",
+   "kind": "reminder",
+   "text": "set a reminder to pay the rent on the 1st",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "pay the rent",
+    "when": "on the 1st",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-049",
+   "kind": "reminder",
+   "text": "can you remind me on Friday to take the bins out",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "take the bins out",
+    "when": "on Friday",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-050",
+   "kind": "reminder",
+   "text": "don't let me forget to water the plants tonight",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "water the plants",
+    "when": "tonight",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-051",
+   "kind": "reminder",
+   "text": "add a reminder: renew the passport, next Monday at 10am",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "renew the passport",
+    "when": "next Monday at 10am",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-052",
+   "kind": "reminder",
+   "text": "remind me in 20 minutes to take the cake out of the oven",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "take the cake out of the oven",
+    "when": "in 20 minutes",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-053",
+   "kind": "reminder",
+   "text": "I need a reminder for Thursday at 2:30 pm about the vet",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "the vet",
+    "when": "Thursday at 2:30 pm",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-054",
+   "kind": "reminder",
+   "text": "remind me about the parent teacher evening on March 14 at 6",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "the parent teacher evening",
+    "when": "on March 14 at 6",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-055",
+   "kind": "reminder",
+   "text": "put buy stamps in my reminders",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "buy stamps",
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-056",
+   "kind": "reminder",
+   "text": "remind me every Sunday evening to charge my watch",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "charge my watch",
+    "when": "every Sunday evening",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-057",
+   "kind": "reminder",
+   "text": "could you set a reminder for half past four to pick up the dry cleaning",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "pick up the dry cleaning",
+    "when": "half past four",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-058",
+   "kind": "note",
+   "text": "note: buy matches",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "buy matches",
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-059",
+   "kind": "note",
+   "text": "make a note that the car is parked on level minus two",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "the car is parked on level minus two",
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-060",
+   "kind": "note",
+   "text": "take a note the wifi at the cabin is called marmot",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "the wifi at the cabin is called marmot",
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-061",
+   "kind": "note",
+   "text": "jot down the recipe needs 3 eggs not 2",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "the recipe needs 3 eggs not 2",
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-062",
+   "kind": "note",
+   "text": "write down that the meter reads 45210",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "the meter reads 45210",
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-063",
+   "kind": "note",
+   "text": "add a note called gift ideas",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "gift ideas",
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-064",
+   "kind": "note",
+   "text": "note to self, the spare key is with the neighbours",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "the spare key is with the neighbours",
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-065",
+   "kind": "note",
+   "text": "can you note that Leo's shoe size is 34",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "Leo's shoe size is 34",
+    "when": null,
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-066",
+   "kind": "event",
+   "text": "lunch with Ana next Thursday at 12:30 in my calendar",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "lunch with Ana",
+    "when": "next Thursday at 12:30",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-067",
+   "kind": "event",
+   "text": "add a dentist appointment to my calendar on Tuesday at 3pm",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "dentist appointment",
+    "when": "on Tuesday at 3pm",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-068",
+   "kind": "event",
+   "text": "I'm seeing the physio tomorrow at 5, put it in my calendar",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "seeing the physio",
+    "when": "tomorrow at 5",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-069",
+   "kind": "event",
+   "text": "new event Grandma's birthday on March 22 all day",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "Grandma's birthday",
+    "when": "on March 22 all day",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-070",
+   "kind": "event",
+   "text": "schedule a call with the architect on Wednesday from 10 to 11",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "call with the architect",
+    "when": "on Wednesday from 10 to 11",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-071",
+   "kind": "event",
+   "text": "block out Friday afternoon for packing",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "packing",
+    "when": "Friday afternoon",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-072",
+   "kind": "event",
+   "text": "put the school play in the diary for the 18th of June at 7 pm",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "the school play",
+    "when": "the 18th of June at 7 pm",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-073",
+   "kind": "event",
+   "text": "book a meeting with Sofia in my calendar Monday at 9.30",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "meeting with Sofia",
+    "when": "Monday at 9.30",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-074",
+   "kind": "event",
+   "text": "create an event called garage sale on Saturday May 4 from 8am to noon",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "garage sale",
+    "when": "on Saturday May 4 from 8am to noon",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-075",
+   "kind": "event",
+   "text": "pencil in drinks with Theo for the 23rd at 8",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": "drinks with Theo",
+    "when": "the 23rd at 8",
+    "fields": {},
+    "send": false
+   }
+  },
+  {
+   "id": "o-076",
+   "kind": "form",
+   "text": "in the form put Leeds as the city and LS1 4AP as the postcode",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {
+     "city": "Leeds",
+     "postcode": "LS1 4AP"
+    },
+    "send": false
+   }
+  },
+  {
+   "id": "o-077",
+   "kind": "form",
+   "text": "fill in first name Zoe, last name Moore, city Austin",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {
+     "first name": "Zoe",
+     "last name": "Moore",
+     "city": "Austin"
+    },
+    "send": false
+   }
+  },
+  {
+   "id": "o-078",
+   "kind": "form",
+   "text": "fill in the form with name Harper, email harper@example.com and phone 555 0142",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {
+     "name": "Harper",
+     "email": "harper@example.com",
+     "phone": "555 0142"
+    },
+    "send": false
+   }
+  },
+  {
+   "id": "o-079",
+   "kind": "form",
+   "text": "put 12 Lime Street in address, Bristol in city and UK in country please",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {
+     "address": "12 Lime Street",
+     "city": "Bristol",
+     "country": "UK"
+    },
+    "send": false
+   }
+  },
+  {
+   "id": "o-080",
+   "kind": "form",
+   "text": "for the name put Dana Reyes and for the zip code 60614",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {
+     "name": "Dana Reyes",
+     "zip code": "60614"
+    },
+    "send": false
+   }
+  },
+  {
+   "id": "o-081",
+   "kind": "form",
+   "text": "departure Boston, arrival Denver, date June 3, two passengers",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {
+     "departure": "Boston",
+     "arrival": "Denver",
+     "date": "June 3"
+    },
+    "send": false
+   }
+  },
+  {
+   "id": "o-082",
+   "kind": "form",
+   "text": "fill out the form: company Birch & Vale, job title carpenter, and submit it",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {
+     "company": "Birch & Vale",
+     "job title": "carpenter"
+    },
+    "send": true
+   }
+  },
+  {
+   "id": "o-083",
+   "kind": "form",
+   "text": "my name is Ruth Adler, my email is ruth@example.org, put that in the form",
+   "want": {
+    "to": [],
+    "subject": null,
+    "body_exact": null,
+    "body_about": [],
+    "title": null,
+    "when": null,
+    "fields": {
+     "name": "Ruth Adler",
+     "email": "ruth@example.org"
+    },
+    "send": false
+   }
+  },
+  {
+   "id": "o-084",
+   "kind": "none",
+   "text": "open Paul's email",
+   "want": {}
+  },
+  {
+   "id": "o-085",
+   "kind": "none",
+   "text": "delete this email",
+   "want": {}
+  },
+  {
+   "id": "o-086",
+   "kind": "none",
+   "text": "did I get an email from Claire today",
+   "want": {}
+  },
+  {
+   "id": "o-087",
+   "kind": "none",
+   "text": "archive this message please",
+   "want": {}
+  },
+  {
+   "id": "o-088",
+   "kind": "none",
+   "text": "who texted me last on WhatsApp",
+   "want": {}
+  },
+  {
+   "id": "o-089",
+   "kind": "none",
+   "text": "download the attachment from Sophie's email",
+   "want": {}
+  },
+  {
+   "id": "o-090",
+   "kind": "none",
+   "text": "close the form",
+   "want": {}
+  },
+  {
+   "id": "o-091",
+   "kind": "none",
+   "text": "read me the last email",
+   "want": {}
+  },
+  {
+   "id": "o-092",
+   "kind": "none",
+   "text": "how many unread emails do I have",
+   "want": {}
+  },
+  {
+   "id": "o-093",
+   "kind": "none",
+   "text": "search my email for the hotel booking",
+   "want": {}
+  },
+  {
+   "id": "o-094",
+   "kind": "none",
+   "text": "show me my reminders",
+   "want": {}
+  },
+  {
+   "id": "o-095",
+   "kind": "none",
+   "text": "open my calendar",
+   "want": {}
+  },
+  {
+   "id": "o-096",
+   "kind": "none",
+   "text": "what's on my calendar tomorrow",
+   "want": {}
+  },
+  {
+   "id": "o-097",
+   "kind": "none",
+   "text": "mark this email as unread",
+   "want": {}
+  },
+  {
+   "id": "o-098",
+   "kind": "none",
+   "text": "reply all",
+   "want": {}
+  },
+  {
+   "id": "o-099",
+   "kind": "none",
+   "text": "print this email",
+   "want": {}
+  },
+  {
+   "id": "o-100",
+   "kind": "none",
+   "text": "what does this email say",
+   "want": {}
+  },
+  {
+   "id": "o-101",
+   "kind": "none",
+   "text": "find the message where Dad gives his new address",
+   "want": {}
+  },
+  {
+   "id": "o-102",
+   "kind": "none",
+   "text": "open Messages",
+   "want": {}
+  },
+  {
+   "id": "o-103",
+   "kind": "none",
+   "text": "move this email to the trash",
+   "want": {}
+  },
+  {
+   "id": "o-104",
+   "kind": "none",
+   "text": "is there a reminder for tomorrow",
+   "want": {}
+  },
+  {
+   "id": "o-105",
+   "kind": "none",
+   "text": "open the note about the paint colours",
+   "want": {}
+  },
+  {
+   "id": "o-106",
+   "kind": "none",
+   "text": "when is the appointment in this email",
+   "want": {}
+  },
+  {
+   "id": "o-107",
+   "kind": "none",
+   "text": "translate this email into French",
+   "want": {}
+  }
+ ]
+}

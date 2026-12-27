@@ -1,0 +1,47 @@
+# Mail en français au premier plan, 1440x900 points. Boîte de réception,
+# message « Lettre du jardinier n° 48 » sélectionné et affiché à droite.
+# Barre des menus
+AXMenuBarItem|Apple|10|0|14|24
+AXMenuBarItem|Mail|30|0|44|24
+AXMenuBarItem|Fichier|80|0|68|24
+AXMenuBarItem|Édition|154|0|68|24
+AXMenuBarItem|Présentation|228|0|108|24
+AXMenuBarItem|BAL|342|0|36|24
+AXMenuBarItem|Message|384|0|68|24
+AXMenuBarItem|Format|458|0|60|24
+AXMenuBarItem|Fenêtre|524|0|68|24
+AXMenuBarItem|Aide|598|0|44|24
+# Boutons de la fenêtre
+AXButton|bouton Fermer|40|60|14|14
+AXButton|bouton Réduire|62|60|14|14
+AXButton|bouton Plein écran|84|60|14|14
+# Barre latérale
+AXStaticText|Boîte de réception|24|120|180|22
+AXStaticText|VIP|24|148|180|22
+AXStaticText|Avec drapeau|24|176|180|22
+AXStaticText|Brouillons|24|204|180|22
+AXStaticText|Envoyés|24|232|180|22
+AXStaticText|Indésirables|24|260|180|22
+AXStaticText|Corbeille|24|288|180|22
+AXStaticText|Archives|24|316|180|22
+# Barre d’outils
+AXButton|Filtrer|230|56|72|28
+AXButton|Nouveau message|310|56|136|28
+AXButton|Archiver|454|56|80|28
+AXButton|Supprimer|542|56|88|28
+AXButton|Répondre|638|56|80|28
+AXButton|Répondre à tous|726|56|136|28
+AXButton|Transférer|870|56|96|28
+AXButton|Drapeau|974|56|72|28
+AXSearchField|Rechercher|1200|56|220|28
+# Liste des messages
+AXStaticText|Lettre du jardinier n° 48|230|120|380|40
+AXStaticText|Votre colis est en route|230|176|380|40
+AXStaticText|Réunion de copropriété du 14|230|232|380|40
+AXStaticText|Facture d’électricité disponible|230|288|380|40
+AXStaticText|Week-end à Étretat ?|230|344|380|40
+# Lecture
+AXStaticText|Ce message provient d’une liste de diffusion.|650|112|440|24
+AXButton|Se désabonner|1260|112|130|24
+AXStaticText|Corps du message|650|150|760|520
+AXButton|catalogue-printemps.pdf|650|690|220|48
