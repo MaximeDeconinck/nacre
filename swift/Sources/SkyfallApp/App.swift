@@ -157,6 +157,8 @@ final class PanelController {
     private let island: IslandModel
     /// Never shown: measures the status line.
     private let islandSizer: NSHostingView<AnyView>
+    /// The menus and icons the island keeps clear of; nil in tests.
+    private var neighbours: NotchNeighbours?
     private var place: BarPlace
     /// The size of the notch the bar comes out of now; nil at the bottom.
     private var notch: CGSize?
@@ -377,6 +379,7 @@ final class PanelController {
             onLayout?()
             return
         }
+        neighbours?.follow(nil, closely: false)
         if islandPanel.isVisible {
             islandPanel.orderOut(nil)
             if barWanted { barPanel.orderFrontRegardless() }
@@ -441,6 +444,14 @@ final class PanelController {
         let isUnfolded = barExpanded || foldTask != nil
         let phase: IslandStage.Phase = cardShown && card.hasContent ? .card : !isUnfolded || !barExpanded ? .rest : bar.isOnlyListening ? .strip : .row
         var stage = IslandStage(notch: notch, phase: phase, cardSize: cardSize, hovered: island.stage.hovered)
+        if let neighbours {
+            stage.room = neighbours.room
+            let corner = DisplaySpace(screens: NSScreen.screens.map(\.frame)).origin(of: screen.frame)
+            neighbours.follow(
+                CGRect(x: corner.x + (screen.frame.width - notch.width) / 2, y: corner.y, width: notch.width, height: notch.height),
+                closely: phase == .strip
+            )
+        }
         stage.isTyping = bar.typing
         if stage.showsRow {
             islandSizer.rootView = AnyView(bar.islandRow.fixedSize())
@@ -459,6 +470,13 @@ final class PanelController {
         cardFrame = NSRect(
             x: screen.frame.midX - cardSize.width / 2, y: screen.frame.maxY - stage.size.height, width: cardSize.width, height: cardSize.height
         )
+    }
+
+    func keepClearOfMenuBar() {
+        let neighbours = NotchNeighbours()
+        neighbours.changed = { [weak self] in self?.relayout() }
+        self.neighbours = neighbours
+        relayout()
     }
 
     /// Set by Settings.
@@ -1172,6 +1190,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func start() {
+        panels.keepClearOfMenuBar()
         PanelController.stopRequested = { [weak self] in self?.stopRequest() }
         PanelController.revealRequested = { [weak self] in self?.revealTarget() }
         PanelController.confirmRequested = { [weak self] in self?.confirmAction() }

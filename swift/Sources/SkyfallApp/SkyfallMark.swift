@@ -37,12 +37,12 @@ struct SkyfallMarkView: View {
     var body: some View {
         Wakeful(always: activity == .working, listens: activity == .listening, rms: rms) { awake in
             TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !awake)) { timeline in
-                let frame = motion.step(
+                let frame = awake ? motion.step(
                     to: timeline.date,
-                    target: activity == .listening ? MicLevel.display(rms: rms) : 0,
+                    target: activity == .listening ? MicLevel.voice(rms: rms) : 0,
                     activity: activity,
                     drift: !reduceMotion
-                )
+                ) : motion.rest()
                 Canvas { context, size in
                     MarkRenderer.draw(frame, disc: disc, in: &context, size: size)
                 }
@@ -76,11 +76,7 @@ final class MarkMotion {
     private var last: Date?
 
     func step(to date: Date, target: Double, activity: SkyfallMarkView.Activity, drift: Bool) -> MarkFrame {
-        guard activity == .listening || activity == .working else {
-            last = nil
-            level = 0
-            return .still
-        }
+        guard activity == .listening || activity == .working else { return rest() }
         let dt = last.map { min(0.1, max(0, date.timeIntervalSince($0))) } ?? 0
         last = date
         // Fast attack, slow release: syllables pop, pauses settle.
@@ -89,6 +85,11 @@ final class MarkMotion {
         guard activity == .working, drift else { return MarkFrame(level: level) }
         light = (light + dt * 0.7).truncatingRemainder(dividingBy: 1)
         return MarkFrame(level: level, light: light)
+    }
+
+    func rest() -> MarkFrame {
+        (last, level) = (nil, 0)
+        return .still
     }
 }
 

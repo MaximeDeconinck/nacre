@@ -22,6 +22,10 @@ public enum MicLevel {
         return min(1, max(0, t))
     }
 
+    /// The same without the noise of a room, which stays at zero: what stands
+    /// still in silence stands still.
+    public static func voice(rms: Double) -> Double { max(0, (display(rms: rms) - 0.05) / 0.95) }
+
     /// Whether a level is worth telling, `since` milliseconds after the last
     /// one, `last`. Each redraws the interface: thirty a second for a voice,
     /// one a second for silence, which a dead microphone is noticed by.

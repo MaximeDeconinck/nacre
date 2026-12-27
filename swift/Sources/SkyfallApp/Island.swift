@@ -43,7 +43,12 @@ struct IslandStage: Equatable {
         case card
     }
 
-    static let wing: CGFloat = 36
+    /// Beside the notch, each side, where there is room for it...
+    static let fullWing: CGFloat = 36
+    /// ...and the least that can be read. With less it goes under the notch.
+    static let leastWing: CGFloat = 23
+    /// Between it and the nearest menu or icon.
+    static let gap: CGFloat = 8
     static let rowHeight: CGFloat = 32
     /// Between the edge and what is in it.
     static let padding: CGFloat = 16
@@ -58,18 +63,43 @@ struct IslandStage: Equatable {
     /// The field needs its line, also over a card.
     var isTyping = false
     var hovered = false
+    /// What is free beside the notch: see `NotchNeighbours`.
+    var room = CGFloat.infinity
+
+    private var clear: CGFloat { max(0, (room - Self.gap).rounded(.down)) }
+    /// The same on both sides, as the notch is in the middle.
+    var wing: CGFloat { min(Self.fullWing, clear) }
+    /// Nothing fits beside the notch: a line under it, as wide as the notch.
+    var isUnder: Bool { phase == .strip && clear < Self.leastWing }
+    static let underHeight: CGFloat = 22
+
+    /// From the edge to the mark, and from the other edge to the thread. Open,
+    /// they stand over the text and the last button.
+    var edge: CGFloat {
+        switch phase {
+        case .row, .card: Self.padding
+        case .rest, .strip: isUnder ? 10 : min(10, max(6, wing - 17))
+        }
+    }
+    /// No wider than what is left of the wing.
+    var markSide: CGFloat { phase == .strip && !isUnder ? min(18, max(0, wing - edge - 1)) : 18 }
+    /// As wide as the mark is drawn, so that one side mirrors the other.
+    var threadWidth: CGFloat { markSide * (1 - 2 * Shell.margin) }
 
     var size: CGSize {
         switch phase {
-        case .rest: hovered ? CGSize(width: notch.width + 18, height: notch.height + 6) : notch
-        case .strip: CGSize(width: notch.width + Self.wing * 2, height: notch.height)
+        case .rest: hovered ? CGSize(width: notch.width + 2 * min(9, clear), height: notch.height + 6) : notch
+        case .strip:
+            isUnder
+                ? CGSize(width: notch.width, height: notch.height + Self.underHeight)
+                : CGSize(width: notch.width + wing * 2, height: notch.height)
         case .row: CGSize(width: rowSpan, height: notch.height + Self.rowHeight)
         case .card: CGSize(width: max(cardSize.width, isTyping ? rowSpan : 0), height: cardTop + cardSize.height)
         }
     }
 
     /// No narrower than the notch with what is beside it.
-    private var rowSpan: CGFloat { max(rowWidth + Self.padding * 2, notch.width + Self.wing * 2) }
+    private var rowSpan: CGFloat { max(rowWidth + Self.padding * 2, notch.width + Self.fullWing * 2) }
 
     /// Where the card starts: it says itself what the line would.
     var cardTop: CGFloat { notch.height + (isTyping ? Self.rowHeight : 0) }
@@ -156,7 +186,8 @@ struct IslandView: View {
         let shape = NotchShape(flare: isOpen ? 7 : 0, radius: stage.phase == .card ? 22 : stage.phase == .row ? 16 : 10)
         ZStack(alignment: .top) {
             wings
-                .frame(width: size.width, height: stage.notch.height)
+                .frame(width: size.width, height: stage.isUnder ? IslandStage.underHeight : stage.notch.height)
+                .offset(y: stage.isUnder ? stage.notch.height : 0)
                 .modifier(Appearing(shown: isOpen, reduceMotion: reduceMotion))
             model.bar.islandRow
                 .padding(.horizontal, IslandStage.padding)
@@ -194,12 +225,12 @@ struct IslandView: View {
     }
 
     private var wings: some View {
-        HStack {
-            model.bar.icon(side: 18, l10n: .app).frame(width: 22)
-            Spacer()
-            IslandSignal(snapshot: model.bar.snapshot).frame(width: 26)
+        // Measured to what is drawn: the mark has a margin of its own.
+        HStack(spacing: 0) {
+            model.bar.icon(side: stage.markSide, l10n: .app).padding(.leading, stage.edge - stage.markSide * Shell.margin)
+            Spacer(minLength: 0)
+            IslandSignal(snapshot: model.bar.snapshot).frame(width: stage.threadWidth).padding(.trailing, stage.edge)
         }
-        .padding(.horizontal, 9)
     }
 
     /// Out of a blur, a moment after the shape has made room.
@@ -242,7 +273,7 @@ struct IslandSignal: View {
     var snapshot: SessionSnapshot
 
     var body: some View {
-        ZStack {
+        ZStack(alignment: .trailing) {
             if snapshot.threadMood == .still {
                 Image(systemName: "mic.slash.fill").font(.system(size: 11, weight: .medium)).foregroundStyle(.white.opacity(0.5)).transition(.opacity)
             } else {

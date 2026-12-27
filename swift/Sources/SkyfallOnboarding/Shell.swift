@@ -11,6 +11,8 @@ public struct Shell: Sendable {
 
     /// The square both are drawn in, with room for the shell to open.
     static let box = CGRect(x: 26, y: 4, width: 482, height: 482)
+    /// The clear margin left of the bold drawing, as a part of its side.
+    public static let margin: CGFloat = 0.045
     /// Where the ribs turn when it opens.
     private static let hinge = CGPoint(x: 155, y: 385)
     /// The middle of the fan, in radians clockwise from the top.

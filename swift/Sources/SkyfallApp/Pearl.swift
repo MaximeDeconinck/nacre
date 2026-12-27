@@ -17,6 +17,9 @@ import SwiftUI
 struct PearlThread: View {
     enum Mood: Equatable { case still, listening, working, speaking }
 
+    /// How thick the first thread is.
+    private static let line: CGFloat = 1.8
+
     var mood: Mood
     /// Raw microphone RMS (the `inputLevel` event).
     var rms: Double = 0
@@ -26,7 +29,7 @@ struct PearlThread: View {
     var body: some View {
         Wakeful(always: mood == .working || mood == .speaking, listens: mood == .listening, rms: rms) { awake in
             TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: !awake)) { timeline in
-                let wave = motion.step(to: timeline.date, mood: mood, level: MicLevel.display(rms: rms), drifts: !reduceMotion)
+                let wave = awake ? motion.step(to: timeline.date, mood: mood, level: MicLevel.voice(rms: rms), drifts: !reduceMotion) : motion.rest()
                 Canvas { context, size in Self.draw(wave, in: &context, size: size) }
             }
         }
@@ -50,17 +53,18 @@ struct PearlThread: View {
 
     static func draw(_ wave: Wave, in context: inout GraphicsContext, size: CGSize) {
         let sheen = GraphicsContext.Shading.linearGradient(Gradient(colors: Theme.pearl), startPoint: .zero, endPoint: CGPoint(x: size.width, y: 0))
+        // The round ends stay inside too.
         let steps = max(24, Int(size.width))
         for index in (0..<3).reversed() {
             var path = Path()
             for step in 0...steps {
                 let u = Double(step) / Double(steps)
-                let point = CGPoint(x: u * size.width, y: size.height / 2 * (1 + 0.92 * offset(wave, thread: index, at: u)))
+                let point = CGPoint(x: line / 2 + u * (size.width - line), y: size.height / 2 * (1 + 0.92 * offset(wave, thread: index, at: u)))
                 if step == 0 { path.move(to: point) } else { path.addLine(to: point) }
             }
             var layer = context
             layer.opacity = [1, 0.55, 0.3][index]
-            layer.stroke(path, with: sheen, style: StrokeStyle(lineWidth: index == 0 ? 1.8 : 1.2, lineCap: .round, lineJoin: .round))
+            layer.stroke(path, with: sheen, style: StrokeStyle(lineWidth: index == 0 ? line : 1.2, lineCap: .round, lineJoin: .round))
         }
     }
 }
@@ -75,10 +79,10 @@ final class ThreadMotion {
 
     func step(to date: Date, mood: PearlThread.Mood, level: Double, drifts: Bool) -> PearlThread.Wave {
         let dt = last.map { min(0.1, max(0, date.timeIntervalSince($0))) } ?? 0
-        last = mood == .still ? nil : date
+        last = date
         let target = switch mood {
         case .still: 0.0
-        case .listening: 0.04 + 0.96 * level
+        case .listening: level
         case .working: 0.42
         case .speaking: 0.55 + 0.2 * sin(phase * 0.7)
         }
@@ -86,28 +90,32 @@ final class ThreadMotion {
         if drifts { phase += dt * (mood == .working ? 7 : 3 + 6 * level) }
         return PearlThread.Wave(swing: swing, phase: phase)
     }
+
+    /// Straight: `Wakeful` stops the frames only once the thread has settled.
+    func rest() -> PearlThread.Wave {
+        (last, swing) = (nil, 0)
+        return PearlThread.Wave(swing: 0, phase: phase)
+    }
 }
 
 /// Whether what is inside moves: while Nacre works, and while it listens only
-/// when there is something to hear, and until that has settled. The microphone
-/// can be on all day; drawing silence took a tenth of a processor core.
+/// when there is something to hear; then on until that has settled, so that
+/// nothing stops half way. The microphone can be on all day; drawing silence
+/// took a tenth of a processor core.
 struct Wakeful<Content: View>: View {
     var always: Bool
     var listens: Bool
     var rms: Double
     @ViewBuilder var content: (Bool) -> Content
-    @State private var heard = false
-
-    /// Room noise is at zero on this scale.
-    static func isHeard(rms: Double) -> Bool { MicLevel.display(rms: rms) > 0.05 }
+    @State private var settles = false
 
     var body: some View {
-        let hears = Self.isHeard(rms: rms)
-        content(always || (listens && (hears || heard)))
-            .task(id: hears) {
-                if hears { heard = true; return }
+        let moves = always || (listens && MicLevel.voice(rms: rms) > 0)
+        content(moves || settles)
+            .task(id: moves) {
+                if moves { settles = true; return }
                 try? await Task.sleep(for: .seconds(1.2))
-                if !Task.isCancelled { heard = false }
+                if !Task.isCancelled { settles = false }
             }
     }
 }
