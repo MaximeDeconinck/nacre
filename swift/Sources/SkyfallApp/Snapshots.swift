@@ -429,7 +429,7 @@ enum Snapshots {
         }
         let size = NSSize(width: 860, height: 380)
         /// The island as it rests in a state, below a menu bar.
-        func island(_ snapshot: SessionSnapshot, _ phase: IslandStage.Phase, _ name: String, height: CGFloat = 260, steps: Bool = false, room: CGFloat = .infinity) throws {
+        func island(_ snapshot: SessionSnapshot, _ phase: IslandStage.Phase, _ name: String, height: CGFloat = 260, steps: Bool = false, room: NotchRoom = NotchRoom()) throws {
             var card = SkyfallCardView(snapshot: snapshot), bar = SkyfallBarView(snapshot: snapshot)
             card.underNotch = true
             card.showsSteps = steps
@@ -494,9 +494,12 @@ enum Snapshots {
         try renderInWindow(barAndCard(answered), size: size, to: dir, name: "nacre-4-reponse")
         try island(listening, .rest, "ile-0-repos", height: 120)
         try island(listening, .strip, "ile-1-ecoute", height: 120)
-        // Next to an icon, and with no place left beside the notch.
-        try island(listening, .strip, "ile-1-serre", height: 120, room: 31.5)
-        try island(listening, .strip, "ile-1-dessous", height: 120, room: 12)
+        // Next to an icon; then with menus up to the notch, icons up to it, and both.
+        try island(listening, .strip, "ile-1-serre", height: 120, room: NotchRoom(left: 100, right: 31.5))
+        try island(listening, .strip, "ile-1-droite", height: 120, room: NotchRoom(left: 14, right: 67))
+        try island(listening, .strip, "ile-1-droite-serre", height: 120, room: NotchRoom(left: 14, right: 31.5))
+        try island(listening, .strip, "ile-1-gauche", height: 120, room: NotchRoom(left: 101, right: 14))
+        try island(listening, .strip, "ile-1-rien", height: 120, room: NotchRoom(left: 14, right: 14))
         try island(typing, .row, "ile-2-ligne", height: 140)
         try island(answered, .card, "ile-3-reponse")
         try island(answered, .card, "ile-3-reponse-etapes", steps: true)

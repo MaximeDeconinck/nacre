@@ -9,10 +9,15 @@ import ApplicationServices
 // takes only what they leave.
 // ---------------------------------------------------------------------------
 
+/// What is free on each side, from the notch to the nearest menu or icon.
+struct NotchRoom: Equatable, Sendable {
+    var left = CGFloat.infinity
+    var right = CGFloat.infinity
+}
+
 @MainActor
 final class NotchNeighbours {
-    /// From the notch to the nearest menu or icon, on the narrower side.
-    private(set) var room = CGFloat.infinity
+    private(set) var room = NotchRoom()
     var changed: () -> Void = {}
 
     /// The notch, from the top left corner of the first display, y down.
@@ -55,6 +60,7 @@ final class NotchNeighbours {
         guard notch != nil else { return }
         watch = Task { [weak self] in
             // Menus are in place a moment after their app has come to the front.
+            await self?.measure()
             try? await Task.sleep(for: .milliseconds(250))
             while !Task.isCancelled {
                 await self?.measure()
@@ -84,11 +90,11 @@ final class NotchNeighbours {
     }
 
     /// What is under the notch itself is hidden: macOS had no place for it.
-    nonisolated static func room(beside notch: CGRect, among frames: [CGRect]) -> CGFloat {
+    nonisolated static func room(beside notch: CGRect, among frames: [CGRect]) -> NotchRoom {
         let shown = frames.filter { $0.width > 0 && $0.minY < notch.maxY && $0.maxY > notch.minY }
         let left = shown.filter { $0.midX < notch.minX }.map { notch.minX - $0.maxX }
         let right = shown.filter { $0.midX > notch.maxX }.map { $0.minX - notch.maxX }
-        return max(0, (left + right).min() ?? .infinity)
+        return NotchRoom(left: max(0, left.min() ?? .infinity), right: max(0, right.min() ?? .infinity))
     }
 
     private nonisolated static func icons(of app: pid_t) -> [CGRect] { frames(in: "AXExtrasMenuBar", of: app) }

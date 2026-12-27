@@ -500,7 +500,7 @@ final class PanelController {
         stage.notch = notch
         if stage.phase == .card { stage.phase = .row }
         return NSRect(
-            x: islandPanel.frame.midX - stage.size.width / 2, y: islandPanel.frame.maxY - stage.size.height,
+            x: islandPanel.frame.midX + stage.shift - stage.size.width / 2, y: islandPanel.frame.maxY - stage.size.height,
             width: stage.size.width, height: stage.size.height
         )
     }
