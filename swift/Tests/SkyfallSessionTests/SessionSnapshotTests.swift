@@ -22,6 +22,53 @@ import SkyfallSession
         #expect(!snapshot.isActive(now: end.addingTimeInterval(2)))
     }
 
+    private func answered(_ text: String) throws -> (SessionSnapshot, Date) {
+        var snapshot = SessionSnapshot()
+        snapshot.apply(.requestStarted(id: "a", text: "Résume la page"))
+        snapshot.apply(.proposedAction(ProposedAction(action: .answer(text: text), p: nil, stage: .rule, needsConfirmation: false)))
+        snapshot.apply(.responseDone(.completed))
+        return (snapshot, try #require(snapshot.responseDoneAt))
+    }
+
+    @Test("An answer stays for as long as it takes to read", arguments: [(13, 3.9, 4.1), (120, 10.5, 11.5), (400, 29, 30), (5_000, 89, 91)])
+    func readingTime(letters: Int, stays: Double, goes: Double) throws {
+        let (snapshot, done) = try answered(String(repeating: "a", count: letters))
+        #expect(snapshot.isActive(now: done.addingTimeInterval(stays)))
+        #expect(!snapshot.isActive(now: done.addingTimeInterval(goes)))
+        #expect(!snapshot.isSettled(now: done.addingTimeInterval(3)) && snapshot.isSettled(now: done.addingTimeInterval(5)))
+    }
+
+    @Test("The mouse over the card keeps it, and two seconds more")
+    func pointerOver() throws {
+        var (snapshot, done) = try answered("Vers 17 h 15.")
+        snapshot.setPointerOver(true, now: done)
+        #expect(snapshot.isActive(now: done.addingTimeInterval(120)))
+        snapshot.setPointerOver(false, now: done.addingTimeInterval(120))
+        #expect(snapshot.isActive(now: done.addingTimeInterval(121)))
+        #expect(!snapshot.isActive(now: done.addingTimeInterval(122)))
+        snapshot.setPointerOver(true, now: done.addingTimeInterval(122))
+        snapshot.dismissed = true
+        #expect(!snapshot.isActive(now: done.addingTimeInterval(122)))
+    }
+
+    @Test("Holding the key to talk puts a long answer away, not a question")
+    func talkingOverAnAnswer() throws {
+        var (snapshot, done) = try answered(String(repeating: "a", count: 400))
+        let soon = done.addingTimeInterval(6)
+        snapshot.apply(.holdingToTalk(true))
+        #expect(!snapshot.isActive(now: soon))
+        // Not back for an instant while the words are made out; back if
+        // nothing was said.
+        snapshot.apply(.holdingToTalk(false))
+        #expect(!snapshot.isActive(now: Date().addingTimeInterval(1)))
+        #expect(snapshot.isActive(now: soon))
+        snapshot.apply(.requestStarted(id: "b", text: "Clique"))
+        snapshot.apply(.proposedAction(ProposedAction(action: .ask(question: "Lequel ?"), p: nil, stage: .rule, needsConfirmation: false)))
+        snapshot.apply(.responseDone(.completed))
+        snapshot.apply(.holdingToTalk(true))
+        #expect(snapshot.isActive())
+    }
+
     @Test("Dismissal wins and a previous reply cannot extend another request")
     func interruptedAnswer() throws {
         var snapshot = SessionSnapshot()

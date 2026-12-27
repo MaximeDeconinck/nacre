@@ -101,9 +101,43 @@ public struct SessionSnapshot: Sendable {
         return request.elapsed(until: responseDoneAt ?? now)
     }
 
+    /// The mouse over the card keeps it: somebody is reading, or about to.
+    private var pointerIsOver = false
+    private var pointerLeftAt: Date?
+    /// The key to talk was let go: the words are still being made out.
+    private var letGoAt: Date?
+
+    public mutating func setPointerOver(_ isOver: Bool, now: Date = Date()) {
+        guard pointerIsOver != isOver else { return }
+        pointerIsOver = isOver
+        pointerLeftAt = isOver ? nil : now
+    }
+
+    /// What the finished request left to read. A status often says the answer
+    /// again: the longer of the two counts.
+    private var leftToRead: String {
+        let reply = switch proposedAction?.kind {
+        case .answer, .decline: proposedAction?.text
+        case .ask: proposedAction?.question
+        default: nil as String?
+        }
+        return [reply, statusText].compactMap { $0 }.max { $0.count < $1.count } ?? ""
+    }
+
+    /// Slower than the 20 letters or so a second of someone who reads a book:
+    /// they were looking elsewhere, and figures take longer.
+    static func readingTime(_ text: String) -> TimeInterval { min(90, 3 + Double(text.count) / 15) }
+
+    /// The result has had its moment: there is room again for what comes next,
+    /// even if the card still shows.
+    public func isSettled(now: Date = Date()) -> Bool {
+        responseDoneAt.map { now.timeIntervalSince($0) >= 4 } ?? false
+    }
+
     /// True while a request or confirmation is on screen: the bar is expanded
     /// and the card visible. A finished request stays visible for `linger`
-    /// seconds after `responseDone` so the card can hide smoothly.
+    /// seconds after `responseDone` so the card can hide smoothly, and for as
+    /// long as it takes to read.
     public func isActive(now: Date = Date(), linger: TimeInterval = 4) -> Bool {
         if request == nil || dismissed { return false }
         if confirming || paused || speakingAnswer { return true }
@@ -112,7 +146,13 @@ public struct SessionSnapshot: Sendable {
         // A question waits for its answer.
         // An action that was only shown stays while the person finds it.
         let linger = [.ask, .annotate].contains(proposedAction?.kind ?? performing?.kind) ? max(linger, 30) : (shownOnly ? max(linger, 10) : linger)
-        return now.timeIntervalSince(responseDoneAt) < linger
+        // The key is held to say the next thing: the answer makes room. What was
+        // asked or drawn may be what they are talking about.
+        let isTalking = holdingToTalk || letGoAt.map { $0 > responseDoneAt && now.timeIntervalSince($0) < 1.5 } == true
+        if isTalking, ![.ask, .annotate].contains(proposedAction?.kind) { return false }
+        if pointerIsOver { return true }
+        if let pointerLeftAt, now.timeIntervalSince(pointerLeftAt) < 2 { return true }
+        return now.timeIntervalSince(responseDoneAt) < max(linger, Self.readingTime(leftToRead))
     }
 
     /// True while the bar has something to say that is not a request: speech is
@@ -123,7 +163,7 @@ public struct SessionSnapshot: Sendable {
         if noticesHidden { return false }
         // Also with the microphone off: that is what a failed start leaves.
         if statusIsError, errorIsAboutVoice { return true }
-        if statusText != nil, let noticeAt, now.timeIntervalSince(noticeAt) < (statusIsError ? 8 : 4) { return true }
+        if statusText != nil, let noticeAt, now.timeIntervalSince(noticeAt) < max(statusIsError ? 8 : 4, Self.readingTime(statusText ?? "")) { return true }
         if undoOffer != nil, let undoShownSince, now.timeIntervalSince(undoShownSince) < 15 { return true }
         guard micEnabled else { return false }
         // Turned on, and not listening yet.
@@ -203,7 +243,7 @@ public struct SessionSnapshot: Sendable {
             transcript = ""
         case let .holdingToTalk(holding):
             // The words may come only after the key is up.
-            if holdingToTalk, !holding { heardAt = Date() }
+            if holdingToTalk, !holding { (heardAt, letGoAt) = (Date(), Date()) }
             holdingToTalk = holding
             if holding { noticesHidden = false }
         case let .requestStarted(id, text):

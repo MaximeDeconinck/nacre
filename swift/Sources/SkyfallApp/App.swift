@@ -805,11 +805,11 @@ struct TypingMode {
 
     /// The status line makes room for the field. A running request keeps it,
     /// and so does its result for a moment, unless that is a question: the
-    /// typed text may be the answer.
+    /// typed text may be the answer. A long answer stays under the field.
     func takesStatusLine(_ snapshot: SessionSnapshot) -> Bool {
         guard isOn else { return false }
         guard !overRequest, snapshot.isActive() else { return true }
-        return snapshot.response != nil && (asked || snapshot.proposedAction?.kind == .ask)
+        return snapshot.response != nil && (asked || snapshot.isSettled() || snapshot.proposedAction?.kind == .ask)
     }
 }
 
@@ -1765,8 +1765,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard tickTimer == nil else { return }
         tickTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
+                guard let self else { return }
+                // Asked of the mouse each time: a view that shrinks under it
+                // is not told that it left.
+                self.store.snapshot.setPointerOver(self.panels.cardShown && self.panels.cardFrame.contains(NSEvent.mouseLocation))
                 // Re-render so the elapsed timer advances.
-                self?.renderPanels(snapshot: self?.store.snapshot ?? SessionSnapshot())
+                self.renderPanels(snapshot: self.store.snapshot)
             }
         }
     }

@@ -55,6 +55,14 @@ import Testing
         var old = snapshot(done)
         old.responseDoneAt = Date(timeIntervalSinceNow: -60)
         #expect(typing.takesStatusLine(old))
+        // Under a long answer that is still being read, too.
+        var long = snapshot(running + [
+            .proposedAction(ProposedAction(action: .answer(text: String(repeating: "mot ", count: 100)), p: nil, stage: .model, needsConfirmation: false)),
+            .responseDone(.completed),
+        ])
+        #expect(!typing.takesStatusLine(long))
+        long.responseDoneAt = Date(timeIntervalSinceNow: -6)
+        #expect(long.isActive() && typing.takesStatusLine(long))
     }
 
     @Test func aQuestionCanBeAnsweredByTypingAtOnce() {
