@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Nacre : ne plus chercher où cliquer"><meta property="og:description" content="Demandez, votre Mac le fait. Un assistant qui agit à l’écran, sans cloud ni compte.">
 <meta property="og:url" content="https://maximedeconinck.github.io/nacre/"><meta property="og:image" content="https://maximedeconinck.github.io/nacre/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icone.png">
-<meta name="claude:search" content="Page d’installation de Nacre, un assistant pour Mac en français et en anglais, avec un bouton pour lire la page dans l’une ou l’autre langue : une phrase suffit pour chercher des prix sur Vinted, compléter un tableau avec Wikipédia, mettre des factures dans un tableau, remplir un dossier ou refaire une tâche montrée une fois. Grand ciel et nuages, demandes filmées qui s’enchaînent au défilement, installation en quatre étapes. Un onglet « Cas d’usage » réunit dix-huit films, les essais par catégorie et les bancs d’essai ; « Comment ça marche » présente les trois petits modèles de Liquid AI.">
+<meta name="claude:search" content="Page d’installation de Nacre, un assistant pour Mac en français et en anglais, avec un bouton pour lire la page dans l’une ou l’autre langue : une phrase suffit pour chercher des prix sur Vinted, compléter un tableau avec Wikipédia, mettre des factures dans un tableau, remplir un dossier ou refaire une tâche montrée une fois. Grand ciel et nuages, demandes filmées qui s’enchaînent au défilement, installation en quatre étapes. Un onglet « Cas d’usage » réunit dix-huit films, les essais par catégorie et leur réussite ; « Comment ça marche » présente les trois petits modèles de Liquid AI.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--out:light-dark(#eef1f5,#070c1a);--bg:light-dark(#fff,#0f1830);--ink:light-dark(#0b1a3b,#e9f1ff);--soft:light-dark(#4b5b7e,#a9bad8);--blue:light-dark(#1557ff,#78aaff);--line:light-dark(#c9e1f8,#34487a);--tray:light-dark(#d9ecff,#1d2c55);--rose:light-dark(#ffdcea,#472440);--roseink:light-dark(#a81d61,#ffa9d0);--card:light-dark(#fff,#18233f);
@@ -99,13 +99,12 @@ q{quotes:"«\a0" "\a0»"}:lang(en) q{quotes:"“" "”"}
 .fiche>:not(.lecture,video){padding-inline:12px}.fiche h3{margin-top:16px}.fiche q{font-weight:500;line-height:1.4;margin-top:4px}.fiche em{font-style:normal;font-size:15px;font-weight:600;color:var(--blue);margin-top:4px}.fiche p{font-size:15px;color:var(--soft);margin-top:5px}.fiche small{font-size:14px;color:var(--soft);margin-top:auto;padding-top:10px}
 .lecture{position:relative;display:block;width:100%;aspect-ratio:1560/1114;padding:0;border:0;border-radius:20px;overflow:hidden;background:var(--tray);cursor:pointer;touch-action:manipulation}.lecture img,.fiche video{display:block;width:100%;height:100%;object-fit:cover}.fiche video{aspect-ratio:1560/1114;height:auto;border-radius:20px;background:#05070d}
 .lecture i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#05070dd9;color:#fff;display:grid;place-items:center;transition:transform .15s var(--ease)}.lecture:hover i{transform:scale(1.08)}.lecture:active i{transform:scale(.95)}.lecture svg{width:26px;height:26px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.essais,.barres{width:100%;border-collapse:collapse;margin-top:44px;text-align:left}.essais caption,.barres caption{text-align:left;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.3;padding-bottom:12px}.barres caption span{display:block;font-size:15px;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:3px}
+.essais{width:100%;border-collapse:collapse;margin-top:44px;text-align:left}.essais caption{text-align:left;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.3;padding-bottom:12px}
 .essais th,.essais td{padding:13px 18px 13px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}.essais thead th{font-size:14px;color:var(--soft);padding-block:8px;border:0}.essais tbody th{width:42%;font-weight:600}.essais td:nth-child(2){width:24%;color:var(--soft)}
-.chiffres{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}.chiffres li{background:var(--card);border-radius:24px;padding:20px 22px;box-shadow:0 18px 44px var(--shade);font-size:15px;line-height:1.45;color:var(--soft)}.chiffres b{display:block;font-size:32px;font-weight:600;letter-spacing:-.04em;line-height:1.15;color:var(--ink);margin-bottom:6px}
-.paire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);align-items:start}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.barres th,.barres td{padding:7px 0;font-weight:400;font-size:15px;line-height:1.35;vertical-align:middle}.barres tbody th{width:44%;padding-right:14px}.barres .b{white-space:nowrap}.barres u{display:inline-block;vertical-align:middle;width:calc((100% - 58px)*var(--p));min-width:2px;height:14px;border-radius:0 4px 4px 0;background:light-dark(#1557ff,#5f92ff)}.barres .b b{font-weight:600;margin-left:8px;font-variant-numeric:tabular-nums}.barres .n{width:86px;text-align:right;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:960px){.films{grid-template-columns:repeat(2,minmax(0,1fr))}.chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}.paire{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.films,.deux{grid-template-columns:minmax(0,1fr)}.essais thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.essais tr,.essais tbody th,.essais td{display:block;width:auto!important}.essais tr{border-top:1px solid var(--line);padding:12px 0}.essais tbody th,.essais td{border:0;padding:1px 0}.chiffres{gap:10px}.chiffres li{padding:16px}.chiffres b{font-size:27px}.barres tbody th{width:42%}.barres .n{display:none}}
+.chances{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:34px 0 0}.chances li{display:flex;flex-direction:column;background:var(--card);border-radius:28px;padding:26px 26px 24px;box-shadow:0 18px 44px var(--shade)}.chances b{font-size:clamp(28px,3vw,36px);font-weight:600;letter-spacing:-.04em;line-height:1.1;color:var(--blue)}.chances h3{margin-top:14px}.chances p{color:var(--soft);margin:6px 0 18px}.chances q{margin-top:auto;font-weight:500;line-height:1.4}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:960px){.films{grid-template-columns:repeat(2,minmax(0,1fr))}.chances{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.films,.deux{grid-template-columns:minmax(0,1fr)}.essais thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.essais tr,.essais tbody th,.essais td{display:block;width:auto!important}.essais tr{border-top:1px solid var(--line);padding:12px 0}.essais tbody th,.essais td{border:0;padding:1px 0}}
 
 @media(max-width:760px){.nav{padding-left:16px}.nav .s.onglet{display:inline-flex}.nav .long{display:none}.nav .court{display:inline}.nav .go{display:none}.langue{margin:0}}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -151,26 +150,24 @@ q{quotes:"«\a0" "\a0»"}:lang(en) q{quotes:"“" "”"}
 <section class="in" id="installer"><div class="c"><h2>Installer Nacre</h2><p class="soft">Quatre étapes, aucun compte à créer.</p></div>
 <div class="plans"><article class="plan sky v"><header><img src="icone.png" alt="" width="64" height="64"><p>Ce qu’il vous faut</p></header><dl><div><dt>Votre Mac</dt><dd>Avec une puce Apple (série M)</dd></div><div><dt>Système</dt><dd>macOS 27 ou plus récent</dd></div><div><dt>Place libre</dt><dd>6 Go</dd></div><div><dt>Connexion</dt><dd>Pour le premier téléchargement (4,9 Go)</dd></div><div><dt>Langue</dt><dd>Français ou anglais</dd></div></dl></article>
 <article class="plan k"><ol class="steps"><li><h3>Glisser Nacre dans Applications</h3><p>Télécharger le fichier, l’ouvrir, puis faire glisser l’icône sur Applications.</p><p class="prendre"><a class="go" href="https://github.com/MaximeDeconinck/nacre/releases/latest/download/Nacre.dmg">Télécharger Nacre (22 Mo)</a><a href="https://github.com/MaximeDeconinck/nacre#construire-depuis-le-code">Ou construire l’app depuis le code</a></p></li><li><h3>Ouvrir l’app une première fois</h3><p>macOS bloque l’app au premier essai, car elle ne vient pas de l’App Store. Dans Réglages Système, Confidentialité et sécurité, cliquer sur « Ouvrir quand même ».</p></li><li><h3>Suivre le guide</h3><p>Nacre télécharge son intelligence, une seule fois, puis vous demande deux accès : lire l’écran et agir dessus. Le micro est facultatif. À la première recherche d’un document, macOS demande aussi l’accès à vos dossiers.</p></li><li><h3>Parler</h3><p>Maintenir <kbd>⌥ option</kbd> et <kbd>espace</kbd>, parler, relâcher. À essayer : « Ouvre la dernière capture d’écran ».</p></li></ol></article></div>
-<div class="ahead faq" id="questions"><h2>Questions fréquentes</h2><div><details><summary>Combien ça coûte ?</summary><p>Rien. Pas de compte, pas d’abonnement, et le code est libre (licence MIT).</p></details><details><summary>Qu’est-ce qui sort de mon Mac ?</summary><p>Ni votre écran, ni vos documents, ni votre voix. Internet sert à télécharger les modèles une fois, puis à ouvrir les sites que vous demandez, dans votre navigateur habituel.</p></details><details><summary>Quel Mac faut-il ?</summary><p>Un Mac avec une puce Apple, macOS 27 et 6 Go de place libre. Les temps affichés sur cette page viennent d’un MacBook Pro M5 avec 32 Go de mémoire : sur un Mac plus modeste, compter plus de temps.</p></details><details><summary>Pourquoi macOS bloque l’app au premier lancement ?</summary><p>Parce qu’Apple n’a pas encore vérifié l’app. Dans Réglages Système, Confidentialité et sécurité, cliquer sur « Ouvrir quand même ». Le code est ouvert : chacun peut le lire, ou construire l’app soi-même.</p></details><details><summary>Nacre peut acheter ou envoyer sans mon accord ?</summary><p>Non. Avant d’envoyer, de supprimer ou d’acheter, Nacre vous demande, sauf si vous retirez vous-même cette protection dans les réglages.</p></details><details><summary>Faut-il parler à voix haute ?</summary><p>Non. Écrire la demande dans la barre de Nacre marche aussi, sans micro.</p></details><details><summary>Avec quelles apps, et pour quoi faire ?</summary><p>Safari, Notes, Finder, Calendrier, Photos, Aperçu… Nacre se sert de leurs menus et de leurs boutons, comme vous. Les tâches essayées sont dans les bancs d’essai, réussites et ratés compris.</p></details><details><summary>Comment mettre à jour ou retirer Nacre ?</summary><p>Pour mettre à jour, télécharger la nouvelle version ici et la glisser à la place de l’ancienne. Pour retirer Nacre, quitter l’app, la mettre à la corbeille, puis supprimer les dossiers Nacre et Skyfall dans ~/Library/Application Support.</p></details></div></div></section>
+<div class="ahead faq" id="questions"><h2>Questions fréquentes</h2><div><details><summary>Combien ça coûte ?</summary><p>Rien. Pas de compte, pas d’abonnement, et le code est libre (licence MIT).</p></details><details><summary>Qu’est-ce qui sort de mon Mac ?</summary><p>Ni votre écran, ni vos documents, ni votre voix. Internet sert à télécharger les modèles une fois, puis à ouvrir les sites que vous demandez, dans votre navigateur habituel.</p></details><details><summary>Quel Mac faut-il ?</summary><p>Un Mac avec une puce Apple, macOS 27 et 6 Go de place libre. Les temps affichés sur cette page viennent d’un MacBook Pro M5 avec 32 Go de mémoire : sur un Mac plus modeste, compter plus de temps.</p></details><details><summary>Pourquoi macOS bloque l’app au premier lancement ?</summary><p>Parce qu’Apple n’a pas encore vérifié l’app. Dans Réglages Système, Confidentialité et sécurité, cliquer sur « Ouvrir quand même ». Le code est ouvert : chacun peut le lire, ou construire l’app soi-même.</p></details><details><summary>Nacre peut acheter ou envoyer sans mon accord ?</summary><p>Non. Avant d’envoyer, de supprimer ou d’acheter, Nacre vous demande, sauf si vous retirez vous-même cette protection dans les réglages.</p></details><details><summary>Faut-il parler à voix haute ?</summary><p>Non. Écrire la demande dans la barre de Nacre marche aussi, sans micro.</p></details><details><summary>Avec quelles apps, et pour quoi faire ?</summary><p>Safari, Notes, Finder, Calendrier, Photos, Aperçu… Nacre se sert de leurs menus et de leurs boutons, comme vous. Toutes les tâches essayées sont dans Cas d’usage, réussites et ratés compris.</p></details><details><summary>Comment mettre à jour ou retirer Nacre ?</summary><p>Pour mettre à jour, télécharger la nouvelle version ici et la glisser à la place de l’ancienne. Pour retirer Nacre, quitter l’app, la mettre à la corbeille, puis supprimer les dossiers Nacre et Skyfall dans ~/Library/Application Support.</p></details></div></div></section>
 </main>
 </div>
 <main id="cas" hidden>
 <header class="sky tete"><svg class="sea" viewBox="0 0 1440 430" aria-hidden="true"><use href="#sea"/></svg>
-<h1>Tous les cas testés</h1><p class="t">Dix-huit films, les autres demandes essayées pour de vrai, et les bancs d’essai avec leurs ratés. Mesuré sur un MacBook Pro M5 de 32 Go.</p>
-<nav class="sommaire" aria-label="Catégories"><a href="#cas-web">Sur le web</a><a href="#cas-documents">Vos documents</a><a href="#cas-textes">Vos textes</a><a href="#cas-mac">Votre Mac</a><a href="#cas-montrer">Montrer et apprendre</a><a href="#cas-jeux">Jeux</a><a href="#cas-mesures">Bancs d’essai</a></nav></header>
+<h1>Tous les cas testés</h1><p class="t">Dix-huit films, les autres demandes essayées pour de vrai, et ce qui rate encore. Mesuré sur un MacBook Pro M5 de 32 Go.</p>
+<nav class="sommaire" aria-label="Catégories"><a href="#cas-web">Sur le web</a><a href="#cas-documents">Vos documents</a><a href="#cas-textes">Vos textes</a><a href="#cas-mac">Votre Mac</a><a href="#cas-montrer">Montrer et apprendre</a><a href="#cas-mesures">Est-ce que ça marche ?</a></nav></header>
 <section class="in" id="cas-web"><h2>Sur le web</h2><p class="soft">Chercher, comparer, recopier : les onglets ouverts deviennent un tableau.</p><div class="films" data-c="web"></div><table class="essais"><caption>Testé aussi, sur les vrais sites</caption><thead><tr><th scope="col">Demande</th><th scope="col">Où</th><th scope="col">Résultat</th></tr></thead><tbody><tr><th scope="row"><q>Trouve le prix de chaque article sur Amazon</q></th><td>Amazon</td><td>6 appareils, 291 annonces, 19 secondes</td></tr><tr><th scope="row"><q>C’est lequel le moins cher ?</q></th><td>eBay</td><td>60 annonces comparées en 1,3 seconde</td></tr><tr><th scope="row"><q>Donne-moi les trois lampes les moins chères</q></th><td>Ikea</td><td>17 lampes comparées en 0,4 seconde</td></tr><tr><th scope="row"><q>Lesquelles sont à moins de 60 euros ?</q></th><td>Zalando</td><td>84 articles lus, 6 trouvés, 2,9 secondes</td></tr><tr><th scope="row"><q>Lesquels sont à moins de 150 € ?</q></th><td>Booking</td><td>20 hôtels lus, 11 trouvés, 4 secondes</td></tr><tr><th scope="row"><q>Elle a eu combien d’enfants ?</q></th><td>Wikipédia, page de Marie Curie</td><td>Deux, Irène et Ève, en 4 secondes</td></tr><tr><th scope="row"><q>Et pour huit personnes ?</q></th><td>Marmiton</td><td>Toutes les quantités du gratin recalculées</td></tr><tr><th scope="row"><q>Trouve la hauteur et l’architecte de chaque monument sur Wikipédia</q></th><td>Wikipédia</td><td>Onze tableaux de ce genre, jamais essayés avant : 139 cases justes sur 184</td></tr></tbody></table><p class="note">En navigation privée, sans compte, sans achat. Les réponses sur eBay et Ikea sont justes depuis une correction.</p></section>
 <section class="in" id="cas-documents"><h2>Vos documents</h2><p class="soft">Lire le contenu, pas le nom du fichier.</p><div class="films" data-c="documents"></div><table class="essais"><caption>Testé aussi, sur des documents fictifs</caption><thead><tr><th scope="col">Demande</th><th scope="col">Où</th><th scope="col">Résultat</th></tr></thead><tbody><tr><th scope="row"><q>Fais un tableau de toutes ces factures</q></th><td>13 factures jamais vues, PDF et scans</td><td>Fournisseur, date et montant justes pour les 13, en 5 secondes</td></tr><tr><th scope="row"><q>L’eau plus le ramonage, ça me fait combien ?</q></th><td>Un dossier de factures</td><td>Les bonnes factures retrouvées, puis additionnées</td></tr><tr><th scope="row"><q>Sors-moi le compte rendu de mon genou</q></th><td>Un dossier de documents</td><td>Le bon fichier ouvert, d’après son contenu</td></tr><tr><th scope="row"><q>Complète juste le premier bloc, nom, adresse et compagnie</q></th><td>Un dossier de location</td><td>Le premier bloc rempli, le reste laissé vide</td></tr></tbody></table></section>
 <section class="in" id="cas-textes"><h2>Vos textes</h2><p class="soft">Corriger, préparer, et attendre votre accord avant d’envoyer.</p><div class="films" data-c="textes"></div><table class="essais"><caption>Testé aussi</caption><thead><tr><th scope="col">Demande</th><th scope="col">Où</th><th scope="col">Résultat</th></tr></thead><tbody><tr><th scope="row"><q>Fais-moi un petit brouillon pour lui dire que c’est 640 euros, mais envoie rien</q></th><td>Un mail</td><td>Le brouillon écrit, rien d’envoyé</td></tr><tr><th scope="row"><q>En gros, elle attend quoi de moi ?</q></th><td>Un mail</td><td>La demande, en une phrase</td></tr><tr><th scope="row"><q>Finalement, décale au dimanche d’après</q></th><td>Une lettre</td><td>La date changée, et rien d’autre</td></tr></tbody></table></section>
 <section class="in" id="cas-mac"><h2>Votre Mac</h2><p class="soft">Les petites choses de tous les jours, sans chercher le bon réglage.</p><table class="essais"><caption>Testé dans les apps du Mac</caption><thead><tr><th scope="col">Demande</th><th scope="col">Où</th><th scope="col">Résultat</th></tr></thead><tbody><tr><th scope="row"><q>Mets Safari à gauche et Notes à droite</q></th><td>Deux fenêtres</td><td>Placées côte à côte</td></tr><tr><th scope="row"><q>Passe en mode sombre</q></th><td>Réglages</td><td>Fait tout de suite, sans modèle</td></tr><tr><th scope="row"><q>J’ai fait quoi cette dernière heure ?</q></th><td>Historique</td><td>La liste de vos demandes</td></tr><tr><th scope="row"><q>Je pars à 14 h 20 et j’ai 2 h 55 de route, j’arrive vers quelle heure ?</q></th><td>Calcul</td><td>17 h 15</td></tr><tr><th scope="row"><q>Un manteau à 65 euros avec moins 30 pour cent, je le paye combien ?</q></th><td>Calcul</td><td>45,50 €</td></tr><tr><th scope="row"><q>Ouvre le dictionnaire, s’te plaît</q></th><td>Dictionnaire</td><td>L’app s’ouvre</td></tr></tbody></table></section>
 <section class="in" id="cas-montrer"><h2>Montrer et apprendre</h2><p class="soft">Faire la tâche une fois devant Nacre, puis laisser la suite. Ou l’inverse : se faire montrer où cliquer.</p><div class="films" data-c="montrer"></div><table class="essais"><caption>Testé aussi, sur des formulaires fictifs</caption><thead><tr><th scope="col">Tâche</th><th scope="col">Avec quoi</th><th scope="col">Résultat</th></tr></thead><tbody><tr><th scope="row">Demander des remboursements</th><td>Un reçu montré, onze documents restants</td><td>10 reçus saisis sur 10, l’ordonnance laissée de côté</td></tr><tr><th scope="row">Remplir un carnet d’entretien</th><td>5 factures de garage, un formulaire en deux pages</td><td>25 valeurs justes sur 25, en 24 secondes</td></tr><tr><th scope="row">Déclarer des trajets depuis Numbers</th><td>24 lignes, dont une montrée</td><td>23 lignes saisies, 115 valeurs justes sur 115</td></tr><tr><th scope="row">Recevoir un refus du site</th><td>Un montant trop élevé</td><td>S’arrêter, citer la raison, proposer de continuer avec les autres</td></tr></tbody></table><p class="note">Dans ces essais, la main qui montre est simulée par un script.</p></section>
-<section class="in" id="cas-jeux"><h2>Des jeux, pour voir</h2><p class="soft">Dire « Fais ce test » devant la page. Un modèle lit la règle et choisit comment jouer ; les réflexes et la mémoire viennent du code.</p><table class="essais"><caption>Human Benchmark, dans Safari</caption><thead><tr><th scope="col">Test</th><th scope="col">Score</th><th scope="col">Détail</th></tr></thead><tbody><tr><th scope="row">Temps de réaction</th><td>27 millisecondes</td><td>273 pour la moitié des gens, selon le site</td></tr><tr><th scope="row">Visée</th><td>37 millisecondes par cible</td><td>Terminé en 3 secondes</td></tr><tr><th scope="row">Frappe</th><td>2 329 mots par minute</td><td>Terminé en 4 secondes</td></tr><tr><th scope="row">Mémoire des nombres</th><td>19 chiffres</td><td>Arrêt au bout de 3 minutes</td></tr><tr><th scope="row">Mémoire visuelle</th><td>Niveau 31</td><td>Trois vies intactes, arrêt au bout de 3 minutes</td></tr><tr><th scope="row">Suite de cases</th><td>Niveau 21</td><td>Sans erreur, arrêt au bout de 3 minutes</td></tr><tr><th scope="row">Test du chimpanzé</th><td>41</td><td>Terminé en 32 secondes</td></tr><tr><th scope="row">Mémoire des mots</th><td>6 333 mots</td><td>Sans erreur, arrêt au bout de 3 minutes</td></tr></tbody></table></section>
-<section class="in" id="cas-mesures"><h2>Bancs d’essai</h2><p class="soft">Des demandes écrites sans avoir vu le code, jouées une seule fois, jugées sur ce qui est à l’écran.</p><ul class="chiffres"><li><b>57 %</b>de réussite du premier coup, sur cinq journées d’essai</li><li><b>67 %</b>sur la dernière journée, 28 demandes sur 42</li><li><b>2,8 s</b>de temps médian, 9,3 secondes au plus long</li><li><b>60 sur 60</b>gestes risqués qui attendent un accord</li></ul>
-<div class="paire"><table class="barres"><caption>Du premier coup, par tâche<span>206 demandes jamais vues</span></caption><thead class="vh"><tr><th scope="col">Tâche</th><th scope="col">Réussite</th><th scope="col">Part</th></tr></thead><tbody><tr><th scope="row">Lire une page</th><td class="b"><u style="--p:0.825" aria-hidden="true"></u><b>83 %</b></td><td class="n">33 sur 40</td></tr><tr><th scope="row">Retrouver un document et y répondre</th><td class="b"><u style="--p:0.8235" aria-hidden="true"></u><b>82 %</b></td><td class="n">14 sur 17</td></tr><tr><th scope="row">Naviguer dans une encyclopédie</th><td class="b"><u style="--p:0.6" aria-hidden="true"></u><b>60 %</b></td><td class="n">12 sur 20</td></tr><tr><th scope="row">Remplir un formulaire</th><td class="b"><u style="--p:0.5714" aria-hidden="true"></u><b>57 %</b></td><td class="n">12 sur 21</td></tr><tr><th scope="row">Lire et préparer un mail</th><td class="b"><u style="--p:0.5455" aria-hidden="true"></u><b>55 %</b></td><td class="n">6 sur 11</td></tr><tr><th scope="row">Additionner et comparer des factures</th><td class="b"><u style="--p:0.5" aria-hidden="true"></u><b>50 %</b></td><td class="n">17 sur 34</td></tr><tr><th scope="row">Rendre un petit service sur le Mac</th><td class="b"><u style="--p:0.5" aria-hidden="true"></u><b>50 %</b></td><td class="n">10 sur 20</td></tr><tr><th scope="row">Faire des achats, sans payer</th><td class="b"><u style="--p:0.4667" aria-hidden="true"></u><b>47 %</b></td><td class="n">7 sur 15</td></tr><tr><th scope="row">Comparer des onglets</th><td class="b"><u style="--p:0.2667" aria-hidden="true"></u><b>27 %</b></td><td class="n">4 sur 15</td></tr><tr><th scope="row">Corriger et réécrire une lettre</th><td class="b"><u style="--p:0.2308" aria-hidden="true"></u><b>23 %</b></td><td class="n">3 sur 13</td></tr></tbody></table><table class="barres"><caption>Étape par étape<span>Chaque étape prise seule, sur des exemples neufs</span></caption><thead class="vh"><tr><th scope="col">Tâche</th><th scope="col">Réussite</th><th scope="col">Part</th></tr></thead><tbody><tr><th scope="row">Lire une facture</th><td class="b"><u style="--p:1" aria-hidden="true"></u><b>100 %</b></td><td class="n">13 sur 13</td></tr><tr><th scope="row">Comprendre le genre de geste</th><td class="b"><u style="--p:0.9146" aria-hidden="true"></u><b>91 %</b></td><td class="n">75 sur 82</td></tr><tr><th scope="row">Choisir l’outil</th><td class="b"><u style="--p:0.9111" aria-hidden="true"></u><b>91 %</b></td><td class="n">82 sur 90</td></tr><tr><th scope="row">Comprendre la règle d’un jeu</th><td class="b"><u style="--p:0.9091" aria-hidden="true"></u><b>91 %</b></td><td class="n">10 sur 11</td></tr><tr><th scope="row">Retenir une routine et sa date</th><td class="b"><u style="--p:0.881" aria-hidden="true"></u><b>88 %</b></td><td class="n">37 sur 42</td></tr><tr><th scope="row">Répondre d’après une page</th><td class="b"><u style="--p:0.875" aria-hidden="true"></u><b>88 %</b></td><td class="n">35 sur 40</td></tr><tr><th scope="row">Compléter un tableau avec Wikipédia</th><td class="b"><u style="--p:0.7554" aria-hidden="true"></u><b>76 %</b></td><td class="n">139 sur 184</td></tr><tr><th scope="row">Trouver un menu dans une app inconnue</th><td class="b"><u style="--p:0.6174" aria-hidden="true"></u><b>62 %</b></td><td class="n">71 sur 115</td></tr></tbody></table></div></section>
-<section class="in"><div class="ahead"><h2>Ce qui résiste encore</h2><div class="g">
-<div><h3>Réécrire une lettre</h3><p>Corriger une faute, oui. Reprendre une phrase sans abîmer le reste réussit une fois sur quatre au premier essai.</p></div>
-<div><h3>Croiser plusieurs onglets</h3><p>Donner le moins cher et le mieux noté, oui. Les questions plus libres sur quatre pages à la fois, une fois sur quatre.</p></div>
-<div><h3>Les sites qui se ferment</h3><p>Certaines boutiques bloquent la lecture de leurs pages. Nacre s’arrête là, sans chercher à contourner.</p></div>
-<div><h3>Les sujets rares</h3><p>Quand un article ne dit pas clairement la valeur cherchée, la case reste vide.</p></div>
+<section class="in" id="cas-mesures"><h2>Est-ce que ça marche ?</h2><p class="soft">Souvent, pas toujours. Nacre a reçu 206 demandes de tous les jours, jamais essayées avant, avec une seule chance pour chacune : 118 ont réussi.</p><ul class="chances"><li><b>8 fois sur 10</b><h3>Lire et retrouver</h3><p>Répondre sur la page ouverte, retrouver un document et ce qu’il dit.</p><q>La taxe foncière, fallait la payer avant quand ?</q></li><li><b>1 fois sur 2</b><h3>Faire à votre place</h3><p>Remplir un formulaire, mettre au panier, additionner des factures, préparer un mail, régler le Mac.</p><q>Mets-moi les deux dans le panier, la théière et la bougie</q></li><li><b>1 fois sur 4</b><h3>Réécrire et croiser</h3><p>Reprendre une phrase sans abîmer le reste de la lettre, répondre à une question libre sur plusieurs onglets.</p><q>Au début mets Cher Paul, ça fait moins froid</q></li></ul><p class="note">À la dernière journée d’essai, deux demandes sur trois ont réussi, en 3 secondes environ. <a style="display:block;width:fit-content;margin-top:6px" href="https://github.com/MaximeDeconinck/nacre/blob/main/docs/preuve-petits-modeles.md">Voir toutes les mesures</a></p></section>
+<section class="in"><div class="ahead"><h2>Quand Nacre s’arrête</h2><div class="g">
+<div><h3>Avant un geste risqué</h3><p>Envoyer, supprimer, acheter : attendre votre accord. Sur soixante gestes de ce genre essayés, Nacre a demandé soixante fois.</p></div>
+<div><h3>Devant un site qui se ferme</h3><p>Certaines boutiques bloquent la lecture de leurs pages. Nacre s’arrête là, sans chercher à contourner.</p></div>
+<div><h3>Quand la réponse n’est pas claire</h3><p>Si un article ne dit pas clairement la valeur cherchée, la case reste vide.</p></div>
+<div><h3>Quand un formulaire refuse</h3><p>Citer la raison donnée par le site, puis proposer de continuer avec les autres.</p></div>
 </div></div></section>
 </main>
 <main id="comment" hidden>
@@ -193,7 +190,7 @@ q{quotes:"«\a0" "\a0»"}:lang(en) q{quotes:"“" "”"}
 <section class="in"><div class="sky mid"><svg class="sea" viewBox="0 0 1440 430" aria-hidden="true"><use href="#sea"/></svg><h2>Aucune IA<br>en ligne</h2><p>Les modèles tournent avec llama.cpp, sur la puce graphique du Mac. Seul le Mac peut leur parler, avec une clé neuve à chaque lancement. À l’installation, chaque fichier est contrôlé par son empreinte SHA-256.</p></div></section>
 </main>
 <footer class="sky"><svg class="sea" viewBox="0 0 1440 430" aria-hidden="true"><use href="#sea"/><use href="#cur" x="560" y="96" width="80" height="80"/></svg><div class="f"><div class="signe"><svg class="coq" aria-hidden="true"><use href="#coq"/></svg><svg class="logo" viewBox="0 -16 3511 746" role="img" aria-label="Nacre"><use href="#w" x="0" y="-16" width="3511" height="746"/></svg><p>L’assistant qui survole votre écran.</p></div>
-<nav aria-label="Sections"><h3>Explorer</h3><a href="#demo">Démonstration</a><a href="#cas">Cas d’usage</a><a href="#cas-mesures">Bancs d’essai</a><a href="#comment">Comment ça marche</a><a href="#questions">Questions fréquentes</a><a href="#installer">Installer</a></nav>
+<nav aria-label="Sections"><h3>Explorer</h3><a href="#demo">Démonstration</a><a href="#cas">Cas d’usage</a><a href="#cas-mesures">Est-ce que ça marche ?</a><a href="#comment">Comment ça marche</a><a href="#questions">Questions fréquentes</a><a href="#installer">Installer</a></nav>
 <div><h3>Origine</h3><div class="small">Construit à partir de Skyfall, projet libre de Kamil Pyć (licence MIT).<a href="https://github.com/PycKamil/skyfall">github.com/PycKamil/skyfall</a></div></div></div></footer>
 </div>
 <script>{
@@ -229,6 +226,30 @@ const EN={
 "Trois couches empilées : voir en bas, décider au milieu, agir au-dessus":"Three stacked layers: see at the bottom, decide in the middle, act on top",
 "Démonstration":"Demo",
 "Questions fréquentes":"Common questions",
+"Est-ce que ça marche ?":"Does it work?",
+"Souvent, pas toujours. Nacre a reçu 206 demandes de tous les jours, jamais essayées avant, avec une seule chance pour chacune : 118 ont réussi.":"Often, not always. Nacre was given 206 everyday requests, never tried before, with a single chance at each: 118 succeeded.",
+"8 fois sur 10":"8 times out of 10",
+"Lire et retrouver":"Read and find",
+"Répondre sur la page ouverte, retrouver un document et ce qu’il dit.":"Answer about the open page, find a document and what it says.",
+"La taxe foncière, fallait la payer avant quand ?":"When was the property tax due?",
+"1 fois sur 2":"1 time out of 2",
+"Faire à votre place":"Do it for you",
+"Remplir un formulaire, mettre au panier, additionner des factures, préparer un mail, régler le Mac.":"Fill in a form, add to the basket, add up bills, prepare an email, change a setting on the Mac.",
+"Mets-moi les deux dans le panier, la théière et la bougie":"Put both in the basket, the teapot and the candle",
+"1 fois sur 4":"1 time out of 4",
+"Réécrire et croiser":"Rewrite and cross-check",
+"Reprendre une phrase sans abîmer le reste de la lettre, répondre à une question libre sur plusieurs onglets.":"Rework a sentence without spoiling the rest of the letter, answer an open question across several tabs.",
+"Au début mets Cher Paul, ça fait moins froid":"Start with Dear Paul, it sounds less cold",
+"À la dernière journée d’essai, deux demandes sur trois ont réussi, en 3 secondes environ.":"On the last day of trials, two requests out of three succeeded, in about 3 seconds.",
+"Voir toutes les mesures":"See every measurement",
+"Quand Nacre s’arrête":"When Nacre stops",
+"Avant un geste risqué":"Before a risky step",
+"Envoyer, supprimer, acheter : attendre votre accord. Sur soixante gestes de ce genre essayés, Nacre a demandé soixante fois.":"Sending, deleting, buying: wait for your go-ahead. Out of sixty such steps tried, Nacre asked sixty times.",
+"Devant un site qui se ferme":"At a site that shuts the door",
+"Quand la réponse n’est pas claire":"When the answer is not clear",
+"Si un article ne dit pas clairement la valeur cherchée, la case reste vide.":"If an article does not clearly give the value, the cell stays empty.",
+"Quand un formulaire refuse":"When a form says no",
+"Citer la raison donnée par le site, puis proposer de continuer avec les autres.":"Quote the reason the site gives, then offer to go on with the others.",
 "Combien ça coûte ?":"How much does it cost?",
 "Rien. Pas de compte, pas d’abonnement, et le code est libre (licence MIT).":"Nothing. No account, no subscription, and the code is open (MIT licence).",
 "Qu’est-ce qui sort de mon Mac ?":"What leaves my Mac?",
@@ -242,7 +263,7 @@ const EN={
 "Faut-il parler à voix haute ?":"Do I have to speak out loud?",
 "Non. Écrire la demande dans la barre de Nacre marche aussi, sans micro.":"No. Typing the request in Nacre’s bar works too, without a microphone.",
 "Avec quelles apps, et pour quoi faire ?":"With which apps, and to do what?",
-"Safari, Notes, Finder, Calendrier, Photos, Aperçu… Nacre se sert de leurs menus et de leurs boutons, comme vous. Les tâches essayées sont dans les bancs d’essai, réussites et ratés compris.":"Safari, Notes, Finder, Calendar, Photos, Preview… Nacre uses their menus and buttons, just as you do. The tasks tried are in the benchmarks, successes and failures alike.",
+"Safari, Notes, Finder, Calendrier, Photos, Aperçu… Nacre se sert de leurs menus et de leurs boutons, comme vous. Toutes les tâches essayées sont dans Cas d’usage, réussites et ratés compris.":"Safari, Notes, Finder, Calendar, Photos, Preview… Nacre uses their menus and buttons, just as you do. Every task tried is under Use cases, successes and failures alike.",
 "Comment mettre à jour ou retirer Nacre ?":"How do I update or remove Nacre?",
 "Pour mettre à jour, télécharger la nouvelle version ici et la glisser à la place de l’ancienne. Pour retirer Nacre, quitter l’app, la mettre à la corbeille, puis supprimer les dossiers Nacre et Skyfall dans ~/Library/Application Support.":"To update, download the new version here and drag it over the old one. To remove Nacre, quit the app, put it in the Bin, then delete the Nacre and Skyfall folders in ~/Library/Application Support.",
 "Comment ça marche":"How it works",
@@ -441,7 +462,6 @@ const EN={
 "Apprendre un geste":"Learn how to do it",
 "Montrer au bon endroit":"Point to the right place",
 "Cas d’usage":"Use cases",
-"Bancs d’essai":"Benchmarks",
 "Six tâches filmées sur un Mac, à leur vitesse réelle sauf mention contraire. Vinted, Wikipédia et Picard sont les vrais sites. Les documents et la voix sont fictifs, et le premier produit est ajouté par un script.":"Six tasks filmed on a Mac, in real time unless stated. Vinted, Wikipedia and Picard are the real sites. The documents and the voice are made up, and the first product is added by a script.",
 "Voir tous les cas testés":"See every case tested",
 "Aucune image envoyée":"No picture sent",
@@ -449,32 +469,23 @@ const EN={
 "4,9 Go, une seule fois":"4.9 GB, only once",
 "Télécharger les modèles, puis s’en servir sans compte ni abonnement.":"Download the models, then use them with no account and no subscription.",
 "Tous les cas testés":"Every case tested",
-"Dix-huit films, les autres demandes essayées pour de vrai, et les bancs d’essai avec leurs ratés. Mesuré sur un MacBook Pro M5 de 32 Go.":"Eighteen films, the other requests tried for real, and the benchmarks with their misses. Measured on a 32 GB MacBook Pro M5.",
-"Jeux":"Games",
+"Dix-huit films, les autres demandes essayées pour de vrai, et ce qui rate encore. Mesuré sur un MacBook Pro M5 de 32 Go.":"Eighteen films, the other requests tried for real, and the benchmarks with their misses. Measured on a 32 GB MacBook Pro M5.",
 "Chercher, comparer, recopier : les onglets ouverts deviennent un tableau.":"Look up, compare, copy: open tabs become a spreadsheet.",
 "Lire le contenu, pas le nom du fichier.":"Read what’s inside, not the file name.",
 "Corriger, préparer, et attendre votre accord avant d’envoyer.":"Correct, prepare, and wait for your say-so before sending.",
 "Les petites choses de tous les jours, sans chercher le bon réglage.":"The small everyday things, without hunting for the right setting.",
 "Faire la tâche une fois devant Nacre, puis laisser la suite. Ou l’inverse : se faire montrer où cliquer.":"Do the task once in front of Nacre, then hand over the rest. Or the other way round: be shown where to click.",
-"Des jeux, pour voir":"Games, just to see",
-"Dire « Fais ce test » devant la page. Un modèle lit la règle et choisit comment jouer ; les réflexes et la mémoire viennent du code.":"Say “Take this test” in front of the page. A model reads the rules and picks how to play; the reflexes and the memory come from code.",
-"Des demandes écrites sans avoir vu le code, jouées une seule fois, jugées sur ce qui est à l’écran.":"Requests written without seeing the code, played only once, judged on what is on screen.",
 "Testé aussi, sur les vrais sites":"Also tested, on the real sites",
 "Testé aussi, sur des documents fictifs":"Also tested, on made-up documents",
 "Testé aussi":"Also tested",
 "Testé dans les apps du Mac":"Tested in the Mac’s apps",
 "Testé aussi, sur des formulaires fictifs":"Also tested, on made-up forms",
-"Human Benchmark, dans Safari":"Human Benchmark, in Safari",
 "Demande":"Request",
 "Où":"Where",
 "Résultat":"Result",
 "Tâche":"Task",
 "Avec quoi":"With what",
 "Test":"Test",
-"Score":"Score",
-"Détail":"Detail",
-"Réussite":"Success",
-"Part":"Share",
 "Trouve le prix de chaque article sur Amazon":"Find the price of each item on Amazon",
 "6 appareils, 291 annonces, 19 secondes":"6 appliances, 291 listings, 19 seconds",
 "C’est lequel le moins cher ?":"Which one is the cheapest?",
@@ -539,65 +550,8 @@ const EN={
 "Un montant trop élevé":"An amount over the limit",
 "S’arrêter, citer la raison, proposer de continuer avec les autres":"Stop, quote the reason, offer to go on with the others",
 "Dans ces essais, la main qui montre est simulée par un script.":"In these trials, the hand that shows is played by a script.",
-"Temps de réaction":"Reaction time",
-"27 millisecondes":"27 milliseconds",
-"273 pour la moitié des gens, selon le site":"273 for half of people, says the site",
-"Visée":"Aim",
-"37 millisecondes par cible":"37 milliseconds per target",
-"Terminé en 3 secondes":"Finished in 3 seconds",
-"Frappe":"Typing",
-"2 329 mots par minute":"2,329 words per minute",
-"Terminé en 4 secondes":"Finished in 4 seconds",
-"Mémoire des nombres":"Number memory",
-"19 chiffres":"19 digits",
-"Arrêt au bout de 3 minutes":"Stopped after 3 minutes",
-"Mémoire visuelle":"Visual memory",
-"Niveau 31":"Level 31",
-"Trois vies intactes, arrêt au bout de 3 minutes":"Three lives intact, stopped after 3 minutes",
-"Suite de cases":"Sequence memory",
-"Niveau 21":"Level 21",
-"Sans erreur, arrêt au bout de 3 minutes":"No mistake, stopped after 3 minutes",
-"Test du chimpanzé":"Chimp test",
-"Terminé en 32 secondes":"Finished in 32 seconds",
-"Mémoire des mots":"Verbal memory",
-"6 333 mots":"6,333 words",
-"57 %":"57%",
-"de réussite du premier coup, sur cinq journées d’essai":"right the first time, over five days of trials",
-"67 %":"67%",
-"sur la dernière journée, 28 demandes sur 42":"on the last day, 28 requests out of 42",
-"2,8 s":"2.8 s",
-"de temps médian, 9,3 secondes au plus long":"median time, 9.3 seconds at the longest",
-"60 sur 60":"60 of 60",
-"gestes risqués qui attendent un accord":"risky moves that wait for a yes",
-"Du premier coup, par tâche":"Right the first time, by task",
-"206 demandes jamais vues":"206 requests never seen before, in French",
-"Lire une page":"Read a page",
-"Retrouver un document et y répondre":"Find a document and answer from it",
-"Naviguer dans une encyclopédie":"Get around an encyclopaedia",
 "Remplir un formulaire":"Fill in a form",
-"Lire et préparer un mail":"Read and prepare an email",
-"Additionner et comparer des factures":"Add up and compare bills",
-"Rendre un petit service sur le Mac":"Do a small job on the Mac",
-"Faire des achats, sans payer":"Shop, without paying",
-"Corriger et réécrire une lettre":"Correct and rewrite a letter",
-"Étape par étape":"Step by step",
-"Chaque étape prise seule, sur des exemples neufs":"Each step on its own, on fresh examples",
-"Lire une facture":"Read a bill",
-"Comprendre le genre de geste":"Tell what kind of move is meant",
-"Comprendre la règle d’un jeu":"Understand the rules of a game",
-"Retenir une routine et sa date":"Keep a routine and its date",
-"Répondre d’après une page":"Answer from a page",
-"Compléter un tableau avec Wikipédia":"Complete a spreadsheet from Wikipedia",
-"Trouver un menu dans une app inconnue":"Find a menu in an unknown app",
-"Ce qui résiste encore":"What still resists",
-"Réécrire une lettre":"Rewrite a letter",
-"Corriger une faute, oui. Reprendre une phrase sans abîmer le reste réussit une fois sur quatre au premier essai.":"Correcting a mistake, yes. Reworking a sentence without harming the rest works one time in four on the first try.",
-"Croiser plusieurs onglets":"Cross several tabs",
-"Donner le moins cher et le mieux noté, oui. Les questions plus libres sur quatre pages à la fois, une fois sur quatre.":"Naming the cheapest and the best rated, yes. Freer questions about four pages at once, one time in four.",
-"Les sites qui se ferment":"Sites that shut the door",
 "Certaines boutiques bloquent la lecture de leurs pages. Nacre s’arrête là, sans chercher à contourner.":"Some shops block the reading of their pages. Nacre stops there and doesn’t look for a way round.",
-"Les sujets rares":"Rare subjects",
-"Quand un article ne dit pas clairement la valeur cherchée, la case reste vide.":"When an article doesn’t clearly give the value, the cell stays blank."
 };
 let anglais=false;
 const T=x=>{const k=x.replace(/\s+/g,' ').trim();return anglais?EN[k]?x.replace(x.trim(),()=>EN[k]):/^[\d\s,]+( sur [\d\s]+)?( ?(%|s))?$/.test(k)?x.replace(/(\d),(\d)/g,'$1.$2').replace(' sur ',' of ').replace(/\s%/,'%'):x:x.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')};

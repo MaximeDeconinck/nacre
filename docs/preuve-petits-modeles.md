@@ -29,6 +29,18 @@ La première colonne est la bonne. Le réglage répare ses propres phrases et g�
 | Corriger et réécrire une lettre | 3 / 13 |
 | Comparer des onglets | 4 / 15 |
 
+| Une étape prise seule, sur des exemples neufs | Réussite |
+|---|---|
+| Lire une facture | 13 / 13 |
+| Demander avant un geste risqué | 60 / 60 |
+| Comprendre le genre de geste | 75 / 82 |
+| Choisir l’outil | 82 / 90 |
+| Comprendre la règle d’un jeu | 10 / 11 |
+| Retenir une routine et sa date | 37 / 42 |
+| Répondre d’après une page | 35 / 40 |
+| Compléter un tableau avec Wikipédia | 139 / 184 |
+| Trouver un menu dans une app inconnue | 71 / 115 |
+
 ## Qui fait quoi
 
 - **d1-2B** choisit : l’outil (82 / 90 sur des phrases neuves, 82 ms), le bouton, le document, oui ou non.
