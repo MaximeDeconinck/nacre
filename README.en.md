@@ -18,7 +18,6 @@ Everything runs on the Mac, with three small models from [Liquid AI](https://www
 | Requests never seen before, in real apps, one attempt | 118 of 206 done (57%) |
 | The latest of those five rounds | 28 of 42 (67%), 2.8 s median |
 | Cells of tables never tried, filled in from Wikipedia | 139 of 184 right (76%) |
-| Energy for a table of ten films, whole Mac | 0.17 Wh |
 
 So Nacre still often fails on a new request. All of this was measured in French, on a MacBook Pro M5 with 32 GB; English works in the tests but has not been measured in real apps. The write-ups, failures included, are in French in [docs](docs).
 

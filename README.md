@@ -26,9 +26,8 @@ Tout tourne sur le Mac, avec trois petits modèles de [Liquid AI](https://www.li
 | Demandes jamais vues, dans de vraies apps, une seule tentative | 118 réussies sur 206 (57 %) |
 | La plus récente de ces cinq séries | 28 sur 42 (67 %), 2,8 s de médiane |
 | Cases de tableaux jamais essayés, remplies depuis Wikipédia | 139 justes sur 184 (76 %) |
-| Énergie pour un tableau de dix films, Mac entier | 0,17 Wh |
 
-Nacre se trompe donc encore souvent sur une demande nouvelle. Les ratés sont écrits avec le reste : [ce que prouvent trois petits modèles](docs/preuve-petits-modeles.md), [sur de vrais sites](docs/vrais-sites.md), [énergie](docs/energie.md), [montrer une fois](docs/montrer-une-fois.md).
+Nacre se trompe donc encore souvent sur une demande nouvelle. Les ratés sont écrits avec le reste : [ce que prouvent trois petits modèles](docs/preuve-petits-modeles.md), [sur de vrais sites](docs/vrais-sites.md), [montrer une fois](docs/montrer-une-fois.md).
 
 Mesuré sur un MacBook Pro M5, 32 Go.
 
