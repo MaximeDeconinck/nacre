@@ -651,24 +651,25 @@ enum Snapshots {
     @MainActor
     private static func markSheet() -> some View {
         let levels = [0.0, 0.35, 0.65, 1.0]
-        func frame(_ level: Double) -> MarkFrame {
-            MarkFrame(level: level, phase: 0.9 + level * 1.3, amplitude: 0.11 + 0.36 * level)
-        }
         return VStack(spacing: 16) {
             HStack(spacing: 16) {
                 ForEach(levels, id: \.self) { level in
-                    Canvas { context, size in MarkRenderer.draw(frame(level), in: &context, size: size) }
+                    Canvas { context, size in MarkRenderer.draw(MarkFrame(level: level), in: &context, size: size) }
                         .frame(width: 120, height: 120)
                 }
             }
             HStack(spacing: 16) {
                 ForEach(levels, id: \.self) { level in
-                    Canvas { context, size in MarkRenderer.draw(frame(level), in: &context, size: size) }
+                    Canvas { context, size in MarkRenderer.draw(MarkFrame(level: level), in: &context, size: size) }
+                        .frame(width: 30, height: 30)
+                }
+                ForEach([0.0, 0.25, 0.5], id: \.self) { light in
+                    Canvas { context, size in MarkRenderer.draw(MarkFrame(light: light), in: &context, size: size) }
                         .frame(width: 30, height: 30)
                 }
                 SkyfallMarkView(activity: .muted).frame(width: 30, height: 30)
                 SkyfallMarkView(activity: .idle).frame(width: 30, height: 30)
-                SkyfallMarkView(activity: .idle).frame(width: 44, height: 44)
+                SkyfallMarkView(activity: .idle, disc: 1).frame(width: 44, height: 44)
             }
         }
         .padding(24)

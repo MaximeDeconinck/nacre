@@ -198,11 +198,7 @@ public struct OnboardingRootView: View {
     private var rail: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 8) {
-                appIconMark
-                    .resizable()
-                    .interpolation(.high)
-                    .frame(width: 26, height: 26)
-                    .accessibilityHidden(true)
+                ShellMark(side: 26)
                 Wordmark(height: 14)
             }
             .padding(.horizontal, 10)
@@ -278,17 +274,6 @@ public struct OnboardingRootView: View {
         }
     }
 
-    /// The app icon mark (sky, clouds, pointer) without the tile background,
-    /// rasterized from assets/app_icon_mark.svg into the module resources.
-    /// Falls back to a symbol if the resource is missing.
-    private var appIconMark: Image {
-        if let url = Bundle.module.url(forResource: "app_icon_mark", withExtension: "png"),
-           let image = NSImage(contentsOf: url) {
-            return Image(nsImage: image)
-        }
-        return Image(systemName: "cursorarrow.rays")
-    }
-
     /// The title and one-paragraph purpose every step opens with.
     private func stepHeader(_ title: String, _ detail: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -347,11 +332,7 @@ public struct OnboardingRootView: View {
     private var welcomeStep: some View {
         VStack(alignment: .leading, spacing: 22) {
             HStack(spacing: 16) {
-                appIconMark
-                    .resizable()
-                    .interpolation(.high)
-                    .frame(width: 76, height: 76)
-                    .accessibilityHidden(true)
+                ShellMark(side: 76)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(string("welcome.title"))
                         .font(Theme.heading(28))

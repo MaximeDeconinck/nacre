@@ -18,7 +18,7 @@ import SkyfallSession
 
 // MARK: - App Icon
 
-/// The app icon's mark, live: its sound ribbons follow the mic input level
+/// The app icon's mark, live: the shell opens with the mic input level
 /// (SkyfallMarkView). Replaces both the wordmark and the separate waveform
 /// next to the mic.
 struct AppIconView: View {
@@ -33,10 +33,12 @@ struct AppIconView: View {
     var folded: Bool = false
     var awaitsPhrase = false
     var side: CGFloat = BarMorph.markSide
+    /// The pink disc behind the mark: see `SkyfallMarkView`.
+    var disc: Double = 0
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
-            SkyfallMarkView(activity: activity, rms: level)
+            SkyfallMarkView(activity: activity, rms: level, disc: disc)
                 .frame(width: side, height: side)
 
             if actsEverywhere {
@@ -138,8 +140,8 @@ public struct SkyfallBarView: View {
         }
     }
 
-    /// Identity: app icon orb with mic level waveform inside.
-    func icon(folded: Bool = false, side: CGFloat = BarMorph.markSide, l10n: L10n) -> some View {
+    /// Identity: the app icon's mark, which follows the mic level.
+    func icon(folded: Bool = false, side: CGFloat = BarMorph.markSide, disc: Double = 0, l10n: L10n) -> some View {
         AppIconView(
             actsEverywhere: snapshot.policy.actsEverywhere,
             level: snapshot.inputLevel,
@@ -147,7 +149,8 @@ public struct SkyfallBarView: View {
             working: snapshot.state == .acting || snapshot.state == .stopping,
             folded: folded,
             awaitsPhrase: snapshot.awaitsPhrase,
-            side: side
+            side: side,
+            disc: disc
         )
         // The folded bar opens on the first click; waiting for a second one
         // would make it feel slow.
@@ -508,7 +511,7 @@ struct BarMorph: View, Animatable {
                     .allowsHitTesting(expanded)
                     .accessibilityHidden(!expanded)
             }
-            bar.icon(folded: !expanded, side: between(Self.orbSide, Self.markSide), l10n: l10n)
+            bar.icon(folded: !expanded, side: between(Self.orbSide, Self.markSide), disc: 1 - amount, l10n: l10n)
                 .position(markCenter)
         }
         .frame(width: barSize.width, height: barSize.height, alignment: .topLeading)
@@ -528,9 +531,9 @@ public struct SkyfallOrbView: View {
     }
 
     public var body: some View {
-        // The app icon's mark, still: a ball of its own, so it needs no panel
+        // The app icon's mark, still, on a disc of its own: it needs no panel
         // fill behind it.
-        SkyfallMarkView(activity: .idle)
+        SkyfallMarkView(activity: .idle, disc: 1)
             .frame(width: 44, height: 44)
             .contentShape(Circle())
         .accessibilityElement()

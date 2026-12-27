@@ -1,45 +1,7 @@
-<!-- Survole: app icon. A white pointer flying over pink and white clouds.
-     Rebuild with scripts/make_icon.sh. -->
+<!-- Nacre: app icon. The shell of swift/Sources/SkyfallOnboarding/Shell.swift,
+     white on the pink of the name. Rebuild with scripts/make_icon.sh. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1557FF"/>
-      <stop offset="0.48" stop-color="#4FA6FF"/>
-      <stop offset="0.85" stop-color="#BFE6FF"/>
-    </linearGradient>
-    <radialGradient id="sun" cx="0.26" cy="0.1" r="0.6">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="pink" gradientUnits="userSpaceOnUse" x1="0" y1="570" x2="0" y2="900">
-      <stop offset="0" stop-color="#FFC9E0"/>
-      <stop offset="1" stop-color="#FFA9CC"/>
-    </linearGradient>
-    <linearGradient id="white" gradientUnits="userSpaceOnUse" x1="0" y1="750" x2="0" y2="1024">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#EAF5FF"/>
-    </linearGradient>
-    <filter id="lift" x="-40%" y="-40%" width="180%" height="200%">
-      <feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#0B2F9E" flood-opacity="0.42"/>
-    </filter>
-    <clipPath id="body"><rect width="1024" height="1024" rx="236"/></clipPath>
-  </defs>
-  <g clip-path="url(#body)">
-    <rect width="1024" height="1024" fill="url(#sky)"/>
-    <rect width="1024" height="1024" fill="url(#sun)"/>
-    <!-- Clouds: pink behind, white in front. -->
-    <g fill="url(#pink)">
-      <circle cx="120" cy="800" r="170"/><circle cx="400" cy="800" r="118"/>
-      <circle cx="640" cy="770" r="165"/><circle cx="880" cy="740" r="170"/>
-      <rect x="0" y="790" width="1024" height="234"/>
-    </g>
-    <g fill="url(#white)">
-      <circle cx="120" cy="930" r="140"/><circle cx="330" cy="900" r="150"/>
-      <circle cx="570" cy="940" r="140"/><circle cx="790" cy="900" r="140"/><circle cx="960" cy="930" r="130"/>
-      <rect x="0" y="930" width="1024" height="94"/>
-    </g>
-    <!-- The pointer, flying over them. -->
-    <path d="M 330 262 L 716 408 L 552 486 L 474 650 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="72"
-          stroke-linejoin="round" filter="url(#lift)"/>
-  </g>
+  <rect width="1024" height="1024" rx="236" fill="#E985DD"/>
+  <path transform="translate(512 512) scale(1.5) translate(-267 -245)" fill="none" stroke="#FFFFFF" stroke-width="24"
+        stroke-linecap="round" stroke-linejoin="round" d="M92 300C98 236 122 160 158 104C174 78 194 54 214 46C232 50 240 72 234 98C222 146 170 246 116 322M197 192C226 142 270 104 304 96C322 100 328 120 320 144C302 194 226 296 152 354M290 208C326 176 366 154 396 153C412 158 416 176 408 198C390 250 312 338 208 394M350 290C380 274 414 266 438 270C458 275 467 290 465 312C460 350 438 378 410 391C376 406 344 404 314 417C290 426 262 416 236 418M92 300C74 292 66 312 69 338C78 366 120 398 156 425C180 440 204 445 224 443C236 420 208 402 182 384"/>
 </svg>

@@ -2068,30 +2068,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: Acting policy
 
-    /// The mark in one colour: the pointer over a cloud. A template, so the
-    /// menu bar tints it.
+    /// The mark in one colour. A template, so the menu bar tints it.
     static func menuBarIcon() -> NSImage {
-        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { _ in
+        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { rect in
             NSColor.black.set()
-            let pointer = NSBezierPath()
-            pointer.move(to: NSPoint(x: 4, y: 1.9))
-            pointer.line(to: NSPoint(x: 13.6, y: 5.5))
-            pointer.line(to: NSPoint(x: 9.5, y: 7.4))
-            pointer.line(to: NSPoint(x: 7.6, y: 11.5))
-            pointer.close()
-            pointer.lineJoinStyle = .round
-            pointer.lineWidth = 1.7
-            pointer.fill()
-            pointer.stroke()
-            let cloud = NSBezierPath()
-            cloud.move(to: NSPoint(x: 1.6, y: 16.2))
-            cloud.curve(to: NSPoint(x: 6.2, y: 15.2), controlPoint1: NSPoint(x: 2.6, y: 13.6), controlPoint2: NSPoint(x: 5.2, y: 13.6))
-            cloud.curve(to: NSPoint(x: 11.6, y: 14.6), controlPoint1: NSPoint(x: 7.4, y: 13.4), controlPoint2: NSPoint(x: 10.4, y: 13.2))
-            cloud.curve(to: NSPoint(x: 16.4, y: 16.2), controlPoint1: NSPoint(x: 12.8, y: 11.9), controlPoint2: NSPoint(x: 16.2, y: 12.8))
-            cloud.lineWidth = 1.5
-            cloud.lineCapStyle = .round
-            cloud.lineJoinStyle = .round
-            cloud.stroke()
+            for piece in Shell.bold.outlines(in: rect) { NSBezierPath(cgPath: piece.cgPath).fill() }
             return true
         }
         image.isTemplate = true

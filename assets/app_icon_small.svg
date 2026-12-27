@@ -1,0 +1,7 @@
+<!-- Nacre: app icon, 16 and 32 pixels: fewer, thicker lines. The shell of swift/Sources/SkyfallOnboarding/Shell.swift,
+     white on the pink of the name. Rebuild with scripts/make_icon.sh. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="236" fill="#E985DD"/>
+  <path transform="translate(512 512) scale(1.66) translate(-267 -245)" fill="none" stroke="#FFFFFF" stroke-width="40"
+        stroke-linecap="round" stroke-linejoin="round" d="M88 306C98 232 124 154 162 98C178 72 198 50 216 46C236 52 242 74 235 100C222 146 176 230 128 312M206 178C236 134 274 104 306 96C326 102 332 122 322 148C302 198 240 280 172 346M298 200C332 172 370 154 400 153C418 160 420 178 410 202C390 252 324 322 226 382M360 284C388 272 418 266 440 270C462 276 470 292 466 316C458 354 436 380 406 393C356 412 300 414 240 420M88 306C68 304 64 324 70 344C82 372 122 402 158 428C184 442 208 446 228 443C238 436 240 428 238 420"/>
+</svg>

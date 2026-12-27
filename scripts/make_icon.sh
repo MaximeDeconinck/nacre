@@ -11,24 +11,28 @@
 #   3. write the master to build/icon/AppIcon-1024.png for inspection, plus
 #      assets/app_icon.png (1024) and docs/images/app-icon.png (512),
 #   4. render every iconset slot (16-512 @1x/@2x) with CoreGraphics high
-#      interpolation and pack with iconutil.
+#      interpolation and pack with iconutil. Up to 32 pixels the drawing of
+#      assets/app_icon_small.svg takes its place: fewer, thicker lines.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 src="$root/assets/app_icon.svg"
+small="$root/assets/app_icon_small.svg"
 png="$root/assets/app_icon.png"
 readme="$root/docs/images/app-icon.png"
 out="$root/assets/AppIcon.icns"
 master="$root/build/icon/AppIcon-1024.png"
 raster="$root/build/icon/AppIcon-svg-2048.png"
+raster_small="$root/build/icon/AppIcon-small-svg-2048.png"
 iconset="$root/build/icon/AppIcon.iconset"
 
-[[ -f "$src" ]] || { echo "missing source: $src" >&2; exit 1; }
+for file in "$src" "$small"; do [[ -f "$file" ]] || { echo "missing source: $file" >&2; exit 1; }; done
 
 rm -rf "$iconset"
 mkdir -p "$(dirname "$master")" "$iconset" "$(dirname "$readme")"
 
-swift - "$src" "$raster" <<'SWIFT'
+rasterise() {
+	swift - "$1" "$2" <<'SWIFT'
 import AppKit
 import Foundation
 import WebKit
@@ -121,8 +125,11 @@ DispatchQueue.main.asyncAfter(deadline: .now() + 15) {
 }
 app.run()
 SWIFT
+}
+rasterise "$src" "$raster"
+rasterise "$small" "$raster_small"
 
-swift - "$raster" "$master" "$png" "$readme" "$iconset" <<'SWIFT'
+swift - "$raster" "$master" "$png" "$readme" "$iconset" "$raster_small" <<'SWIFT'
 import Foundation
 import CoreGraphics
 import ImageIO
@@ -133,6 +140,7 @@ let masterPath = CommandLine.arguments[2]
 let pngPath = CommandLine.arguments[3]
 let readmePath = CommandLine.arguments[4]
 let iconsetDir = CommandLine.arguments[5]
+let smallPath = CommandLine.arguments[6]
 
 guard let source = CGImageSourceCreateWithURL(
 		URL(fileURLWithPath: srcPath) as CFURL, nil),
@@ -183,6 +191,14 @@ let masterCtx = context(canvas, canvas)
 masterCtx.draw(raster, in: CGRect(x: originX, y: originY, width: Double(w) * scale, height: Double(h) * scale))
 let masterImage = masterCtx.makeImage()!
 
+// The same tile with the drawing for the small slots.
+guard let smallSource = CGImageSourceCreateWithURL(URL(fileURLWithPath: smallPath) as CFURL, nil),
+	let smallRaster = CGImageSourceCreateImageAtIndex(smallSource, 0, nil)
+else { fatalError("cannot read \(smallPath)") }
+let smallCtx = context(canvas, canvas)
+smallCtx.draw(smallRaster, in: CGRect(x: originX, y: originY, width: Double(w) * scale, height: Double(h) * scale))
+let smallImage = smallCtx.makeImage()!
+
 func writePNG(_ image: CGImage, _ path: String) {
 	let dest = CGImageDestinationCreateWithURL(
 		URL(fileURLWithPath: path) as CFURL, UTType.png.identifier as CFString, 1, nil)!
@@ -209,7 +225,7 @@ let slots: [(String, Int)] = [
 	("icon_512x512.png", 512), ("icon_512x512@2x.png", 1024),
 ]
 for (name, size) in slots {
-	writePNG(scaled(masterImage, size), "\(iconsetDir)/\(name)")
+	writePNG(scaled(size <= 32 ? smallImage : masterImage, size), "\(iconsetDir)/\(name)")
 }
 print("wrote \(masterPath) + \(slots.count) iconset slots")
 SWIFT

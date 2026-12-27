@@ -118,9 +118,8 @@ cp "$icon" "$app/Contents/Resources/AppIcon.icns"
 cp "$root/config/models.lock" "$app/Contents/Resources/models.lock"
 cp "$root/keymap.json" "$app/Contents/Resources/keymap.json"
 
-# SwiftPM resource bundles (e.g. skyfall_SkyfallOnboarding.bundle, which
-# holds the onboarding welcome-screen icon mark). Bundle.module resolves
-# them from Contents/Resources in the packaged app.
+# SwiftPM resource bundles (e.g. skyfall_SkyfallL10n.bundle, which holds
+# the texts of the app). Bundle.module resolves them from Contents/Resources in the packaged app.
 for bundle in "$root/swift/.build/release/"*.bundle; do
 	[[ -e "$bundle" ]] || continue
 	cp -R "$bundle" "$app/Contents/Resources/"
