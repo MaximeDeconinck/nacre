@@ -152,7 +152,9 @@ enum SpokenNumber {
     static func digits(in text: String) -> String {
         var out: [String] = [], run: [String] = []
         func flush() {
-            if let value = value(run) { out.append(String(value)) } else { out += run }
+            // "Quatorze heures vingt et que…": the "et" goes with what follows.
+            let isOpen = run.last == "et", number = isOpen ? Array(run.dropLast()) : run
+            if let value = value(number) { out += [String(value)] + (isOpen ? ["et"] : []) } else { out += run }
             run = []
         }
         for word in text.split(separator: " ").map(String.init) {

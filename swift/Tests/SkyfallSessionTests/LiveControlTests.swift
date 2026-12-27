@@ -217,6 +217,10 @@ final class LiveHarness: @unchecked Sendable {
         driver.frontAppOverride = FrontAppInfo(name: appName, bundleId: nil)
         driver.appIdentifierProvider = { _ in "test.fixture" }
         driver.liveFrontAppProvider = { [front] in front.current }
+        // Nor its apps and pages: "Make me a note" brought up the real Notes,
+        // over whatever the person at the Mac was doing.
+        driver.liveAppOpener = { LiveOpenedApp(ok: false, message: "a test opens no app (\($0.name))") }
+        driver.liveURLOpener = { _, _ in false }
         if let model { driver.modelOverride = model }
         session = SkyfallSession(driver: driver)
         collector = startCollecting(session)

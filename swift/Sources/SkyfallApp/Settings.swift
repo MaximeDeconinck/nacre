@@ -820,13 +820,15 @@ private struct SettingsPane: View {
                 }
             }
         }
-        Section(l10n.string("about.updates", table: .settings)) {
-            Toggle(isOn: $checksForUpdates) {
-                Text(l10n.string("about.auto", table: .settings))
-                Text(l10n.string("about.auto.detail", table: .settings))
-            }
-            LabeledContent(l10n.string("about.check", table: .settings)) {
-                Button(l10n.string("about.checkNow", table: .settings)) { onCheckForUpdates() }
+        if UpdateModel.offersUpdates {
+            Section(l10n.string("about.updates", table: .settings)) {
+                Toggle(isOn: $checksForUpdates) {
+                    Text(l10n.string("about.auto", table: .settings))
+                    Text(l10n.string("about.auto.detail", table: .settings))
+                }
+                LabeledContent(l10n.string("about.check", table: .settings)) {
+                    Button(l10n.string("about.checkNow", table: .settings)) { onCheckForUpdates() }
+                }
             }
         }
         if let library {

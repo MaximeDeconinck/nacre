@@ -390,16 +390,16 @@ import Testing
 
     @Test("Done after a click nothing answered is not accepted")
     func doneWithoutEffect() async throws {
-        let (harness, _) = try harness()
+        let (harness, _) = try harness(first: "New Card", elements: cards)
         harness.autoAck = false
-        #expect(try await run(harness, "Make me a note") == .cancelled)
+        #expect(try await run(harness, "Make me a card") == .cancelled)
         #expect(statuses(harness).last?.contains("did not change") == true)
     }
 
     @Test("Text the user never said is not typed")
     func inventedTextIsNotTyped() async throws {
-        let (harness, _) = try harness(payload: "Dear Dana")
-        #expect(try await run(harness, "Make me a note that says something polite") == .cancelled)
+        let (harness, _) = try harness(first: "New Card", payload: "Dear Dana", elements: cards)
+        #expect(try await run(harness, "Make me a card that says something polite") == .cancelled)
         #expect(texts(harness).isEmpty)
     }
 

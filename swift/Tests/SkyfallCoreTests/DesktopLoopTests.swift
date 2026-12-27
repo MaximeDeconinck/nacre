@@ -217,7 +217,7 @@ struct SafetyGateTests {
             #expect(agentStepNeedsConfirmation(action, frontAppName: name, bundleId: bundleId, focused: nil))
             let decision = finish(
                 Decision(task: "go on", stage: .rule, actions: [action]), totalStarted: .now(),
-                frontApp: FrontAppInfo(name: name, bundleId: bundleId)
+                frontApp: FrontAppInfo(name: name, bundleId: bundleId), focused: nil
             )
             #expect(decision.needsConfirmation)
         }

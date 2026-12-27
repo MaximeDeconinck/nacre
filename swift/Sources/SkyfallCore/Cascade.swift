@@ -490,6 +490,9 @@ func instantPlan(_ args: ActArgs, elements: [Element], keymap: Keymap?, frontApp
     if let arithmetic = arithmeticInstantPlan(args.task, elements: elements) {
         return arithmetic
     }
+    if let time = TripTime.answer(args.task) {
+        return InstantPlan(steps: [.answer(text: time)], continues: false, note: "hours")
+    }
     if let sum = Arithmetic(args.task) {
         guard frontApp?.bundleId == "com.apple.calculator" else {
             return InstantPlan(steps: [.answer(text: sum.answer)], continues: false, note: "arithmetic")
@@ -2598,7 +2601,8 @@ func askQuestion(task: String) -> String {
 }
 
 func finish(
-    _ decision: Decision, totalStarted: DispatchTime, frontApp: FrontAppInfo? = nil
+    _ decision: Decision, totalStarted: DispatchTime, frontApp: FrontAppInfo? = nil,
+    focused: @autoclosure () -> FocusedField? = focusedField()
 ) -> Decision {
     var decision = decision
     // Round 11b: an ask with an empty question proposes nothing the user can
@@ -2616,7 +2620,7 @@ func finish(
         } else {
             decision.needsConfirmation = needsConfirmationAction(
                 task: decision.task, action: action, frontAppName: frontApp?.name, bundleId: frontApp?.bundleId,
-                focused: focusedField(), dialog: openDialogText()
+                focused: focused(), dialog: openDialogText()
             )
         }
     } else {
